@@ -62,3 +62,43 @@ Tiếp nối nhiệm vụ sau #080.
 - Backup: `backup/<đường dẫn file>.20261130-181859.bak`, gồm trang quản lý, script QA, tài liệu và task/index.
 - Hoàn thành: 2026-11-30 18:19
 - Tóm tắt thay đổi: đổi `filterOptions` dùng chung sang nhãn Tất cả ở cả chương trình và mã con, đồng bộ chuỗi QA và tài liệu. Chỉ đổi chữ hiển thị, giữ nguyên cách lọc, số lượng và mục Đã xóa. Kiểm tra lại vị trí dùng nhãn; không chạy lại bộ kiểm thử/build cho thay đổi văn bản đơn giản. INDEX cập nhật task-9.md (5/10).
+
+## [x] #086 - Ẩn icon Chatbot khi đang tải trang / ở trang xác thực và nâng cấp icon động kéo thả hít 2 bên màn hình
+
+- Bắt đầu: 2026-11-30 18:47
+- Phạm vi: client
+- File liên quan: client/src/App.vue, client/src/components/chat/AiChatWidget.vue
+- Mô tả: Ẩn hoàn toàn nút Chatbot AI khi ứng dụng đang tải trang lần đầu (màn hình trắng trước khi router và component trang sẵn sàng) cũng như tại các trang xác thực (`/login`, `/register`, `/verify-otp`, `/forgot-password`, `/reset-password`); nâng cấp nút Chatbot thành icon động có hiệu ứng chuyển động mượt và hỗ trợ kéo thả tự do bằng chuột/cảm ứng, tự động hít mượt vào mép Trái hoặc mép Phải màn hình ở bất kỳ độ cao nào.
+- Backup: backup/client/src/App.vue.20261130-chatbot-icon.bak, backup/client/src/components/chat/AiChatWidget.vue.20261130-chatbot-icon.bak
+- Hoàn thành: 2026-11-30 18:49
+- Tóm tắt thay đổi: Đã cập nhật `App.vue` (`<router-view v-slot="{ Component }">`) và `AiChatWidget.vue` để chỉ hiển thị nút Chatbot sau khi `router.isReady()` và component trang đã nạp xong, đồng thời ẩn hoàn toàn tại các trang Đăng nhập, Đăng ký, Xác thực OTP, Quên/Đặt lại mật khẩu. Nâng cấp nút Chatbot thành icon động (hiệu ứng nổi nhẹ + vòng sáng xung quanh) hỗ trợ kéo thả tự do bằng chuột hoặc cảm ứng và tự động hít mượt vào mép Trái hoặc mép Phải gần nhất ở mọi độ cao (lưu vị trí vào `localStorage`, khung chat tự động căn trái/phải và bung trên/dưới theo vị trí nút). Build client thành công.
+
+## [x] #087 - Nâng cấp toàn diện trải nghiệm Loading (Branded Boot Loader, Non-blocking Public Session Restore, Top Progress Bar & Skeleton Shimmer)
+
+- Bắt đầu: 2026-11-30 19:02
+- Phạm vi: client
+- File liên quan: client/index.html, client/src/App.vue, client/src/stores/auth.store.ts, client/src/router/index.ts, client/src/components/public/PublicHeader.vue, client/src/components/course/CourseCardSkeleton.vue, client/src/pages/student/ProfilePage.vue, client/src/style.css
+- Mô tả: Khắc phục triệt để tình trạng màn hình trắng khi tải/F5 trang bằng cơ chế Kết hợp: (1) Branded Loading có logo NextCode và thanh tiến trình mảnh đồng nhất từ `index.html` sang `App.vue` trong suốt lúc khởi tạo bundle và chờ route đầu tiên; (2) Tối ưu `router.beforeEach` & `authStore.ensureSessionRestored()` để các trang công khai hiển thị khung giao diện + Skeleton ngay lập tức trong khi phiên đăng nhập khôi phục song song ở nền (kèm skeleton chống nháy nút Đăng nhập trên `PublicHeader.vue`), vẫn giữ chặn bảo mật chặt chẽ cho các route `requiresAuth`/`guestOnly`/`roles`; (3) Thanh Top Navigation Progress Bar có ngưỡng chống nháy 120ms khi chuyển trang; (4) Hiệu ứng sóng sáng Skeleton Shimmer đồng bộ trên toàn hệ thống.
+- Backup: backup/client/index.html.20261130-loading-ux.bak, backup/client/src/App.vue.20261130-loading-ux.bak, backup/client/src/stores/auth.store.ts.20261130-loading-ux.bak, backup/client/src/router/index.ts.20261130-loading-ux.bak, backup/client/src/components/public/PublicHeader.vue.20261130-loading-ux.bak, backup/client/src/components/course/CourseCardSkeleton.vue.20261130-loading-ux.bak, backup/client/src/pages/student/ProfilePage.vue.20261130-loading-ux.bak, backup/client/src/style.css.20261130-loading-ux.bak
+- Hoàn thành: 2026-11-30 19:05
+- Tóm tắt thay đổi: Đã bổ sung Branded Boot Loader liền mạch từ `index.html` sang `App.vue` (loại bỏ hoàn toàn màn hình trắng khi khởi tạo/F5), tối ưu `ensureSessionRestored()` trong `auth.store.ts` và `router/index.ts` giúp các trang công khai hiển thị ngay lập tức trong khi khôi phục phiên chạy song song ở nền (vẫn giữ nguyên bảo mật cho route `requiresAuth`/`guestOnly`/`roles`), bổ sung thanh Top Navigation Progress Bar có ngưỡng chống nháy 120ms khi chuyển trang và hiệu ứng sóng sáng Skeleton Shimmer đồng bộ trên toàn hệ thống. Build client thành công.
+
+## [x] #088 - Xóa tên khóa học bị lặp lại trên phần ảnh bìa mặc định của thẻ khóa học
+
+- Bắt đầu: 2026-11-30 19:11
+- Phạm vi: client
+- File liên quan: client/src/components/course/CourseCover.vue
+- Mô tả: Xóa phần hiển thị tên khóa học (`{{ title }}`) nằm bên trong khung ảnh bìa mặc định tại `CourseCover.vue` để thẻ khóa học chỉ hiển thị duy nhất một tiêu đề tên khóa học ở phần thân thẻ bên dưới.
+- Backup: backup/client/src/components/course/CourseCover.vue.20261130-no-duplicate-title.bak
+- Hoàn thành: 2026-11-30 19:12
+- Tóm tắt thay đổi: Đã xóa thẻ `<span>{{ title }}</span>` trong khung ảnh bìa mặc định của `CourseCover.vue`, chỉ giữ lại tiêu đề khóa học ở phần nội dung phía dưới thẻ khóa học. Build client thành công.
+
+## [x] #089 - Thay thế Công cụ ước tính tiến độ trên Trang chủ bằng khối Theo dõi tiến độ học tập thực tế & Khám phá khóa học trực tiếp
+
+- Bắt đầu: 2026-11-30 19:19
+- Phạm vi: client
+- File liên quan: client/src/pages/public/HomePage.vue
+- Mô tả: Thay thế khối "Công cụ ước tính tiến độ" tĩnh không có hành động trên `HomePage.vue` bằng khối "Theo dõi tiến độ học tập thực tế": khi học viên đã đăng nhập và có khóa học đã đăng ký, hiển thị danh sách khóa học thực tế của học viên kèm thanh tiến độ %, số bài đã hoàn thành, trạng thái chứng chỉ và nút "Học tiếp ngay" / "Xem chứng chỉ"; khi khách chưa đăng nhập hoặc chưa đăng ký khóa học nào, hiển thị danh sách khóa học thực tế trên hệ thống kèm thông tin giảng viên, hình thức Free/Pro, quyền lợi chứng chỉ và nút "Xem & Đăng ký khóa học này" dẫn thẳng tới trang khóa học.
+- Backup: backup/client/src/pages/public/HomePage.vue.20261130-real-progress-widget.bak
+- Hoàn thành: 2026-11-30 19:21
+- Tóm tắt thay đổi: Đã thay thế khối "Công cụ ước tính tiến độ" trên `HomePage.vue` bằng khối "Tiến độ học tập thực tế / Khám phá lộ trình thực tế" có kết nối trực tiếp với dữ liệu `enrollmentsApi.getMyCourses()` của học viên đang đăng nhập (hiển thị % tiến độ thật, số bài đã hoàn thành, trạng thái chứng chỉ và nút "Học tiếp ngay" / "Xem chứng chỉ") và chế độ khám phá trực tiếp cho khách chưa đăng ký khóa học (kèm nút "Xem & Đăng ký khóa học này" và "Tra cứu chứng chỉ công khai"). Build client thành công.

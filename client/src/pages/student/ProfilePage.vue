@@ -717,8 +717,8 @@ async function handleChangePassword() {
         </div>
       </div>
 
-      <div v-if="coursesLoading" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 3" :key="i" class="h-64 bg-ground" />
+      <div v-if="coursesLoading" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+        <div v-for="i in 3" :key="i" class="nc-skeleton h-64 bg-ground" />
       </div>
 
       <div
@@ -975,8 +975,8 @@ async function handleChangePassword() {
         </div>
       </div>
 
-      <div v-if="ordersLoading" class="space-y-3">
-        <div v-for="i in 3" :key="i" class="h-24 bg-ground" />
+      <div v-if="ordersLoading" class="space-y-3" aria-busy="true">
+        <div v-for="i in 3" :key="i" class="nc-skeleton h-24 bg-ground" />
       </div>
 
       <div

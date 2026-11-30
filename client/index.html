@@ -12,9 +12,161 @@
       rel="stylesheet"
     />
     <title>NextCode</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100svh;
+        background-color: #f4f7fb;
+        color: #0f172a;
+        font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .nc-boot-shell {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #f4f7fb;
+        padding: 24px;
+      }
+      .nc-boot-topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        overflow: hidden;
+        background: rgba(37, 99, 235, 0.12);
+      }
+      .nc-boot-topbar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, #2563eb 0%, #0f766e 60%, #2563eb 100%);
+        border-radius: 999px;
+        animation: ncTopbarSlide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .nc-boot-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+      }
+      .nc-boot-logo-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow:
+          0 0 0 1px rgba(15, 23, 42, 0.07),
+          0 8px 24px rgba(37, 99, 235, 0.12);
+      }
+      .nc-boot-logo-wrap::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 20px;
+        border: 2px solid rgba(37, 99, 235, 0.28);
+        animation: ncLogoPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      .nc-boot-logo {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+      .nc-boot-brand {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+        margin: 0;
+      }
+      .nc-boot-sub {
+        font-size: 13px;
+        font-weight: 500;
+        color: #55657a;
+        margin: -6px 0 0;
+      }
+      .nc-boot-track {
+        width: 148px;
+        height: 4px;
+        border-radius: 999px;
+        background: #dde5f0;
+        overflow: hidden;
+        position: relative;
+      }
+      .nc-boot-track-bar {
+        position: absolute;
+        inset: 0;
+        width: 52%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #2563eb, #0f766e);
+        animation: ncTrackGlide 1.2s ease-in-out infinite;
+      }
+      @keyframes ncTopbarSlide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(240%);
+        }
+      }
+      @keyframes ncTrackGlide {
+        0% {
+          transform: translateX(-105%);
+        }
+        100% {
+          transform: translateX(205%);
+        }
+      }
+      @keyframes ncLogoPulse {
+        0% {
+          transform: scale(0.94);
+          opacity: 0.85;
+        }
+        75%,
+        100% {
+          transform: scale(1.16);
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nc-boot-topbar::after,
+        .nc-boot-logo-wrap::before,
+        .nc-boot-track-bar {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="nc-boot-shell" role="status" aria-live="polite" aria-label="Đang tải ứng dụng NextCode">
+        <div class="nc-boot-topbar"></div>
+        <div class="nc-boot-card">
+          <div class="nc-boot-logo-wrap">
+            <img src="/logo.jpg" alt="NextCode" width="42" height="42" class="nc-boot-logo" />
+          </div>
+          <p class="nc-boot-brand">NextCode</p>
+          <p class="nc-boot-sub">Đang tải không gian học tập...</p>
+          <div class="nc-boot-track">
+            <div class="nc-boot-track-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

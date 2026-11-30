@@ -206,20 +206,23 @@ export const router = createRouter({
 });
 
 // Navigation guard
-let sessionRestored = false;
-
 router.beforeEach(async (to) => {
   const authStore = useAuthStore();
 
-  // Thử khôi phục session bằng cookie refresh token một lần lúc đầu
-  if (!sessionRestored) {
-    sessionRestored = true;
-    await authStore.refreshSession();
-  }
-
-  // Cập nhật tiêu đề trang
+  // Cập nhật tiêu đề trang sớm để tab trình duyệt phản hồi ngay
   if (to.meta.title) {
     document.title = to.meta.title as string;
+  }
+
+  // Khởi chạy khôi phục phiên bằng cookie refresh token (chỉ chạy 1 lần duy nhất).
+  // Với trang công khai không yêu cầu quyền hay guestOnly, cho phép hiển thị khung trang + Skeleton ngay
+  // trong khi phiên đăng nhập được khôi phục song song ở nền.
+  const restorePromise = authStore.ensureSessionRestored();
+  const needsAuthDecision = Boolean(
+    to.meta.requiresAuth || to.meta.guestOnly || to.meta.roles,
+  );
+  if (needsAuthDecision && !authStore.sessionReady) {
+    await restorePromise;
   }
 
   // Kiểm tra yêu cầu đăng nhập

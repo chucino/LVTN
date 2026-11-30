@@ -379,7 +379,17 @@ function onSearchKeydown(event: KeyboardEvent) {
       </div>
 
       <div
-        v-if="!authStore.isAuthenticated"
+        v-if="!authStore.sessionReady"
+        class="ml-auto hidden shrink-0 items-center gap-3 lg:flex"
+        :class="isCoursesListingPage ? '' : 'xl:ml-0'"
+        aria-hidden="true"
+      >
+        <div class="nc-skeleton h-9 w-9 rounded-full bg-surface-2" />
+        <div class="nc-skeleton h-9 w-28 rounded-lg bg-surface-2" />
+      </div>
+
+      <div
+        v-else-if="!authStore.isAuthenticated"
         class="ml-auto hidden shrink-0 items-center gap-3 lg:flex"
         :class="isCoursesListingPage ? '' : 'xl:ml-0'"
       >

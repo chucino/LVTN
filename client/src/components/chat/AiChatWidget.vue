@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { ref, watch, nextTick, onBeforeUnmount } from 'vue';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import {
   MessageCircle,
   X,
@@ -18,14 +26,263 @@ import {
   type AnswerContent,
   type ChatCard,
 } from '@/services/chat.api';
+
+const STORAGE_KEY = 'nextcode-ai-launcher-pos-v1';
+const AUTH_ROUTE_NAMES = new Set([
+  'Login',
+  'Register',
+  'VerifyOtp',
+  'ForgotPassword',
+  'ResetPassword',
+]);
+const AUTH_PATH_REGEX =
+  /^\/(login|register|verify-otp|forgot-password|reset-password)(\/|$)/i;
+
 const auth = useAuthStore();
-const open = ref(false),
-  prompt = ref(''),
-  busy = ref(false),
-  status = ref('');
-const scroll = ref<HTMLElement>(),
-  input = ref<HTMLTextAreaElement>(),
-  launcher = ref<HTMLButtonElement>();
+const route = useRoute();
+const router = useRouter();
+
+const routerReady = ref(false);
+const open = ref(false);
+const prompt = ref('');
+const busy = ref(false);
+const status = ref('');
+const scroll = ref<HTMLElement>();
+const input = ref<HTMLTextAreaElement>();
+const launcher = ref<HTMLButtonElement>();
+
+// Trạng thái vị trí kéo thả & tự động hít 2 bên (trái / phải)
+const side = ref<'left' | 'right'>('right');
+const yRatio = ref(1); // 0 = sát mép trên, 1 = sát mép dưới (mặc định góc dưới bên phải)
+const viewportW = ref(
+  typeof window !== 'undefined' ? window.innerWidth : 1280,
+);
+const viewportH = ref(
+  typeof window !== 'undefined' ? window.innerHeight : 800,
+);
+const launcherW = ref(88);
+const launcherH = ref(50);
+
+const dragging = ref(false);
+const dragLeft = ref(0);
+const dragTop = ref(0);
+let activePointerId: number | null = null;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let hasMovedDuringDrag = false;
+let suppressNextClick = false;
+
+const isHiddenRoute = computed(() => {
+  if (!routerReady.value) return true;
+  if (!route.matched || route.matched.length === 0) return true;
+  if (route.meta?.guestOnly) return true;
+  if (typeof route.name === 'string' && AUTH_ROUTE_NAMES.has(route.name)) {
+    return true;
+  }
+  return AUTH_PATH_REGEX.test(route.path);
+});
+
+const edgeMargin = computed(() => (viewportW.value <= 480 ? 12 : 24));
+const minTop = computed(() => 16);
+const maxTop = computed(() =>
+  Math.max(minTop.value, viewportH.value - launcherH.value - edgeMargin.value),
+);
+
+const snappedTop = computed(() =>
+  Math.round(minTop.value + yRatio.value * (maxTop.value - minTop.value)),
+);
+
+const snappedLeft = computed(() =>
+  side.value === 'left'
+    ? edgeMargin.value
+    : Math.max(
+        edgeMargin.value,
+        viewportW.value - launcherW.value - edgeMargin.value,
+      ),
+);
+
+const launcherStyle = computed(() => {
+  const left = dragging.value ? dragLeft.value : snappedLeft.value;
+  const top = dragging.value ? dragTop.value : snappedTop.value;
+  return {
+    left: `${left}px`,
+    top: `${top}px`,
+  };
+});
+
+const panelStyle = computed(() => {
+  const margin = edgeMargin.value;
+  const currentTop = dragging.value ? dragTop.value : snappedTop.value;
+  const openAbove = currentTop > viewportH.value * 0.45;
+  const horizontalStyle =
+    side.value === 'left'
+      ? { left: `${margin}px`, right: 'auto' }
+      : { right: `${margin}px`, left: 'auto' };
+
+  if (openAbove) {
+    const bottomOffset = Math.max(
+      margin,
+      viewportH.value - currentTop + 12,
+    );
+    const availableHeight = Math.max(260, currentTop - 28);
+    return {
+      ...horizontalStyle,
+      bottom: `${bottomOffset}px`,
+      top: 'auto',
+      maxHeight: `${Math.min(640, availableHeight)}px`,
+    };
+  }
+
+  const topOffset = Math.min(
+    viewportH.value - 280,
+    currentTop + launcherH.value + 12,
+  );
+  const availableHeight = Math.max(260, viewportH.value - topOffset - 16);
+  return {
+    ...horizontalStyle,
+    top: `${topOffset}px`,
+    bottom: 'auto',
+    maxHeight: `${Math.min(640, availableHeight)}px`,
+  };
+});
+
+function measureLauncher() {
+  if (!launcher.value) return;
+  const rect = launcher.value.getBoundingClientRect();
+  if (rect.width > 0) launcherW.value = Math.round(rect.width);
+  if (rect.height > 0) launcherH.value = Math.round(rect.height);
+}
+
+function handleWindowResize() {
+  viewportW.value = window.innerWidth;
+  viewportH.value = window.innerHeight;
+  measureLauncher();
+}
+
+function loadSavedPosition() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as {
+      side?: 'left' | 'right';
+      yRatio?: number;
+    };
+    if (parsed.side === 'left' || parsed.side === 'right') {
+      side.value = parsed.side;
+    }
+    if (
+      typeof parsed.yRatio === 'number' &&
+      Number.isFinite(parsed.yRatio)
+    ) {
+      yRatio.value = Math.min(1, Math.max(0, parsed.yRatio));
+    }
+  } catch {
+    // Bỏ qua lỗi đọc localStorage
+  }
+}
+
+function savePosition() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        side: side.value,
+        yRatio: Number(yRatio.value.toFixed(4)),
+      }),
+    );
+  } catch {
+    // Bỏ qua lỗi ghi localStorage
+  }
+}
+
+function clampLeft(x: number): number {
+  const margin = 8;
+  return Math.min(
+    Math.max(margin, Math.round(x)),
+    Math.max(margin, viewportW.value - launcherW.value - margin),
+  );
+}
+
+function clampTop(y: number): number {
+  return Math.min(Math.max(minTop.value, Math.round(y)), maxTop.value);
+}
+
+function onLauncherPointerDown(event: PointerEvent) {
+  if (event.button !== 0 && event.pointerType === 'mouse') return;
+  measureLauncher();
+  activePointerId = event.pointerId;
+  dragStartX = event.clientX;
+  dragStartY = event.clientY;
+  dragOffsetX = event.clientX - snappedLeft.value;
+  dragOffsetY = event.clientY - snappedTop.value;
+  dragLeft.value = snappedLeft.value;
+  dragTop.value = snappedTop.value;
+  hasMovedDuringDrag = false;
+}
+
+function onLauncherPointerMove(event: PointerEvent) {
+  if (activePointerId === null || event.pointerId !== activePointerId) return;
+  const dx = event.clientX - dragStartX;
+  const dy = event.clientY - dragStartY;
+
+  if (!hasMovedDuringDrag) {
+    if (Math.hypot(dx, dy) < 6) return;
+    hasMovedDuringDrag = true;
+    dragging.value = true;
+    try {
+      launcher.value?.setPointerCapture(event.pointerId);
+    } catch {
+      // ignore pointer capture error
+    }
+  }
+
+  event.preventDefault();
+  dragLeft.value = clampLeft(event.clientX - dragOffsetX);
+  dragTop.value = clampTop(event.clientY - dragOffsetY);
+}
+
+function finishPointerDrag(event: PointerEvent) {
+  if (activePointerId === null || event.pointerId !== activePointerId) return;
+
+  if (hasMovedDuringDrag) {
+    suppressNextClick = true;
+    const centerX = dragLeft.value + launcherW.value / 2;
+    side.value = centerX < viewportW.value / 2 ? 'left' : 'right';
+    const range = Math.max(1, maxTop.value - minTop.value);
+    yRatio.value = Math.min(
+      1,
+      Math.max(0, (dragTop.value - minTop.value) / range),
+    );
+    savePosition();
+  }
+
+  try {
+    if (launcher.value?.hasPointerCapture(event.pointerId)) {
+      launcher.value.releasePointerCapture(event.pointerId);
+    }
+  } catch {
+    // ignore
+  }
+
+  dragging.value = false;
+  hasMovedDuringDrag = false;
+  activePointerId = null;
+}
+
+function onLauncherClick() {
+  if (suppressNextClick) {
+    suppressNextClick = false;
+    return;
+  }
+  if (open.value) {
+    close();
+  } else {
+    open.value = true;
+  }
+}
+
 interface Message {
   role: 'user' | 'assistant';
   text: string;
@@ -35,6 +292,7 @@ interface Message {
   sources: { id: string; label: string }[];
   error?: string;
 }
+
 const messages = ref<Message[]>([]);
 let controller: AbortController | undefined;
 let conversationId = crypto.randomUUID();
@@ -44,11 +302,13 @@ const suggestions = [
   'Chứng chỉ của tôi',
 ];
 const following = ref(true);
+
 function trackScroll() {
   const el = scroll.value;
   if (el)
     following.value = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
 }
+
 function visibleText(message: Message) {
   if (!message.segments) return message.text;
   return message.segments
@@ -60,14 +320,17 @@ function visibleText(message: Message) {
     .map((part) => part.text)
     .join('');
 }
+
 function sourceLabels(message: Message) {
   return [...new Set(message.sources.map((source) => source.label))];
 }
+
 async function bottom() {
   await nextTick();
   if (scroll.value && following.value)
     scroll.value.scrollTop = scroll.value.scrollHeight;
 }
+
 async function send(value = prompt.value) {
   if (busy.value || !value.trim() || !auth.accessToken) return;
   const question = value.trim();
@@ -131,6 +394,7 @@ async function send(value = prompt.value) {
     }
   }
 }
+
 function stop() {
   controller?.abort();
   busy.value = false;
@@ -139,16 +403,19 @@ function stop() {
   if (last?.role === 'assistant' && !last.text && !last.content)
     last.text = 'Đã dừng phản hồi.';
 }
+
 function reset() {
   stop();
   conversationId = crypto.randomUUID();
   messages.value = [];
   prompt.value = '';
 }
+
 function close() {
   open.value = false;
   void nextTick(() => launcher.value?.focus());
 }
+
 watch(open, async (value) => {
   if (value) {
     await nextTick();
@@ -156,18 +423,44 @@ watch(open, async (value) => {
     await bottom();
   }
 });
+
+watch(isHiddenRoute, (hidden) => {
+  if (hidden && open.value) {
+    open.value = false;
+  }
+  if (!hidden) {
+    void nextTick(() => measureLauncher());
+  }
+});
+
 watch(
   () => auth.user?.id,
   () => reset(),
 );
-onBeforeUnmount(() => controller?.abort());
+
+onMounted(async () => {
+  loadSavedPosition();
+  handleWindowResize();
+  window.addEventListener('resize', handleWindowResize, { passive: true });
+  await router.isReady();
+  await nextTick();
+  routerReady.value = true;
+  await nextTick();
+  measureLauncher();
+});
+
+onBeforeUnmount(() => {
+  controller?.abort();
+  window.removeEventListener('resize', handleWindowResize);
+});
 </script>
 <template>
-  <div class="ai-chat">
+  <div v-if="!isHiddenRoute" class="ai-chat">
     <section
       v-if="open"
       id="nextcode-ai"
       class="chat-panel"
+      :style="panelStyle"
       role="dialog"
       aria-labelledby="chat-title"
       @keydown.esc="close"
@@ -286,8 +579,8 @@ onBeforeUnmount(() => controller?.abort());
                     class="progress-track"
                     role="progressbar"
                     :aria-valuenow="card.progressPercent"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
+                    :aria-valuemin="0"
+                    :aria-valuemax="100"
                     :aria-label="'Tiến độ ' + card.title"
                   >
                     <span :style="{ width: card.progressPercent + '%' }" />
@@ -364,40 +657,140 @@ onBeforeUnmount(() => controller?.abort());
     </section>
     <button
       ref="launcher"
+      type="button"
       class="chat-launcher"
+      :class="{
+        'is-dragging': dragging,
+        'is-open': open,
+        'is-left': side === 'left',
+      }"
+      :style="launcherStyle"
       aria-controls="nextcode-ai"
       :aria-expanded="open"
-      aria-label="Mở NextCode AI"
-      @click="open ? close() : (open = true)"
+      aria-label="Mở NextCode AI (có thể kéo thả sang hai bên)"
+      title="Nhấn để mở NextCode AI · Giữ và kéo để di chuyển sang hai bên"
+      @pointerdown="onLauncherPointerDown"
+      @pointermove="onLauncherPointerMove"
+      @pointerup="finishPointerDrag"
+      @pointercancel="finishPointerDrag"
+      @click="onLauncherClick"
     >
-      <MessageCircle :size="22" /><span>AI</span>
+      <span class="launcher-pulse" aria-hidden="true" />
+      <MessageCircle class="launcher-icon" :size="22" />
+      <span class="launcher-label">AI</span>
     </button>
   </div>
 </template>
 <style scoped>
 .ai-chat {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  inset: 0;
+  pointer-events: none;
   z-index: 1000;
   font-family: inherit;
   color: #172033;
 }
 .chat-launcher {
+  position: fixed;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
   border: 0;
-  border-radius: 28px;
-  padding: 14px 18px;
-  background: #2563eb;
+  border-radius: 999px;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: white;
-  cursor: pointer;
-  box-shadow: 0 4px 18px #0002;
-  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.34),
+    0 2px 6px rgba(15, 23, 42, 0.12);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition:
+    left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  animation: launcherFloat 3.6s ease-in-out infinite;
+}
+.chat-launcher:hover:not(.is-dragging) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 12px 26px rgba(37, 99, 235, 0.42),
+    0 4px 10px rgba(15, 23, 42, 0.15);
+}
+.chat-launcher.is-dragging {
+  cursor: grabbing;
+  transition: none;
+  animation: none;
+  transform: scale(1.08);
+  box-shadow:
+    0 16px 34px rgba(37, 99, 235, 0.48),
+    0 6px 14px rgba(15, 23, 42, 0.2);
+}
+.chat-launcher.is-open {
+  animation: none;
+}
+.launcher-pulse {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 2px solid rgba(59, 130, 246, 0.55);
+  pointer-events: none;
+  animation: launcherHalo 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.chat-launcher.is-dragging .launcher-pulse,
+.chat-launcher.is-open .launcher-pulse {
+  animation: none;
+  opacity: 0;
+}
+.launcher-icon {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.25s ease;
+}
+.chat-launcher:hover .launcher-icon {
+  transform: rotate(-8deg) scale(1.06);
+}
+.launcher-label {
+  position: relative;
+  z-index: 1;
+}
+@keyframes launcherFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes launcherHalo {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  75% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher,
+  .launcher-pulse {
+    animation: none !important;
+  }
 }
 .chat-panel {
+  position: fixed;
+  pointer-events: auto;
   width: 410px;
   height: min(640px, calc(100dvh - 112px));
   display: flex;
@@ -405,7 +798,6 @@ onBeforeUnmount(() => controller?.abort());
   background: white;
   border: 1px solid #dce1e8;
   border-radius: 16px;
-  margin-bottom: 12px;
   box-shadow: 0 12px 40px #0002;
   overflow: hidden;
 }
@@ -722,10 +1114,6 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 @media (max-width: 480px) {
-  .ai-chat {
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-  }
   .chat-panel {
     width: calc(100vw - 24px);
     height: min(640px, calc(100dvh - 96px));

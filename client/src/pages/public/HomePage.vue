@@ -1,16 +1,28 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue';
-import { ArrowRight, BarChart3, CheckCircle2, ListChecks, PlayCircle } from 'lucide-vue-next';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
+import {
+  ArrowRight,
+  Award,
+  BarChart3,
+  BookOpen,
+  CheckCircle2,
+  ListChecks,
+  PlayCircle,
+  ShieldCheck,
+} from 'lucide-vue-next';
 import CourseSection from '@/components/course/CourseSection.vue';
 import HeroCodeWindow from '@/components/illustrations/HeroCodeWindow.vue';
 import LanguageBadges from '@/components/illustrations/LanguageBadges.vue';
 import {
   formatCourseDuration,
+  formatCoursePrice,
   getCourseErrorMessage,
 } from '@/lib/course-format';
 import { coursesApi } from '@/services/courses.api';
+import { enrollmentsApi } from '@/services/enrollments.api';
 import { useAuthStore } from '@/stores/auth.store';
 import type { Category, CourseCard as CourseCardType, CourseType } from '@/types/course';
+import type { MyEnrolledCourseItem } from '@/types/learning';
 
 const authStore = useAuthStore();
 
@@ -54,91 +66,76 @@ async function loadCollection(
   }
 }
 
-// Bộ tính nhịp học dựa trên thời lượng khóa học thật từ API
-const fallbackCourses: Array<{
-  id: string;
-  title: string;
-  level: string;
-  type: CourseType;
-  totalLessons: number;
-  totalDuration: number;
-}> = [
-  {
-    id: '',
-    title: 'Nền tảng JavaScript & Tư duy bất đồng bộ',
-    level: 'Cơ bản',
-    type: 'FREE',
-    totalLessons: 24,
-    totalDuration: 32400, // 9 giờ
-  },
-  {
-    id: '',
-    title: 'Kiến trúc Backend với NestJS, TypeScript & MongoDB',
-    level: 'Trung cấp',
-    type: 'PRO',
-    totalLessons: 42,
-    totalDuration: 64800, // 18 giờ
-  },
-  {
-    id: '',
-    title: 'Phát triển Giao diện Web với Vue 3 & Pinia',
-    level: 'Nâng cao',
-    type: 'PRO',
-    totalLessons: 36,
-    totalDuration: 50400, // 14 giờ
-  },
-];
+// Dữ liệu tiến độ học tập thực tế của học viên (nếu đã đăng nhập) & danh sách khóa học tiêu biểu để khám phá nhanh
+const myEnrolledCourses = ref<MyEnrolledCourseItem[]>([]);
+const selectedEnrolledIndex = ref(0);
+const selectedShowcaseIndex = ref(0);
 
-const plannerCourses = computed(() => {
+const hasEnrolledCourses = computed(
+  () =>
+    authStore.isAuthenticated &&
+    authStore.user?.role === 'STUDENT' &&
+    myEnrolledCourses.value.length > 0,
+);
+
+const displayedEnrolledCourses = computed(() =>
+  myEnrolledCourses.value.slice(0, 5),
+);
+
+const activeEnrolledCourse = computed<MyEnrolledCourseItem | null>(() => {
+  const list = displayedEnrolledCourses.value;
+  if (list.length === 0) return null;
+  return list[selectedEnrolledIndex.value] ?? list[0] ?? null;
+});
+
+const activeEnrolledCompletedLessons = computed(() => {
+  const current = activeEnrolledCourse.value;
+  if (!current) return 0;
+  if (current.status === 'COMPLETED' || current.progressPercent >= 100) {
+    return current.totalLessons;
+  }
+  return Math.min(
+    current.totalLessons,
+    Math.round((current.progressPercent / 100) * current.totalLessons),
+  );
+});
+
+const showcaseCourses = computed<CourseCardType[]>(() => {
   const map = new Map<string, CourseCardType>();
   for (const c of [...featured.courses, ...free.courses, ...pro.courses]) {
     if (!map.has(c.id)) map.set(c.id, c);
   }
-  const realList = Array.from(map.values()).slice(0, 5);
-  if (realList.length > 0) {
-    return realList.map((c) => ({
-      id: c.id,
-      title: c.title,
-      level: c.level,
-      type: c.type,
-      totalLessons: Math.max(1, c.totalLessons),
-      totalDuration: c.totalDuration > 0 ? c.totalDuration : Math.max(1, c.totalLessons) * 900,
-    }));
+  return Array.from(map.values()).slice(0, 5);
+});
+
+const activeShowcaseCourse = computed<CourseCardType | null>(() => {
+  const list = showcaseCourses.value;
+  if (list.length === 0) return null;
+  return list[selectedShowcaseIndex.value] ?? list[0] ?? null;
+});
+
+async function loadMyEnrolledProgress(): Promise<void> {
+  if (!authStore.isAuthenticated || authStore.user?.role !== 'STUDENT') {
+    myEnrolledCourses.value = [];
+    selectedEnrolledIndex.value = 0;
+    return;
   }
-  return fallbackCourses;
-});
+  try {
+    const list = await enrollmentsApi.getMyCourses();
+    myEnrolledCourses.value = list;
+    selectedEnrolledIndex.value = 0;
+  } catch {
+    myEnrolledCourses.value = [];
+  }
+}
 
-const selectedCourseIndex = ref(0);
-const hoursPerWeek = ref(6);
-const hourPresets = [3, 5, 6, 8, 10, 14];
-
-const activePlannerCourse = computed(() => {
-  const list = plannerCourses.value;
-  return list[selectedCourseIndex.value] ?? list[0] ?? fallbackCourses[0]!;
-});
-
-const plannerSummary = computed(() => {
-  const course = activePlannerCourse.value;
-  // Tính cả thời gian xem video và thời gian tự gõ lại code / làm trắc nghiệm (nhân hệ số 2)
-  const videoHours = Math.max(0.5, course.totalDuration / 3600);
-  const practiceHours = videoHours * 2;
-  const weeks = Math.max(1, Math.ceil(practiceHours / hoursPerWeek.value));
-  const lessonsPerWeek = Math.max(1, Math.ceil(course.totalLessons / weeks));
-  const targetDate = new Date();
-  targetDate.setDate(targetDate.getDate() + weeks * 7);
-  const formattedDate = targetDate.toLocaleDateString('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  });
-  return {
-    videoDurationLabel: formatCourseDuration(course.totalDuration),
-    practiceHours: Math.round(practiceHours),
-    weeks,
-    lessonsPerWeek,
-    formattedDate,
-  };
-});
+watch(
+  () => [authStore.isAuthenticated, authStore.user?.id, authStore.user?.role],
+  () => {
+    void loadMyEnrolledProgress();
+  },
+  { immediate: true },
+);
 
 const steps = [
   {
@@ -324,79 +321,324 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- Bộ tính lộ trình -->
-      <div class="mt-12 grid gap-6 border border-surface-3 bg-surface p-6 sm:p-8 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <span class="mb-2 inline-flex items-center border border-surface-3 bg-ground px-2.5 py-0.5 text-xs font-semibold text-brand-soft">
-            Công cụ ước tính tiến độ
-          </span>
-          <h3 class="text-xl font-bold text-ink">Lên lịch học của bạn</h3>
-          <p class="mt-1 text-sm text-muted">Chọn khóa học và số giờ học mỗi tuần để biết ngày dự kiến hoàn thành.</p>
+      <!-- TRƯỜNG HỢP 1: Học viên đã đăng nhập và có khóa học đang theo học -->
+      <div
+        v-if="hasEnrolledCourses && activeEnrolledCourse"
+        class="mt-12 grid gap-6 border border-surface-3 bg-surface p-6 sm:p-8 lg:grid-cols-12"
+      >
+        <div class="flex flex-col justify-between lg:col-span-5">
+          <div>
+            <span class="mb-2 inline-flex items-center border border-surface-3 bg-ground px-2.5 py-0.5 text-xs font-semibold text-brand-soft">
+              Tiến độ học tập thực tế
+            </span>
+            <h3 class="text-xl font-bold text-ink">Khóa học bạn đã đăng ký</h3>
+            <p class="mt-1 text-sm text-muted">
+              Chọn khóa học bên dưới để xem tiến độ hiện tại và tiếp tục bài giảng ngay.
+            </p>
 
-          <div class="mt-5 space-y-2" role="radiogroup" aria-label="Chọn khóa học">
-            <button
-              v-for="(course, index) in plannerCourses"
-              :key="course.id || course.title"
-              type="button"
-              role="radio"
-              :aria-checked="selectedCourseIndex === index"
-              class="w-full border px-4 py-3 text-left text-sm transition-colors"
-              :class="
-                selectedCourseIndex === index
-                  ? 'border-brand bg-brand text-white'
-                  : 'border-surface-3 bg-ground text-ink hover:border-brand hover:bg-tint'
-              "
-              @click="selectedCourseIndex = index"
-            >
-              <span class="block font-semibold">{{ course.title }}</span>
-              <span class="mt-0.5 block text-xs tabular-nums" :class="selectedCourseIndex === index ? 'text-white/80' : 'text-muted'">
-                {{ course.level }} · {{ course.totalLessons }} bài · {{ formatCourseDuration(course.totalDuration) }}
-              </span>
-            </button>
+            <div class="mt-5 space-y-2" role="radiogroup" aria-label="Chọn khóa học của bạn">
+              <button
+                v-for="(item, index) in displayedEnrolledCourses"
+                :key="item.enrollmentId"
+                type="button"
+                role="radio"
+                :aria-checked="selectedEnrolledIndex === index"
+                class="w-full border px-4 py-3 text-left text-sm transition-colors"
+                :class="
+                  selectedEnrolledIndex === index
+                    ? 'border-brand bg-brand text-white'
+                    : 'border-surface-3 bg-ground text-ink hover:border-brand hover:bg-tint'
+                "
+                @click="selectedEnrolledIndex = index"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate font-semibold">{{ item.title }}</span>
+                  <span
+                    class="shrink-0 text-xs font-bold tabular-nums"
+                    :class="
+                      selectedEnrolledIndex === index
+                        ? 'text-white'
+                        : item.status === 'COMPLETED'
+                          ? 'text-teal'
+                          : 'text-brand-soft'
+                    "
+                  >
+                    {{ item.progressPercent }}%
+                  </span>
+                </div>
+                <span
+                  class="mt-0.5 block text-xs tabular-nums"
+                  :class="selectedEnrolledIndex === index ? 'text-white/80' : 'text-muted'"
+                >
+                  GV: {{ item.instructorName }} · {{ item.totalLessons }} bài · {{ formatCourseDuration(item.totalDuration) }}
+                </span>
+              </button>
+            </div>
           </div>
 
-          <p class="mt-6 text-sm font-semibold text-ink">Số giờ học mỗi tuần</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <button
-              v-for="preset in hourPresets"
-              :key="preset"
-              type="button"
-              class="border px-4 py-2 text-sm font-semibold tabular-nums transition-colors"
-              :class="
-                hoursPerWeek === preset
-                  ? 'border-brand bg-brand text-white'
-                  : 'border-surface-3 bg-ground text-ink hover:border-brand hover:bg-tint'
-              "
-              :aria-pressed="hoursPerWeek === preset"
-              @click="hoursPerWeek = preset"
+          <div class="mt-5 pt-2">
+            <router-link
+              :to="{ name: 'Profile', query: { tab: 'courses' } }"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-soft hover:underline"
             >
-              {{ preset }} giờ
-            </button>
+              <span>Xem tất cả khóa học trong Hồ sơ ({{ myEnrolledCourses.length }})</span>
+              <ArrowRight class="h-3.5 w-3.5" />
+            </router-link>
           </div>
         </div>
 
-        <div class="flex flex-col justify-between bg-navy p-6 text-white lg:col-span-7 sm:p-8">
+        <div class="flex flex-col justify-between bg-navy p-6 text-white sm:p-8 lg:col-span-7">
           <div>
-            <p class="text-sm text-white/70">Dự kiến hoàn thành khóa học vào</p>
-            <p class="mt-1 text-4xl font-extrabold tabular-nums sm:text-5xl" aria-live="polite">{{ plannerSummary.formattedDate }}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 text-xs font-bold text-white/90">
+                <ShieldCheck v-if="activeEnrolledCourse.status === 'COMPLETED'" class="h-3.5 w-3.5 text-emerald-300" />
+                <PlayCircle v-else class="h-3.5 w-3.5 text-sky-300" />
+                <span>
+                  {{
+                    activeEnrolledCourse.status === 'COMPLETED'
+                      ? 'ĐÃ HOÀN THÀNH KHÓA HỌC'
+                      : 'ĐANG THEO HỌC · TIẾN ĐỘ THỰC TẾ'
+                  }}
+                </span>
+              </span>
+              <span class="text-xs font-semibold text-white/70">
+                {{ activeEnrolledCourse.type === 'PRO' ? 'Khóa học Pro' : 'Khóa học Miễn phí' }}
+              </span>
+            </div>
+
+            <h4 class="mt-4 text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+              {{ activeEnrolledCourse.title }}
+            </h4>
+            <p class="mt-1 text-sm text-white/70">
+              Giảng viên: {{ activeEnrolledCourse.instructorName }} · Trình độ: {{ activeEnrolledCourse.level }}
+            </p>
+
+            <!-- Thanh tiến độ thực tế -->
+            <div class="mt-6">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-white/70">
+                  Mức độ hoàn thành
+                </span>
+                <span class="text-3xl font-extrabold tabular-nums text-white" aria-live="polite">
+                  {{ activeEnrolledCourse.progressPercent }}%
+                </span>
+              </div>
+              <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+                <div
+                  class="h-full rounded-full transition-all duration-300"
+                  :class="activeEnrolledCourse.status === 'COMPLETED' ? 'bg-emerald-400' : 'bg-sky-400'"
+                  :style="{ width: `${activeEnrolledCourse.progressPercent}%` }"
+                />
+              </div>
+            </div>
           </div>
-          <dl class="mt-8 grid grid-cols-3 gap-4 text-sm">
+
+          <dl class="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 sm:gap-4">
             <div class="border border-white/15 bg-white/10 p-4">
-              <dt class="text-white/70">Thời gian học</dt>
-              <dd class="mt-1 text-2xl font-bold tabular-nums">{{ plannerSummary.weeks }} tuần</dd>
+              <dt class="text-xs text-white/70">Bài học đã hoàn thành</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums">
+                {{ activeEnrolledCompletedLessons }} / {{ activeEnrolledCourse.totalLessons }} bài
+              </dd>
             </div>
             <div class="border border-white/15 bg-white/10 p-4">
-              <dt class="text-white/70">Nhịp học</dt>
-              <dd class="mt-1 text-2xl font-bold tabular-nums">{{ plannerSummary.lessonsPerWeek }} bài/tuần</dd>
+              <dt class="text-xs text-white/70">Tổng thời lượng</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums">
+                {{ formatCourseDuration(activeEnrolledCourse.totalDuration) }}
+              </dd>
             </div>
             <div class="border border-white/15 bg-white/10 p-4">
-              <dt class="text-white/70">Tổng giờ học</dt>
-              <dd class="mt-1 text-2xl font-bold tabular-nums">{{ plannerSummary.practiceHours }} giờ</dd>
+              <dt class="text-xs text-white/70">Chứng chỉ khóa học</dt>
+              <dd class="mt-1 text-base font-bold">
+                {{
+                  activeEnrolledCourse.certificateCode
+                    ? 'Đã cấp chứng chỉ'
+                    : 'Cấp khi đạt 100%'
+                }}
+              </dd>
             </div>
           </dl>
-          <p class="mt-6 text-xs leading-5 text-white/60">
-            Video {{ plannerSummary.videoDurationLabel }}, cộng thời gian gõ lại code và làm trắc nghiệm (ước tính gấp đôi thời lượng video).
-          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <router-link
+              :to="{
+                name: 'CourseLearning',
+                params: { courseId: activeEnrolledCourse.courseId },
+                query: activeEnrolledCourse.lastLessonId
+                  ? { lessonId: activeEnrolledCourse.lastLessonId }
+                  : undefined,
+              }"
+              class="inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-hover"
+            >
+              <PlayCircle class="h-4 w-4" />
+              <span>
+                {{
+                  activeEnrolledCourse.status === 'COMPLETED'
+                    ? 'Ôn lại bài giảng'
+                    : 'Học tiếp ngay'
+                }}
+              </span>
+            </router-link>
+
+            <router-link
+              v-if="activeEnrolledCourse.certificateCode"
+              :to="{
+                name: 'CertificateVerifyCode',
+                params: { code: activeEnrolledCourse.certificateCode },
+              }"
+              class="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+            >
+              <Award class="h-4 w-4 text-emerald-300" />
+              <span>Xem chứng chỉ</span>
+            </router-link>
+
+            <router-link
+              :to="{
+                name: 'CourseDetail',
+                params: { id: activeEnrolledCourse.courseId },
+              }"
+              class="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-white/80 hover:text-white hover:underline"
+            >
+              <span>Xem trang giới thiệu khóa học</span>
+              <ArrowRight class="h-3.5 w-3.5" />
+            </router-link>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRƯỜNG HỢP 2: Khách chưa đăng nhập hoặc chưa đăng ký khóa học nào -->
+      <div
+        v-else-if="activeShowcaseCourse"
+        class="mt-12 grid gap-6 border border-surface-3 bg-surface p-6 sm:p-8 lg:grid-cols-12"
+      >
+        <div class="flex flex-col justify-between lg:col-span-5">
+          <div>
+            <span class="mb-2 inline-flex items-center border border-surface-3 bg-ground px-2.5 py-0.5 text-xs font-semibold text-brand-soft">
+              Khám phá lộ trình thực tế
+            </span>
+            <h3 class="text-xl font-bold text-ink">Chọn khóa học để bắt đầu</h3>
+            <p class="mt-1 text-sm text-muted">
+              Bấm chọn một khóa học tiêu biểu bên dưới để xem cấu trúc đào tạo và truy cập trực tiếp vào khóa học.
+            </p>
+
+            <div class="mt-5 space-y-2" role="radiogroup" aria-label="Chọn khóa học tiêu biểu">
+              <button
+                v-for="(course, index) in showcaseCourses"
+                :key="course.id"
+                type="button"
+                role="radio"
+                :aria-checked="selectedShowcaseIndex === index"
+                class="w-full border px-4 py-3 text-left text-sm transition-colors"
+                :class="
+                  selectedShowcaseIndex === index
+                    ? 'border-brand bg-brand text-white'
+                    : 'border-surface-3 bg-ground text-ink hover:border-brand hover:bg-tint'
+                "
+                @click="selectedShowcaseIndex = index"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate font-semibold">{{ course.title }}</span>
+                  <span
+                    class="shrink-0 text-xs font-bold"
+                    :class="
+                      selectedShowcaseIndex === index
+                        ? 'text-white'
+                        : course.type === 'FREE'
+                          ? 'text-teal'
+                          : 'text-[#f05123]'
+                    "
+                  >
+                    {{
+                      course.type === 'FREE'
+                        ? 'Miễn phí'
+                        : formatCoursePrice(course.discountPrice ?? course.price)
+                    }}
+                  </span>
+                </div>
+                <span
+                  class="mt-0.5 block text-xs tabular-nums"
+                  :class="selectedShowcaseIndex === index ? 'text-white/80' : 'text-muted'"
+                >
+                  {{ course.level }} · {{ course.totalLessons }} bài · {{ formatCourseDuration(course.totalDuration) }}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-2">
+            <router-link
+              :to="{ name: 'Courses' }"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-soft hover:underline"
+            >
+              <span>Xem toàn bộ danh mục khóa học</span>
+              <ArrowRight class="h-3.5 w-3.5" />
+            </router-link>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between bg-navy p-6 text-white sm:p-8 lg:col-span-7">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 text-xs font-bold text-white/90">
+                <BookOpen class="h-3.5 w-3.5 text-sky-300" />
+                <span>
+                  {{
+                    activeShowcaseCourse.type === 'PRO'
+                      ? 'LỘ TRÌNH CHUYÊN SÂU · KHÓA HỌC PRO'
+                      : 'LỘ TRÌNH NỀN TẢNG · KHÓA MIỄN PHÍ'
+                  }}
+                </span>
+              </span>
+              <span v-if="activeShowcaseCourse.category?.name" class="text-xs font-semibold text-white/70">
+                {{ activeShowcaseCourse.category.name }}
+              </span>
+            </div>
+
+            <h4 class="mt-4 text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+              {{ activeShowcaseCourse.title }}
+            </h4>
+            <p class="mt-1.5 text-sm text-white/75">
+              Giảng viên phụ trách: <strong class="text-white">{{ activeShowcaseCourse.instructor.fullName }}</strong> · Trình độ: <strong class="text-white">{{ activeShowcaseCourse.level }}</strong>
+            </p>
+          </div>
+
+          <dl class="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 sm:gap-4">
+            <div class="border border-white/15 bg-white/10 p-4">
+              <dt class="text-xs text-white/70">Quy mô bài giảng</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums">
+                {{ activeShowcaseCourse.totalLessons }} bài học
+              </dd>
+            </div>
+            <div class="border border-white/15 bg-white/10 p-4">
+              <dt class="text-xs text-white/70">Thời lượng video</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums">
+                {{ formatCourseDuration(activeShowcaseCourse.totalDuration) }}
+              </dd>
+            </div>
+            <div class="border border-white/15 bg-white/10 p-4">
+              <dt class="text-xs text-white/70">Chứng chỉ hoàn thành</dt>
+              <dd class="mt-1 text-base font-bold text-emerald-300">
+                Cấp tự động khi đạt 100%
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <router-link
+              :to="{ name: 'CourseDetail', params: { id: activeShowcaseCourse.id } }"
+              class="inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-hover"
+            >
+              <PlayCircle class="h-4 w-4" />
+              <span>Xem &amp; Đăng ký khóa học này</span>
+            </router-link>
+
+            <router-link
+              :to="{ name: 'CertificateVerify' }"
+              class="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+            >
+              <Award class="h-4 w-4 text-emerald-300" />
+              <span>Tra cứu chứng chỉ công khai</span>
+            </router-link>
+          </div>
         </div>
       </div>
     </div>

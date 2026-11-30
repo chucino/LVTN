@@ -20,6 +20,8 @@ export const useAuthStore = defineStore('auth', () => {
   const loading = ref<boolean>(false);
   const error = ref<string | null>(null);
   const pendingEmail = ref<string | null>(null);
+  const sessionReady = ref<boolean>(false);
+  let sessionRestorePromise: Promise<boolean> | null = null;
 
   // Getters
   const isAuthenticated = computed(() => !!accessToken.value && !!user.value);
@@ -56,6 +58,7 @@ export const useAuthStore = defineStore('auth', () => {
       const res = await authApi.login(payload);
       accessToken.value = res.data.accessToken;
       user.value = res.data.user;
+      sessionReady.value = true;
       return res.data;
     } catch (err: any) {
       error.value =
@@ -90,6 +93,7 @@ export const useAuthStore = defineStore('auth', () => {
       accessToken.value = res.data.accessToken;
       user.value = res.data.user;
       pendingEmail.value = null;
+      sessionReady.value = true;
       return res.data;
     } catch (err: any) {
       error.value =
@@ -171,7 +175,21 @@ export const useAuthStore = defineStore('auth', () => {
       accessToken.value = null;
       user.value = null;
       return false;
+    } finally {
+      sessionReady.value = true;
     }
+  }
+
+  function ensureSessionRestored(): Promise<boolean> {
+    if (sessionReady.value) {
+      return Promise.resolve(isAuthenticated.value);
+    }
+    if (!sessionRestorePromise) {
+      sessionRestorePromise = refreshSession().finally(() => {
+        sessionRestorePromise = null;
+      });
+    }
+    return sessionRestorePromise;
   }
 
   async function logout() {
@@ -182,6 +200,7 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       accessToken.value = null;
       user.value = null;
+      sessionReady.value = true;
     }
   }
 
@@ -214,6 +233,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading,
     error,
     pendingEmail,
+    sessionReady,
     isAuthenticated,
     isAdmin,
     isInstructor,
@@ -225,6 +245,7 @@ export const useAuthStore = defineStore('auth', () => {
     resetPassword,
     fetchMe,
     refreshSession,
+    ensureSessionRestored,
     logout,
     assignRole,
     syncUser,

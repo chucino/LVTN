@@ -74,12 +74,6 @@ const theme = computed(() => {
         <path d="m16 7 5 5-5 5" />
         <path d="m14 4-4 16" />
       </svg>
-      <span
-        class="relative line-clamp-2 font-bold leading-tight"
-        :class="compact ? 'text-sm' : 'text-lg'"
-      >
-        {{ title }}
-      </span>
     </div>
 
     <!-- Huy hiệu Vương miện vàng (Crown) trên góc ảnh bìa cho khóa học PRO -->
