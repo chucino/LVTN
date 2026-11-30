@@ -6,6 +6,8 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  OnModuleInit,
+  OnModuleDestroy,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -40,6 +42,10 @@ import {
   PayosWebhookPayloadDto,
   ValidateCouponDto,
 } from './dto/order.dto.js';
+import {
+  CouponsService,
+  type CouponQuote,
+} from '../coupons/coupons.service.js';
 import { PayosService } from './payos.service.js';
 import { Order, OrderDocument } from './schemas/order.schema.js';
 import {
@@ -49,54 +55,6 @@ import {
 
 const ORDER_CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const MIN_PAYOS_AMOUNT_VND = 2000;
-
-interface BuiltinCouponRule {
-  code: string;
-  title: string;
-  discountType: 'PERCENT' | 'FIXED';
-  discountValue: number;
-  maxDiscountAmount: number | null;
-  minOrderAmount: number;
-  devOnly?: boolean;
-  fixedFinalAmount?: number;
-}
-
-const BUILTIN_COUPONS: BuiltinCouponRule[] = [
-  {
-    code: 'NEXTCODE10',
-    title: 'Giảm 10% học phí khóa học Pro (tối đa 100.000đ)',
-    discountType: 'PERCENT',
-    discountValue: 10,
-    maxDiscountAmount: 100000,
-    minOrderAmount: 50000,
-  },
-  {
-    code: 'SINHVIEN20',
-    title: 'Ưu đãi 20% dành cho Học viên & Sinh viên (tối đa 200.000đ)',
-    discountType: 'PERCENT',
-    discountValue: 20,
-    maxDiscountAmount: 200000,
-    minOrderAmount: 100000,
-  },
-  {
-    code: 'PRO50K',
-    title: 'Giảm trực tiếp 50.000đ cho đơn từ 200.000đ',
-    discountType: 'FIXED',
-    discountValue: 50000,
-    maxDiscountAmount: 50000,
-    minOrderAmount: 200000,
-  },
-  {
-    code: 'TEST2K',
-    title: 'Mã kiểm thử giao dịch thật 2.000đ qua VietQR payOS',
-    discountType: 'FIXED',
-    discountValue: 0,
-    maxDiscountAmount: null,
-    minOrderAmount: 2000,
-    devOnly: true,
-    fixedFinalAmount: 2000,
-  },
-];
 
 function isValidObjectId(id: string): boolean {
   return /^[0-9a-fA-F]{24}$/.test(id);
@@ -118,7 +76,9 @@ function generatePayosOrderCode(): number {
 }
 
 @Injectable()
-export class OrdersService {
+export class OrdersService implements OnModuleInit, OnModuleDestroy {
+  private expiryTimer?: ReturnType<typeof setInterval>;
+  private expiryRunning = false;
   private readonly logger = new Logger(OrdersService.name);
 
   constructor(
@@ -135,7 +95,96 @@ export class OrdersService {
     private readonly configService: ConfigService,
     private readonly payosService: PayosService,
     private readonly enrollmentsService: EnrollmentsService,
+    private readonly couponsService: CouponsService,
   ) {}
+
+  onModuleInit() {
+    this.expiryTimer = setInterval(
+      () =>
+        void this.expirePendingOrders().catch((error) =>
+          this.logger.error('Không đồng bộ được đơn quá hạn', error),
+        ),
+      60000,
+    );
+    this.expiryTimer.unref();
+  }
+
+  onModuleDestroy() {
+    if (this.expiryTimer) clearInterval(this.expiryTimer);
+  }
+
+  async expirePendingOrders() {
+    if (this.expiryRunning) return;
+    this.expiryRunning = true;
+    try {
+      const orders = await this.orderModel
+        .find({ status: OrderStatus.PENDING, expiresAt: { $lte: new Date() } })
+        .sort({ expiresAt: 1 })
+        .limit(100)
+        .exec();
+      for (const order of orders) {
+        try {
+          await this.syncOrderWithPayosInternal(order);
+          if (
+            order.status === OrderStatus.PENDING &&
+            !order.paymentReviewReason
+          )
+            await this.closePendingOrder(
+              order,
+              OrderStatus.EXPIRED,
+              'Hết thời gian chờ thanh toán',
+            );
+        } catch (error) {
+          this.logger.warn(
+            `Chưa thể xử lý đơn quá hạn ${order.orderCode}: ${String(error)}`,
+          );
+        }
+      }
+      // Recover a crash between closing an order and releasing its reservation.
+      for (const reservation of await this.couponsService.expiredReservations()) {
+        const order = await this.orderModel
+          .findById(reservation.orderId)
+          .exec();
+        if (
+          !order ||
+          order.status === OrderStatus.CANCELLED ||
+          order.status === OrderStatus.EXPIRED
+        ) {
+          await this.couponsService.release(
+            String(reservation.orderId),
+            'Đối soát lượt giữ của đơn đã đóng',
+          );
+        } else if (order.status === OrderStatus.COMPLETED) {
+          await this.couponsService.consume(String(order._id));
+        }
+      }
+    } finally {
+      this.expiryRunning = false;
+    }
+  }
+
+  private async closePendingOrder(
+    order: OrderDocument,
+    status: OrderStatus.CANCELLED | OrderStatus.EXPIRED,
+    reason: string,
+  ) {
+    const closed = await this.orderModel
+      .findOneAndUpdate(
+        { _id: order._id, status: OrderStatus.PENDING },
+        { $set: { status, cancelledAt: new Date(), cancelReason: reason } },
+        { returnDocument: 'after' },
+      )
+      .exec();
+    if (closed) {
+      Object.assign(order, {
+        status: closed.status,
+        cancelledAt: closed.cancelledAt,
+        cancelReason: closed.cancelReason,
+      });
+      if (closed.couponId)
+        await this.couponsService.release(String(closed._id), reason);
+    }
+  }
 
   isSimulationEnabled(): boolean {
     const nodeEnv = this.configService.get<string>('NODE_ENV', 'development');
@@ -168,24 +217,12 @@ export class OrdersService {
     return (first ?? 'http://localhost:5173').replace(/\/+$/, '');
   }
 
-  private getAvailableCouponRules(): BuiltinCouponRule[] {
-    const sim = this.isSimulationEnabled();
-    return BUILTIN_COUPONS.filter((c) => !c.devOnly || sim);
-  }
-
-  private computePriceAndCoupon(
+  private async computePriceAndCoupon(
     course: Course,
-    rawCouponCode?: string | null,
-  ): {
-    originalPrice: number;
-    courseDiscountPrice: number | null;
-    baseAmount: number;
-    couponCode: string | null;
-    discountAmount: number;
-    finalAmount: number;
-    validCoupon: boolean;
-    message: string;
-  } {
+    rawCouponCode: string | null | undefined,
+    studentId: string,
+    excludeOrderId?: string,
+  ) {
     const originalPrice = Math.max(0, Math.round(course.price ?? 0));
     const courseDiscountPrice =
       course.discountPrice !== null &&
@@ -207,6 +244,7 @@ export class OrdersService {
         courseDiscountPrice,
         baseAmount,
         couponCode: null,
+        coupon: null as CouponQuote | null,
         discountAmount: 0,
         finalAmount: baseAmount,
         validCoupon: true,
@@ -214,50 +252,37 @@ export class OrdersService {
       };
     }
 
-    const rule = this.getAvailableCouponRules().find(
-      (item) => item.code === normalizedCode,
-    );
-
-    if (!rule) {
-      throw new BadRequestException(
-        `Mã giảm giá "${normalizedCode}" không tồn tại hoặc đã hết hạn`,
-      );
+    // A test-only price override remains separate from commercial database coupons.
+    if (normalizedCode === 'TEST2K' && this.isSimulationEnabled()) {
+      return {
+        originalPrice,
+        courseDiscountPrice,
+        baseAmount,
+        couponCode: 'TEST2K',
+        coupon: null as CouponQuote | null,
+        discountAmount: Math.max(0, baseAmount - MIN_PAYOS_AMOUNT_VND),
+        finalAmount: MIN_PAYOS_AMOUNT_VND,
+        validCoupon: true,
+        message: 'Đã áp dụng mức thanh toán kiểm thử 2.000đ',
+      };
     }
-
-    if (baseAmount < rule.minOrderAmount) {
-      throw new BadRequestException(
-        `Mã "${rule.code}" chỉ áp dụng cho đơn hàng từ ${rule.minOrderAmount.toLocaleString('vi-VN')}đ`,
-      );
-    }
-
-    let discountAmount = 0;
-    if (rule.fixedFinalAmount !== undefined) {
-      discountAmount = Math.max(0, baseAmount - rule.fixedFinalAmount);
-    } else if (rule.discountType === 'PERCENT') {
-      const rawDiscount = Math.round((baseAmount * rule.discountValue) / 100);
-      discountAmount =
-        rule.maxDiscountAmount !== null
-          ? Math.min(rawDiscount, rule.maxDiscountAmount)
-          : rawDiscount;
-    } else {
-      discountAmount = rule.discountValue;
-    }
-
-    const finalAmount = Math.max(
-      MIN_PAYOS_AMOUNT_VND,
-      baseAmount - discountAmount,
-    );
-    const actualDiscount = Math.max(0, baseAmount - finalAmount);
-
+    const coupon = await this.couponsService.quote(normalizedCode, {
+      courseId: String((course as Course & { _id: Types.ObjectId })._id),
+      userId: studentId,
+      baseAmount,
+      onSale: courseDiscountPrice !== null,
+      excludeOrderId,
+    });
     return {
       originalPrice,
       courseDiscountPrice,
       baseAmount,
-      couponCode: rule.code,
-      discountAmount: actualDiscount,
-      finalAmount,
+      couponCode: coupon.code,
+      coupon,
+      discountAmount: coupon.discountAmount,
+      finalAmount: baseAmount - coupon.discountAmount,
       validCoupon: true,
-      message: `Đã áp dụng mã ${rule.code}: giảm ${actualDiscount.toLocaleString('vi-VN')}đ`,
+      message: `Đã áp dụng mã ${coupon.code}: giảm ${coupon.discountAmount.toLocaleString('vi-VN')}đ`,
     };
   }
 
@@ -300,19 +325,33 @@ export class OrdersService {
       throw new ConflictException('Bạn đã đăng ký khóa học này trước đó');
     }
 
-    const pricing = this.computePriceAndCoupon(course, dto.couponCode);
+    const ownPending = dto.couponCode
+      ? await this.orderModel
+          .findOne({
+            studentId: new Types.ObjectId(studentId),
+            courseId: course._id,
+            couponCode: dto.couponCode.trim().toUpperCase(),
+            status: OrderStatus.PENDING,
+            expiresAt: { $gt: new Date() },
+            couponId: { $ne: null },
+          })
+          .lean()
+          .exec()
+      : null;
+    const pricing = await this.computePriceAndCoupon(
+      course,
+      dto.couponCode,
+      studentId,
+      ownPending ? String(ownPending._id) : undefined,
+    );
     const availableCoupons: AvailableCouponItemDto[] =
-      this.getAvailableCouponRules().map((rule) => ({
-        code: rule.code,
-        title: rule.title,
-        discountType: rule.discountType,
-        discountValue:
-          rule.fixedFinalAmount !== undefined
-            ? Math.max(0, pricing.baseAmount - rule.fixedFinalAmount)
-            : rule.discountValue,
-        maxDiscountAmount: rule.maxDiscountAmount,
-        minOrderAmount: rule.minOrderAmount,
-      }));
+      await this.couponsService.available({
+        courseId: dto.courseId,
+        userId: studentId,
+        baseAmount: pricing.baseAmount,
+        onSale: pricing.courseDiscountPrice !== null,
+        excludeOrderId: ownPending ? String(ownPending._id) : undefined,
+      });
 
     return {
       valid: pricing.validCoupon,
@@ -369,8 +408,6 @@ export class OrdersService {
       throw new ConflictException('Bạn đã sở hữu khóa học này');
     }
 
-    const pricing = this.computePriceAndCoupon(course, dto.couponCode);
-
     // Kiểm tra các đơn PENDING hiện có của học viên cho khóa học này
     const pendingOrders = await this.orderModel
       .find({
@@ -389,30 +426,44 @@ export class OrdersService {
       }
 
       if (pending.expiresAt <= now) {
-        pending.status = OrderStatus.EXPIRED;
-        pending.cancelledAt = now;
-        pending.cancelReason = 'Đơn hàng hết thời gian chờ thanh toán';
-        await pending.save();
+        await this.closePendingOrder(
+          pending,
+          OrderStatus.EXPIRED,
+          'Đơn hàng hết thời gian chờ thanh toán',
+        );
         continue;
       }
 
-      const sameCoupon = (pending.couponCode ?? null) === pricing.couponCode;
-      const sameAmount = pending.finalAmount === pricing.finalAmount;
+      const sameCoupon =
+        (pending.couponCode ?? null) ===
+        (dto.couponCode?.trim().toUpperCase() || null);
 
-      if (sameCoupon && sameAmount && pending.qrCode && pending.checkoutUrl) {
+      if (
+        sameCoupon &&
+        pending.qrCode &&
+        pending.checkoutUrl &&
+        !pending.paymentReviewReason
+      ) {
         return this.serializeOrder(pending);
       }
 
       // Nếu học viên đổi mã giảm giá khác, hủy đơn chờ cũ để tạo mã QR mới đúng số tiền
-      pending.status = OrderStatus.CANCELLED;
-      pending.cancelledAt = now;
-      pending.cancelReason = 'Thay thế bởi đơn hàng mới';
-      await pending.save();
+      await this.closePendingOrder(
+        pending,
+        OrderStatus.CANCELLED,
+        'Thay thế bởi đơn hàng mới',
+      );
       await this.payosService.cancelPaymentLink(
         pending.payosOrderCode,
         'Tạo đơn hàng mới với số tiền cập nhật',
       );
     }
+
+    const pricing = await this.computePriceAndCoupon(
+      course,
+      dto.couponCode,
+      studentId,
+    );
 
     let orderCode = generateOrderCode();
     for (let i = 0; i < 5; i += 1) {
@@ -442,6 +493,9 @@ export class OrdersService {
       originalPrice: pricing.originalPrice,
       discountPrice: pricing.courseDiscountPrice,
       couponCode: pricing.couponCode,
+      campaignId: pricing.coupon?.campaignId ?? null,
+      couponId: pricing.coupon?.couponId ?? null,
+      couponSnapshot: pricing.coupon?.snapshot ?? null,
       discountAmount: pricing.discountAmount,
       finalAmount: pricing.finalAmount,
       status: OrderStatus.PENDING,
@@ -454,27 +508,77 @@ export class OrdersService {
     const returnUrl = `${clientOrigin}/checkout/${dto.courseId}?orderId=${orderIdStr}&payment=success`;
     const cancelUrl = `${clientOrigin}/checkout/${dto.courseId}?orderId=${orderIdStr}&payment=cancel`;
 
-    const payosLink = await this.payosService.createPaymentLink({
-      orderCode: payosOrderCode,
-      amount: pricing.finalAmount,
-      description: `NEXTCODE ${orderCode}`,
-      returnUrl,
-      cancelUrl,
-      expiredAt: expiredAtUnix,
-    });
-
-    createdOrder.paymentLinkId = payosLink.paymentLinkId;
-    createdOrder.checkoutUrl = payosLink.checkoutUrl;
-    createdOrder.qrCode = payosLink.qrCode;
-    createdOrder.qrImageUrl = payosLink.qrImageUrl;
-    createdOrder.bankBin = payosLink.bin;
-    createdOrder.bankName = payosLink.bankName;
-    createdOrder.accountNumber = payosLink.accountNumber;
-    createdOrder.accountName = payosLink.accountName;
-    createdOrder.transferDescription = payosLink.description;
-
     await createdOrder.save();
-    return this.serializeOrder(createdOrder);
+    try {
+      if (pricing.coupon) {
+        const reserved = await this.couponsService.reserve(
+          pricing.coupon.code,
+          {
+            courseId: dto.courseId,
+            userId: studentId,
+            baseAmount: pricing.baseAmount,
+            onSale: pricing.courseDiscountPrice !== null,
+          },
+          orderIdStr,
+          expiresAt,
+        );
+        if (reserved.discountAmount !== pricing.discountAmount)
+          throw new ConflictException(
+            'Chính sách mã đã thay đổi, vui lòng thử lại',
+          );
+      }
+      const payosLink = await this.payosService.createPaymentLink({
+        orderCode: payosOrderCode,
+        amount: pricing.finalAmount,
+        description: `NEXTCODE ${orderCode}`,
+        returnUrl,
+        cancelUrl,
+        expiredAt: expiredAtUnix,
+      });
+
+      createdOrder.paymentLinkId = payosLink.paymentLinkId;
+      createdOrder.checkoutUrl = payosLink.checkoutUrl;
+      createdOrder.qrCode = payosLink.qrCode;
+      createdOrder.qrImageUrl = payosLink.qrImageUrl;
+      createdOrder.bankBin = payosLink.bin;
+      createdOrder.bankName = payosLink.bankName;
+      createdOrder.accountNumber = payosLink.accountNumber;
+      createdOrder.accountName = payosLink.accountName;
+      createdOrder.transferDescription = payosLink.description;
+
+      // A webhook may have completed the persisted order while payOS was returning.
+      await this.orderModel
+        .updateOne(
+          { _id: createdOrder._id },
+          {
+            $set: {
+              paymentLinkId: createdOrder.paymentLinkId,
+              checkoutUrl: createdOrder.checkoutUrl,
+              qrCode: createdOrder.qrCode,
+              qrImageUrl: createdOrder.qrImageUrl,
+              bankBin: createdOrder.bankBin,
+              bankName: createdOrder.bankName,
+              accountNumber: createdOrder.accountNumber,
+              accountName: createdOrder.accountName,
+              transferDescription: createdOrder.transferDescription,
+            },
+          },
+        )
+        .exec();
+      return this.serializeOrder(await this.findOrderOrThrow(orderIdStr));
+    } catch (error) {
+      // Cancel first: a timeout may mean a link exists even though creation threw.
+      await this.payosService.cancelPaymentLink(
+        payosOrderCode,
+        'Không hoàn tất tạo đơn',
+      );
+      await this.closePendingOrder(
+        createdOrder,
+        OrderStatus.CANCELLED,
+        'Không hoàn tất tạo mã QR hoặc giữ lượt',
+      );
+      throw error;
+    }
   }
 
   async getOrderByIdForUser(
@@ -490,10 +594,11 @@ export class OrdersService {
         order.status === OrderStatus.PENDING &&
         order.expiresAt <= new Date()
       ) {
-        order.status = OrderStatus.EXPIRED;
-        order.cancelledAt = new Date();
-        order.cancelReason = 'Đơn hàng quá hạn thanh toán';
-        await order.save();
+        await this.closePendingOrder(
+          order,
+          OrderStatus.EXPIRED,
+          'Đơn hàng quá hạn thanh toán',
+        );
       }
     }
 
@@ -539,9 +644,7 @@ export class OrdersService {
       return { success: true, message: 'Dữ liệu kiểm thử đã được ghi nhận' };
     }
 
-    const order = await this.orderModel
-      .findOne({ payosOrderCode })
-      .exec();
+    const order = await this.orderModel.findOne({ payosOrderCode }).exec();
 
     // Khi bấm nút "Kiểm tra" webhook trên trang quản trị payOS, payOS gửi orderCode mẫu (ví dụ 123)
     if (!order) {
@@ -652,9 +755,7 @@ export class OrdersService {
       order.status !== OrderStatus.PENDING &&
       order.status !== OrderStatus.EXPIRED
     ) {
-      throw new BadRequestException(
-        'Không thể xác nhận đơn hàng đã bị hủy',
-      );
+      throw new BadRequestException('Không thể xác nhận đơn hàng đã bị hủy');
     }
 
     const reference = `MANUAL-${order.orderCode}-${Date.now()}`;
@@ -694,15 +795,9 @@ export class OrdersService {
     }
 
     if (order.status === OrderStatus.PENDING) {
-      order.status = OrderStatus.CANCELLED;
-      order.cancelledAt = new Date();
-      order.cancelReason =
-        dto.reason?.trim() || 'Người dùng chủ động hủy đơn hàng';
-      await order.save();
-      await this.payosService.cancelPaymentLink(
-        order.payosOrderCode,
-        order.cancelReason,
-      );
+      const reason = dto.reason?.trim() || 'Người dùng chủ động hủy đơn hàng';
+      await this.closePendingOrder(order, OrderStatus.CANCELLED, reason);
+      await this.payosService.cancelPaymentLink(order.payosOrderCode, reason);
     }
 
     return this.serializeOrder(order);
@@ -731,10 +826,16 @@ export class OrdersService {
     for (const order of orders) {
       if (order.status === OrderStatus.PENDING) {
         if (order.expiresAt <= now) {
-          order.status = OrderStatus.EXPIRED;
-          order.cancelledAt = now;
-          order.cancelReason = 'Đơn hàng quá hạn thanh toán';
-          await order.save();
+          await this.syncOrderWithPayosInternal(order);
+          if (
+            order.status === OrderStatus.PENDING &&
+            !order.paymentReviewReason
+          )
+            await this.closePendingOrder(
+              order,
+              OrderStatus.EXPIRED,
+              'Đơn hàng quá hạn thanh toán',
+            );
         }
       }
     }
@@ -800,10 +901,7 @@ export class OrdersService {
 
       const [matchedUsers, matchedCourses] = await Promise.all([
         this.userModel
-          .find(
-            { $or: [{ fullName: regex }, { email: regex }] },
-            { _id: 1 },
-          )
+          .find({ $or: [{ fullName: regex }, { email: regex }] }, { _id: 1 })
           .lean()
           .exec(),
         this.courseModel.find({ title: regex }, { _id: 1 }).lean().exec(),
@@ -833,12 +931,8 @@ export class OrdersService {
         .limit(limit)
         .exec(),
       this.orderModel.countDocuments().exec(),
-      this.orderModel
-        .countDocuments({ status: OrderStatus.COMPLETED })
-        .exec(),
-      this.orderModel
-        .countDocuments({ status: OrderStatus.PENDING })
-        .exec(),
+      this.orderModel.countDocuments({ status: OrderStatus.COMPLETED }).exec(),
+      this.orderModel.countDocuments({ status: OrderStatus.PENDING }).exec(),
       this.orderModel
         .countDocuments({
           status: { $in: [OrderStatus.CANCELLED, OrderStatus.EXPIRED] },
@@ -901,18 +995,16 @@ export class OrdersService {
       return;
     }
 
-    if (info.status === 'CANCELLED') {
-      order.status = OrderStatus.CANCELLED;
-      order.cancelledAt = new Date();
-      order.cancelReason =
-        order.cancelReason ?? 'Đã hủy trên cổng thanh toán payOS';
-      await order.save();
-    } else if (info.status === 'EXPIRED') {
-      order.status = OrderStatus.EXPIRED;
-      order.cancelledAt = new Date();
-      order.cancelReason =
-        order.cancelReason ?? 'Hết thời hạn thanh toán trên payOS';
-      await order.save();
+    if (info.status === 'CANCELLED' || info.status === 'EXPIRED') {
+      await this.closePendingOrder(
+        order,
+        info.status === 'CANCELLED'
+          ? OrderStatus.CANCELLED
+          : OrderStatus.EXPIRED,
+        info.status === 'CANCELLED'
+          ? 'Đã hủy trên cổng thanh toán payOS'
+          : 'Hết thời hạn thanh toán trên payOS',
+      );
     }
   }
 
@@ -934,6 +1026,17 @@ export class OrdersService {
       status: 'SUCCESS',
       data,
     });
+
+    if (
+      order.couponId &&
+      !(await this.couponsService.consume(String(order._id)))
+    ) {
+      order.paymentReviewReason =
+        'Đã nhận thanh toán nhưng lượt mã đã được trả. Admin cần đối soát giao dịch trước khi cấp quyền học.';
+      await order.save();
+      this.logger.warn(`Đơn ${order.orderCode}: ${order.paymentReviewReason}`);
+      return;
+    }
 
     if (order.status !== OrderStatus.COMPLETED) {
       order.status = OrderStatus.COMPLETED;
@@ -992,8 +1095,9 @@ export class OrdersService {
             : new Date().toISOString(),
         rawPayload: data,
       });
-    } catch {
+    } catch (error) {
       // Bỏ qua lỗi trùng khóa unique nếu 2 request song song cùng ghi 1 reference
+      if ((error as { code?: number })?.code !== 11000) throw error;
     }
   }
 
@@ -1064,6 +1168,7 @@ export class OrdersService {
       originalPrice: order.originalPrice,
       discountPrice: order.discountPrice ?? null,
       couponCode: order.couponCode ?? null,
+      paymentReviewReason: order.paymentReviewReason ?? null,
       discountAmount: order.discountAmount,
       finalAmount: order.finalAmount,
       status: order.status,

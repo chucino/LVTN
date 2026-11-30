@@ -1,0 +1,15 @@
+Ngoài các trang đầu và tài liệu tham khảo, nội dung luận văn được tổ chức thành ba phần.
+
+Phần I – Giới thiệu trình bày lý do chọn đề tài, khảo sát các giải pháp liên quan, mục tiêu, phạm vi, nội dung nghiên cứu và những đóng góp chính.
+
+Phần II – Nội dung gồm bốn chương, lần lượt trình bày bài toán, cơ sở lý thuyết, thiết kế và cài đặt giải pháp, cùng việc kiểm thử và đánh giá hệ thống.
+
+Chương 1 – Mô tả bài toán xác định các nhóm người dùng, tình huống sử dụng, yêu cầu chức năng, yêu cầu chất lượng và quy tắc nghiệp vụ. Chương này làm rõ các quy trình cung cấp khóa học, đăng ký, thanh toán và học tập trực tuyến.
+
+Chương 2 – Cơ sở lý thuyết trình bày mô hình ứng dụng web và các công nghệ được sử dụng trong dự án, gồm TypeScript, Vue, NestJS và MongoDB. Nội dung cũng giải thích cơ sở về xác thực, phân quyền, gửi email, thanh toán và kiểm thử.
+
+Chương 3 – Thiết kế và cài đặt giải pháp trình bày kiến trúc hệ thống, sơ đồ phân rã chức năng, thiết kế dữ liệu, giao diện và các luồng xử lý chính. Chương này cũng mô tả cách cài đặt chức năng, cấu hình và chạy hệ thống.
+
+Chương 4 – Kiểm thử và đánh giá trình bày mục tiêu, phạm vi, môi trường, các tình huống và kết quả kiểm thử, đồng thời đánh giá những quy tắc đã được kiểm chứng và những nội dung cần kiểm tra thêm.
+
+Phần III – Kết luận tổng hợp kết quả đạt được, những hạn chế và hướng phát triển của đề tài. Tài liệu tham khảo liệt kê các nguồn được sử dụng trong luận văn.

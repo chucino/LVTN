@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { CouponsModule } from '../coupons/coupons.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { RolesGuard } from '../../common/guards/roles.guard.js';
 import { Course, CourseSchema } from '../courses/schemas/course.schema.js';
@@ -19,6 +20,7 @@ import {
 
 @Module({
   imports: [
+    CouponsModule,
     EnrollmentsModule,
     MongooseModule.forFeature([
       { name: Order.name, schema: OrderSchema },

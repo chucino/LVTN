@@ -1,0 +1,208 @@
+{
+  "sections": [
+    {
+      "section": "2.1",
+      "result": "retained unchanged",
+      "files": [
+        "src/main.ts",
+        "src/modules/courses/courses.controller.ts",
+        "client/src/services/http.ts"
+      ]
+    },
+    {
+      "section": "2.2",
+      "result": "retained unchanged",
+      "files": [
+        "tsconfig.json",
+        "client/tsconfig.app.json",
+        "client/src/types/course.ts"
+      ]
+    },
+    {
+      "section": "2.3.1",
+      "result": "retained unchanged",
+      "files": [
+        "client/package.json",
+        "client/src/main.ts",
+        "client/src/pages/public/LoginPage.vue"
+      ]
+    },
+    {
+      "section": "2.3.2",
+      "result": "retained unchanged",
+      "files": [
+        "client/src/router/index.ts",
+        "client/src/pages/student/CourseLearningPage.vue"
+      ]
+    },
+    {
+      "section": "2.3.3",
+      "result": "retained unchanged",
+      "files": [
+        "client/src/stores/auth.store.ts",
+        "client/src/router/index.ts"
+      ]
+    },
+    {
+      "section": "2.3.4",
+      "result": "corrected Vuetify role",
+      "files": [
+        "client/src/plugins/vuetify.ts",
+        "client/src/main.ts",
+        "client/src/style.css",
+        "client/src/pages/public/LoginPage.vue",
+        "client/src/pages/manage/ManageUsersPage.vue",
+        "client/src/components/manage/ManageActionDialog.vue"
+      ]
+    },
+    {
+      "section": "2.3.5",
+      "result": "retained unchanged",
+      "files": [
+        "client/vite.config.ts",
+        "client/package.json"
+      ]
+    },
+    {
+      "section": "2.3.6",
+      "result": "retained unchanged",
+      "files": [
+        "client/src/services/http.ts",
+        "client/src/stores/auth.store.ts"
+      ]
+    },
+    {
+      "section": "2.4",
+      "result": "retained unchanged",
+      "files": [
+        "package.json",
+        "src/main.ts",
+        "src/app.module.ts",
+        "src/modules/courses/courses.module.ts",
+        "src/common/filters/http-exception.filter.ts",
+        "src/common/interceptors/transform.interceptor.ts",
+        "src/modules/auth/dto/register.dto.ts"
+      ]
+    },
+    {
+      "section": "2.5",
+      "result": "retained unchanged",
+      "files": [
+        "src/database/database.module.ts",
+        "src/modules/courses/schemas/course.schema.ts",
+        "src/modules/enrollments/schemas/enrollment.schema.ts"
+      ]
+    },
+    {
+      "section": "2.6",
+      "result": "retained unchanged",
+      "files": [
+        "src/modules/auth/auth.service.ts",
+        "src/modules/auth/auth.controller.ts",
+        "src/modules/auth/schemas/otp.schema.ts",
+        "src/common/guards/jwt-auth.guard.ts",
+        "src/common/guards/roles.guard.ts",
+        "src/app.module.ts",
+        "src/main.ts"
+      ]
+    },
+    {
+      "section": "2.7",
+      "result": "retained unchanged",
+      "files": [
+        "src/modules/mail/mail.service.ts",
+        "src/modules/auth/auth.service.ts"
+      ]
+    },
+    {
+      "section": "2.8",
+      "result": "retained unchanged",
+      "files": [
+        "src/modules/orders/payos.service.ts",
+        "src/modules/orders/orders.service.ts",
+        "src/modules/orders/orders.controller.ts"
+      ]
+    },
+    {
+      "section": "2.9",
+      "result": "retained unchanged",
+      "files": [
+        "vitest.config.ts",
+        "src/modules/auth/auth.service.spec.ts",
+        "src/modules/orders/orders.service.spec.ts",
+        "src/main.ts",
+        "src/modules/courses/dto/course-query.dto.ts"
+      ]
+    },
+    {
+      "section": "2.10",
+      "result": "corrected Vuetify role",
+      "files": [
+        "package.json",
+        "client/package.json"
+      ]
+    }
+  ],
+  "vue_files_scanned": 50,
+  "direct_vuetify_component_tags": 0,
+  "replacements": [
+    {
+      "old": "NextCode tích hợp Vuetify trong phần khởi tạo giao diện. Các trang sử dụng thành phần của thư viện để tổ chức biểu mẫu, hiển thị thông tin và tiếp nhận thao tác. Chẳng hạn, biểu mẫu đăng nhập cần trường nhập, nút gửi và vùng thông báo; trang quản lý cần bảng dữ liệu cùng hộp thoại cho các thao tác liên quan. Việc dùng thành phần chung giúp những công việc tương tự có cách sử dụng gần nhau.",
+      "new": "Trong mã nguồn hiện tại, Vuetify được đăng ký tại bước khởi tạo ứng dụng và nạp phần định dạng của thư viện. Các biểu mẫu, bảng và hộp thoại của website được xây dựng bằng HTML và các thành phần Vue tự viết. Chưa có thành phần Vuetify được sử dụng trực tiếp trong các màn hình hiện tại."
+    },
+    {
+      "old": "Mã nguồn NextCode sử dụng Tailwind cùng Vuetify và CSS riêng. Vuetify cung cấp nhiều thành phần tương tác, còn Tailwind hỗ trợ điều chỉnh bố cục và hình thức của từng vùng nội dung. Việc kết hợp cần giữ cách đặt khoảng cách, màu và cỡ chữ nhất quán giữa các trang. Mức độ hiển thị tốt trên các thiết bị còn phụ thuộc thiết kế từng màn hình và việc kiểm tra thực tế.",
+      "new": "Mã nguồn NextCode sử dụng Tailwind và CSS riêng để định dạng các thành phần Vue của giao diện. Tailwind hỗ trợ điều chỉnh bố cục và hình thức của từng vùng nội dung; các thành phần Vue tự viết tiếp nhận và xử lý tương tác. Việc kết hợp cần giữ cách đặt khoảng cách, màu và cỡ chữ nhất quán giữa các trang. Mức độ hiển thị tốt trên các thiết bị còn phụ thuộc thiết kế từng màn hình và việc kiểm tra thực tế."
+    },
+    {
+      "old": "Cung cấp thành phần tương tác và định dạng bố cục.",
+      "new": "Tailwind CSS định dạng bố cục; Vuetify được đăng ký và nạp CSS khi khởi tạo giao diện."
+    }
+  ],
+  "changed_text_nodes": 3,
+  "all_other_text_and_structure_preserved": true,
+  "all_other_package_parts_preserved": true,
+  "source_sha256": "fa31adc8ddec11c26792ed1078141913bd0e9293d055e73cec05d8f204ac9255",
+  "output_sha256": "1e69e596a2ef0f7167423a2a47260b9a54ca1ff492945ab88156b01af1f4e101",
+  "reviewed_file_hashes": {
+    "client/package.json": "80bde341696c289e2501369d17243d64f5022b7f8e2ba5332e7166458173ef80",
+    "client/src/components/manage/ManageActionDialog.vue": "99b1fda2262ea13b7c331a5d6405395ccb0b20efd5c155558da17ba5a503737e",
+    "client/src/main.ts": "feb778f93dade6598db7912cfaae9dc74ef12f9bf2b4c8e0dc871bb8ef1bc884",
+    "client/src/pages/manage/ManageUsersPage.vue": "7df984a2c04704100148833079b0dc1e2d7293aaf26799e6d5724011d303f160",
+    "client/src/pages/public/LoginPage.vue": "e34a6339da1631f1e4228978d090537f679a554ed588e852ed5c2c80adcd3979",
+    "client/src/pages/student/CourseLearningPage.vue": "6efeecd1ad85a3467de314583faeea6dfa657b903135fb7790a51c90215271d2",
+    "client/src/plugins/vuetify.ts": "9bff769c3dd2e0ac7caccf80c1832e18ab81d3f899ebcced63e2270e289bdf59",
+    "client/src/router/index.ts": "65d4ad0e67e13a78ddc5ed6222159ba34cd08ea5ce86625237528da23ab80968",
+    "client/src/services/http.ts": "cecfd76fdf72713ef0df33f55584c8bfd7a759808939a9a431e6a53ff491db6f",
+    "client/src/stores/auth.store.ts": "edbb3a759d7676a2c8a7d97fea15d17099e06c658b61703ef85158bf0b7297ca",
+    "client/src/style.css": "b74977049fa7cb377a9eaaff685cb3be68c46322123a137cffec5e07dce32e45",
+    "client/src/types/course.ts": "c763d78727ac15fec775139350b38e26fcede0016c8fd8deb3be9b6c57b438db",
+    "client/tsconfig.app.json": "642c16e61d7afdbfdf2dc9b61404b9f5d97d189493bf55b6d2e57b70ae13211b",
+    "client/vite.config.ts": "7a8bb49c2a1437e512e88e983cc639af83da19f2eda0417fd8c99ac0b39fce62",
+    "package.json": "8468d2a5d2cc1abc7f0d7dc9193347cf3602063e06340a604f24eae27acc2437",
+    "src/app.module.ts": "07a8fbfc94697b9f8e907dac47c039271c190a2fcd670ef34e1c476d61a97526",
+    "src/common/filters/http-exception.filter.ts": "4a6c597a582fa0ea758f0fc72d95eba071c9fd8cd6b1ffc2ab9f625a68c066fd",
+    "src/common/guards/jwt-auth.guard.ts": "308e62092d16a247948011d44007a87919ede28d45e558de31c5332b8ae6fa1e",
+    "src/common/guards/roles.guard.ts": "9af480ce153960603421e151579f7dbfab8469b1bcd8edefbe2e6726c352a700",
+    "src/common/interceptors/transform.interceptor.ts": "e9d2af7437036a3dc6dd0a6ede0336e0f0ee3d728ee2b0cda3dcfd7467d4cd55",
+    "src/database/database.module.ts": "c67ea897d54836f1a2a5727317691ef1328c966bb857eb9cedb8bead8923e753",
+    "src/main.ts": "9f83d512741d4eaf167a87d099befba335c74f6ad3cc0277f9d10ae1a0d5b9b0",
+    "src/modules/auth/auth.controller.ts": "e9bf925165a670f4fa5284fc265f9dd0c2b5d409751efef440ecf1b8fc4e8899",
+    "src/modules/auth/auth.service.spec.ts": "c9fa06ffe454de18401c3406a22df9d1b1ed7a6c03fee2188086044198fc9b61",
+    "src/modules/auth/auth.service.ts": "76e004de12690cdf51b8e8919e0824389209d5d6a91cd4432e4e5f2a7497fe13",
+    "src/modules/auth/dto/register.dto.ts": "7a8047119e0a51d27a1ade913fd3a675b9a5ea4627ba4730d856bc25ad21fdda",
+    "src/modules/auth/schemas/otp.schema.ts": "63748245b5b47ebc84848f704a67230cace2ea63ab6909846f2135b3f5d22766",
+    "src/modules/courses/courses.controller.ts": "0c95cbe560f7d2828ccae3436ba2c742aa9b6c1b22dd7478de379e7a29c69c24",
+    "src/modules/courses/courses.module.ts": "e504b4cb7b1b52e3b74f0faa7134ba41390d9313647a4ddaf47811c4ec3fb517",
+    "src/modules/courses/dto/course-query.dto.ts": "13d1fdbe9dd37fb66d26a130a8a2edca12ad9327e28cc1121c39bf1f0e54fc82",
+    "src/modules/courses/schemas/course.schema.ts": "3d4bc11e6101d8953ef245979415e9a5438c2f036a33341559a7f73c94b4930d",
+    "src/modules/enrollments/schemas/enrollment.schema.ts": "7b6b88e571bd6d0bf251982a60c45cd191c4680e85dd87021d01eb8a1b3cfe95",
+    "src/modules/mail/mail.service.ts": "e2a4e34d3b53d05d4eb8649e7444caf612ba2f2de4ff8f4388bf5c6e68cfb14e",
+    "src/modules/orders/orders.controller.ts": "4f6e69e7d5ca7fa59e243c818a1511125d22de232de33c2d33b124a00cf1ffc3",
+    "src/modules/orders/orders.service.spec.ts": "4feba120bbbdfd1bfb22fa2fed3f9323f314d82183930ef513dec5efa02690c6",
+    "src/modules/orders/orders.service.ts": "02017b3bf0011411253004847f009c267a3e44f26e65865b1f15d65d0226d945",
+    "src/modules/orders/payos.service.ts": "574c071e755618ef693934ebf26d0635ed1f0465991cec823d53de02ca22457d",
+    "tsconfig.json": "6a0afecfea6ec865dd571a34fec3b2655aa553add2198e58f91c7652bcb4b7bf",
+    "vitest.config.ts": "e4b6f1282e831399a41c82dabdb60e0cd38a37eb6057a186c75163664e8c6231"
+  }
+}

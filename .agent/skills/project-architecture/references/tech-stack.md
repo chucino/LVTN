@@ -339,3 +339,13 @@ Ghi theo thời gian mỗi khi có công nghệ được thêm hoặc quyết đ
 - 2026-10-30: Chốt cấu hình Upload ảnh và file bằng Multer (`@nestjs/platform-express`, `@types/multer`) — Lưu trữ tĩnh trong `public/images/` (`courses/`, `avatars/`), `public/videos/` và `public/files/`, phục vụ qua `/public/...`, giới hạn ảnh 5MB (JPG/PNG/WEBP), giới hạn video bài giảng 1GB (MP4/WEBM, kiểm tra magic bytes), khóa học Free hỗ trợ mã nhúng `<iframe>` YouTube hoặc tải video lên server, khóa học Pro tải video lên server, tự động trích xuất thời lượng và xóa ảnh/video cũ khi cập nhật/xóa.
 - 2026-11-15: Chốt tích hợp thanh toán khóa học Pro qua cổng **payOS (VietQR Pro - MB Bank)** kết hợp Node.js `fetch` + `node:crypto` (HMAC-SHA256) không phụ thuộc thêm thư viện ngoài; hỗ trợ đồng thời 3 cơ chế xác nhận: Webhook tự động (`POST /payments/payos/webhook`), đồng bộ trực tiếp trạng thái từ API payOS (`POST /orders/:id/sync-payment` hoạt động ngay cả trên `localhost`), giả lập thanh toán khi demo (`PAYMENT_SIMULATION_ENABLED=true`) và xác nhận thủ công bởi Admin/Kế toán.
 ```
+
+## Chatbot NextCode — 2026-11-29
+
+- Server ở thư mục gốc `src/`; chatbot tại `src/modules/chat/`.
+- Thêm @langchain/core (tool schema), @langchain/langgraph (scope/retrieve/verify), @langchain/openai (model adapter), zod (kiểm tra structured output).
+- Dữ liệu nghiệp vụ chỉ đọc qua ChatReadService, không gọi service có side effect.
+- RAG ban đầu dùng truy xuất từ khóa trên tài liệu đã duyệt có version. Chưa dùng embedding/vector index.
+- SSE qua POST + fetch, bearer token; không đặt token vào URL.
+- CHAT_ENABLED và CHAT_PRIMARY_*/CHAT_FALLBACK_* chỉ cấu hình server.
+- 2026-11-29: chọn Gemini gemini-3.5-flash-lite chính; Gemini khóa riêng hoặc OpenAI dự phòng. Dùng endpoint Gemini tương thích OpenAI qua @langchain/openai có sẵn. Mỗi run tối đa một lần chuyển do lỗi API/mạng/timeout; không chuyển do từ chối/validation. Không thêm dependency mới.

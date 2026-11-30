@@ -125,8 +125,9 @@ async function handleManualConfirm(order: OrderDetail): Promise<void> {
   actionSuccess.value = null;
 
   try {
-    await ordersApi.confirmOrderManually(order.id);
-    actionSuccess.value = `Đã xác nhận thanh toán thủ công cho đơn ${order.orderCode} và cấp quyền học khóa Pro.`;
+    const updated = await ordersApi.confirmOrderManually(order.id);
+    if (updated.paymentReviewReason) actionError.value = updated.paymentReviewReason;
+    else actionSuccess.value = `Đã xác nhận thanh toán thủ công cho đơn ${order.orderCode} và cấp quyền học khóa Pro.`;
     await fetchOrders(page.value);
   } catch (err) {
     actionError.value = getCourseErrorMessage(err);
@@ -364,6 +365,7 @@ onMounted(() => {
                 <XCircle v-else class="h-3.5 w-3.5" />
                 <span>{{ statusBadgeLabel(item.status) }}</span>
               </span>
+              <p v-if="item.paymentReviewReason" class="mt-2 max-w-64 text-xs text-brand-soft">{{ item.paymentReviewReason }}</p>
             </td>
 
             <td class="px-4 py-4 align-top text-xs tabular-nums text-muted">

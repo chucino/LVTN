@@ -20,12 +20,14 @@ import { Course } from '../courses/schemas/course.schema.js';
 import { EnrollmentsService } from '../enrollments/enrollments.service.js';
 import { EnrollmentDocument } from '../enrollments/schemas/enrollment.schema.js';
 import { User } from '../users/schemas/user.schema.js';
+import { CouponsService } from '../coupons/coupons.service.js';
 import { OrdersService } from './orders.service.js';
 import { PayosService } from './payos.service.js';
 import { OrderDocument } from './schemas/order.schema.js';
 import { PaymentTransactionDocument } from './schemas/payment-transaction.schema.js';
 
-const TEST_CHECKSUM_KEY = 'test_checksum_key_for_payos_hmac_sha256_verification';
+const TEST_CHECKSUM_KEY =
+  'test_checksum_key_for_payos_hmac_sha256_verification';
 
 describe('PayosService & OrdersService', () => {
   let payosService: PayosService;
@@ -69,9 +71,26 @@ describe('PayosService & OrdersService', () => {
   const mockEnrollmentsService = {
     createEnrollmentForCompletedOrder: vi.fn(),
   };
+  const mockCoupons = {
+    quote: vi.fn(),
+    available: vi.fn(),
+    reserve: vi.fn(),
+    release: vi.fn(),
+    consume: vi.fn(),
+    expiredReservations: vi.fn(),
+  };
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockOrderModel.findOne.mockReturnValue({
+      lean: () => ({ exec: vi.fn().mockResolvedValue(null) }),
+    });
+    mockCoupons.available.mockResolvedValue([]);
+    mockCoupons.quote.mockResolvedValue({
+      code: 'NEXTCODE10',
+      discountAmount: 50000,
+    });
+    mockCoupons.consume.mockResolvedValue(true);
     configValues = {
       NODE_ENV: 'development',
       PAYOS_CLIENT_ID: 'client-id-123',
@@ -98,6 +117,7 @@ describe('PayosService & OrdersService', () => {
       configService,
       payosService,
       mockEnrollmentsService as unknown as EnrollmentsService,
+      mockCoupons as unknown as CouponsService,
     );
   });
 

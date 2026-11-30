@@ -167,6 +167,12 @@ const routes: RouteRecordRaw[] = [
           roles: ['ADMIN', 'ACCOUNTANT'] as Role[],
         },
       },
+      {
+        path: 'coupons',
+        name: 'ManageCoupons',
+        component: () => import('@/pages/manage/ManageCouponsPage.vue'),
+        meta: { title: 'Quản lý mã giảm giá - NextCode', roles: ['ADMIN'] as Role[] },
+      },
     ],
   },
   {

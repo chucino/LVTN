@@ -171,7 +171,10 @@ async function loadInitialData(): Promise<void> {
         if (existingOrder.courseId === courseId.value) {
           activeOrder.value = existingOrder;
           couponInput.value = existingOrder.couponCode ?? '';
-          if (route.query.payment === 'cancel' && existingOrder.status === 'PENDING') {
+          if (
+            route.query.payment === 'cancel' &&
+            existingOrder.status === 'PENDING'
+          ) {
             await ordersApi.cancelOrder(
               existingOrder.id,
               'Người dùng hủy trên cổng thanh toán payOS',
@@ -315,7 +318,10 @@ async function handleCancelAndChangeCoupon(): Promise<void> {
   }
 }
 
-async function copyText(fieldKey: string, value?: string | number | null): Promise<void> {
+async function copyText(
+  fieldKey: string,
+  value?: string | number | null,
+): Promise<void> {
   if (value === null || value === undefined) return;
   try {
     await navigator.clipboard.writeText(String(value));
@@ -402,7 +408,10 @@ onBeforeUnmount(() => {
             >
               Thử lại
             </button>
-            <router-link :to="{ name: 'Courses' }" class="manage-button-secondary">
+            <router-link
+              :to="{ name: 'Courses' }"
+              class="manage-button-secondary"
+            >
               Danh sách khóa học
             </router-link>
           </div>
@@ -416,7 +425,9 @@ onBeforeUnmount(() => {
       <header class="mb-8 bg-surface p-6 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-400">
+            <div
+              class="inline-flex items-center gap-2 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-400"
+            >
               <Crown class="h-3.5 w-3.5 text-amber-400" />
               <span>ĐĂNG KÝ KHÓA HỌC PRO</span>
             </div>
@@ -431,12 +442,11 @@ onBeforeUnmount(() => {
             </h1>
           </div>
 
-          <div
-            v-if="activeOrder"
-            class="bg-ground px-4 py-3 text-right"
-          >
+          <div v-if="activeOrder" class="bg-ground px-4 py-3 text-right">
             <p class="text-xs text-muted">Mã đơn hàng</p>
-            <p class="mt-0.5 text-base font-extrabold tabular-nums text-brand-soft">
+            <p
+              class="mt-0.5 text-base font-extrabold tabular-nums text-brand-soft"
+            >
               {{ activeOrder.orderCode }}
             </p>
           </div>
@@ -444,20 +454,21 @@ onBeforeUnmount(() => {
       </header>
 
       <!-- Thông báo trạng thái -->
-      <div
-        v-if="actionSuccess"
-        class="manage-alert-success mb-6"
-        role="status"
+      <p
+        v-if="activeOrder?.paymentReviewReason"
+        class="manage-alert-error mb-6"
+        role="alert"
       >
+        Đã ghi nhận thanh toán cho đơn này. Giao dịch cần được quản trị viên đối
+        soát trước khi mở khóa học. Vui lòng liên hệ hỗ trợ và cung cấp mã đơn
+        {{ activeOrder.orderCode }}.
+      </p>
+      <div v-if="actionSuccess" class="manage-alert-success mb-6" role="status">
         <CheckCircle2 class="h-5 w-5 shrink-0" />
         <span>{{ actionSuccess }}</span>
       </div>
 
-      <div
-        v-if="actionError"
-        class="manage-alert-error mb-6"
-        role="alert"
-      >
+      <div v-if="actionError" class="manage-alert-error mb-6" role="alert">
         <AlertCircle class="h-5 w-5 shrink-0" />
         <span>{{ actionError }}</span>
       </div>
@@ -469,7 +480,9 @@ onBeforeUnmount(() => {
       >
         <div class="grid items-center gap-8 lg:grid-cols-12">
           <div class="space-y-4 lg:col-span-7">
-            <div class="inline-flex items-center gap-2 bg-teal-tint px-3.5 py-1.5 text-xs font-bold text-teal">
+            <div
+              class="inline-flex items-center gap-2 bg-teal-tint px-3.5 py-1.5 text-xs font-bold text-teal"
+            >
               <ShieldCheck class="h-4 w-4" />
               <span>ĐÃ KÍCH HOẠT QUYỀN HỌC TẬP</span>
             </div>
@@ -477,7 +490,9 @@ onBeforeUnmount(() => {
               Chúc mừng! Bạn đã sở hữu khóa học “{{ course.title }}”
             </h2>
             <p class="text-sm leading-6 text-muted">
-              Hệ thống đã ghi nhận giao dịch thanh toán và mở khóa bài học đầu tiên trong lộ trình. Bạn có thể bắt đầu học ngay bây giờ và nhận chứng chỉ khi hoàn thành khóa học.
+              Hệ thống đã ghi nhận giao dịch thanh toán và mở khóa bài học đầu
+              tiên trong lộ trình. Bạn có thể bắt đầu học ngay bây giờ và nhận
+              chứng chỉ khi hoàn thành khóa học.
             </p>
 
             <div class="grid gap-3 bg-ground p-5 sm:grid-cols-2">
@@ -540,7 +555,9 @@ onBeforeUnmount(() => {
             />
             <p class="mt-4 text-base font-bold text-ink">{{ course.title }}</p>
             <p class="mt-1 text-xs text-muted">
-              Giảng viên: {{ course.instructor.fullName }} · {{ course.totalChapters }} chương · {{ course.totalLessons }} bài học
+              Giảng viên: {{ course.instructor.fullName }} ·
+              {{ course.totalChapters }} chương · {{ course.totalLessons }} bài
+              học
             </p>
           </div>
         </div>
@@ -553,12 +570,18 @@ onBeforeUnmount(() => {
       >
         <!-- Cột trái: Mã VietQR & Thông tin chuyển khoản -->
         <section class="space-y-6 bg-surface p-6 sm:p-8 lg:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-ground p-4">
-            <div class="flex items-center gap-2.5 text-sm font-semibold text-ink">
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 bg-ground p-4"
+          >
+            <div
+              class="flex items-center gap-2.5 text-sm font-semibold text-ink"
+            >
               <QrCode class="h-5 w-5 text-brand-soft" />
               <span>Quét mã bằng mọi ứng dụng Ngân hàng hoặc Ví MoMo</span>
             </div>
-            <div class="inline-flex items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-bold tabular-nums text-amber-400">
+            <div
+              class="inline-flex items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-bold tabular-nums text-amber-400"
+            >
               <Clock class="h-3.5 w-3.5" />
               <span>Còn lại: {{ formattedCountdown }}</span>
             </div>
@@ -566,7 +589,9 @@ onBeforeUnmount(() => {
 
           <div class="grid items-center gap-6 md:grid-cols-12">
             <!-- Khung ảnh QR -->
-            <div class="flex flex-col items-center bg-white p-4 text-center md:col-span-6">
+            <div
+              class="flex flex-col items-center bg-white p-4 text-center md:col-span-6"
+            >
               <img
                 v-if="qrDisplayUrl"
                 :src="qrDisplayUrl"
@@ -607,10 +632,16 @@ onBeforeUnmount(() => {
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-2 bg-ground p-3.5">
+              <div
+                class="flex items-center justify-between gap-2 bg-ground p-3.5"
+              >
                 <div class="min-w-0">
-                  <p class="text-xs text-muted">Số tài khoản nhận (VA định danh)</p>
-                  <p class="mt-1 truncate text-sm font-extrabold tabular-nums text-ink">
+                  <p class="text-xs text-muted">
+                    Số tài khoản nhận (VA định danh)
+                  </p>
+                  <p
+                    class="mt-1 truncate text-sm font-extrabold tabular-nums text-ink"
+                  >
                     {{ activeOrder.accountNumber }}
                   </p>
                 </div>
@@ -619,9 +650,14 @@ onBeforeUnmount(() => {
                   class="manage-button-secondary shrink-0 !px-2.5 !py-1.5 text-xs"
                   @click="copyText('accountNumber', activeOrder.accountNumber)"
                 >
-                  <Check v-if="copiedField === 'accountNumber'" class="h-3.5 w-3.5 text-teal" />
+                  <Check
+                    v-if="copiedField === 'accountNumber'"
+                    class="h-3.5 w-3.5 text-teal"
+                  />
                   <Copy v-else class="h-3.5 w-3.5" />
-                  <span>{{ copiedField === 'accountNumber' ? 'Đã chép' : 'Sao chép' }}</span>
+                  <span>{{
+                    copiedField === 'accountNumber' ? 'Đã chép' : 'Sao chép'
+                  }}</span>
                 </button>
               </div>
 
@@ -632,10 +668,14 @@ onBeforeUnmount(() => {
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-2 bg-ground p-3.5">
+              <div
+                class="flex items-center justify-between gap-2 bg-ground p-3.5"
+              >
                 <div>
                   <p class="text-xs text-muted">Số tiền chuyển khoản</p>
-                  <p class="mt-1 text-base font-extrabold tabular-nums text-[#f05123]">
+                  <p
+                    class="mt-1 text-base font-extrabold tabular-nums text-[#f05123]"
+                  >
                     {{ formatCoursePrice(activeOrder.finalAmount) }}
                   </p>
                 </div>
@@ -644,17 +684,28 @@ onBeforeUnmount(() => {
                   class="manage-button-secondary shrink-0 !px-2.5 !py-1.5 text-xs"
                   @click="copyText('amount', activeOrder.finalAmount)"
                 >
-                  <Check v-if="copiedField === 'amount'" class="h-3.5 w-3.5 text-teal" />
+                  <Check
+                    v-if="copiedField === 'amount'"
+                    class="h-3.5 w-3.5 text-teal"
+                  />
                   <Copy v-else class="h-3.5 w-3.5" />
-                  <span>{{ copiedField === 'amount' ? 'Đã chép' : 'Sao chép' }}</span>
+                  <span>{{
+                    copiedField === 'amount' ? 'Đã chép' : 'Sao chép'
+                  }}</span>
                 </button>
               </div>
 
-              <div class="flex items-center justify-between gap-2 bg-ground p-3.5">
+              <div
+                class="flex items-center justify-between gap-2 bg-ground p-3.5"
+              >
                 <div class="min-w-0">
                   <p class="text-xs text-muted">Nội dung chuyển khoản</p>
-                  <p class="mt-1 truncate text-sm font-extrabold tabular-nums text-brand-soft">
-                    {{ activeOrder.transferDescription || activeOrder.orderCode }}
+                  <p
+                    class="mt-1 truncate text-sm font-extrabold tabular-nums text-brand-soft"
+                  >
+                    {{
+                      activeOrder.transferDescription || activeOrder.orderCode
+                    }}
                   </p>
                 </div>
                 <button
@@ -667,9 +718,14 @@ onBeforeUnmount(() => {
                     )
                   "
                 >
-                  <Check v-if="copiedField === 'description'" class="h-3.5 w-3.5 text-teal" />
+                  <Check
+                    v-if="copiedField === 'description'"
+                    class="h-3.5 w-3.5 text-teal"
+                  />
                   <Copy v-else class="h-3.5 w-3.5" />
-                  <span>{{ copiedField === 'description' ? 'Đã chép' : 'Sao chép' }}</span>
+                  <span>{{
+                    copiedField === 'description' ? 'Đã chép' : 'Sao chép'
+                  }}</span>
                 </button>
               </div>
             </div>
@@ -698,8 +754,12 @@ onBeforeUnmount(() => {
               </button>
             </div>
 
-            <div class="flex items-center justify-between pt-1 text-xs text-muted">
-              <span>Hệ thống tự động kiểm tra trạng thái đơn hàng mỗi 4 giây.</span>
+            <div
+              class="flex items-center justify-between pt-1 text-xs text-muted"
+            >
+              <span
+                >Hệ thống tự động kiểm tra trạng thái đơn hàng mỗi 4 giây.</span
+              >
               <button
                 type="button"
                 :disabled="cancellingOrder"
@@ -722,23 +782,34 @@ onBeforeUnmount(() => {
               :category="course.category.name"
               :is-pro="true"
             />
-            <h3 class="mt-4 text-base font-bold text-ink">{{ course.title }}</h3>
+            <h3 class="mt-4 text-base font-bold text-ink">
+              {{ course.title }}
+            </h3>
             <p class="mt-1 text-xs text-muted">
-              Giảng viên: {{ course.instructor.fullName }} · {{ course.totalChapters }} chương · {{ course.totalLessons }} bài học
+              Giảng viên: {{ course.instructor.fullName }} ·
+              {{ course.totalChapters }} chương · {{ course.totalLessons }} bài
+              học
             </p>
           </div>
 
           <dl class="space-y-3 text-sm">
             <div class="flex items-center justify-between text-muted">
               <dt>Giá gốc khóa học</dt>
-              <dd class="tabular-nums">{{ formatCoursePrice(activeOrder.originalPrice) }}</dd>
+              <dd class="tabular-nums">
+                {{ formatCoursePrice(activeOrder.originalPrice) }}
+              </dd>
             </div>
             <div
-              v-if="activeOrder.discountPrice !== null && activeOrder.discountPrice < activeOrder.originalPrice"
+              v-if="
+                activeOrder.discountPrice !== null &&
+                activeOrder.discountPrice < activeOrder.originalPrice
+              "
               class="flex items-center justify-between text-muted"
             >
               <dt>Giá ưu đãi niêm yết</dt>
-              <dd class="tabular-nums">{{ formatCoursePrice(activeOrder.discountPrice) }}</dd>
+              <dd class="tabular-nums">
+                {{ formatCoursePrice(activeOrder.discountPrice) }}
+              </dd>
             </div>
             <div
               v-if="activeOrder.couponCode"
@@ -764,7 +835,9 @@ onBeforeUnmount(() => {
         <!-- Cột trái: Thông tin khóa học & Mã giảm giá -->
         <section class="space-y-6 bg-surface p-6 sm:p-8 lg:col-span-7">
           <div>
-            <h2 class="text-lg font-bold text-ink">Thông tin khóa học đăng ký</h2>
+            <h2 class="text-lg font-bold text-ink">
+              Thông tin khóa học đăng ký
+            </h2>
             <div class="mt-4 grid gap-5 bg-ground p-5 sm:grid-cols-12">
               <div class="sm:col-span-5">
                 <CourseCover
@@ -776,20 +849,29 @@ onBeforeUnmount(() => {
               </div>
               <div class="flex flex-col justify-between sm:col-span-7">
                 <div>
-                  <h3 class="text-base font-bold text-ink">{{ course.title }}</h3>
+                  <h3 class="text-base font-bold text-ink">
+                    {{ course.title }}
+                  </h3>
                   <p class="mt-1 text-xs text-muted">
                     Giảng viên: {{ course.instructor.fullName }}
                   </p>
                   <p class="mt-2 text-xs tabular-nums text-muted">
-                    {{ course.totalChapters }} chương · {{ course.totalLessons }} bài giảng · Thời lượng {{ formatCourseDuration(course.totalDuration) }}
+                    {{ course.totalChapters }} chương ·
+                    {{ course.totalLessons }} bài giảng · Thời lượng
+                    {{ formatCourseDuration(course.totalDuration) }}
                   </p>
                 </div>
                 <div class="mt-4 flex items-baseline gap-2.5">
-                  <span class="text-xl font-extrabold tabular-nums text-[#f05123]">
+                  <span
+                    class="text-xl font-extrabold tabular-nums text-[#f05123]"
+                  >
                     {{ formatCoursePrice(preview.baseAmount) }}
                   </span>
                   <span
-                    v-if="preview.courseDiscountPrice !== null && preview.courseDiscountPrice < preview.originalPrice"
+                    v-if="
+                      preview.courseDiscountPrice !== null &&
+                      preview.courseDiscountPrice < preview.originalPrice
+                    "
                     class="text-xs tabular-nums text-muted line-through"
                   >
                     {{ formatCoursePrice(preview.originalPrice) }}
@@ -822,7 +904,8 @@ onBeforeUnmount(() => {
                 v-model="couponInput"
                 type="text"
                 maxlength="32"
-                placeholder="Nhập mã giảm giá (ví dụ: NEXTCODE10, TEST2K...)"
+                placeholder="Nhập mã giảm giá của bạn"
+                aria-label="Mã giảm giá"
                 class="manage-input flex-1 uppercase"
               />
               <button
@@ -831,14 +914,24 @@ onBeforeUnmount(() => {
                 class="manage-button-secondary shrink-0 !min-h-11 px-5"
               >
                 <Tag class="h-4 w-4" />
-                <span>{{ applyingCoupon ? 'Đang kiểm tra...' : 'Áp dụng mã' }}</span>
+                <span>{{
+                  applyingCoupon ? 'Đang kiểm tra...' : 'Áp dụng mã'
+                }}</span>
               </button>
             </form>
 
-            <p v-if="couponMessage" class="text-xs font-semibold text-teal" role="status">
+            <p
+              v-if="couponMessage"
+              class="text-xs font-semibold text-teal"
+              role="status"
+            >
               {{ couponMessage }}
             </p>
-            <p v-if="couponError" class="text-xs font-semibold text-brand-soft" role="alert">
+            <p
+              v-if="couponError"
+              class="text-xs font-semibold text-brand-soft"
+              role="alert"
+            >
               {{ couponError }}
             </p>
 
@@ -852,6 +945,7 @@ onBeforeUnmount(() => {
                   v-for="item in availableCoupons"
                   :key="item.code"
                   type="button"
+                  :disabled="applyingCoupon"
                   class="flex flex-col items-start justify-between gap-1.5 p-3.5 text-left transition-colors"
                   :class="
                     preview.couponCode === item.code
@@ -861,7 +955,9 @@ onBeforeUnmount(() => {
                   @click="handleApplyCoupon(item.code)"
                 >
                   <div class="flex w-full items-center justify-between gap-2">
-                    <span class="bg-surface px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-brand-soft">
+                    <span
+                      class="bg-surface px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-brand-soft"
+                    >
                       {{ item.code }}
                     </span>
                     <span
@@ -872,9 +968,31 @@ onBeforeUnmount(() => {
                     </span>
                   </div>
                   <p class="text-xs leading-5 text-muted">{{ item.title }}</p>
+                  <p class="text-xs leading-5 text-muted">
+                    {{
+                      item.discountType === 'PERCENT'
+                        ? `Giảm ${item.discountValue}%`
+                        : `Giảm ${formatCoursePrice(item.discountValue)}`
+                    }}<template v-if="item.maxDiscountAmount">
+                      · Tối đa
+                      {{ formatCoursePrice(item.maxDiscountAmount) }}</template
+                    >
+                  </p>
+                  <p class="text-xs leading-5 text-muted">
+                    Đơn từ {{ formatCoursePrice(item.minOrderAmount) }} ·
+                    {{ item.perUserLimit }} lượt / học viên
+                  </p>
+                  <p v-if="item.endsAt" class="text-xs leading-5 text-muted">
+                    Hạn {{ new Date(item.endsAt).toLocaleString('vi-VN') }} ·
+                    {{ item.remainingUses }} lượt còn khả dụng
+                  </p>
                 </button>
               </div>
             </div>
+            <p v-else class="text-sm text-muted">
+              Hiện chưa có mã giảm giá phù hợp. Bạn vẫn có thể nhập mã riêng
+              được cấp.
+            </p>
           </div>
         </section>
 
@@ -885,14 +1003,21 @@ onBeforeUnmount(() => {
           <dl class="space-y-3.5 text-sm">
             <div class="flex items-center justify-between text-muted">
               <dt>Giá gốc khóa học</dt>
-              <dd class="tabular-nums">{{ formatCoursePrice(preview.originalPrice) }}</dd>
+              <dd class="tabular-nums">
+                {{ formatCoursePrice(preview.originalPrice) }}
+              </dd>
             </div>
             <div
-              v-if="preview.courseDiscountPrice !== null && preview.courseDiscountPrice < preview.originalPrice"
+              v-if="
+                preview.courseDiscountPrice !== null &&
+                preview.courseDiscountPrice < preview.originalPrice
+              "
               class="flex items-center justify-between text-muted"
             >
               <dt>Giá ưu đãi khóa học</dt>
-              <dd class="tabular-nums">{{ formatCoursePrice(preview.courseDiscountPrice) }}</dd>
+              <dd class="tabular-nums">
+                {{ formatCoursePrice(preview.courseDiscountPrice) }}
+              </dd>
             </div>
             <div
               v-if="preview.couponCode"

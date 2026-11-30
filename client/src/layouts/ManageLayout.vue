@@ -10,6 +10,7 @@ import {
   LogOut,
   Menu,
   Users,
+  Tag,
   X,
 } from 'lucide-vue-next';
 import { useAuthStore } from '@/stores/auth.store';
@@ -67,6 +68,12 @@ const links = computed(() => [
           to: { name: 'ManageOrders' },
           icon: CreditCard,
           active: route.name === 'ManageOrders',
+        },
+        {
+          label: 'Mã giảm giá',
+          to: { name: 'ManageCoupons' },
+          icon: Tag,
+          active: route.name === 'ManageCoupons',
         },
       ]
     : []),

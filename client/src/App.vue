@@ -1,7 +1,4 @@
 <script setup lang="ts">
-// Main root component
+import AiChatWidget from '@/components/chat/AiChatWidget.vue';
 </script>
-
-<template>
-  <router-view />
-</template>
+<template><router-view /><AiChatWidget /></template>

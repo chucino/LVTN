@@ -3,6 +3,9 @@ export type OrderStatus = 'PENDING' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED';
 export type PaymentMethod = 'PAYOS_VIETQR' | 'SIMULATION' | 'MANUAL';
 
 export interface AvailableCouponItem {
+  endsAt?: string;
+  remainingUses?: number;
+  perUserLimit?: number;
   code: string;
   title: string;
   discountType: 'PERCENT' | 'FIXED';
@@ -24,6 +27,7 @@ export interface CouponPreviewResponse {
 }
 
 export interface OrderDetail {
+  paymentReviewReason: string | null;
   id: string;
   orderCode: string;
   payosOrderCode: number;

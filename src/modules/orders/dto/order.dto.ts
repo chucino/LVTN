@@ -127,6 +127,9 @@ export class PayosWebhookPayloadDto {
 }
 
 export class AvailableCouponItemDto {
+  @ApiPropertyOptional() endsAt?: string;
+  @ApiPropertyOptional() remainingUses?: number;
+  @ApiPropertyOptional() perUserLimit?: number;
   @ApiProperty({ example: 'NEXTCODE10' })
   code!: string;
 
@@ -176,6 +179,7 @@ export class CouponPreviewResponseDto {
 }
 
 export class OrderDetailResponseDto {
+  @ApiProperty({ nullable: true }) paymentReviewReason!: string | null;
   @ApiProperty()
   id!: string;
 

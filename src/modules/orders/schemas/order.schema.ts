@@ -55,6 +55,26 @@ export class Order {
   @Prop({ type: String, default: null, uppercase: true, trim: true })
   couponCode!: string | null;
 
+  @Prop({
+    type: MongooseSchema.Types.ObjectId,
+    ref: 'CouponCampaign',
+    default: null,
+  })
+  campaignId!: Types.ObjectId | null;
+
+  @Prop({
+    type: MongooseSchema.Types.ObjectId,
+    ref: 'CouponCode',
+    default: null,
+  })
+  couponId!: Types.ObjectId | null;
+
+  @Prop({ type: MongooseSchema.Types.Mixed, default: null })
+  couponSnapshot!: Record<string, unknown> | null;
+
+  @Prop({ type: String, default: null })
+  paymentReviewReason!: string | null;
+
   @Prop({ type: Number, required: true, min: 0, default: 0 })
   discountAmount!: number;
 

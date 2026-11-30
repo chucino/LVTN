@@ -1,3 +1,4 @@
+import { ChatModule } from './modules/chat/chat.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
@@ -52,6 +53,7 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
     DatabaseModule,
 
     // Các module nghiệp vụ
+    ChatModule,
     UsersModule,
     MailModule,
     AuthModule,
