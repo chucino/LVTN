@@ -1,12 +1,11 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.store';
-import PublicLayout from '@/layouts/PublicLayout.vue';
 import type { Role } from '@/types/auth';
 
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    component: PublicLayout,
+    component: () => import('@/layouts/PublicLayout.vue'),
     children: [
       {
         path: '',

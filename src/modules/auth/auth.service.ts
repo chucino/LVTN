@@ -85,10 +85,11 @@ export class AuthService {
   }
 
   /**
-   * Sinh Refresh Token ngẫu nhiên (UUID hoặc 64 hex bytes) và lưu bản băm vào DB
+   * Selector công khai + bí mật 320 bit; chỉ lưu bản băm Argon2 của toàn token.
    */
   async generateRefreshToken(userId: string): Promise<string> {
-    const rawToken = crypto.randomBytes(40).toString('hex');
+    const tokenId = new Types.ObjectId();
+    const rawToken = `${tokenId.toHexString()}.${crypto.randomBytes(40).toString('hex')}`;
     const tokenHash = await this.hashValue(rawToken);
 
     const ttlDays = 7;
@@ -96,6 +97,7 @@ export class AuthService {
     expiresAt.setDate(expiresAt.getDate() + ttlDays);
 
     await this.refreshTokenModel.create({
+      _id: tokenId,
       userId: new Types.ObjectId(userId),
       tokenHash,
       expiresAt,
@@ -103,6 +105,33 @@ export class AuthService {
     });
 
     return rawToken;
+  }
+
+  /** Indexed lookup for new cookies; legacy hex cookies migrate on their next rotation. */
+  private async findRefreshToken(
+    rawToken: string,
+  ): Promise<RefreshTokenDocument | null> {
+    const selector = /^([a-f0-9]{24})\.[a-f0-9]{80}$/.exec(rawToken);
+    if (selector) {
+      const record = await this.refreshTokenModel.findOne({
+        _id: new Types.ObjectId(selector[1]),
+        expiresAt: { $gt: new Date() },
+      });
+      return record && (await this.verifyHash(record.tokenHash, rawToken))
+        ? record
+        : null;
+    }
+    if (!/^[a-f0-9]{80}$/.test(rawToken)) return null;
+    // Active recent sessions first; keep revoked records for legacy reuse detection.
+    const records = await this.refreshTokenModel
+      .find({
+        expiresAt: { $gt: new Date() },
+      })
+      .sort({ isRevoked: 1, _id: -1 });
+    for (const record of records) {
+      if (await this.verifyHash(record.tokenHash, rawToken)) return record;
+    }
+    return null;
   }
 
   /**
@@ -121,7 +150,9 @@ export class AuthService {
     }
 
     if (existingUser && existingUser.status === UserStatus.LOCKED) {
-      throw new UnauthorizedException('Tài khoản liên kết với email này đã bị khóa');
+      throw new UnauthorizedException(
+        'Tài khoản liên kết với email này đã bị khóa',
+      );
     }
 
     const passwordHash = await this.hashValue(registerDto.password);
@@ -138,10 +169,11 @@ export class AuthService {
           : undefined,
         occupation: registerDto.occupation,
         avatar: registerDto.avatar,
-        interestedCategories: interestedCategories.map((item) =>
-          typeof item === 'string' && Types.ObjectId.isValid(item)
-            ? new Types.ObjectId(item)
-            : item, // giữ nguyên string label nếu không phải ObjectId
+        interestedCategories: interestedCategories.map(
+          (item) =>
+            typeof item === 'string' && Types.ObjectId.isValid(item)
+              ? new Types.ObjectId(item)
+              : item, // giữ nguyên string label nếu không phải ObjectId
         ),
       });
     } else {
@@ -184,7 +216,8 @@ export class AuthService {
     await this.mailService.sendRegisterOtp(email, otp);
 
     return {
-      message: 'Mã xác thực OTP đã được gửi đến email của bạn. Vui lòng kiểm tra hộp thư.',
+      message:
+        'Mã xác thực OTP đã được gửi đến email của bạn. Vui lòng kiểm tra hộp thư.',
       email,
     };
   }
@@ -201,11 +234,15 @@ export class AuthService {
     });
 
     if (!otpRecord) {
-      throw new BadRequestException('Mã OTP không tồn tại hoặc đã được sử dụng');
+      throw new BadRequestException(
+        'Mã OTP không tồn tại hoặc đã được sử dụng',
+      );
     }
 
     if (new Date() > otpRecord.expiresAt) {
-      throw new BadRequestException('Mã OTP đã hết hạn. Vui lòng yêu cầu gửi lại mã');
+      throw new BadRequestException(
+        'Mã OTP đã hết hạn. Vui lòng yêu cầu gửi lại mã',
+      );
     }
 
     const maxAttempts = this.configService.get<number>('OTP_MAX_ATTEMPTS', 5);
@@ -232,7 +269,9 @@ export class AuthService {
     // Kích hoạt tài khoản người dùng sang status = ACTIVE
     const user = await this.usersService.markActive(email);
     if (!user) {
-      throw new NotFoundException('Không tìm thấy thông tin tài khoản người dùng');
+      throw new NotFoundException(
+        'Không tìm thấy thông tin tài khoản người dùng',
+      );
     }
 
     // Cấp access token & refresh token
@@ -378,24 +417,17 @@ export class AuthService {
    */
   async refresh(rawRefreshToken: string) {
     if (!rawRefreshToken) {
-      throw new UnauthorizedException('Không tìm thấy refresh token trong cookie');
+      throw new UnauthorizedException(
+        'Không tìm thấy refresh token trong cookie',
+      );
     }
 
-    // Tìm tất cả token chưa hết hạn để đối chiếu hash
-    const activeTokens = await this.refreshTokenModel.find({
-      expiresAt: { $gt: new Date() },
-    });
-
-    let matchedTokenRecord: RefreshTokenDocument | null = null;
-    for (const record of activeTokens) {
-      if (await this.verifyHash(record.tokenHash, rawRefreshToken)) {
-        matchedTokenRecord = record;
-        break;
-      }
-    }
+    const matchedTokenRecord = await this.findRefreshToken(rawRefreshToken);
 
     if (!matchedTokenRecord) {
-      throw new UnauthorizedException('Refresh token không hợp lệ hoặc đã hết hạn');
+      throw new UnauthorizedException(
+        'Refresh token không hợp lệ hoặc đã hết hạn',
+      );
     }
 
     // Cơ chế an toàn (Reuse detection): Nếu token này đã bị thu hồi trước đó nhưng lại bị gửi lên tiếp
@@ -422,7 +454,9 @@ export class AuthService {
       matchedTokenRecord.userId.toString(),
     );
     if (!user || user.status !== UserStatus.ACTIVE) {
-      throw new UnauthorizedException('Tài khoản người dùng không còn khả dụng hoặc đã bị khóa');
+      throw new UnauthorizedException(
+        'Tài khoản người dùng không còn khả dụng hoặc đã bị khóa',
+      );
     }
 
     // Cấp bộ token mới
@@ -447,13 +481,10 @@ export class AuthService {
       return { message: 'Đăng xuất thành công' };
     }
 
-    const tokens = await this.refreshTokenModel.find({ isRevoked: false });
-    for (const record of tokens) {
-      if (await this.verifyHash(record.tokenHash, rawRefreshToken)) {
-        record.isRevoked = true;
-        await record.save();
-        break;
-      }
+    const record = await this.findRefreshToken(rawRefreshToken);
+    if (record && !record.isRevoked) {
+      record.isRevoked = true;
+      await record.save();
     }
 
     return { message: 'Đăng xuất thành công' };
@@ -510,7 +541,9 @@ export class AuthService {
    */
   async resetPassword(resetPasswordDto: ResetPasswordDto) {
     if (resetPasswordDto.newPassword !== resetPasswordDto.confirmPassword) {
-      throw new BadRequestException('Mật khẩu mới và xác nhận mật khẩu không khớp');
+      throw new BadRequestException(
+        'Mật khẩu mới và xác nhận mật khẩu không khớp',
+      );
     }
 
     const email = resetPasswordDto.email.toLowerCase();
@@ -525,7 +558,9 @@ export class AuthService {
     }
 
     if (new Date() > otpRecord.expiresAt) {
-      throw new BadRequestException('Mã OTP đã hết hạn. Vui lòng yêu cầu mã mới');
+      throw new BadRequestException(
+        'Mã OTP đã hết hạn. Vui lòng yêu cầu mã mới',
+      );
     }
 
     const maxAttempts = this.configService.get<number>('OTP_MAX_ATTEMPTS', 5);
@@ -535,7 +570,10 @@ export class AuthService {
       );
     }
 
-    const isMatch = await this.verifyHash(otpRecord.codeHash, resetPasswordDto.otp);
+    const isMatch = await this.verifyHash(
+      otpRecord.codeHash,
+      resetPasswordDto.otp,
+    );
     if (!isMatch) {
       otpRecord.failedAttempts += 1;
       await otpRecord.save();
@@ -563,7 +601,8 @@ export class AuthService {
     );
 
     return {
-      message: 'Đặt lại mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới.',
+      message:
+        'Đặt lại mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới.',
     };
   }
 
@@ -592,7 +631,11 @@ export class AuthService {
   /**
    * 10. ADMIN PHÂN QUYỀN CHO TÀI KHOẢN (Assign Role)
    */
-  async assignRole(currentAdminId: string, targetUserId: string, newRole: Role) {
+  async assignRole(
+    currentAdminId: string,
+    targetUserId: string,
+    newRole: Role,
+  ) {
     if (currentAdminId === targetUserId && newRole !== Role.ADMIN) {
       throw new BadRequestException(
         'Quản trị viên không thể tự hạ quyền ADMIN của chính mình nhằm đảm bảo an toàn hệ thống.',
@@ -601,12 +644,19 @@ export class AuthService {
 
     const targetUser = await this.usersService.findById(targetUserId);
     if (!targetUser) {
-      throw new NotFoundException('Không tìm thấy tài khoản người dùng cần phân quyền');
+      throw new NotFoundException(
+        'Không tìm thấy tài khoản người dùng cần phân quyền',
+      );
     }
 
-    const updatedUser = await this.usersService.updateRole(targetUserId, newRole);
+    const updatedUser = await this.usersService.updateRole(
+      targetUserId,
+      newRole,
+    );
     if (!updatedUser) {
-      throw new BadRequestException('Không thể cập nhật vai trò cho người dùng');
+      throw new BadRequestException(
+        'Không thể cập nhật vai trò cho người dùng',
+      );
     }
 
     // Thu hồi toàn bộ refresh token hiện có của tài khoản được phân quyền

@@ -22,6 +22,26 @@ export const useAuthStore = defineStore('auth', () => {
   const pendingEmail = ref<string | null>(null);
   const sessionReady = ref<boolean>(false);
   let sessionRestorePromise: Promise<boolean> | null = null;
+  let refreshTokenPromise: Promise<string | null> | null = null;
+
+  function refreshAccessToken(): Promise<string | null> {
+    if (!refreshTokenPromise) {
+      refreshTokenPromise = (async () => {
+        try {
+          const res = await authApi.refresh();
+          accessToken.value = res.data.accessToken;
+          return res.data.accessToken;
+        } catch {
+          accessToken.value = null;
+          user.value = null;
+          return null;
+        }
+      })().finally(() => {
+        refreshTokenPromise = null;
+      });
+    }
+    return refreshTokenPromise;
+  }
 
   // Getters
   const isAuthenticated = computed(() => !!accessToken.value && !!user.value);
@@ -33,17 +53,7 @@ export const useAuthStore = defineStore('auth', () => {
   // Đăng ký handlers cho HTTP interceptor
   setAuthTokenHandlers(
     () => accessToken.value,
-    async () => {
-      try {
-        const res = await authApi.refresh();
-        accessToken.value = res.data.accessToken;
-        return res.data.accessToken;
-      } catch {
-        accessToken.value = null;
-        user.value = null;
-        return null;
-      }
-    },
+    refreshAccessToken,
     () => {
       accessToken.value = null;
       user.value = null;
@@ -62,7 +72,9 @@ export const useAuthStore = defineStore('auth', () => {
       return res.data;
     } catch (err: any) {
       error.value =
-        err.response?.data?.message || err.message || 'Đăng nhập không thành công';
+        err.response?.data?.message ||
+        err.message ||
+        'Đăng nhập không thành công';
       throw err;
     } finally {
       loading.value = false;
@@ -78,7 +90,9 @@ export const useAuthStore = defineStore('auth', () => {
       return res.data;
     } catch (err: any) {
       error.value =
-        err.response?.data?.message || err.message || 'Đăng ký không thành công';
+        err.response?.data?.message ||
+        err.message ||
+        'Đăng ký không thành công';
       throw err;
     } finally {
       loading.value = false;
@@ -144,17 +158,19 @@ export const useAuthStore = defineStore('auth', () => {
       return res.data;
     } catch (err: any) {
       error.value =
-        err.response?.data?.message || err.message || 'Đặt lại mật khẩu thất bại';
+        err.response?.data?.message ||
+        err.message ||
+        'Đặt lại mật khẩu thất bại';
       throw err;
     } finally {
       loading.value = false;
     }
   }
 
-  async function fetchMe() {
+  async function fetchMe(skipAuthRefresh = false) {
     loading.value = true;
     try {
-      const res = await authApi.getMe();
+      const res = await authApi.getMe(skipAuthRefresh);
       user.value = res.data;
       return res.data;
     } catch (err) {
@@ -167,9 +183,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function refreshSession() {
     try {
-      const res = await authApi.refresh();
-      accessToken.value = res.data.accessToken;
-      await fetchMe();
+      if (!(await refreshAccessToken())) return false;
+      await fetchMe(true);
       return true;
     } catch {
       accessToken.value = null;
@@ -220,7 +235,9 @@ export const useAuthStore = defineStore('auth', () => {
       return res.data;
     } catch (err: any) {
       error.value =
-        err.response?.data?.message || err.message || 'Phân quyền không thành công';
+        err.response?.data?.message ||
+        err.message ||
+        'Phân quyền không thành công';
       throw err;
     } finally {
       loading.value = false;

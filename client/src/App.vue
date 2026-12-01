@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import AiChatWidget from '@/components/chat/AiChatWidget.vue';
+const AiChatWidget = defineAsyncComponent(
+  () => import('@/components/chat/AiChatWidget.vue'),
+);
 
 const router = useRouter();
 
