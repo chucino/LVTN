@@ -21,7 +21,11 @@ import {
 import { coursesApi } from '@/services/courses.api';
 import { enrollmentsApi } from '@/services/enrollments.api';
 import { useAuthStore } from '@/stores/auth.store';
-import type { Category, CourseCard as CourseCardType, CourseType } from '@/types/course';
+import type {
+  Category,
+  CourseCard as CourseCardType,
+  CourseType,
+} from '@/types/course';
 import type { MyEnrolledCourseItem } from '@/types/learning';
 
 const authStore = useAuthStore();
@@ -114,6 +118,45 @@ const activeShowcaseCourse = computed<CourseCardType | null>(() => {
   return list[selectedShowcaseIndex.value] ?? list[0] ?? null;
 });
 
+// Fetch the public description for the selected course; keep each response keyed by ID
+// so rapidly switching courses cannot display the previous course's description.
+const activePreviewId = computed(() =>
+  hasEnrolledCourses.value
+    ? activeEnrolledCourse.value?.courseId
+    : activeShowcaseCourse.value?.id,
+);
+const descriptions = reactive<
+  Record<string, { state: 'loading' | 'ready' | 'error'; text: string }>
+>({});
+const activeDescriptionState = computed(() =>
+  activePreviewId.value
+    ? descriptions[activePreviewId.value]?.state
+    : undefined,
+);
+const activeCourseDescription = computed(() => {
+  const entry = activePreviewId.value
+    ? descriptions[activePreviewId.value]
+    : undefined;
+  if (!entry || entry.state === 'loading') return 'Đang tải mô tả khóa học…';
+  if (entry.state === 'error')
+    return 'Chưa thể tải mô tả. Bạn có thể xem thêm tại trang chi tiết khóa học.';
+  return entry.text || 'Khóa học chưa có mô tả.';
+});
+watch(
+  activePreviewId,
+  async (id) => {
+    if (!id || descriptions[id]) return;
+    descriptions[id] = { state: 'loading', text: '' };
+    try {
+      const detail = await coursesApi.getCourseById(id);
+      descriptions[id] = { state: 'ready', text: detail.description.trim() };
+    } catch {
+      descriptions[id] = { state: 'error', text: '' };
+    }
+  },
+  { immediate: true },
+);
+
 async function loadMyEnrolledProgress(): Promise<void> {
   if (!authStore.isAuthenticated || authStore.user?.role !== 'STUDENT') {
     myEnrolledCourses.value = [];
@@ -197,38 +240,50 @@ onMounted(() => {
 
 <template>
   <!-- 1. HERO (Nền Trắng - bg-surface) -->
-  <section data-ui class="no-radius overflow-hidden border-b border-surface-3 bg-surface">
-    <div class="mx-auto grid max-w-[1440px] items-center gap-12 px-[var(--margin)] py-14 lg:grid-cols-2 lg:py-20">
+  <section
+    data-ui
+    class="no-radius overflow-hidden border-b border-surface-3 bg-surface"
+  >
+    <div
+      class="mx-auto grid max-w-[var(--content-max)] items-center gap-12 px-[var(--margin)] public-hero lg:grid-cols-2"
+    >
       <div class="enter-rise min-w-0">
-        <p class="inline-flex items-center gap-2 border border-surface-3 bg-tint px-3.5 py-1.5 text-sm font-semibold text-brand-soft">
-          <span class="h-2 w-2 rounded-full bg-brand" />
-          Học lập trình có lộ trình
-        </p>
-        <h1 class="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-5xl">
+        <h1
+          class="public-hero-title font-extrabold leading-[1.15] tracking-tight text-ink"
+        >
           Học lập trình bài bản cùng NextCode.
         </h1>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          Từ kiến thức nền tảng đến dự án thực tế: bài giảng video chia theo chương, trắc nghiệm sau mỗi bài và theo dõi tiến độ ngay trong hồ sơ của bạn.
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted">
+          Từ kiến thức nền tảng đến dự án thực tế: bài giảng video chia theo
+          chương, trắc nghiệm sau mỗi bài và theo dõi tiến độ ngay trong hồ sơ
+          của bạn.
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="mt-6 flex flex-wrap gap-3">
           <router-link
             :to="{ name: 'Courses' }"
-            class="inline-flex items-center gap-2 bg-brand px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-hover"
+            class="inline-flex items-center gap-2 bg-brand min-h-[var(--control-height)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
           >
             Khám phá khóa học
             <ArrowRight class="h-4 w-4" />
           </router-link>
           <router-link
             :to="{ name: 'Courses', query: { type: 'FREE' } }"
-            class="inline-flex items-center gap-2 border border-surface-3 bg-surface-2 px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-surface-3"
+            class="inline-flex items-center gap-2 border border-surface-3 bg-surface-2 min-h-[var(--control-height)] px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-3"
           >
             Học thử miễn phí
           </router-link>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          <li class="inline-flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-teal" /> Khóa Free không mất phí</li>
-          <li class="inline-flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-teal" /> Trắc nghiệm kèm giải thích</li>
-          <li class="inline-flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-teal" /> Học trên mọi thiết bị</li>
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          <li class="inline-flex items-center gap-2">
+            <CheckCircle2 class="h-4 w-4 text-teal" /> Khóa Free không mất phí
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <CheckCircle2 class="h-4 w-4 text-teal" /> Trắc nghiệm kèm giải
+            thích
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <CheckCircle2 class="h-4 w-4 text-teal" /> Học trên mọi thiết bị
+          </li>
         </ul>
       </div>
 
@@ -239,19 +294,26 @@ onMounted(() => {
   </section>
 
   <!-- 2. CÔNG NGHỆ & LĨNH VỰC (Nền Xám nhạt - bg-ground) -->
-  <section data-ui class="no-radius border-b border-surface-3 bg-ground py-14 lg:py-16">
-    <div class="mx-auto max-w-[1440px] space-y-10 px-[var(--margin)]">
-      <div class="border border-surface-3 bg-surface p-6 sm:p-8">
-        <p class="mb-4 text-xs font-bold text-muted">Công nghệ trọng tâm bạn sẽ thực hành</p>
+  <section
+    data-ui
+    class="no-radius border-b border-surface-3 bg-ground section-space"
+  >
+    <div class="mx-auto max-w-[var(--content-max)] space-y-6 px-[var(--margin)]">
+      <div class="border border-surface-3 bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]">
+        <p class="mb-4 text-xs font-bold text-muted">
+          Công nghệ trọng tâm bạn sẽ thực hành
+        </p>
         <LanguageBadges />
       </div>
 
       <div v-if="categories.length">
-        <span class="mb-3 inline-flex items-center border border-surface-3 bg-surface px-3 py-1 text-xs font-semibold text-brand-soft">
-          Lĩnh vực đào tạo
-        </span>
-        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Chọn lĩnh vực bạn quan tâm</h2>
-        <p class="mt-1.5 text-sm text-muted">Khám phá lộ trình bài giảng được phân nhóm rõ ràng theo từng mảng chuyên môn.</p>
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Chọn lĩnh vực bạn quan tâm
+        </h2>
+        <p class="mt-1.5 text-sm text-muted">
+          Khám phá lộ trình bài giảng được phân nhóm rõ ràng theo từng mảng
+          chuyên môn.
+        </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <router-link
             v-for="category in categories"
@@ -269,7 +331,6 @@ onMounted(() => {
 
   <!-- 3. KHÓA HỌC NỔI BẬT (Nền Trắng - bg-surface) -->
   <CourseSection
-    eyebrow="Khóa học tiêu biểu"
     title="Khóa học nổi bật"
     description="Những khóa học được học viên quan tâm và đánh giá cao."
     surface="surface"
@@ -280,28 +341,37 @@ onMounted(() => {
   />
 
   <!-- 4. CÁCH HỌC + BỘ TÍNH LỘ TRÌNH (Nền Xám nhạt - bg-ground) -->
-  <section id="lo-trinh" data-ui class="no-radius scroll-mt-24 border-b border-surface-3 bg-ground py-16 lg:py-20">
-    <div class="mx-auto max-w-[1440px] px-[var(--margin)]">
+  <section
+    id="lo-trinh"
+    data-ui
+    class="no-radius scroll-mt-24 border-b border-surface-3 bg-ground section-space"
+  >
+    <div class="mx-auto max-w-[var(--content-max)] px-[var(--margin)]">
       <div class="max-w-2xl">
-        <span class="mb-3 inline-flex items-center border border-surface-3 bg-surface px-3 py-1 text-xs font-semibold text-brand-soft">
-          Phương pháp học tập
-        </span>
-        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Cách học trên NextCode</h2>
-        <p class="mt-2 text-base text-muted">Ba bước lặp lại ở mỗi bài, giúp bạn nắm vững kiến thức và nhớ lâu hơn.</p>
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Cách học trên NextCode
+        </h2>
+        <p class="mt-2 text-base text-muted">
+          Ba bước lặp lại ở mỗi bài, giúp bạn nắm vững kiến thức và nhớ lâu hơn.
+        </p>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="mt-5 grid gap-[var(--space-layout)] md:grid-cols-3">
         <div
           v-for="step in steps"
           :key="step.title"
-          class="flex flex-col justify-between border border-surface-3 bg-surface p-6 sm:p-7"
+          class="flex flex-col justify-between border border-surface-3 bg-surface p-[var(--space-panel)] sm:p-7"
         >
           <div>
             <div class="flex items-center justify-between gap-3">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-tint text-brand-soft">
+              <span
+                class="flex h-11 w-11 items-center justify-center rounded-xl bg-tint text-brand-soft"
+              >
                 <component :is="step.icon" class="h-5 w-5" />
               </span>
-              <span class="border border-surface-3 bg-ground px-2.5 py-1 text-xs font-semibold text-muted">
+              <span
+                class="border border-surface-3 bg-ground px-2.5 py-1 text-xs font-semibold text-muted"
+              >
                 {{ step.badge }}
               </span>
             </div>
@@ -309,7 +379,10 @@ onMounted(() => {
             <p class="mt-2 text-sm leading-6 text-muted">{{ step.text }}</p>
           </div>
 
-          <div data-ui class="mt-6 flex flex-wrap gap-2 border-t border-surface-3 pt-4">
+          <div
+            data-ui
+            class="mt-6 flex flex-wrap gap-2 border-t border-surface-3 pt-4"
+          >
             <span
               v-for="tag in step.tags"
               :key="tag"
@@ -324,19 +397,26 @@ onMounted(() => {
       <!-- TRƯỜNG HỢP 1: Học viên đã đăng nhập và có khóa học đang theo học -->
       <div
         v-if="hasEnrolledCourses && activeEnrolledCourse"
-        class="mt-12 grid gap-6 border border-surface-3 bg-surface p-6 sm:p-8 lg:grid-cols-12"
+        class="mt-12 grid gap-[var(--space-layout)] border border-surface-3 bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)] lg:grid-cols-12"
       >
-        <div class="flex flex-col justify-between lg:col-span-5">
+        <div class="flex min-w-0 flex-col justify-between lg:col-span-5">
           <div>
-            <span class="mb-2 inline-flex items-center border border-surface-3 bg-ground px-2.5 py-0.5 text-xs font-semibold text-brand-soft">
+            <span
+              class="mb-2 inline-flex items-center border border-surface-3 bg-ground px-2.5 py-0.5 text-xs font-semibold text-brand-soft"
+            >
               Tiến độ học tập thực tế
             </span>
             <h3 class="text-xl font-bold text-ink">Khóa học bạn đã đăng ký</h3>
             <p class="mt-1 text-sm text-muted">
-              Chọn khóa học bên dưới để xem tiến độ hiện tại và tiếp tục bài giảng ngay.
+              Chọn khóa học bên dưới để xem tiến độ hiện tại và tiếp tục bài
+              giảng ngay.
             </p>
 
-            <div class="mt-5 space-y-2" role="radiogroup" aria-label="Chọn khóa học của bạn">
+            <div
+              class="mt-5 space-y-2"
+              role="radiogroup"
+              aria-label="Chọn khóa học của bạn"
+            >
               <button
                 v-for="(item, index) in displayedEnrolledCourses"
                 :key="item.enrollmentId"
@@ -368,9 +448,14 @@ onMounted(() => {
                 </div>
                 <span
                   class="mt-0.5 block text-xs tabular-nums"
-                  :class="selectedEnrolledIndex === index ? 'text-white/80' : 'text-muted'"
+                  :class="
+                    selectedEnrolledIndex === index
+                      ? 'text-white/80'
+                      : 'text-muted'
+                  "
                 >
-                  GV: {{ item.instructorName }} · {{ item.totalLessons }} bài · {{ formatCourseDuration(item.totalDuration) }}
+                  GV: {{ item.instructorName }} · {{ item.totalLessons }} bài ·
+                  {{ formatCourseDuration(item.totalDuration) }}
                 </span>
               </button>
             </div>
@@ -381,17 +466,28 @@ onMounted(() => {
               :to="{ name: 'Profile', query: { tab: 'courses' } }"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-soft hover:underline"
             >
-              <span>Xem tất cả khóa học trong Hồ sơ ({{ myEnrolledCourses.length }})</span>
+              <span
+                >Xem tất cả khóa học trong Hồ sơ ({{
+                  myEnrolledCourses.length
+                }})</span
+              >
               <ArrowRight class="h-3.5 w-3.5" />
             </router-link>
           </div>
         </div>
 
-        <div class="flex flex-col justify-between bg-navy p-6 text-white sm:p-8 lg:col-span-7">
+        <div
+          class="flex min-w-0 flex-col justify-between bg-navy p-[var(--space-panel)] text-white [overflow-wrap:anywhere] sm:p-[var(--space-panel-lg)] lg:col-span-7"
+        >
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 text-xs font-bold text-white/90">
-                <ShieldCheck v-if="activeEnrolledCourse.status === 'COMPLETED'" class="h-3.5 w-3.5 text-emerald-300" />
+              <span
+                class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 text-xs font-bold text-white/90"
+              >
+                <ShieldCheck
+                  v-if="activeEnrolledCourse.status === 'COMPLETED'"
+                  class="h-3.5 w-3.5 text-emerald-300"
+                />
                 <PlayCircle v-else class="h-3.5 w-3.5 text-sky-300" />
                 <span>
                   {{
@@ -402,42 +498,68 @@ onMounted(() => {
                 </span>
               </span>
               <span class="text-xs font-semibold text-white/70">
-                {{ activeEnrolledCourse.type === 'PRO' ? 'Khóa học Pro' : 'Khóa học Miễn phí' }}
+                {{
+                  activeEnrolledCourse.type === 'PRO'
+                    ? 'Khóa học Pro'
+                    : 'Khóa học Miễn phí'
+                }}
               </span>
             </div>
 
-            <h4 class="mt-4 text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+            <h4
+              class="mt-4 text-2xl font-extrabold leading-snug text-white sm:text-3xl"
+            >
               {{ activeEnrolledCourse.title }}
             </h4>
+            <p
+              class="mt-3 text-sm leading-6 text-white/80 whitespace-pre-line"
+              :aria-busy="activeDescriptionState === 'loading'"
+            >
+              {{ activeCourseDescription }}
+            </p>
             <p class="mt-1 text-sm text-white/70">
-              Giảng viên: {{ activeEnrolledCourse.instructorName }} · Trình độ: {{ activeEnrolledCourse.level }}
+              Giảng viên: {{ activeEnrolledCourse.instructorName }}
             </p>
 
             <!-- Thanh tiến độ thực tế -->
             <div class="mt-6">
               <div class="flex items-baseline justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-white/70">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wider text-white/70"
+                >
                   Mức độ hoàn thành
                 </span>
-                <span class="text-3xl font-extrabold tabular-nums text-white" aria-live="polite">
+                <span
+                  class="text-3xl font-extrabold tabular-nums text-white"
+                  aria-live="polite"
+                >
                   {{ activeEnrolledCourse.progressPercent }}%
                 </span>
               </div>
-              <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+              <div
+                class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/15"
+              >
                 <div
                   class="h-full rounded-full transition-all duration-300"
-                  :class="activeEnrolledCourse.status === 'COMPLETED' ? 'bg-emerald-400' : 'bg-sky-400'"
+                  :class="
+                    activeEnrolledCourse.status === 'COMPLETED'
+                      ? 'bg-emerald-400'
+                      : 'bg-sky-400'
+                  "
                   :style="{ width: `${activeEnrolledCourse.progressPercent}%` }"
                 />
               </div>
             </div>
           </div>
 
-          <dl class="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 sm:gap-4">
+          <dl
+            class="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 sm:gap-4"
+          >
             <div class="border border-white/15 bg-white/10 p-4">
               <dt class="text-xs text-white/70">Bài học đã hoàn thành</dt>
               <dd class="mt-1 text-xl font-bold tabular-nums">
-                {{ activeEnrolledCompletedLessons }} / {{ activeEnrolledCourse.totalLessons }} bài
+                {{ activeEnrolledCompletedLessons }} /
+                {{ activeEnrolledCourse.totalLessons }} bài
               </dd>
             </div>
             <div class="border border-white/15 bg-white/10 p-4">
@@ -508,19 +630,21 @@ onMounted(() => {
       <!-- TRƯỜNG HỢP 2: Khách chưa đăng nhập hoặc chưa đăng ký khóa học nào -->
       <div
         v-else-if="activeShowcaseCourse"
-        class="mt-12 grid gap-6 border border-surface-3 bg-surface p-6 sm:p-8 lg:grid-cols-12"
+        class="mt-12 grid gap-[var(--space-layout)] border border-surface-3 bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)] lg:grid-cols-12"
       >
-        <div class="flex flex-col justify-between lg:col-span-5">
+        <div class="flex min-w-0 flex-col justify-between lg:col-span-5">
           <div>
-            <span class="mb-2 inline-flex items-center border border-surface-3 bg-ground px-2.5 py-0.5 text-xs font-semibold text-brand-soft">
-              Khám phá lộ trình thực tế
-            </span>
             <h3 class="text-xl font-bold text-ink">Chọn khóa học để bắt đầu</h3>
             <p class="mt-1 text-sm text-muted">
-              Bấm chọn một khóa học tiêu biểu bên dưới để xem cấu trúc đào tạo và truy cập trực tiếp vào khóa học.
+              Chọn một khóa học tiêu biểu để xem cấu trúc đào tạo và truy cập
+              trực tiếp vào khóa học.
             </p>
 
-            <div class="mt-5 space-y-2" role="radiogroup" aria-label="Chọn khóa học tiêu biểu">
+            <div
+              class="mt-5 space-y-2"
+              role="radiogroup"
+              aria-label="Chọn khóa học tiêu biểu"
+            >
               <button
                 v-for="(course, index) in showcaseCourses"
                 :key="course.id"
@@ -550,15 +674,22 @@ onMounted(() => {
                     {{
                       course.type === 'FREE'
                         ? 'Miễn phí'
-                        : formatCoursePrice(course.discountPrice ?? course.price)
+                        : formatCoursePrice(
+                            course.discountPrice ?? course.price,
+                          )
                     }}
                   </span>
                 </div>
                 <span
                   class="mt-0.5 block text-xs tabular-nums"
-                  :class="selectedShowcaseIndex === index ? 'text-white/80' : 'text-muted'"
+                  :class="
+                    selectedShowcaseIndex === index
+                      ? 'text-white/80'
+                      : 'text-muted'
+                  "
                 >
-                  {{ course.level }} · {{ course.totalLessons }} bài · {{ formatCourseDuration(course.totalDuration) }}
+                  {{ course.level }} · {{ course.totalLessons }} bài ·
+                  {{ formatCourseDuration(course.totalDuration) }}
                 </span>
               </button>
             </div>
@@ -575,10 +706,14 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="flex flex-col justify-between bg-navy p-6 text-white sm:p-8 lg:col-span-7">
+        <div
+          class="flex min-w-0 flex-col justify-between bg-navy p-[var(--space-panel)] text-white [overflow-wrap:anywhere] sm:p-[var(--space-panel-lg)] lg:col-span-7"
+        >
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 text-xs font-bold text-white/90">
+              <span
+                class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 text-xs font-bold text-white/90"
+              >
                 <BookOpen class="h-3.5 w-3.5 text-sky-300" />
                 <span>
                   {{
@@ -588,20 +723,30 @@ onMounted(() => {
                   }}
                 </span>
               </span>
-              <span v-if="activeShowcaseCourse.category?.name" class="text-xs font-semibold text-white/70">
-                {{ activeShowcaseCourse.category.name }}
-              </span>
             </div>
 
-            <h4 class="mt-4 text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+            <h4
+              class="mt-4 text-2xl font-extrabold leading-snug text-white sm:text-3xl"
+            >
               {{ activeShowcaseCourse.title }}
             </h4>
+            <p
+              class="mt-3 text-sm leading-6 text-white/80 whitespace-pre-line"
+              :aria-busy="activeDescriptionState === 'loading'"
+            >
+              {{ activeCourseDescription }}
+            </p>
             <p class="mt-1.5 text-sm text-white/75">
-              Giảng viên phụ trách: <strong class="text-white">{{ activeShowcaseCourse.instructor.fullName }}</strong> · Trình độ: <strong class="text-white">{{ activeShowcaseCourse.level }}</strong>
+              Giảng viên phụ trách:
+              <strong class="text-white">{{
+                activeShowcaseCourse.instructor.fullName
+              }}</strong>
             </p>
           </div>
 
-          <dl class="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 sm:gap-4">
+          <dl
+            class="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 sm:gap-4"
+          >
             <div class="border border-white/15 bg-white/10 p-4">
               <dt class="text-xs text-white/70">Quy mô bài giảng</dt>
               <dd class="mt-1 text-xl font-bold tabular-nums">
@@ -624,7 +769,10 @@ onMounted(() => {
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <router-link
-              :to="{ name: 'CourseDetail', params: { id: activeShowcaseCourse.id } }"
+              :to="{
+                name: 'CourseDetail',
+                params: { id: activeShowcaseCourse.id },
+              }"
               class="inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-hover"
             >
               <PlayCircle class="h-4 w-4" />
@@ -646,7 +794,6 @@ onMounted(() => {
 
   <!-- 5. KHÓA HỌC MIỄN PHÍ (Nền Trắng - bg-surface) -->
   <CourseSection
-    eyebrow="Khóa học cộng đồng"
     title="Khóa học miễn phí"
     description="Bắt đầu ngay không cần thanh toán, phù hợp để làm quen với lập trình."
     type="FREE"
@@ -659,7 +806,6 @@ onMounted(() => {
 
   <!-- 6. KHÓA HỌC PRO (Nền Xám nhạt - bg-ground) -->
   <CourseSection
-    eyebrow="Lộ trình chuyên sâu"
     title="Khóa học Pro"
     description="Học sâu với dự án thực tế, video trên máy chủ riêng, ghi chép và tóm tắt từng bài."
     type="PRO"
@@ -671,49 +817,71 @@ onMounted(() => {
   />
 
   <!-- 7. SO SÁNH FREE / PRO (Nền Trắng - bg-surface) -->
-  <section id="bang-gia" data-ui class="no-radius scroll-mt-24 border-b border-surface-3 bg-surface py-16 lg:py-20">
+  <section
+    id="bang-gia"
+    data-ui
+    class="no-radius scroll-mt-24 border-b border-surface-3 bg-surface section-space"
+  >
     <div class="mx-auto max-w-[1100px] px-[var(--margin)]">
       <div class="text-center">
-        <span class="mb-3 inline-flex items-center border border-surface-3 bg-ground px-3 py-1 text-xs font-semibold text-brand-soft">
-          So sánh quyền lợi
-        </span>
-        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">So sánh khóa học Free và Pro</h2>
-        <p class="mt-2 text-sm text-muted">Lựa chọn hình thức học phù hợp với mục tiêu nâng cao kỹ năng của bạn.</p>
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          So sánh khóa học Free và Pro
+        </h2>
+        <p class="mt-2 text-sm text-muted">
+          Lựa chọn hình thức học phù hợp với mục tiêu nâng cao kỹ năng của bạn.
+        </p>
       </div>
       <div class="mt-8 overflow-x-auto border border-surface-3 bg-surface">
         <table class="w-full min-w-[540px] text-left text-base">
           <thead>
-            <tr data-ui class="border-b border-surface-3 bg-surface-2 text-sm text-muted">
-              <th class="px-5 py-4 font-semibold text-ink">Hạng mục</th>
-              <th class="px-5 py-4 font-bold text-teal">Khóa học Free</th>
-              <th class="px-5 py-4 font-bold text-brand-soft">Khóa học Pro</th>
+            <tr
+              data-ui
+              class="border-b border-surface-3 bg-surface-2 text-sm text-muted"
+            >
+              <th class="px-4 py-3 font-semibold text-ink">Hạng mục</th>
+              <th class="px-4 py-3 font-bold text-teal">Khóa học Free</th>
+              <th class="px-4 py-3 font-bold text-brand-soft">Khóa học Pro</th>
             </tr>
           </thead>
           <tbody>
             <tr data-ui class="border-b border-surface-3">
-              <td class="px-5 py-4 font-medium text-muted">Chi phí</td>
-              <td class="px-5 py-4 font-semibold text-ink">0đ (Miễn phí)</td>
-              <td class="px-5 py-4 font-semibold text-ink">Theo từng khóa học</td>
+              <td class="px-4 py-3 font-medium text-muted">Chi phí</td>
+              <td class="px-4 py-3 font-semibold text-ink">0đ (Miễn phí)</td>
+              <td class="px-4 py-3 font-semibold text-ink">
+                Theo từng khóa học
+              </td>
             </tr>
             <tr data-ui class="border-b border-surface-3 bg-ground">
-              <td class="px-5 py-4 font-medium text-muted">Nguồn video</td>
-              <td class="px-5 py-4 text-ink">YouTube nhúng hoặc máy chủ</td>
-              <td class="px-5 py-4 text-ink">Máy chủ riêng tốc độ cao</td>
+              <td class="px-4 py-3 font-medium text-muted">Nguồn video</td>
+              <td class="px-4 py-3 text-ink">YouTube nhúng hoặc máy chủ</td>
+              <td class="px-4 py-3 text-ink">Máy chủ riêng tốc độ cao</td>
             </tr>
             <tr data-ui class="border-b border-surface-3">
-              <td class="px-5 py-4 font-medium text-muted">Mục lục chương và bài</td>
-              <td class="px-5 py-4 text-ink">Đầy đủ, mở khóa tuần tự</td>
-              <td class="px-5 py-4 text-ink">Đầy đủ, chuyên sâu theo dự án</td>
+              <td class="px-4 py-3 font-medium text-muted">
+                Mục lục chương và bài
+              </td>
+              <td class="px-4 py-3 text-ink">Đầy đủ, mở khóa tuần tự</td>
+              <td class="px-4 py-3 text-ink">Đầy đủ, chuyên sâu theo dự án</td>
             </tr>
             <tr data-ui class="border-b border-surface-3 bg-ground">
-              <td class="px-5 py-4 font-medium text-muted">Trắc nghiệm & Chứng chỉ</td>
-              <td class="px-5 py-4 text-ink">Theo từng bài, có cấp chứng chỉ</td>
-              <td class="px-5 py-4 text-ink">Kèm giải thích chi tiết & chứng chỉ</td>
+              <td class="px-4 py-3 font-medium text-muted">
+                Trắc nghiệm & Chứng chỉ
+              </td>
+              <td class="px-4 py-3 text-ink">
+                Theo từng bài, có cấp chứng chỉ
+              </td>
+              <td class="px-4 py-3 text-ink">
+                Kèm giải thích chi tiết & chứng chỉ
+              </td>
             </tr>
             <tr>
-              <td class="px-5 py-4 font-medium text-muted">Ghi chép và tóm tắt</td>
-              <td class="px-5 py-4 text-muted">Không có</td>
-              <td class="px-5 py-4 font-medium text-ink">Có đầy đủ theo từng bài giảng</td>
+              <td class="px-4 py-3 font-medium text-muted">
+                Ghi chép và tóm tắt
+              </td>
+              <td class="px-4 py-3 text-muted">Không có</td>
+              <td class="px-4 py-3 font-medium text-ink">
+                Có đầy đủ theo từng bài giảng
+              </td>
             </tr>
           </tbody>
         </table>
@@ -722,14 +890,20 @@ onMounted(() => {
   </section>
 
   <!-- 8. HỎI ĐÁP & CTA (Nền Xám nhạt - bg-ground) -->
-  <section id="hoi-dap" data-ui class="no-radius scroll-mt-24 bg-ground py-16 lg:py-20">
+  <section
+    id="hoi-dap"
+    data-ui
+    class="no-radius scroll-mt-24 bg-ground section-space"
+  >
     <div class="mx-auto max-w-[900px] px-[var(--margin)]">
       <div class="text-center">
-        <span class="mb-3 inline-flex items-center border border-surface-3 bg-surface px-3 py-1 text-xs font-semibold text-brand-soft">
-          Giải đáp thắc mắc
-        </span>
-        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Câu hỏi thường gặp</h2>
-        <p class="mt-2 text-sm text-muted">Những thông tin cần biết trước khi bắt đầu hành trình học tập trên NextCode.</p>
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Câu hỏi thường gặp
+        </h2>
+        <p class="mt-2 text-sm text-muted">
+          Những thông tin cần biết trước khi bắt đầu hành trình học tập trên
+          NextCode.
+        </p>
       </div>
       <div class="mt-8 space-y-3">
         <details
@@ -737,25 +911,42 @@ onMounted(() => {
           :key="faq.q"
           class="group border border-surface-3 bg-surface p-5 transition-colors hover:border-brand"
         >
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink"
+          >
             {{ faq.q }}
-            <span class="text-xl text-brand-soft transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            <span
+              class="text-xl text-brand-soft transition-transform group-open:rotate-45"
+              aria-hidden="true"
+              >+</span
+            >
           </summary>
-          <p data-ui class="mt-3 border-t border-surface-3 pt-3 text-sm leading-6 text-muted">{{ faq.a }}</p>
+          <p
+            data-ui
+            class="mt-3 border-t border-surface-3 pt-3 text-sm leading-6 text-muted"
+          >
+            {{ faq.a }}
+          </p>
         </details>
       </div>
     </div>
 
     <!-- CTA -->
-    <div class="mx-auto mt-16 max-w-[1440px] px-[var(--margin)]">
-      <div class="flex flex-col items-start justify-between gap-6 border border-surface-3 bg-navy p-8 text-white sm:p-12 md:flex-row md:items-center">
+    <div class="mx-auto mt-16 max-w-[var(--content-max)] px-[var(--margin)]">
+      <div
+        class="flex flex-col items-start justify-between gap-[var(--space-layout)] border border-surface-3 bg-navy p-[var(--space-panel-lg)] text-white sm:p-12 md:flex-row md:items-center"
+      >
         <div>
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">Sẵn sàng bắt đầu bài học đầu tiên?</h2>
-          <p class="mt-2 text-base text-white/70">Tạo tài khoản miễn phí và học thử ngay hôm nay.</p>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">
+            Sẵn sàng bắt đầu bài học đầu tiên?
+          </h2>
+          <p class="mt-2 text-base text-white/70">
+            Tạo tài khoản miễn phí và học thử ngay hôm nay.
+          </p>
         </div>
         <router-link
           :to="authStore.isAuthenticated ? { name: 'Courses' } : '/register'"
-          class="inline-flex shrink-0 items-center gap-2 bg-white px-6 py-3.5 text-base font-semibold text-navy transition-colors hover:bg-tint"
+          class="inline-flex shrink-0 items-center gap-2 bg-white min-h-[var(--control-height)] px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-tint"
         >
           {{ authStore.isAuthenticated ? 'Chọn khóa học' : 'Đăng ký miễn phí' }}
           <ArrowRight class="h-4 w-4" />

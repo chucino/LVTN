@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppPagination from '@/components/ui/AppPagination.vue';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ArrowLeft, Plus, RefreshCw, Search } from 'lucide-vue-next';
@@ -399,7 +400,7 @@ watch(
       {{ success }}
     </p>
 
-    <section v-if="editing" class="bg-surface p-5 sm:p-6">
+    <section v-if="editing" class="bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel)]">
       <CouponCampaignForm
         :key="editTarget?.id ?? 'new'"
         :campaign="editTarget"
@@ -410,7 +411,7 @@ watch(
     </section>
     <p
       v-else-if="loading && !selected && !campaigns.items.length"
-      class="bg-surface p-6 text-sm text-muted"
+      class="bg-surface p-[var(--space-panel)] text-sm text-muted"
       role="status"
     >
       Đang tải chương trình khuyến mãi…
@@ -466,19 +467,19 @@ watch(
         </form>
       </div>
       <div class="overflow-x-auto bg-surface">
-        <table class="w-full min-w-[700px] text-left text-sm">
+        <table class="manage-table w-full min-w-[700px] text-left text-sm">
           <thead class="text-xs text-muted">
             <tr>
-              <th>Chương trình</th>
-              <th>Ưu đãi</th>
-              <th>Hiệu lực</th>
-              <th>Trạng thái</th>
-              <th><span class="sr-only">Chi tiết</span></th>
+              <th class="manage-cell-heading">Chương trình</th>
+              <th class="manage-cell-heading">Ưu đãi</th>
+              <th class="manage-cell-heading">Hiệu lực</th>
+              <th class="manage-cell-heading">Trạng thái</th>
+              <th class="manage-cell-heading"><span class="sr-only">Chi tiết</span></th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="item in campaigns.items" :key="item.id">
-              <td>
+              <td class="manage-cell">
                 <button
                   class="text-left font-semibold text-ink hover:underline"
                   type="button"
@@ -495,23 +496,23 @@ watch(
                   {{ item.perUserLimit }} lượt / học viên
                 </p>
               </td>
-              <td class="tabular-nums">
+              <td class="manage-cell tabular-nums">
                 {{ discount(item) }}
                 <p class="mt-1 text-xs text-muted">
                   Đơn từ {{ formatCoursePrice(item.minOrderAmount) }}
                 </p>
               </td>
-              <td class="text-xs text-muted">
+              <td class="manage-cell text-xs text-muted">
                 {{ date(item.startsAt) }}<br />{{ date(item.endsAt) }}
               </td>
-              <td>
+              <td class="manage-cell">
                 <span
                   class="whitespace-nowrap"
                   :class="item.status === 'ACTIVE' ? 'text-teal' : 'text-muted'"
                   >{{ item.deletedAt ? 'Đã xóa' : labels[item.status] }}</span
                 >
               </td>
-              <td class="text-right">
+              <td class="manage-cell text-right">
                 <button
                   class="manage-button-secondary"
                   type="button"
@@ -546,7 +547,7 @@ watch(
               </td>
             </tr>
             <tr v-if="!campaigns.items.length">
-              <td colspan="5" class="py-8 text-center text-muted">
+              <td colspan="5" class="manage-cell text-center text-muted">
                 {{
                   campaignView === 'deleted'
                     ? 'Không có chương trình đã xóa.'
@@ -559,22 +560,13 @@ watch(
           </tbody>
         </table>
       </div>
-      <div class="flex items-center justify-end gap-3 text-sm">
-        <button
-          class="manage-button-secondary"
-          :disabled="loading || campaigns.page <= 1"
-          @click="turnPage('campaigns', campaigns.page - 1)"
-        >
-          Trước</button
-        ><span>{{ campaigns.page }} / {{ campaigns.totalPages }}</span
-        ><button
-          class="manage-button-secondary"
-          :disabled="loading || campaigns.page >= campaigns.totalPages"
-          @click="turnPage('campaigns', campaigns.page + 1)"
-        >
-          Sau
-        </button>
-      </div>
+      <AppPagination
+        :page="campaigns.page"
+        :total-pages="campaigns.totalPages"
+        :busy="loading"
+        label="Phân trang chương trình khuyến mãi"
+        @change="turnPage('campaigns', $event)"
+      />
     </template>
 
     <template v-else-if="selected">
@@ -583,7 +575,7 @@ watch(
         đơn đã giữ lượt vẫn được giữ. Khôi phục chương trình trước khi phát hành
         hoặc cho dùng mã mới.
       </p>
-      <section class="space-y-4 bg-surface p-5 sm:p-6">
+      <section class="space-y-4 bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel)]">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <p
             class="font-semibold"
@@ -787,7 +779,7 @@ watch(
 
       <form
         v-if="codeMode && !selected.deletedAt"
-        class="space-y-4 bg-surface p-5"
+        class="space-y-4 bg-surface p-[var(--space-panel)]"
         @submit.prevent="codeMode === 'single' ? saveCode() : generate()"
       >
         <h2 class="font-semibold">
@@ -896,20 +888,20 @@ watch(
       </div>
 
       <div v-if="tab === 'codes'" class="overflow-x-auto bg-surface">
-        <table class="w-full min-w-[800px] text-left text-sm">
+        <table class="manage-table w-full min-w-[800px] text-left text-sm">
           <thead class="text-xs text-muted">
             <tr>
-              <th>Mã / Phân phối</th>
-              <th class="text-right">Đã dùng / Tổng lượt</th>
-              <th class="text-right">Đang giữ</th>
-              <th class="text-right">Còn khả dụng</th>
-              <th>Hiệu lực</th>
-              <th>Trạng thái</th>
+              <th class="manage-cell-heading">Mã / Phân phối</th>
+              <th class="manage-cell-heading text-right">Đã dùng / Tổng lượt</th>
+              <th class="manage-cell-heading text-right">Đang giữ</th>
+              <th class="manage-cell-heading text-right">Còn khả dụng</th>
+              <th class="manage-cell-heading">Hiệu lực</th>
+              <th class="manage-cell-heading">Trạng thái</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="code in codes.items" :key="code.id">
-              <td>
+              <td class="manage-cell">
                 <p class="font-semibold tabular-nums">{{ code.code }}</p>
                 <p class="mt-1 text-xs text-muted">
                   {{
@@ -921,7 +913,7 @@ watch(
                   }}
                 </p>
               </td>
-              <td class="text-right tabular-nums">
+              <td class="manage-cell text-right tabular-nums">
                 {{ code.used }} / {{ code.usageLimit
                 }}<progress
                   class="mt-2 h-1 w-full accent-[var(--color-brand)]"
@@ -930,18 +922,18 @@ watch(
                   :aria-label="`Đã dùng và giữ ${code.used + code.reserved} trên ${code.usageLimit} lượt`"
                 />
               </td>
-              <td class="text-right tabular-nums text-muted">
+              <td class="manage-cell text-right tabular-nums text-muted">
                 {{ code.reserved }}
               </td>
-              <td class="text-right font-semibold tabular-nums">
+              <td class="manage-cell text-right font-semibold tabular-nums">
                 {{ code.remaining }}
               </td>
-              <td class="text-xs text-muted">
+              <td class="manage-cell text-xs text-muted">
                 {{ date(code.startsAt ?? selected.startsAt) }}<br />{{
                   date(code.endsAt ?? selected.endsAt)
                 }}
               </td>
-              <td>
+              <td class="manage-cell">
                 <p class="mb-2 text-xs text-muted">
                   {{
                     code.deletedAt
@@ -986,7 +978,7 @@ watch(
               </td>
             </tr>
             <tr v-if="!codes.items.length">
-              <td colspan="6" class="py-8 text-center text-muted">
+              <td colspan="6" class="manage-cell text-center text-muted">
                 {{
                   codeView === 'deleted'
                     ? 'Không có mã đã xóa.'
@@ -998,34 +990,34 @@ watch(
         </table>
       </div>
       <div v-else class="overflow-x-auto bg-surface">
-        <table class="w-full min-w-[750px] text-left text-sm">
+        <table class="manage-table w-full min-w-[750px] text-left text-sm">
           <thead class="text-xs text-muted">
             <tr>
-              <th>Học viên</th>
-              <th>Mã / Đơn hàng</th>
-              <th class="text-right">Số tiền giảm</th>
-              <th>Trạng thái</th>
-              <th>Thời điểm</th>
+              <th class="manage-cell-heading">Học viên</th>
+              <th class="manage-cell-heading">Mã / Đơn hàng</th>
+              <th class="manage-cell-heading text-right">Số tiền giảm</th>
+              <th class="manage-cell-heading">Trạng thái</th>
+              <th class="manage-cell-heading">Thời điểm</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="item in history.items" :key="item.id">
-              <td>
+              <td class="manage-cell">
                 {{ item.userId?.fullName ?? '—' }}
                 <p class="mt-1 text-xs text-muted">
                   {{ item.userId?.email ?? '—' }}
                 </p>
               </td>
-              <td class="tabular-nums">
+              <td class="manage-cell tabular-nums">
                 {{ item.couponId?.code ?? '—' }}
                 <p class="mt-1 text-xs text-muted">
                   {{ item.orderId?.orderCode ?? '—' }}
                 </p>
               </td>
-              <td class="text-right tabular-nums">
+              <td class="manage-cell text-right tabular-nums">
                 {{ formatCoursePrice(item.discountAmount) }}
               </td>
-              <td>
+              <td class="manage-cell">
                 <span
                   :class="item.status === 'USED' ? 'text-teal' : 'text-muted'"
                   >{{ redemptionLabels[item.status] }}</span
@@ -1043,49 +1035,27 @@ watch(
                   {{ item.orderId.paymentReviewReason }}
                 </p>
               </td>
-              <td class="text-xs text-muted">
+              <td class="manage-cell text-xs text-muted">
                 Giữ: {{ date(item.reservedAt) }}
                 <p v-if="item.usedAt">Dùng: {{ date(item.usedAt) }}</p>
                 <p v-if="item.releasedAt">Trả: {{ date(item.releasedAt) }}</p>
               </td>
             </tr>
             <tr v-if="!history.items.length">
-              <td colspan="5" class="py-8 text-center text-muted">
+              <td colspan="5" class="manage-cell text-center text-muted">
                 Chưa có lượt sử dụng mã trong chương trình này.
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="flex items-center justify-end gap-3 text-sm">
-        <button
-          class="manage-button-secondary"
-          :disabled="
-            loading || (tab === 'codes' ? codes.page : history.page) <= 1
-          "
-          @click="
-            turnPage(tab, (tab === 'codes' ? codes.page : history.page) - 1)
-          "
-        >
-          Trước</button
-        ><span
-          >{{ tab === 'codes' ? codes.page : history.page }} /
-          {{ tab === 'codes' ? codes.totalPages : history.totalPages }}</span
-        ><button
-          class="manage-button-secondary"
-          :disabled="
-            loading ||
-            (tab === 'codes'
-              ? codes.page >= codes.totalPages
-              : history.page >= history.totalPages)
-          "
-          @click="
-            turnPage(tab, (tab === 'codes' ? codes.page : history.page) + 1)
-          "
-        >
-          Sau
-        </button>
-      </div>
+      <AppPagination
+        :page="tab === 'codes' ? codes.page : history.page"
+        :total-pages="tab === 'codes' ? codes.totalPages : history.totalPages"
+        :busy="loading"
+        :label="tab === 'codes' ? 'Phân trang mã giảm giá' : 'Phân trang lịch sử sử dụng mã'"
+        @change="turnPage(tab, $event)"
+      />
     </template>
     <ManageActionDialog
       :open="!!deleteTarget"
@@ -1101,28 +1071,21 @@ watch(
 
 <style scoped>
 .coupon-filter-button {
-  min-height: 40px;
+  min-height: var(--control-height);
   border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 12px;
+  padding: var(--control-pad-y) var(--control-pad-x);
+  font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
   transition:
     background-color 150ms,
     color 150ms;
 }
-@media (max-width: 640px) {
-  .coupon-filter-button {
-    min-height: 44px;
-  }
-}
 /* One full-width table: available canvas = identity + measures + dates + actions. */
 .coupon-page th {
-  padding: 14px 16px;
   font-weight: 500;
 }
 .coupon-page td {
-  padding: 16px;
   vertical-align: top;
   border-top: 1px solid var(--color-surface-3);
 }

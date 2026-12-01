@@ -126,7 +126,7 @@ watch(
   >
     <div
       data-ui
-      class="w-full max-w-lg rounded-2xl border border-surface-3 bg-surface p-6 text-ink"
+      class="w-full max-w-lg rounded-2xl border border-surface-3 bg-surface p-[var(--space-panel)] text-ink"
       role="dialog"
       aria-modal="true"
       aria-labelledby="completion-review-modal-title"

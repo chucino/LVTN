@@ -75,7 +75,7 @@ function submit() {
 
 <template>
   <dialog ref="dialog" data-ui class="manage-dialog m-auto w-[min(96vw,42rem)] bg-surface p-0 text-ink backdrop:bg-black/75" @cancel.prevent="emit('cancel')">
-    <form class="max-h-[90svh] overflow-y-auto p-5 sm:p-6" novalidate @submit.prevent="submit">
+    <form class="max-h-[90svh] overflow-y-auto p-5 sm:p-[var(--space-panel)]" novalidate @submit.prevent="submit">
       <div class="flex items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-semibold text-ink">{{ question ? 'Sửa câu trắc nghiệm' : 'Thêm câu trắc nghiệm' }}</h2>

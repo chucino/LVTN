@@ -9,6 +9,7 @@ export interface Evidence {
   id: string;
   text: string;
   source: string;
+  instructor?: { id: string; name: string };
   alternative?: { topic: string; reason: string; matchedTerms: string[] };
   card?: ChatCard;
 }
@@ -18,7 +19,7 @@ export function normalize(text: string) {
   return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
+    .replace(/[đĐ]/g, 'd')
     .toLowerCase();
 }
 export function blocked(text: string) {

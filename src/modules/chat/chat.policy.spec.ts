@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { accessibleLesson, blocked, checkEvidence } from './chat.policy.js';
 import { retrieveKnowledge } from './chat.knowledge.js';
 describe('Chat boundary', () => {
-  it('allows MongoDB as a course topic without granting DB query tools',()=>{expect(blocked('Gợi ý khóa học MongoDB trên NextCode')).toBe(false);});
+  it('allows MongoDB as a course topic without granting DB query tools', () => {
+    expect(blocked('Gợi ý khóa học MongoDB trên NextCode')).toBe(false);
+  });
   const lessons = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
   it('rejects forged and duplicate evidence IDs', () => {
     const evidence = [{ id: 'a', text: 'verified', source: 'db' }];

@@ -4,7 +4,7 @@ import { ShieldX } from 'lucide-vue-next';
 
 <template>
   <main class="flex min-h-svh items-center justify-center bg-ground px-[var(--margin)] text-ink">
-    <section class="w-full max-w-lg bg-surface p-8 sm:p-10">
+    <section class="w-full max-w-lg bg-surface p-[var(--space-panel-lg)] sm:p-10">
       <div class="mb-5 flex h-12 w-12 items-center justify-center bg-brand-surface text-brand-soft">
         <ShieldX class="h-6 w-6" />
       </div>

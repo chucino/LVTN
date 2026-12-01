@@ -216,7 +216,7 @@ async function handleStatusAction(
 </script>
 
 <template>
-  <section data-ui class="mx-auto max-w-5xl space-y-6">
+  <section data-ui class="mx-auto max-w-5xl space-y-[var(--space-stack)]">
     <div class="flex flex-wrap items-center gap-3">
       <router-link :to="{ name: 'ManageCourses' }" class="bg-surface p-2 text-muted transition-colors hover:bg-surface-2 hover:text-ink" aria-label="Quay lại danh sách khóa học">
         <ArrowLeft class="h-4 w-4" />
@@ -249,7 +249,7 @@ async function handleStatusAction(
       <CheckCircle2 class="h-4 w-4 shrink-0" /> {{ successMessage }}
     </div>
 
-    <div v-if="editorLoading" class="space-y-4 bg-surface p-5" aria-busy="true" aria-label="Đang tải khóa học">
+    <div v-if="editorLoading" class="space-y-4 bg-surface p-[var(--space-panel)]" aria-busy="true" aria-label="Đang tải khóa học">
       <div class="h-10 bg-surface-2" />
       <div class="h-32 bg-surface-2" />
       <div class="h-24 bg-surface-2" />
@@ -300,7 +300,7 @@ async function handleStatusAction(
         @action="handleStatusAction"
       />
     </template>
-    <div v-else-if="editorError" class="bg-surface p-6 text-center text-sm text-muted">
+    <div v-else-if="editorError" class="bg-surface p-[var(--space-panel)] text-center text-sm text-muted">
       Không thể mở khóa học. Hãy kiểm tra quyền truy cập hoặc tải lại trang.
     </div>
   </section>

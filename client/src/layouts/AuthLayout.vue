@@ -11,7 +11,7 @@ const benefits = [
 
 <template>
   <div class="min-h-svh text-ink">
-    <div class="mx-auto grid min-h-svh max-w-[1440px] lg:grid-cols-2">
+    <div class="mx-auto grid min-h-svh max-w-[var(--content-max)] lg:grid-cols-2">
       <div class="flex flex-col px-[var(--margin)] py-8 sm:px-10">
         <div class="flex items-center justify-between">
           <router-link to="/" class="inline-flex items-center gap-2.5">
@@ -27,14 +27,14 @@ const benefits = [
           </router-link>
         </div>
 
-        <div class="flex flex-1 items-center py-10">
-          <div class="mx-auto w-full max-w-md bg-surface p-6 sm:p-8">
+        <div class="flex flex-1 items-center py-6">
+          <div class="mx-auto w-full max-w-md bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]">
             <slot />
           </div>
         </div>
       </div>
 
-      <aside class="hidden bg-navy px-12 py-16 text-white lg:flex lg:flex-col lg:justify-center no-radius" aria-label="Giới thiệu">
+      <aside class="hidden bg-navy px-8 py-10 text-white lg:flex lg:flex-col lg:justify-center no-radius" aria-label="Giới thiệu">
         <h2 class="max-w-md text-3xl font-bold leading-tight text-white">
           Học lập trình theo lộ trình rõ ràng, từng bài một.
         </h2>
@@ -44,7 +44,7 @@ const benefits = [
             {{ item }}
           </li>
         </ul>
-        <div class="mt-14">
+        <div class="mt-8">
           <HeroCodeWindow />
         </div>
       </aside>

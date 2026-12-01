@@ -303,7 +303,7 @@ watch(
 <template>
   <section
     aria-labelledby="course-reviews-heading"
-    class="space-y-6 pt-4"
+    class="space-y-[var(--space-stack)] pt-4"
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -336,7 +336,7 @@ watch(
     </div>
 
     <!-- Khối Thống kê tổng quan điểm trung bình & Phân bổ 1-5 sao -->
-    <div class="grid gap-6 bg-surface p-6 sm:grid-cols-12 sm:items-center">
+    <div class="grid gap-[var(--space-layout)] bg-surface p-[var(--space-panel)] sm:grid-cols-12 sm:items-center">
       <div class="flex flex-col items-center justify-center text-center sm:col-span-4">
         <p class="font-display text-5xl font-extrabold tabular-nums text-ink">
           {{ summary.avgRating > 0 ? summary.avgRating.toFixed(1) : '0.0' }}
@@ -417,7 +417,7 @@ watch(
     <div
       v-if="myState?.canReview"
       data-ui
-      class="bg-surface p-6"
+      class="bg-surface p-[var(--space-panel)]"
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
@@ -615,7 +615,7 @@ watch(
 
     <div
       v-else-if="error"
-      class="bg-surface p-6 text-sm text-brand-soft"
+      class="bg-surface p-[var(--space-panel)] text-sm text-brand-soft"
       role="alert"
     >
       {{ error }}
@@ -777,7 +777,7 @@ watch(
     >
       <div
         data-ui
-        class="w-full max-w-md rounded-2xl border border-surface-3 bg-surface p-6 text-ink"
+        class="w-full max-w-md rounded-2xl border border-surface-3 bg-surface p-[var(--space-panel)] text-ink"
       >
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-ink">

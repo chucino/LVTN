@@ -45,7 +45,7 @@ const theme = computed(() => {
 </script>
 
 <template>
-  <div class="relative aspect-[16/9] overflow-hidden rounded-t-lg bg-surface-2">
+  <div class="relative aspect-[var(--course-cover-ratio)] overflow-hidden rounded-t-lg bg-surface-2">
     <img
       v-if="validSrc"
       :src="validSrc"

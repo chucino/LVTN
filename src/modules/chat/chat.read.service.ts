@@ -1,5 +1,12 @@
+import {
+  basicKnowledge,
+  roleKnowledge,
+  retrieveKnowledge,
+} from './chat.knowledge.js';
+import { assertChatAccess, STAFF_CHAT_KINDS } from './chat.access.js';
+import { ChatStaffService } from './chat.staff.service.js';
 import { topicPattern, topicRelation, relatedRank } from './chat.related.js';
-import { Injectable, ForbiddenException } from '@nestjs/common';
+import { Injectable, ForbiddenException, Optional } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 // Type-only: Mongoose CommonJS does not expose Connection as an ESM named export.
@@ -7,8 +14,12 @@ import type { Connection } from 'mongoose';
 import { accessibleLesson, type Evidence } from './chat.policy.js';
 @Injectable()
 export class ChatReadService {
-  constructor(@InjectConnection() private readonly db: Connection) {}
-  async actor(userId: string) {
+  constructor(
+    @InjectConnection() private readonly db: Connection,
+    @Optional() private readonly staff?: ChatStaffService,
+  ) {}
+  async actor(userId: string | undefined) {
+    if (!userId) return undefined;
     if (!Types.ObjectId.isValid(userId)) throw new ForbiddenException();
     const user = await this.db
       .collection('users')
@@ -20,8 +31,17 @@ export class ChatReadService {
       throw new ForbiddenException('Tài khoản không khả dụng');
     return user;
   }
+  async hasEnrollment(userId: string) {
+    await this.actor(userId);
+    return !!(await this.db
+      .collection('enrollments')
+      .findOne(
+        { studentId: new Types.ObjectId(userId) },
+        { projection: { _id: 1 } },
+      ));
+  }
   async read(
-    userId: string,
+    userId: string | undefined,
     kind: string,
     query: string,
     lessonId?: string,
@@ -29,10 +49,36 @@ export class ChatReadService {
       excludeIds?: string[];
       courseIds?: string[];
       courseType?: 'ANY' | 'FREE' | 'PRO';
+      instructorName?: string;
     } = {},
   ): Promise<Evidence[]> {
-    await this.actor(userId);
-    const studentId = new Types.ObjectId(userId);
+    const actor = await this.actor(userId);
+    const principal = actor
+      ? { userId: userId!, role: String(actor.role) }
+      : undefined;
+    assertChatAccess(kind, principal);
+    if (
+      kind === 'greeting' ||
+      kind === 'about' ||
+      kind === 'thanks' ||
+      kind === 'goodbye'
+    )
+      return basicKnowledge(kind);
+    if (kind === 'capabilities')
+      return roleKnowledge(principal?.role ?? 'GUEST');
+    if (kind === 'knowledge') return retrieveKnowledge(query);
+    if ((STAFF_CHAT_KINDS as readonly string[]).includes(kind)) {
+      if (!this.staff)
+        throw new ForbiddenException('Tra cứu quản trị chưa sẵn sàng.');
+      return this.staff.read(
+        principal!,
+        kind,
+        query,
+        options.courseIds,
+        options.excludeIds,
+      );
+    }
+    const studentId = userId ? new Types.ObjectId(userId) : undefined;
     if (kind === 'orders' || kind === 'certificates') {
       const rows = await this.db
         .collection(kind)
@@ -66,14 +112,18 @@ export class ChatReadService {
     )
       return [];
     if (kind === 'continue' && !query.trim()) return [];
-    const publicLookup = ['courses', 'recommend', 'course_details'].includes(
-      kind,
-    );
-    const enrolledIds = publicLookup
-      ? await this.db
-          .collection('enrollments')
-          .distinct('courseId', { studentId })
-      : [];
+    const publicLookup = [
+      'courses',
+      'recommend',
+      'course_details',
+      'instructor_courses',
+    ].includes(kind);
+    const enrolledIds =
+      publicLookup && studentId
+        ? await this.db
+            .collection('enrollments')
+            .distinct('courseId', { studentId })
+        : [];
     const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const enrollments = publicLookup
       ? []
@@ -84,7 +134,7 @@ export class ChatReadService {
           .limit(200)
           .toArray();
     const filter: Record<string, unknown> = { status: 'APPROVED' };
-    if (query) {
+    if (query && kind !== 'instructor_courses') {
       if (['courses', 'recommend'].includes(kind)) {
         const match = { $regex: topicPattern(query.trim()), $options: 'i' };
         filter.$or = [
@@ -112,10 +162,52 @@ export class ChatReadService {
       filter._id = { $in: validIds(options.courseIds) };
       delete filter.title;
     }
+    if (kind === 'instructor_courses') {
+      let ids: Types.ObjectId[] = [];
+      if (options.courseIds?.length) {
+        ids = await this.db.collection('courses').distinct('instructorId', {
+          _id: { $in: validIds(options.courseIds) },
+          status: 'APPROVED',
+        });
+        if (ids.length !== 1) return [];
+      } else if (query.trim() && !options.instructorName) {
+        ids = await this.db
+          .collection('courses')
+          .distinct('instructorId', {
+            status: 'APPROVED',
+            title: { $regex: escaped, $options: 'i' },
+          });
+        if (ids.length !== 1) return [];
+      } else {
+        const name = (options.instructorName || '').trim();
+        if (!name) return [];
+        const published = await this.db
+          .collection('courses')
+          .distinct('instructorId', { status: 'APPROVED' });
+        const teachers = await this.db
+          .collection('users')
+          .find({
+            _id: { $in: published },
+            fullName: {
+              $regex: name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+              $options: 'i',
+            },
+          })
+          .project({ fullName: 1 })
+          .limit(2)
+          .toArray();
+        if (teachers.length !== 1) return [];
+        ids = teachers.map((t) => t._id);
+      }
+      filter.instructorId = { $in: ids };
+      if (options.excludeIds?.length)
+        filter._id = { $nin: validIds(options.excludeIds) };
+    }
     // Public queries never load lesson bodies, URLs, answers or private progress.
     const projection = publicLookup
       ? {
           title: 1,
+          instructorId: 1,
           type: 1,
           description: 1,
           totalChapters: 1,
@@ -193,6 +285,15 @@ export class ChatReadService {
       const cid = String(c._id);
       const enrollment = enrollments.find((e) => String(e.courseId) === cid);
       if (publicLookup) {
+        const teacher = c.instructorId
+          ? await this.db
+              .collection('users')
+              .findOne({ _id: c.instructorId }, { projection: { fullName: 1 } })
+          : undefined;
+        const teacherName =
+          typeof teacher?.fullName === 'string'
+            ? teacher.fullName
+            : 'Chưa cập nhật';
         const type = c.type === 'FREE' ? 'Free (miễn phí)' : 'Pro (trả phí)';
         const description =
           typeof c.description === 'string' && c.description.trim()
@@ -200,7 +301,10 @@ export class ChatReadService {
             : 'Khóa học chưa có mô tả công khai.';
         const isDetail = kind === 'course_details';
         const facts = [
-          ...(kind === 'recommend' ? ['Bạn chưa đăng ký khóa học này.'] : []),
+          ...(kind === 'recommend' && studentId
+            ? ['Bạn chưa đăng ký khóa học này.']
+            : []),
+          `Giảng viên: ${teacherName}.`,
           `Loại khóa: ${type}.`,
           `Cấp độ: ${c.level ?? 'Chưa cập nhật'}.`,
           `${c.totalChapters ?? 0} chương · ${c.totalLessons ?? 0} bài học.`,
@@ -231,6 +335,14 @@ export class ChatReadService {
               ? `Gợi ý thay thế cho “${query}”. ${alternative.reason}\nLý do liên quan: thông tin công khai có đề cập ${(relationMatches.get(cid) ?? []).join(', ')}.\n`
               : '') + facts.join('\n'),
           source: 'Thông tin khóa học công khai NextCode',
+          ...(teacher?.fullName
+            ? {
+                instructor: {
+                  id: String(c.instructorId),
+                  name: teacher.fullName,
+                },
+              }
+            : {}),
           ...(alternative
             ? {
                 alternative: {

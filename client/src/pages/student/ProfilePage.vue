@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useClientPagination } from '@/composables/useClientPagination';
+import AppPagination from '@/components/ui/AppPagination.vue';
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -122,6 +124,13 @@ const filteredMyCourses = computed(() => {
   if (courseStatusFilter.value === 'ALL') return myCourses.value;
   return myCourses.value.filter((item) => item.status === courseStatusFilter.value);
 });
+
+const {
+  page: coursesPage,
+  totalPages: coursesTotalPages,
+  items: pagedMyCourses,
+  setPage: setCoursesPage,
+} = useClientPagination(filteredMyCourses, 6, [courseStatusFilter, activeTab]);
 
 const filteredMyOrders = computed(() => {
   if (orderStatusFilter.value === 'ALL') return myOrders.value;
@@ -422,22 +431,22 @@ async function handleChangePassword() {
 </script>
 
 <template>
-  <div data-ui class="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-8">
+  <div data-ui class="mx-auto max-w-[var(--content-max)] px-[var(--margin)] page-inset-y">
     <!-- Profile Header -->
-    <section class="bg-surface p-6 sm:p-8">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <section class="bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]">
+      <div class="flex flex-col gap-[var(--space-layout)] sm:flex-row sm:items-center sm:justify-between">
         <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <div class="relative shrink-0">
             <img
               v-if="currentAvatarUrl && !avatarLoadError"
               :src="currentAvatarUrl"
               alt="Ảnh đại diện của bạn"
-              class="h-24 w-24 object-cover"
+              class="h-18 w-18 object-cover"
               @error="avatarLoadError = true"
             />
             <div
               v-else
-              class="flex h-24 w-24 items-center justify-center bg-surface-2 text-2xl font-bold text-ink"
+              class="flex h-18 w-18 items-center justify-center bg-surface-2 text-2xl font-bold text-ink"
             >
               {{ initials }}
             </div>
@@ -482,15 +491,15 @@ async function handleChangePassword() {
     </section>
 
     <!-- Main Layout: Left Vertical Navigation Sidebar + Right Content -->
-    <div class="mt-6 flex flex-col gap-6 lg:flex-row">
+    <div class="mt-5 flex flex-col gap-[var(--space-layout)] lg:flex-row lg:items-start">
       <div class="flex min-w-0 flex-1 flex-col">
         <!-- Tab 1: Personal Info & Avatar -->
         <section
           v-if="activeTab === 'info'"
-          class="grid flex-1 gap-6 lg:grid-cols-3"
+          class="grid flex-1 items-start gap-[var(--space-layout)] lg:grid-cols-3"
         >
       <!-- Avatar Upload Card -->
-      <div class="bg-surface p-6">
+      <div class="bg-surface p-[var(--space-panel)]">
         <h2 class="text-base font-semibold text-ink">Ảnh đại diện</h2>
 
         <input
@@ -501,7 +510,7 @@ async function handleChangePassword() {
           @change="handleAvatarChange"
         />
 
-        <div class="mt-5 flex flex-col items-center bg-ground p-6 text-center">
+        <div class="mt-5 flex flex-col items-center bg-ground p-[var(--space-panel)] text-center">
           <div class="relative">
             <img
               v-if="currentAvatarUrl && !avatarLoadError"
@@ -552,7 +561,7 @@ async function handleChangePassword() {
 
       <!-- Profile Details Form -->
       <form
-        class="space-y-6 bg-surface p-6 lg:col-span-2 sm:p-8"
+        class="space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] lg:col-span-2 sm:p-[var(--space-panel-lg)]"
         @submit.prevent="handleSaveProfile"
       >
         <div>
@@ -660,7 +669,7 @@ async function handleChangePassword() {
         <!-- Tab 2: Enrolled Courses & Learning Progress -->
     <section
       v-else-if="activeTab === 'courses'"
-      class="flex-1 space-y-6 bg-surface p-6 sm:p-8"
+      class="flex-1 space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]"
     >
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -745,9 +754,9 @@ async function handleChangePassword() {
         </router-link>
       </div>
 
-      <div v-else class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div v-else class="grid gap-[var(--space-layout)] md:grid-cols-2 lg:grid-cols-3">
         <article
-          v-for="item in filteredMyCourses"
+          v-for="item in pagedMyCourses"
           :key="item.enrollmentId"
           class="flex flex-col justify-between overflow-hidden bg-ground"
         >
@@ -837,12 +846,19 @@ async function handleChangePassword() {
           </div>
         </article>
       </div>
+      <AppPagination
+        v-if="!coursesLoading"
+        :page="coursesPage"
+        :total-pages="coursesTotalPages"
+        label="Phân trang khóa học của tôi"
+        @change="setCoursesPage"
+      />
     </section>
 
     <!-- Tab 3: My Certificates -->
     <section
       v-else-if="activeTab === 'certificates'"
-      class="flex-1 space-y-6 bg-surface p-6 sm:p-8"
+      class="flex-1 space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]"
     >
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -879,7 +895,7 @@ async function handleChangePassword() {
         </button>
       </div>
 
-      <div v-else class="space-y-6">
+      <div v-else class="space-y-[var(--space-stack)]">
         <div class="flex flex-wrap gap-2">
           <button
             v-for="cert in myCertificates"
@@ -914,7 +930,7 @@ async function handleChangePassword() {
     <!-- Tab 4: Orders & Payment History -->
     <section
       v-else-if="activeTab === 'orders'"
-      class="flex-1 space-y-6 bg-surface p-6 sm:p-8"
+      class="flex-1 space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]"
     >
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -1143,7 +1159,7 @@ async function handleChangePassword() {
       class="flex flex-1 flex-col"
     >
       <form
-        class="flex-1 space-y-6 bg-surface p-6 sm:p-8"
+        class="flex-1 space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]"
         @submit.prevent="handleChangePassword"
       >
         <div>
@@ -1262,7 +1278,7 @@ async function handleChangePassword() {
 
       <!-- Left Vertical Navigation Sidebar -->
       <aside
-        class="order-first w-full shrink-0 bg-surface p-3.5 lg:w-64"
+        class="order-first w-full shrink-0 bg-surface p-3.5 lg:w-[var(--sidebar-width)]"
       >
         <nav
           class="flex flex-col gap-1"
@@ -1273,7 +1289,7 @@ async function handleChangePassword() {
             type="button"
             role="tab"
             :aria-selected="activeTab === 'info'"
-            class="flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors"
+            class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
             :class="
               activeTab === 'info'
                 ? 'bg-tint font-semibold text-brand-soft'
@@ -1290,7 +1306,7 @@ async function handleChangePassword() {
             type="button"
             role="tab"
             :aria-selected="activeTab === 'courses'"
-            class="flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors"
+            class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
             :class="
               activeTab === 'courses'
                 ? 'bg-tint font-semibold text-brand-soft'
@@ -1307,7 +1323,7 @@ async function handleChangePassword() {
             type="button"
             role="tab"
             :aria-selected="activeTab === 'certificates'"
-            class="flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors"
+            class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
             :class="
               activeTab === 'certificates'
                 ? 'bg-tint font-semibold text-brand-soft'
@@ -1324,7 +1340,7 @@ async function handleChangePassword() {
             type="button"
             role="tab"
             :aria-selected="activeTab === 'orders'"
-            class="flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors"
+            class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
             :class="
               activeTab === 'orders'
                 ? 'bg-tint font-semibold text-brand-soft'
@@ -1340,7 +1356,7 @@ async function handleChangePassword() {
             type="button"
             role="tab"
             :aria-selected="activeTab === 'security'"
-            class="flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors"
+            class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
             :class="
               activeTab === 'security'
                 ? 'bg-tint font-semibold text-brand-soft'

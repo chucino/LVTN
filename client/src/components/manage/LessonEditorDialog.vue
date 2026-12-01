@@ -530,7 +530,7 @@ function submit() {
     @cancel.prevent="emit('cancel')"
   >
     <form
-      class="max-h-[90svh] overflow-y-auto p-5 sm:p-6"
+      class="max-h-[90svh] overflow-y-auto p-5 sm:p-[var(--space-panel)]"
       novalidate
       @submit.prevent="submit"
     >

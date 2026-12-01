@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
+import AppPagination from '@/components/ui/AppPagination.vue';
+import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter, type LocationQuery, type LocationQueryRaw } from 'vue-router';
 import CourseCard from '@/components/course/CourseCard.vue';
 import CourseCardSkeleton from '@/components/course/CourseCardSkeleton.vue';
@@ -41,15 +42,6 @@ const filterError = ref<string | null>(null);
 let activeController: AbortController | null = null;
 let requestVersion = 0;
 let keywordTimer: ReturnType<typeof setTimeout> | undefined;
-
-const pageNumbers = computed(() => {
-  const totalPages = results.value?.totalPages ?? 0;
-  const start = Math.max(1, Math.min(filters.page - 2, totalPages - 4));
-  return Array.from(
-    { length: Math.min(5, totalPages) },
-    (_, index) => start + index,
-  );
-});
 
 function firstString(value: unknown): string | undefined {
   return typeof value === 'string' ? value : undefined;
@@ -223,7 +215,15 @@ async function loadResults(query: LocationQuery): Promise<void> {
   };
 
   try {
-    results.value = await coursesApi.getCourses(params, controller.signal);
+    const response = await coursesApi.getCourses(params, controller.signal);
+    if (currentVersion !== requestVersion || controller.signal.aborted) return;
+    const lastPage = Math.max(1, response.totalPages);
+    if ((params.page ?? 1) > lastPage) {
+      filters.page = lastPage;
+      await router.replace({ name: 'Courses', query: buildQuery() });
+      return;
+    }
+    results.value = response;
   } catch (requestError) {
     if (currentVersion === requestVersion && !controller.signal.aborted) {
       error.value = getCourseErrorMessage(requestError);
@@ -277,12 +277,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div data-ui class="min-h-[70svh]">
-    <section data-ui class="bg-surface border-b border-surface-3 py-10 no-radius sm:py-14">
-      <div class="mx-auto max-w-[1440px] px-[var(--margin)]">
+    <section data-ui class="bg-surface border-b border-surface-3 page-inset-y no-radius">
+      <div class="mx-auto max-w-[var(--content-max)] px-[var(--margin)]">
         <span data-ui class="inline-flex items-center border border-surface-3 bg-ground px-2.5 py-1 text-xs font-semibold text-brand-soft">
           Danh mục &amp; Tìm kiếm
         </span>
-        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
           Tất cả khóa học
         </h1>
         <p class="mt-2 max-w-2xl text-base text-muted">
@@ -290,7 +290,7 @@ onBeforeUnmount(() => {
         </p>
 
         <form
-          data-ui class="mt-6 flex max-w-2xl items-center gap-3 rounded-xl border border-surface-3 bg-ground px-4 py-2.5 transition-colors focus-within:border-brand focus-within:bg-surface"
+          data-ui class="mt-4 flex max-w-3xl items-center gap-3 rounded-xl border border-surface-3 bg-ground px-4 py-2.5 transition-colors focus-within:border-brand focus-within:bg-surface"
           role="search"
           @submit.prevent="applyFilters"
         >
@@ -324,7 +324,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <div class="mx-auto max-w-[1440px] px-[var(--margin)] py-12 sm:py-16">
+    <div class="mx-auto max-w-[var(--content-max)] px-[var(--margin)] page-inset-y">
       <div class="mb-6 flex items-center justify-between gap-4 lg:hidden">
         <p class="text-sm text-muted">
           {{ results?.total ?? 0 }} khóa học
@@ -340,10 +340,10 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <div class="grid items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div class="grid items-start gap-[var(--space-layout)] lg:grid-cols-[230px_minmax(0,1fr)]">
         <aside
           id="course-filters"
-          data-ui class="h-fit border border-surface-3 bg-surface p-6 lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto"
+          data-ui class="h-fit border border-surface-3 bg-surface p-[var(--space-panel)] lg:sticky lg:top-[calc(var(--public-header-height)+1rem)] lg:max-h-[calc(100svh-var(--public-header-height)-2rem)] lg:overflow-y-auto"
           :class="mobileFiltersOpen ? 'block' : 'hidden lg:block'"
           aria-label="Bộ lọc khóa học"
         >
@@ -358,14 +358,14 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <fieldset class="mt-6">
+          <fieldset class="mt-4">
             <legend class="text-sm font-medium text-ink">Hình thức</legend>
             <div class="mt-3 grid grid-cols-3 gap-2">
               <button
                 v-for="option in [{ label: 'Tất cả', value: '' }, { label: 'Free', value: 'FREE' }, { label: 'Pro', value: 'PRO' }]"
                 :key="option.value || 'all'"
                 type="button"
-                class="px-2 py-2 text-sm font-medium transition-colors"
+                class="min-h-[var(--control-height)] min-w-0 whitespace-nowrap px-1 py-2 text-sm font-medium transition-colors"
                 :class="filters.type === option.value ? 'bg-brand text-white' : 'bg-surface-2 text-muted hover:text-ink'"
                 :aria-pressed="filters.type === option.value"
                 @click="selectType(option.value as '' | CourseType)"
@@ -375,11 +375,11 @@ onBeforeUnmount(() => {
             </div>
           </fieldset>
 
-          <label class="mt-6 block text-sm font-medium text-ink">
+          <label class="mt-4 block text-sm font-medium text-ink">
             Danh mục
             <select
               v-model="filters.categoryId"
-              class="mt-2 w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
+              class="mt-2 min-h-[var(--control-height)] w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
               @change="applyFilters"
             >
               <option value="">Tất cả danh mục</option>
@@ -392,11 +392,11 @@ onBeforeUnmount(() => {
             </span>
           </label>
 
-          <label class="mt-5 block text-sm font-medium text-ink">
+          <label class="mt-4 block text-sm font-medium text-ink">
             Trình độ
             <select
               v-model="filters.level"
-              class="mt-2 w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
+              class="mt-2 min-h-[var(--control-height)] w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
               @change="applyFilters"
             >
               <option value="">Tất cả trình độ</option>
@@ -404,7 +404,7 @@ onBeforeUnmount(() => {
             </select>
           </label>
 
-          <fieldset class="mt-5">
+          <fieldset class="mt-4">
             <legend class="text-sm font-medium text-ink">Khoảng học phí (VNĐ)</legend>
             <div class="mt-2 grid grid-cols-2 gap-2">
               <label class="sr-only" for="min-price">Giá thấp nhất</label>
@@ -414,7 +414,7 @@ onBeforeUnmount(() => {
                 type="number"
                 min="0"
                 placeholder="Từ"
-                class="min-w-0 bg-surface-2 px-3 py-2.5 text-sm text-ink placeholder:text-muted outline-none"
+                class="min-h-[var(--control-height)] min-w-0 bg-surface-2 px-3 py-2.5 text-sm text-ink placeholder:text-muted outline-none"
                 @change="applyFilters"
               />
               <label class="sr-only" for="max-price">Giá cao nhất</label>
@@ -424,17 +424,17 @@ onBeforeUnmount(() => {
                 type="number"
                 min="0"
                 placeholder="Đến"
-                class="min-w-0 bg-surface-2 px-3 py-2.5 text-sm text-ink placeholder:text-muted outline-none"
+                class="min-h-[var(--control-height)] min-w-0 bg-surface-2 px-3 py-2.5 text-sm text-ink placeholder:text-muted outline-none"
                 @change="applyFilters"
               />
             </div>
           </fieldset>
 
-          <label class="mt-5 block text-sm font-medium text-ink">
+          <label class="mt-4 block text-sm font-medium text-ink">
             Đánh giá tối thiểu
             <select
               v-model="filters.minRating"
-              class="mt-2 w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
+              class="mt-2 min-h-[var(--control-height)] w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
               @change="applyFilters"
             >
               <option value="">Tất cả đánh giá</option>
@@ -444,11 +444,11 @@ onBeforeUnmount(() => {
             </select>
           </label>
 
-          <label class="mt-5 block text-sm font-medium text-ink">
+          <label class="mt-4 block text-sm font-medium text-ink">
             Sắp xếp
             <select
               v-model="filters.sort"
-              class="mt-2 w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
+              class="mt-2 min-h-[var(--control-height)] w-full bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none"
               @change="applyFilters"
             >
               <option v-for="option in COURSE_SORT_OPTIONS" :key="option.value" :value="option.value">
@@ -459,7 +459,7 @@ onBeforeUnmount(() => {
         </aside>
 
         <section aria-label="Kết quả khóa học" aria-live="polite">
-          <div class="mb-6 hidden items-center lg:flex">
+          <div class="mb-4 hidden items-center lg:flex">
             <p class="text-base text-muted">
               <template v-if="results">
                 Tìm thấy <span class="font-medium text-ink">{{ results.total }}</span> khóa học
@@ -470,7 +470,7 @@ onBeforeUnmount(() => {
           <div v-if="filterError" role="alert" class="mb-6 bg-brand-surface p-4 text-sm text-ink">
             {{ filterError }}
           </div>
-          <div v-else-if="error" role="alert" class="mb-6 bg-brand-surface p-6 text-base text-ink">
+          <div v-else-if="error" role="alert" class="mb-6 bg-brand-surface p-[var(--space-panel)] text-base text-ink">
             <p>{{ error }}</p>
             <button type="button" class="mt-3 font-medium underline underline-offset-4" @click="loadResults(route.query)">
               Thử tải lại
@@ -478,7 +478,7 @@ onBeforeUnmount(() => {
           </div>
           <div
             v-else-if="loading"
-            class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+            class="grid grid-cols-1 gap-[var(--space-layout)] md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
             aria-label="Đang tải khóa học"
             aria-busy="true"
           >
@@ -498,42 +498,17 @@ onBeforeUnmount(() => {
             <div class="mb-4 text-sm text-muted lg:hidden">
               Tìm thấy <span class="font-medium text-ink">{{ results.total }}</span> khóa học
             </div>
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div class="grid grid-cols-1 gap-[var(--space-layout)] md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               <CourseCard v-for="course in results.items" :key="course.id" :course="course" />
             </div>
-            <nav
-              v-if="results.totalPages > 1"
-              class="mt-10 flex flex-wrap items-center justify-center gap-2"
-              aria-label="Phân trang"
-            >
-              <button
-                type="button"
-                class="bg-surface px-4 py-2.5 text-sm text-ink disabled:opacity-40"
-                :disabled="filters.page <= 1"
-                @click="setPage(filters.page - 1)"
-              >
-                Trước
-              </button>
-              <button
-                v-for="page in pageNumbers"
-                :key="page"
-                type="button"
-                class="h-10 min-w-10 px-3 text-sm font-medium transition-colors"
-                :class="page === filters.page ? 'bg-brand text-white' : 'bg-surface text-muted hover:text-ink'"
-                :aria-current="page === filters.page ? 'page' : undefined"
-                @click="setPage(page)"
-              >
-                {{ page }}
-              </button>
-              <button
-                type="button"
-                class="bg-surface px-4 py-2.5 text-sm text-ink disabled:opacity-40"
-                :disabled="filters.page >= results.totalPages"
-                @click="setPage(filters.page + 1)"
-              >
-                Sau
-              </button>
-            </nav>
+            <AppPagination
+              class="mt-6"
+              :page="filters.page"
+              :total-pages="results.totalPages"
+              :busy="loading"
+              label="Phân trang danh mục khóa học"
+              @change="setPage"
+            />
           </template>
         </section>
       </div>

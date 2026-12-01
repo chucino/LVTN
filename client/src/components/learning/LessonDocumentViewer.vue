@@ -182,7 +182,7 @@ onBeforeUnmount(() => {
       <iframe
         :src="fileUrl"
         title="Tài liệu PDF bài giảng"
-        class="h-[680px] w-full"
+        class="h-[var(--learning-document-height)] w-full"
       />
     </div>
 

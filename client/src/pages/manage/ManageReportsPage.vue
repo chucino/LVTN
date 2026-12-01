@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useClientPagination } from '@/composables/useClientPagination';
+import AppPagination from '@/components/ui/AppPagination.vue';
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import {
@@ -41,12 +43,20 @@ const actionMessage = ref<string | null>(null);
 
 const selectedCourseId = ref('');
 const selectedStatus = ref<StatusTab>('PENDING');
+let latestReportRequest = 0;
 
 const data = ref<ManageReportsResponse>({
   items: [],
   summary: { total: 0, pending: 0, resolved: 0, dismissed: 0 },
   courses: [],
 });
+
+const {
+  page: reportsPage,
+  totalPages: reportsTotalPages,
+  items: pagedReports,
+  setPage: setReportsPage,
+} = useClientPagination(computed(() => data.value.items), 3, [selectedCourseId, selectedStatus]);
 
 // Hộp thoại xác nhận xử lý kèm ghi chú gửi thông báo
 const activeModal = ref<{
@@ -111,18 +121,20 @@ function isActionable(item: ReportQueueItem): boolean {
 }
 
 async function fetchReports(): Promise<void> {
+  const requestId = ++latestReportRequest;
   loading.value = true;
   error.value = null;
 
   try {
-    data.value = await questionsApi.listManageReports({
+    const result = await questionsApi.listManageReports({
       courseId: selectedCourseId.value || undefined,
       status: selectedStatus.value,
     });
+    if (requestId === latestReportRequest) data.value = result;
   } catch (err) {
-    error.value = getCourseErrorMessage(err);
+    if (requestId === latestReportRequest) error.value = getCourseErrorMessage(err);
   } finally {
-    loading.value = false;
+    if (requestId === latestReportRequest) loading.value = false;
   }
 }
 
@@ -219,9 +231,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div data-ui class="space-y-6 text-ink">
+  <div data-ui class="space-y-[var(--space-stack)] text-ink">
     <!-- Tiêu đề trang & Mô tả phân quyền 2 tuyến -->
-    <div class="flex flex-wrap items-start justify-between gap-4 bg-surface p-6">
+    <div class="flex flex-wrap items-start justify-between gap-4 bg-surface p-[var(--space-panel)]">
       <div>
         <div class="flex items-center gap-2 text-xs font-semibold text-brand-soft">
           <Flag class="h-4 w-4" />
@@ -247,7 +259,7 @@ onMounted(() => {
     <div class="grid gap-4 sm:grid-cols-3">
       <button
         type="button"
-        class="bg-surface p-5 text-left transition-colors hover:bg-surface-2"
+        class="bg-surface p-[var(--space-panel)] text-left transition-colors hover:bg-surface-2"
         @click="setStatusTab('PENDING')"
       >
         <p class="text-xs font-semibold text-muted">Đang chờ xử lý</p>
@@ -258,7 +270,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="bg-surface p-5 text-left transition-colors hover:bg-surface-2"
+        class="bg-surface p-[var(--space-panel)] text-left transition-colors hover:bg-surface-2"
         @click="setStatusTab('RESOLVED')"
       >
         <p class="text-xs font-semibold text-muted">Đã xử lý</p>
@@ -269,7 +281,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="bg-surface p-5 text-left transition-colors hover:bg-surface-2"
+        class="bg-surface p-[var(--space-panel)] text-left transition-colors hover:bg-surface-2"
         @click="setStatusTab('DISMISSED')"
       >
         <p class="text-xs font-semibold text-muted">Đã bỏ qua</p>
@@ -342,7 +354,7 @@ onMounted(() => {
 
     <!-- Trạng thái đang tải -->
     <div v-if="loading" class="space-y-4" aria-busy="true">
-      <div v-for="i in 3" :key="i" class="h-40 bg-surface p-6" />
+      <div v-for="i in 3" :key="i" class="h-40 bg-surface p-[var(--space-panel)]" />
     </div>
 
     <!-- Trạng thái trống -->
@@ -362,9 +374,9 @@ onMounted(() => {
     <!-- Danh sách báo cáo vi phạm -->
     <div v-else class="space-y-4">
       <article
-        v-for="item in data.items"
+        v-for="item in pagedReports"
         :key="item.id"
-        class="bg-surface p-6"
+        class="bg-surface p-[var(--space-panel)]"
       >
         <!-- Cảnh báo số lần vi phạm cao (dành cho Giảng viên) -->
         <div
@@ -599,6 +611,14 @@ onMounted(() => {
       </article>
     </div>
 
+    <AppPagination
+      :page="reportsPage"
+      :total-pages="reportsTotalPages"
+      :busy="loading || !!error"
+      label="Phân trang báo cáo vi phạm"
+      @change="setReportsPage"
+    />
+
     <!-- Hộp thoại xác nhận xử lý báo cáo -->
     <div
       v-if="activeModal"
@@ -607,7 +627,7 @@ onMounted(() => {
     >
       <div
         data-ui
-        class="w-full max-w-lg rounded-2xl border border-surface-3 bg-surface p-6 text-ink"
+        class="w-full max-w-lg rounded-2xl border border-surface-3 bg-surface p-[var(--space-panel)] text-ink"
       >
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-ink">

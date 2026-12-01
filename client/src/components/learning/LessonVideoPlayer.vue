@@ -356,7 +356,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="overflow-hidden bg-navy">
     <div class="w-full bg-black">
-      <div class="relative mx-auto aspect-video max-h-[calc(100svh-12.5rem)] w-full max-w-[1040px] bg-black">
+      <div class="relative mx-auto aspect-video max-h-[var(--learning-video-height)] w-full max-w-[1040px] bg-black">
         <div
           v-if="isYouTube"
           :id="ytContainerId"
@@ -380,7 +380,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-3 bg-navy px-5 py-2.5 text-xs text-white/80">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-navy px-4 py-2 text-xs text-white/80">
       <div class="flex items-center gap-2">
         <Clock class="h-4 w-4 text-[#7dd3fc]" />
         <span class="tabular-nums">
@@ -402,7 +402,7 @@ onBeforeUnmount(() => {
 
     <div
       v-if="insufficientWatchWarning && !watchedFully"
-      class="flex items-center gap-2.5 bg-amber-500/20 px-5 py-2.5 text-xs font-medium text-amber-200"
+      class="flex items-center gap-2.5 bg-amber-500/20 px-4 py-2 text-xs font-medium text-amber-200"
       role="alert"
     >
       <AlertCircle class="h-4 w-4 shrink-0 text-amber-300" />

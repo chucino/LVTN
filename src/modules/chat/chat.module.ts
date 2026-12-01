@@ -1,3 +1,5 @@
+import { ChatIdentityGuard } from './chat.identity.guard.js';
+import { ChatStaffService } from './chat.staff.service.js';
 import { ChatContextService } from './chat.context.js';
 import { ChatProvider } from './chat.provider.js';
 import { Module } from '@nestjs/common';
@@ -6,6 +8,13 @@ import { ChatService } from './chat.service.js';
 import { ChatReadService } from './chat.read.service.js';
 @Module({
   controllers: [ChatController],
-  providers: [ChatContextService, ChatService, ChatReadService, ChatProvider],
+  providers: [
+    ChatIdentityGuard,
+    ChatStaffService,
+    ChatContextService,
+    ChatService,
+    ChatReadService,
+    ChatProvider,
+  ],
 })
 export class ChatModule {}

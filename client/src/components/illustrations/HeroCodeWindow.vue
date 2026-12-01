@@ -14,7 +14,7 @@ import { CheckCircle2, Trophy } from 'lucide-vue-next';
         <span class="h-3 w-3 rounded-full bg-[#4fd1a5]" />
         <span class="ml-3 text-xs text-white/60">bai-12-reactivity.vue</span>
       </div>
-      <pre class="overflow-x-auto px-4 py-5 font-mono text-xs leading-7 text-white/85 sm:px-5 sm:text-[13px]"><code><span class="text-[#7dd3fc]">import</span> { ref, computed } <span class="text-[#7dd3fc]">from</span> <span class="text-[#86efac]">'vue'</span>
+      <pre class="overflow-x-auto px-4 py-4 font-mono text-xs leading-6 text-white/85 sm:px-5 sm:text-[13px]"><code><span class="text-[#7dd3fc]">import</span> { ref, computed } <span class="text-[#7dd3fc]">from</span> <span class="text-[#86efac]">'vue'</span>
 
 <span class="text-[#7dd3fc]">const</span> bai = ref(<span class="text-[#fcd34d]">12</span>)
 <span class="text-[#7dd3fc]">const</span> tienDo = computed(() =&gt;

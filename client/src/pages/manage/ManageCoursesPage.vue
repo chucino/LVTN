@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppPagination from '@/components/ui/AppPagination.vue';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -90,7 +91,7 @@ function routeQueryValue(value: unknown): string | undefined {
 function makeQuery(): ManageCourseQuery {
   const query: ManageCourseQuery = {
     page: currentPage.value,
-    limit: 12,
+    limit: 8,
     sort: currentSort.value,
   };
   const q = route.query;
@@ -111,7 +112,14 @@ function syncKeyword() {
 }
 
 async function fetchList(silent: boolean | Event = false) {
+  const requestedPage = currentPage.value;
   await load(makeQuery(), silent === true);
+  if (!loading.value && !error.value && currentPage.value === requestedPage) {
+    const lastPage = Math.max(1, totalPages.value);
+    if (requestedPage > lastPage) {
+      await router.replace({ query: { ...route.query, page: String(lastPage) } });
+    }
+  }
 }
 
 watch(
@@ -241,7 +249,7 @@ const hasFilters = computed(
 </script>
 
 <template>
-  <section data-ui class="space-y-6">
+  <section data-ui class="space-y-[var(--space-stack)]">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
         <p class="text-xs font-medium text-muted">Course studio</p>
@@ -329,7 +337,7 @@ const hasFilters = computed(
       </div>
     </div>
 
-    <div v-if="loading" class="space-y-2 bg-surface p-5" aria-label="Đang tải khóa học" aria-busy="true">
+    <div v-if="loading" class="space-y-2 bg-surface p-[var(--space-panel)]" aria-label="Đang tải khóa học" aria-busy="true">
       <div v-for="n in 4" :key="n" class="h-16 bg-surface-2" />
     </div>
 
@@ -352,22 +360,22 @@ const hasFilters = computed(
 
     <div v-else-if="!loading && !error" class="bg-surface">
       <div class="hidden overflow-x-auto lg:block">
-        <table class="w-full min-w-[980px] text-left text-sm">
+        <table class="manage-table w-full min-w-[980px] text-left text-sm">
           <thead class="bg-surface-2 text-xs font-medium text-muted">
             <tr>
-              <th class="px-5 py-3.5 font-medium">Khóa học</th>
-              <th class="px-4 py-3.5 font-medium">Loại / Giá</th>
-              <th class="px-4 py-3.5 font-medium">Trạng thái</th>
-              <th class="px-4 py-3.5 font-medium">Nội dung</th>
-              <th class="px-4 py-3.5 font-medium">Học viên</th>
-              <th v-if="isAdmin" class="px-4 py-3.5 font-medium">Giảng viên</th>
-              <th class="px-4 py-3.5 font-medium">Cập nhật</th>
-              <th class="px-4 py-3.5 font-medium">Thao tác</th>
+              <th class="manage-cell-heading font-medium">Khóa học</th>
+              <th class="manage-cell-heading font-medium">Loại / Giá</th>
+              <th class="manage-cell-heading font-medium">Trạng thái</th>
+              <th class="manage-cell-heading font-medium">Nội dung</th>
+              <th class="manage-cell-heading font-medium">Học viên</th>
+              <th v-if="isAdmin" class="manage-cell-heading font-medium">Giảng viên</th>
+              <th class="manage-cell-heading font-medium">Cập nhật</th>
+              <th class="manage-cell-heading font-medium">Thao tác</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="course in items" :key="course.id" class="odd:bg-ground even:bg-surface transition-colors hover:bg-surface-2">
-              <td class="max-w-[360px] px-5 py-4">
+              <td class="manage-cell max-w-[360px]">
                 <div class="flex items-center gap-3">
                   <ManageCourseThumbnail :src="course.thumbnail" :title="course.title" />
                   <div class="min-w-0">
@@ -381,13 +389,13 @@ const hasFilters = computed(
                   </div>
                 </div>
               </td>
-              <td class="px-4 py-4 tabular-nums">
+              <td class="manage-cell tabular-nums">
                 <span class="text-xs font-semibold" :class="course.type === 'FREE' ? 'text-emerald-300' : 'text-brand-soft'">{{ course.type }}</span>
                 <p class="mt-1 text-xs text-muted">{{ course.type === 'FREE' ? 'Miễn phí' : formatCoursePrice(course.discountPrice ?? course.price) }}</p>
               </td>
-              <td class="px-4 py-4"><CourseStatusBadge :status="course.status" /></td>
-              <td class="px-4 py-4 text-xs tabular-nums text-muted">{{ course.totalChapters }} chương · {{ course.totalLessons }} bài<br />{{ formatCourseDuration(course.totalDuration) }}</td>
-              <td class="px-4 py-4 tabular-nums">
+              <td class="manage-cell"><CourseStatusBadge :status="course.status" /></td>
+              <td class="manage-cell text-xs tabular-nums text-muted">{{ course.totalChapters }} chương · {{ course.totalLessons }} bài<br />{{ formatCourseDuration(course.totalDuration) }}</td>
+              <td class="manage-cell tabular-nums">
                 <router-link
                   :to="{ name: 'ManageCourseStudents', params: { id: course.id } }"
                   class="inline-flex items-center gap-1.5 text-xs font-medium text-ink hover:text-brand-soft"
@@ -397,9 +405,9 @@ const hasFilters = computed(
                   <span>{{ course.totalStudents ?? 0 }} học viên</span>
                 </router-link>
               </td>
-              <td v-if="isAdmin" class="max-w-40 truncate px-4 py-4 text-ink">{{ course.instructor.fullName }}</td>
-              <td class="whitespace-nowrap px-4 py-4 text-xs tabular-nums text-muted">{{ formatUpdatedAt(course.updatedAt) }}</td>
-              <td class="px-4 py-4">
+              <td v-if="isAdmin" class="manage-cell max-w-40 truncate text-ink">{{ course.instructor.fullName }}</td>
+              <td class="manage-cell whitespace-nowrap text-xs tabular-nums text-muted">{{ formatUpdatedAt(course.updatedAt) }}</td>
+              <td class="manage-cell">
                 <ManageCourseActions :course="course" @action="openAction(course, $event)" />
               </td>
             </tr>
@@ -436,11 +444,13 @@ const hasFilters = computed(
       </div>
     </div>
 
-    <div v-if="!loading && totalPages > 1" class="flex items-center justify-center gap-3">
-      <button type="button" class="manage-button-secondary" :disabled="currentPage <= 1" @click="changeQuery({ page: String(currentPage - 1) })">Trước</button>
-      <span class="text-sm tabular-nums text-muted">{{ currentPage }} / {{ totalPages }}</span>
-      <button type="button" class="manage-button-secondary" :disabled="currentPage >= totalPages" @click="changeQuery({ page: String(currentPage + 1) })">Tiếp</button>
-    </div>
+    <AppPagination
+      :page="currentPage"
+      :total-pages="totalPages"
+      :busy="loading || !!error"
+      label="Phân trang khóa học quản lý"
+      @change="changeQuery({ page: String($event) })"
+    />
 
     <ManageActionDialog
       :open="pendingAction !== null"

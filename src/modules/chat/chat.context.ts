@@ -5,13 +5,15 @@ export interface ChatContext {
   _id: string;
   kind: string;
   query: string;
-  refs: { id: string; title: string }[];
+  refs: { id: string; title: string; instructorName?: string }[];
   seenIds: string[];
   listing?: {
     kind: string;
     query: string;
     seenIds: string[];
     courseType?: 'ANY' | 'FREE' | 'PRO';
+    courseIds?: string[];
+    instructorName?: string;
   };
   expiresAt: Date;
 }

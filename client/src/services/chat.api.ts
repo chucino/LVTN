@@ -13,16 +13,17 @@ export interface ChatCard {
 }
 export async function streamChat(
   prompt: string,
-  token: string,
+  token: string | null,
   signal: AbortSignal,
   receive: (event: string, data: any) => void,
   conversationId?: string,
 ) {
   const response = await fetch('/api/v1/chat/stream', {
     method: 'POST',
+    credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify({ prompt, conversationId }),
     signal,

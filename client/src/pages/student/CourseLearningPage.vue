@@ -305,7 +305,7 @@ onMounted(() => {
   <div data-ui class="min-h-svh bg-ground text-ink">
     <!-- Top Learning Bar -->
     <header class="sticky top-0 z-30 bg-navy text-white no-radius">
-      <div class="mx-auto flex min-h-16 max-w-[1600px] flex-wrap items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+      <div class="mx-auto flex learning-topbar max-w-[var(--content-max)] flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <div class="flex min-w-0 items-center gap-3">
           <router-link
             :to="{ name: 'CourseDetail', params: { id: courseId } }"
@@ -380,8 +380,8 @@ onMounted(() => {
     </header>
 
     <!-- Trạng thái đang tải -->
-    <div v-if="loadingOverview" class="mx-auto max-w-[1600px] p-6" aria-busy="true">
-      <div class="grid gap-6 lg:grid-cols-10">
+    <div v-if="loadingOverview" class="mx-auto max-w-[var(--content-max)] p-[var(--space-panel)]" aria-busy="true">
+      <div class="grid gap-[var(--space-layout)] lg:grid-cols-10">
         <div class="space-y-4 lg:col-span-7">
           <div class="aspect-video bg-surface" />
           <div class="h-24 bg-surface" />
@@ -392,7 +392,7 @@ onMounted(() => {
 
     <!-- Trạng thái lỗi quyền truy cập / chưa đăng ký -->
     <section v-else-if="error" class="mx-auto max-w-2xl px-4 py-16">
-      <div class="bg-surface p-8 text-center">
+      <div class="bg-surface p-[var(--space-panel-lg)] text-center">
         <AlertCircle class="mx-auto h-10 w-10 text-brand-soft" />
         <h2 class="mt-4 text-xl font-bold text-ink">Không thể mở phòng học</h2>
         <p class="mt-2 text-sm text-muted">{{ error }}</p>
@@ -408,7 +408,7 @@ onMounted(() => {
     </section>
 
     <!-- Màn hình học tập bố cục 7/3 -->
-    <main v-else-if="overview" class="mx-auto max-w-[1600px] px-4 py-4 sm:px-6">
+    <main v-else-if="overview" class="mx-auto max-w-[var(--content-max)] px-4 py-4 sm:px-6">
       <!-- Khung hiển thị Chứng chỉ khi người học bấm "Xem chứng chỉ" -->
       <section v-if="showCertificateView && overview.certificate" class="mb-8 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 bg-surface p-5">
@@ -442,10 +442,10 @@ onMounted(() => {
       </section>
 
       <!-- Bố cục 7/3 -->
-      <div v-else class="grid items-start gap-6 lg:grid-cols-10">
+      <div v-else class="grid items-start gap-[var(--space-layout)] lg:grid-cols-10">
         <!-- Cột trái (7 phần, hoặc 10 phần khi thu gọn mục lục) -->
         <div
-          class="space-y-6"
+          class="min-w-0 space-y-[var(--space-stack)]"
           :class="sidebarCollapsed ? 'lg:col-span-10' : 'lg:col-span-7'"
         >
           <div
@@ -491,7 +491,7 @@ onMounted(() => {
             />
 
             <!-- Thông tin bài học & Điều hướng Bài trước / Bài tiếp theo -->
-            <section class="bg-surface p-6">
+            <section class="bg-surface p-[var(--space-panel)]">
               <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p class="text-sm font-semibold text-brand-soft">
@@ -587,7 +587,7 @@ onMounted(() => {
               <!-- Nội dung bài đọc (Hiển thị trực tiếp định dạng từ file gốc và/hoặc văn bản thủ công) -->
               <article
                 v-if="currentLesson.content || currentLesson.fileUrl"
-                class="mt-6 bg-ground p-6"
+                class="mt-6 bg-ground p-[var(--space-panel)]"
               >
                 <div class="flex items-center gap-2 text-sm font-bold text-ink">
                   <BookOpen class="h-4 w-4 text-brand-soft" />
@@ -741,7 +741,7 @@ onMounted(() => {
         <!-- Cột phải (3 phần): Mục lục chương & bài học tuần tự -->
         <aside
           v-if="!sidebarCollapsed"
-          class="bg-surface p-5 lg:sticky lg:top-20 lg:col-span-3"
+          class="min-w-0 bg-surface p-4 lg:sticky lg:top-[calc(var(--learning-header-height)+1rem)] lg:col-span-3"
           aria-label="Nội dung khóa học"
         >
           <div class="flex items-center justify-between pb-2">
@@ -758,14 +758,14 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="mt-4 max-h-[72svh] space-y-3 overflow-y-auto pr-1">
+          <div class="mt-3 learning-curriculum space-y-2 overflow-y-auto pr-1">
             <details
               v-for="chapter in overview.chapters"
               :key="chapter.id"
               open
               class="group overflow-hidden bg-ground"
             >
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-2 bg-surface-2 px-4 py-3 text-left">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-2 bg-surface-2 px-3 py-2.5 text-left">
                 <span class="text-sm font-bold text-ink">
                   Chương {{ chapter.order }}: {{ chapter.title }}
                 </span>

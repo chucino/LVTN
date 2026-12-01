@@ -54,13 +54,9 @@ const launcher = ref<HTMLButtonElement>();
 // Trạng thái vị trí kéo thả & tự động hít 2 bên (trái / phải)
 const side = ref<'left' | 'right'>('right');
 const yRatio = ref(1); // 0 = sát mép trên, 1 = sát mép dưới (mặc định góc dưới bên phải)
-const viewportW = ref(
-  typeof window !== 'undefined' ? window.innerWidth : 1280,
-);
-const viewportH = ref(
-  typeof window !== 'undefined' ? window.innerHeight : 800,
-);
-const launcherW = ref(88);
+const viewportW = ref(typeof window !== 'undefined' ? window.innerWidth : 1280);
+const viewportH = ref(typeof window !== 'undefined' ? window.innerHeight : 800);
+const launcherW = ref(50);
 const launcherH = ref(50);
 
 const dragging = ref(false);
@@ -122,10 +118,7 @@ const panelStyle = computed(() => {
       : { right: `${margin}px`, left: 'auto' };
 
   if (openAbove) {
-    const bottomOffset = Math.max(
-      margin,
-      viewportH.value - currentTop + 12,
-    );
+    const bottomOffset = Math.max(margin, viewportH.value - currentTop + 12);
     const availableHeight = Math.max(260, currentTop - 28);
     return {
       ...horizontalStyle,
@@ -172,10 +165,7 @@ function loadSavedPosition() {
     if (parsed.side === 'left' || parsed.side === 'right') {
       side.value = parsed.side;
     }
-    if (
-      typeof parsed.yRatio === 'number' &&
-      Number.isFinite(parsed.yRatio)
-    ) {
+    if (typeof parsed.yRatio === 'number' && Number.isFinite(parsed.yRatio)) {
       yRatio.value = Math.min(1, Math.max(0, parsed.yRatio));
     }
   } catch {
@@ -296,11 +286,36 @@ interface Message {
 const messages = ref<Message[]>([]);
 let controller: AbortController | undefined;
 let conversationId = crypto.randomUUID();
-const suggestions = [
-  'Khóa học của tôi',
-  'Gợi ý khóa học mới để học',
-  'Chứng chỉ của tôi',
-];
+const suggestions = computed(() => {
+  switch (auth.user?.role) {
+    case 'INSTRUCTOR':
+      return [
+        'Tôi dạy những khóa học nào?',
+        'Có bao nhiêu học viên trong các khóa tôi phụ trách?',
+        'Giới thiệu về NextCode',
+      ];
+    case 'ADMIN':
+      return [
+        'Những khóa học nào đang chờ duyệt?',
+        'Thống kê tổng quan hệ thống',
+        'Giới thiệu một số khóa học',
+      ];
+    case 'ACCOUNTANT':
+      return ['Tổng hợp đơn hàng và doanh thu', 'Giới thiệu về NextCode'];
+    case 'STUDENT':
+      return [
+        'Khóa học của tôi',
+        'Gợi ý khóa học mới để học',
+        'Chứng chỉ của tôi',
+      ];
+    default:
+      return [
+        'Giới thiệu về NextCode',
+        'Gợi ý khóa học miễn phí',
+        'Giới thiệu một số khóa học',
+      ];
+  }
+});
 const following = ref(true);
 
 function trackScroll() {
@@ -332,7 +347,7 @@ async function bottom() {
 }
 
 async function send(value = prompt.value) {
-  if (busy.value || !value.trim() || !auth.accessToken) return;
+  if (busy.value || !value.trim()) return;
   const question = value.trim();
   prompt.value = '';
   following.value = true;
@@ -370,7 +385,7 @@ async function send(value = prompt.value) {
         }
         if (
           event === 'card' &&
-          /^\/(courses\/[a-f0-9]{24}|learn\/[a-f0-9]{24}\?lessonId=[a-f0-9]{24}|profile\?tab=(orders|certificates))$/i.test(
+          /^\/(courses\/[a-f0-9]{24}|learn\/[a-f0-9]{24}\?lessonId=[a-f0-9]{24}|profile\?tab=(orders|certificates)|dashboard(?:\/(?:orders|reports|courses\/[a-f0-9]{24}\/(?:edit|students)))?)$/i.test(
             data.path,
           )
         )
@@ -434,7 +449,7 @@ watch(isHiddenRoute, (hidden) => {
 });
 
 watch(
-  () => auth.user?.id,
+  () => `${auth.user?.id ?? 'guest'}:${auth.user?.role ?? 'GUEST'}`,
   () => reset(),
 );
 
@@ -483,146 +498,136 @@ onBeforeUnmount(() => {
         aria-relevant="additions text"
         @scroll="trackScroll"
       >
-        <template v-if="!auth.isAuthenticated"
-          ><p>Đăng nhập để trò chuyện với NextCode AI.</p>
-          <RouterLink to="/login" @click="close"
-            >Đăng nhập</RouterLink
-          ></template
-        >
-        <template v-else>
-          <div v-if="!messages.length" class="chat-empty">
-            <p>Bạn muốn tìm gì?</p>
-            <button
-              v-for="sample in suggestions"
-              :key="sample"
-              @click="send(sample)"
-            >
-              {{ sample }}<ArrowUpRight :size="16" />
-            </button>
-          </div>
-          <article
-            v-for="(message, i) in messages"
-            :key="i"
-            :class="['chat-message', message.role]"
+        <div v-if="!messages.length" class="chat-empty">
+          <p>Bạn muốn tìm gì?</p>
+          <button
+            v-for="sample in suggestions"
+            :key="sample"
+            @click="send(sample)"
           >
-            <div v-if="message.role === 'assistant'" class="answer-label">
-              <span class="answer-mark"><MessageCircle :size="12" /></span>
-              NextCode AI
+            {{ sample }}<ArrowUpRight :size="16" />
+          </button>
+        </div>
+        <article
+          v-for="(message, i) in messages"
+          :key="i"
+          :class="['chat-message', message.role]"
+        >
+          <div v-if="message.role === 'assistant'" class="answer-label">
+            <span class="answer-mark"><MessageCircle :size="12" /></span>
+            NextCode AI
+          </div>
+          <p v-if="visibleText(message)" class="answer-text">
+            {{ visibleText(message) }}
+          </p>
+          <div v-if="message.content" class="answer-prose">
+            <p>{{ message.content.intro }}</p>
+            <ul>
+              <li v-for="item in message.content.items" :key="item.id">
+                <strong v-if="item.title">{{ item.title }}</strong>
+                <p>{{ item.detail }}</p>
+                <RouterLink
+                  v-for="card in message.cards.filter(
+                    (card) => card.evidenceId === item.id,
+                  )"
+                  :key="card.evidenceId"
+                  :to="card.path"
+                  class="prose-action"
+                  @click="close"
+                  >{{ card.actionLabel || 'Xem chi tiết'
+                  }}<ArrowUpRight :size="14"
+                /></RouterLink>
+              </li>
+            </ul>
+            <p class="answer-closing">{{ message.content.closing }}</p>
+          </div>
+          <div
+            v-if="message.cards.length && !message.content"
+            class="result-list"
+          >
+            <div class="result-heading">
+              <span>{{
+                message.cards.every((card) => card.path.startsWith('/learn/'))
+                  ? 'Khóa học của bạn'
+                  : 'Kết quả tra cứu'
+              }}</span
+              ><span>{{ message.cards.length }}</span>
             </div>
-            <p v-if="visibleText(message)" class="answer-text">
-              {{ visibleText(message) }}
-            </p>
-            <div v-if="message.content" class="answer-prose">
-              <p>{{ message.content.intro }}</p>
-              <ul>
-                <li v-for="item in message.content.items" :key="item.id">
-                  <strong v-if="item.title">{{ item.title }}</strong>
-                  <p>{{ item.detail }}</p>
-                  <RouterLink
-                    v-for="card in message.cards.filter(
-                      (card) => card.evidenceId === item.id,
-                    )"
-                    :key="card.evidenceId"
-                    :to="card.path"
-                    class="prose-action"
-                    @click="close"
-                    >{{ card.actionLabel || 'Xem chi tiết'
-                    }}<ArrowUpRight :size="14"
-                  /></RouterLink>
-                </li>
-              </ul>
-              <p class="answer-closing">{{ message.content.closing }}</p>
-            </div>
-            <div
-              v-if="message.cards.length && !message.content"
-              class="result-list"
+            <RouterLink
+              v-for="card in message.cards"
+              :key="card.evidenceId"
+              :to="card.path"
+              class="chat-card"
+              @click="close"
             >
-              <div class="result-heading">
-                <span>{{
-                  message.cards.every((card) => card.path.startsWith('/learn/'))
-                    ? 'Khóa học của bạn'
-                    : 'Kết quả tra cứu'
-                }}</span
-                ><span>{{ message.cards.length }}</span>
+              <div class="card-title-row">
+                <BookOpen :size="16" aria-hidden="true" /><strong>{{
+                  card.title
+                }}</strong
+                ><Check
+                  v-if="card.progressPercent === 100"
+                  class="completed-icon"
+                  :size="16"
+                  aria-label="Đã hoàn thành"
+                />
               </div>
-              <RouterLink
-                v-for="card in message.cards"
-                :key="card.evidenceId"
-                :to="card.path"
-                class="chat-card"
-                @click="close"
+              <div
+                v-if="card.progressPercent !== undefined"
+                class="card-progress"
               >
-                <div class="card-title-row">
-                  <BookOpen :size="16" aria-hidden="true" /><strong>{{
-                    card.title
-                  }}</strong
-                  ><Check
-                    v-if="card.progressPercent === 100"
-                    class="completed-icon"
-                    :size="16"
-                    aria-label="Đã hoàn thành"
-                  />
+                <div class="progress-caption">
+                  <span>{{
+                    card.progressPercent === 100
+                      ? 'Đã hoàn thành'
+                      : 'Tiến độ học'
+                  }}</span
+                  ><span>{{ card.progressPercent }}%</span>
                 </div>
                 <div
-                  v-if="card.progressPercent !== undefined"
-                  class="card-progress"
+                  class="progress-track"
+                  role="progressbar"
+                  :aria-valuenow="card.progressPercent"
+                  :aria-valuemin="0"
+                  :aria-valuemax="100"
+                  :aria-label="'Tiến độ ' + card.title"
                 >
-                  <div class="progress-caption">
-                    <span>{{
-                      card.progressPercent === 100
-                        ? 'Đã hoàn thành'
-                        : 'Tiến độ học'
-                    }}</span
-                    ><span>{{ card.progressPercent }}%</span>
-                  </div>
-                  <div
-                    class="progress-track"
-                    role="progressbar"
-                    :aria-valuenow="card.progressPercent"
-                    :aria-valuemin="0"
-                    :aria-valuemax="100"
-                    :aria-label="'Tiến độ ' + card.title"
-                  >
-                    <span :style="{ width: card.progressPercent + '%' }" />
-                  </div>
+                  <span :style="{ width: card.progressPercent + '%' }" />
                 </div>
-                <div class="card-bottom">
-                  <span class="card-lesson"
-                    ><span
-                      v-if="card.progressPercent !== undefined"
-                      class="lesson-label"
-                      >{{
-                        card.progressPercent === 100
-                          ? 'Ôn lại'
-                          : 'Bài tiếp theo'
-                      }}</span
-                    >{{ card.subtitle }}</span
-                  ><span class="card-action"
-                    >{{ card.actionLabel || 'Xem chi tiết'
-                    }}<ArrowRight :size="14"
-                  /></span>
-                </div>
-              </RouterLink>
-            </div>
-            <details v-if="message.sources.length" class="answer-sources">
-              <summary>
-                <ShieldCheck :size="13" />Đã đối chiếu
-                {{ sourceLabels(message).length }} nguồn
-              </summary>
-              <div v-for="label in sourceLabels(message)" :key="label">
-                {{ label }}
               </div>
-            </details>
-            <p v-if="message.error" class="chat-error" role="alert">
-              {{ message.error }}
-            </p>
-          </article>
-          <p v-if="busy" class="chat-status" role="status">
-            {{ status || 'Đang kết nối…' }}
+              <div class="card-bottom">
+                <span class="card-lesson"
+                  ><span
+                    v-if="card.progressPercent !== undefined"
+                    class="lesson-label"
+                    >{{
+                      card.progressPercent === 100 ? 'Ôn lại' : 'Bài tiếp theo'
+                    }}</span
+                  >{{ card.subtitle }}</span
+                ><span class="card-action"
+                  >{{ card.actionLabel || 'Xem chi tiết'
+                  }}<ArrowRight :size="14"
+                /></span>
+              </div>
+            </RouterLink>
+          </div>
+          <details v-if="message.sources.length" class="answer-sources">
+            <summary>
+              <ShieldCheck :size="13" />Đã đối chiếu
+              {{ sourceLabels(message).length }} nguồn
+            </summary>
+            <div v-for="label in sourceLabels(message)" :key="label">
+              {{ label }}
+            </div>
+          </details>
+          <p v-if="message.error" class="chat-error" role="alert">
+            {{ message.error }}
           </p>
-        </template>
+        </article>
+        <p v-if="busy" class="chat-status" role="status">
+          {{ status || 'Đang kết nối…' }}
+        </p>
       </div>
-      <form v-if="auth.isAuthenticated" @submit.prevent="send()">
+      <form @submit.prevent="send()">
         <textarea
           ref="input"
           v-model="prompt"
@@ -677,7 +682,6 @@ onBeforeUnmount(() => {
     >
       <span class="launcher-pulse" aria-hidden="true" />
       <MessageCircle class="launcher-icon" :size="22" />
-      <span class="launcher-label">AI</span>
     </button>
   </div>
 </template>
@@ -695,10 +699,12 @@ onBeforeUnmount(() => {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
   border: 0;
   border-radius: 999px;
-  padding: 13px 18px;
+  padding: 0;
   background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: white;
   cursor: grab;
@@ -755,10 +761,6 @@ onBeforeUnmount(() => {
 .chat-launcher:hover .launcher-icon {
   transform: rotate(-8deg) scale(1.06);
 }
-.launcher-label {
-  position: relative;
-  z-index: 1;
-}
 @keyframes launcherFloat {
   0%,
   100% {
@@ -791,8 +793,8 @@ onBeforeUnmount(() => {
 .chat-panel {
   position: fixed;
   pointer-events: auto;
-  width: 410px;
-  height: min(640px, calc(100dvh - 112px));
+  width: var(--chat-panel-width);
+  height: var(--chat-panel-height);
   display: flex;
   flex-direction: column;
   background: white;
@@ -805,7 +807,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 15px 18px;
+  padding: 12px 16px;
   border-bottom: 1px solid #e5e7eb;
 }
 .chat-panel header strong {
@@ -825,7 +827,7 @@ onBeforeUnmount(() => {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 18px;
+  padding: 16px;
   overscroll-behavior: contain;
 }
 .chat-empty p {
@@ -1115,7 +1117,7 @@ textarea:focus-visible {
 }
 @media (max-width: 480px) {
   .chat-panel {
-    width: calc(100vw - 24px);
+    width: calc(100% - 24px);
     height: min(640px, calc(100dvh - 96px));
   }
 }

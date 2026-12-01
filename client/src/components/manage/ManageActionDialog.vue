@@ -62,7 +62,7 @@ function cancel() {
     @cancel.prevent="cancel"
     @click.self="cancel"
   >
-    <form class="p-5 sm:p-6" @submit.prevent="submit">
+    <form class="p-5 sm:p-[var(--space-panel)]" @submit.prevent="submit">
       <div class="flex items-start gap-3">
         <div class="flex h-9 w-9 shrink-0 items-center justify-center bg-surface-2 text-amber-300">
           <AlertTriangle class="h-4 w-4" />

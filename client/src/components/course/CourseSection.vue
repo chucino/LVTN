@@ -26,10 +26,10 @@ const emit = defineEmits<{
 
 <template>
   <section
-    data-ui class="no-radius scroll-mt-24 border-b border-surface-3 py-16 lg:py-20"
+    data-ui class="no-radius scroll-mt-20 border-b border-surface-3 section-space"
     :class="surface === 'surface' ? 'bg-surface' : 'bg-ground'"
   >
-    <div class="mx-auto max-w-[1440px] px-[var(--margin)]">
+    <div class="mx-auto max-w-[var(--content-max)] px-[var(--margin)]">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-2xl">
           <span
@@ -53,14 +53,14 @@ const emit = defineEmits<{
 
       <div
         v-if="loading"
-        class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        class="mt-5 grid grid-cols-1 gap-[var(--space-layout)] md:grid-cols-2 lg:grid-cols-3"
         aria-label="Đang tải khóa học"
         aria-busy="true"
       >
         <CourseCardSkeleton v-for="index in 3" :key="index" />
       </div>
 
-      <div v-else-if="error" role="alert" class="mt-8 border border-surface-3 bg-brand-surface p-6 text-ink">
+      <div v-else-if="error" role="alert" class="mt-5 border border-surface-3 bg-brand-surface p-[var(--space-panel)] text-ink">
         <p class="text-base">{{ error }}</p>
         <button
           type="button"
@@ -73,12 +73,12 @@ const emit = defineEmits<{
 
       <div
         v-else-if="courses.length === 0"
-        class="mt-8 border border-surface-3 bg-surface px-8 py-12 text-center text-base text-muted"
+        class="mt-5 border border-surface-3 bg-surface px-8 py-12 text-center text-base text-muted"
       >
         Hiện chưa có khóa học được xuất bản trong mục này.
       </div>
 
-      <div v-else class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div v-else class="mt-5 grid grid-cols-1 gap-[var(--space-layout)] md:grid-cols-2 lg:grid-cols-3">
         <CourseCard v-for="course in courses" :key="course.id" :course="course" />
       </div>
     </div>

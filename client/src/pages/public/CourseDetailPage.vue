@@ -192,9 +192,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="min-h-[70svh]">
-    <div v-if="loading" class="mx-auto max-w-[1440px] px-[var(--margin)] py-12" aria-busy="true">
+    <div v-if="loading" class="mx-auto max-w-[var(--content-max)] px-[var(--margin)] py-12" aria-busy="true">
       <div class="h-4 w-36 rounded bg-surface" />
-      <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <div class="mt-8 grid gap-[var(--space-layout)] lg:grid-cols-12">
         <div class="space-y-5 lg:col-span-7">
           <div class="aspect-video bg-surface" />
           <div class="h-8 w-3/4 rounded bg-surface" />
@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
       class="mx-auto max-w-3xl px-[var(--margin)] py-20"
       role="alert"
     >
-      <div class="bg-surface p-8 sm:p-12">
+      <div class="bg-surface p-[var(--space-panel-lg)] sm:p-12">
         <h1 class="text-2xl font-bold text-ink sm:text-3xl">
           {{ notFound ? 'Không tìm thấy khóa học' : 'Chưa thể tải khóa học' }}
         </h1>
@@ -232,8 +232,8 @@ onBeforeUnmount(() => {
 
     <template v-else-if="course">
       <!-- Banner -->
-      <section class="bg-navy py-10 text-white no-radius sm:py-14">
-        <div class="mx-auto max-w-[1440px] px-[var(--margin)]">
+      <section class="bg-navy page-inset-y text-white no-radius">
+        <div class="mx-auto max-w-[var(--content-max)] px-[var(--margin)]">
           <router-link
             :to="{ name: 'Courses' }"
             class="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
@@ -241,7 +241,7 @@ onBeforeUnmount(() => {
             <span aria-hidden="true">←</span> Tất cả khóa học
           </router-link>
 
-          <div class="mt-6 max-w-3xl lg:pr-[440px]">
+          <div class="mt-5 min-w-0 lg:pr-[calc(22rem+var(--space-layout))]">
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
               <span class="rounded-full px-3 py-1" :class="course.type === 'FREE' ? 'bg-[#4fd1a5] text-[#06382c]' : 'bg-white text-navy'">
                 {{ course.type === 'FREE' ? 'Miễn phí' : 'Pro' }}
@@ -265,10 +265,10 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <div class="mx-auto max-w-[1440px] px-[var(--margin)]">
-        <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div class="mx-auto max-w-[var(--content-max)] px-[var(--margin)]">
+        <div class="grid items-start gap-[var(--space-layout)] lg:grid-cols-[minmax(0,1fr)_22rem]">
           <!-- Cột nội dung -->
-          <div class="order-2 space-y-10 py-10 lg:order-1">
+          <div class="order-2 min-w-0 space-y-7 page-inset-y lg:order-1">
             <section
               v-if="course.learningOutcomes && course.learningOutcomes.length > 0"
               aria-labelledby="outcomes-heading"
@@ -299,7 +299,7 @@ onBeforeUnmount(() => {
                   open
                   class="group overflow-hidden bg-surface"
                 >
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 bg-surface-2 px-5 py-4 text-left">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 bg-surface-2 px-4 py-3 text-left">
                     <span class="text-base font-bold text-ink">Chương {{ chapter.order }}: {{ chapter.title }}</span>
                     <span class="shrink-0 text-sm tabular-nums text-muted">{{ chapter.lessons.length }} bài</span>
                   </summary>
@@ -333,13 +333,13 @@ onBeforeUnmount(() => {
             >
               <h2 id="audience-heading" class="text-2xl font-bold text-ink">Đối tượng và yêu cầu</h2>
               <div class="mt-5 grid gap-4 sm:grid-cols-2">
-                <div v-if="course.targetAudience?.trim()" class="bg-surface p-6">
+                <div v-if="course.targetAudience?.trim()" class="bg-surface p-[var(--space-panel)]">
                   <h3 class="text-base font-bold text-ink">Khóa học phù hợp với ai</h3>
                   <p class="mt-2 whitespace-pre-line text-sm leading-6 text-muted">
                     {{ course.targetAudience }}
                   </p>
                 </div>
-                <div v-if="course.requirements?.trim()" class="bg-surface p-6">
+                <div v-if="course.requirements?.trim()" class="bg-surface p-[var(--space-panel)]">
                   <h3 class="text-base font-bold text-ink">Yêu cầu đầu vào</h3>
                   <p class="mt-2 whitespace-pre-line text-sm leading-6 text-muted">
                     {{ course.requirements }}
@@ -356,10 +356,10 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Thẻ đăng ký -->
-          <aside class="relative z-10 order-1 lg:order-2 lg:sticky lg:top-24 lg:-mt-[300px] lg:py-0">
+          <aside class="relative z-10 order-1 lg:order-2 lg:sticky lg:top-[calc(var(--public-header-height)+1rem)] lg:-mt-[240px] lg:py-0">
             <div class="-mt-6 overflow-hidden bg-surface lg:mt-0">
               <CourseCover :src="course.thumbnail" :title="course.title" :category="course.category.name" />
-              <div class="p-6">
+              <div class="p-[var(--space-panel)]">
                 <div class="flex items-baseline gap-3">
                   <p class="text-3xl font-extrabold tabular-nums" :class="course.type === 'FREE' ? 'text-teal' : 'text-ink'">{{ currentPrice }}</p>
                   <p
@@ -410,7 +410,7 @@ onBeforeUnmount(() => {
                   v-if="isStudent"
                   type="button"
                   :disabled="enrolling"
-                  class="manage-button-primary mt-5 w-full !min-h-12 text-base"
+                  class="manage-button-primary mt-5 w-full  text-base"
                   @click="handleCourseAction"
                 >
                   {{ primaryActionLabel }}
@@ -419,7 +419,7 @@ onBeforeUnmount(() => {
                   <router-link
                     v-if="course.totalLessons > 0"
                     :to="{ name: 'CourseLearning', params: { courseId: course.id } }"
-                    class="manage-button-primary flex w-full !min-h-12 items-center justify-center gap-2 text-base"
+                    class="manage-button-primary flex w-full  items-center justify-center gap-2 text-base"
                   >
                     <PlayCircle class="h-5 w-5" />
                     <span>Xem khóa học</span>
@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
                   <router-link
                     v-if="canManageThisCourse"
                     :to="{ name: 'ManageCourseEdit', params: { id: course.id } }"
-                    class="manage-button-secondary flex w-full !min-h-12 items-center justify-center gap-2 text-base"
+                    class="manage-button-secondary flex w-full  items-center justify-center gap-2 text-base"
                   >
                     <Pencil class="h-4 w-4" />
                     <span>Quản lý khóa học này</span>

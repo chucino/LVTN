@@ -64,8 +64,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-[1100px] px-[var(--margin)] py-12">
-    <section class="bg-surface p-6 sm:p-10">
+  <div class="mx-auto max-w-[1100px] px-[var(--margin)] page-inset-y">
+    <section class="bg-surface p-[var(--space-panel)] sm:p-10">
       <div class="max-w-2xl">
         <p class="inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1 text-xs font-semibold text-brand-soft">
           <Award class="h-4 w-4" />

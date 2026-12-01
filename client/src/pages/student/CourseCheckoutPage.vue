@@ -361,7 +361,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-ui class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+  <div data-ui class="mx-auto max-w-7xl px-4 page-inset-y sm:px-6 lg:px-8">
     <!-- Thanh điều hướng quay lại -->
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
       <router-link
@@ -386,13 +386,13 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Đang tải -->
-    <div v-if="loading" class="grid gap-6 lg:grid-cols-12" aria-busy="true">
+    <div v-if="loading" class="grid gap-[var(--space-layout)] lg:grid-cols-12" aria-busy="true">
       <div class="h-96 bg-surface lg:col-span-7" />
       <div class="h-96 bg-surface lg:col-span-5" />
     </div>
 
     <!-- Lỗi tải -->
-    <section v-else-if="loadError" class="bg-surface p-8 sm:p-10" role="alert">
+    <section v-else-if="loadError" class="bg-surface p-[var(--space-panel-lg)] sm:p-10" role="alert">
       <div class="flex items-start gap-3 text-brand-soft">
         <AlertCircle class="mt-0.5 h-6 w-6 shrink-0" />
         <div>
@@ -422,7 +422,7 @@ onBeforeUnmount(() => {
     <!-- Nội dung chính -->
     <template v-else-if="course && preview">
       <!-- Header -->
-      <header class="mb-8 bg-surface p-6 sm:p-8">
+      <header class="mb-8 bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div
@@ -476,9 +476,9 @@ onBeforeUnmount(() => {
       <!-- TRƯỜNG HỢP 1: ĐƠN HÀNG ĐÃ HOÀN TẤT -->
       <section
         v-if="activeOrder && activeOrder.status === 'COMPLETED'"
-        class="bg-surface p-6 sm:p-10"
+        class="bg-surface p-[var(--space-panel)] sm:p-10"
       >
-        <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="grid items-center gap-[var(--space-layout)] lg:grid-cols-12">
           <div class="space-y-4 lg:col-span-7">
             <div
               class="inline-flex items-center gap-2 bg-teal-tint px-3.5 py-1.5 text-xs font-bold text-teal"
@@ -531,7 +531,7 @@ onBeforeUnmount(() => {
             <div class="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
-                class="manage-button-primary !min-h-12 px-6 text-base"
+                class="manage-button-primary  px-6 text-base"
                 @click="goToLearning"
               >
                 <PlayCircle class="h-5 w-5" />
@@ -539,7 +539,7 @@ onBeforeUnmount(() => {
               </button>
               <router-link
                 :to="{ name: 'Profile', query: { tab: 'orders' } }"
-                class="manage-button-secondary !min-h-12 px-5"
+                class="manage-button-secondary  px-5"
               >
                 Xem lịch sử đơn hàng
               </router-link>
@@ -566,10 +566,10 @@ onBeforeUnmount(() => {
       <!-- TRƯỜNG HỢP 2: ĐANG HIỂN THỊ MÃ QR CHỜ THANH TOÁN -->
       <div
         v-else-if="activeOrder && activeOrder.status === 'PENDING'"
-        class="grid items-start gap-8 lg:grid-cols-12"
+        class="grid items-start gap-[var(--space-layout)] lg:grid-cols-12"
       >
         <!-- Cột trái: Mã VietQR & Thông tin chuyển khoản -->
-        <section class="space-y-6 bg-surface p-6 sm:p-8 lg:col-span-7">
+        <section class="space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)] lg:col-span-7">
           <div
             class="flex flex-wrap items-center justify-between gap-3 bg-ground p-4"
           >
@@ -587,7 +587,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <div class="grid items-center gap-6 md:grid-cols-12">
+          <div class="grid items-center gap-[var(--space-layout)] md:grid-cols-12">
             <!-- Khung ảnh QR -->
             <div
               class="flex flex-col items-center bg-white p-4 text-center md:col-span-6"
@@ -647,7 +647,7 @@ onBeforeUnmount(() => {
                 </div>
                 <button
                   type="button"
-                  class="manage-button-secondary shrink-0 !px-2.5 !py-1.5 text-xs"
+                  class="manage-button-secondary shrink-0 manage-button-compact text-xs"
                   @click="copyText('accountNumber', activeOrder.accountNumber)"
                 >
                   <Check
@@ -681,7 +681,7 @@ onBeforeUnmount(() => {
                 </div>
                 <button
                   type="button"
-                  class="manage-button-secondary shrink-0 !px-2.5 !py-1.5 text-xs"
+                  class="manage-button-secondary shrink-0 manage-button-compact text-xs"
                   @click="copyText('amount', activeOrder.finalAmount)"
                 >
                   <Check
@@ -710,7 +710,7 @@ onBeforeUnmount(() => {
                 </div>
                 <button
                   type="button"
-                  class="manage-button-secondary shrink-0 !px-2.5 !py-1.5 text-xs"
+                  class="manage-button-secondary shrink-0 manage-button-compact text-xs"
                   @click="
                     copyText(
                       'description',
@@ -737,7 +737,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 :disabled="syncingPayment"
-                class="manage-button-primary flex-1 !min-h-11 justify-center"
+                class="manage-button-primary flex-1  justify-center"
                 @click="handleSyncPayment(false)"
               >
                 <RefreshCw
@@ -773,7 +773,7 @@ onBeforeUnmount(() => {
         </section>
 
         <!-- Cột phải: Tóm tắt đơn hàng -->
-        <aside class="space-y-6 bg-surface p-6 sm:p-8 lg:col-span-5">
+        <aside class="space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)] lg:col-span-5">
           <h2 class="text-lg font-bold text-ink">Tóm tắt đơn hàng</h2>
           <div class="bg-ground p-4">
             <CourseCover
@@ -831,9 +831,9 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- TRƯỜNG HỢP 3: MÀN HÌNH XÁC NHẬN ĐƠN & CHỌN MÃ GIẢM GIÁ (TRƯỚC KHI TẠO QR) -->
-      <div v-else class="grid items-start gap-8 lg:grid-cols-12">
+      <div v-else class="grid items-start gap-[var(--space-layout)] lg:grid-cols-12">
         <!-- Cột trái: Thông tin khóa học & Mã giảm giá -->
-        <section class="space-y-6 bg-surface p-6 sm:p-8 lg:col-span-7">
+        <section class="space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)] lg:col-span-7">
           <div>
             <h2 class="text-lg font-bold text-ink">
               Thông tin khóa học đăng ký
@@ -911,7 +911,7 @@ onBeforeUnmount(() => {
               <button
                 type="submit"
                 :disabled="applyingCoupon"
-                class="manage-button-secondary shrink-0 !min-h-11 px-5"
+                class="manage-button-secondary shrink-0  px-5"
               >
                 <Tag class="h-4 w-4" />
                 <span>{{
@@ -997,7 +997,7 @@ onBeforeUnmount(() => {
         </section>
 
         <!-- Cột phải: Tổng tiền & Nút Tạo mã VietQR -->
-        <aside class="space-y-6 bg-surface p-6 sm:p-8 lg:col-span-5">
+        <aside class="space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)] lg:col-span-5">
           <h2 class="text-lg font-bold text-ink">Chi tiết thanh toán</h2>
 
           <dl class="space-y-3.5 text-sm">
@@ -1040,7 +1040,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             :disabled="creatingOrder"
-            class="manage-button-primary w-full !min-h-12 justify-center text-base"
+            class="manage-button-primary w-full  justify-center text-base"
             @click="handleCreateOrder"
           >
             <QrCode class="h-5 w-5" />

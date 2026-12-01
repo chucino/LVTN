@@ -102,3 +102,12 @@ Tiếp nối nhiệm vụ sau #080.
 - Backup: backup/client/src/pages/public/HomePage.vue.20261130-real-progress-widget.bak
 - Hoàn thành: 2026-11-30 19:21
 - Tóm tắt thay đổi: Đã thay thế khối "Công cụ ước tính tiến độ" trên `HomePage.vue` bằng khối "Tiến độ học tập thực tế / Khám phá lộ trình thực tế" có kết nối trực tiếp với dữ liệu `enrollmentsApi.getMyCourses()` của học viên đang đăng nhập (hiển thị % tiến độ thật, số bài đã hoàn thành, trạng thái chứng chỉ và nút "Học tiếp ngay" / "Xem chứng chỉ") và chế độ khám phá trực tiếp cho khách chưa đăng ký khóa học (kèm nút "Xem & Đăng ký khóa học này" và "Tra cứu chứng chỉ công khai"). Build client thành công.
+
+## [x] #090 - Chatbot cho guest, thông tin giảng viên và tra cứu theo vai trò
+
+- Bắt đầu: 2026-12-01
+- Phạm vi: cả hai
+- Mô tả: mở tra cứu công khai cho guest, xác thực tùy chọn fail-closed, lời chào/giới thiệu, giảng viên phụ trách và khóa công khai theo giảng viên; tool riêng theo quyền, empty states và ví dụ câu hỏi.
+- Backup: backup/<file>.20261201-chat-roles.bak
+- Hoàn thành: 2026-12-01
+- Tóm tắt thay đổi: optional JWT trên riêng route chat, guest cookie HMAC HttpOnly và context riêng; JWT sai không fallback guest, DB quyết định role/trạng thái mỗi lần đọc. Thêm access matrix, staff service chỉ đọc (khóa phụ trách, học viên tổng hợp, hàng đợi duyệt, thống kê, báo cáo/tài chính theo quyền). Tên giảng viên công khai và khóa đã xuất bản của họ từ context/tên khóa/tên giảng viên; không đọc email. Chào/giới thiệu/cảm ơn/tạm biệt/capabilities dùng nội dung duyệt, không cần fine-tune. Học viên chưa enrollment có gợi ý và trạng thái rỗng riêng. UI guest có input/prompt mẫu; giữ kéo thả và ẩn trang auth. Parse tool args trực tiếp qua schema. Build server/client đạt; 133 test đạt và 15 test tích hợp bị skip theo cấu hình. API thật và UI guest đã kiểm chứng; giảng viên/admin đọc đúng phạm vi. Empty student dùng fixture vì DB không có tài khoản Active chưa enrollment. Ví dụ và giới hạn tại docs/Chatbot_AI.md.

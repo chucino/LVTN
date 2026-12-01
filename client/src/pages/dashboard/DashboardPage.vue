@@ -296,9 +296,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-ui class="space-y-8">
+  <section data-ui class="space-y-[var(--space-stack)]">
     <!-- Top Workspace Header (Đã lược bỏ các nút lối tắt và dòng mô tả thừa) -->
-    <div class="bg-surface p-6 sm:p-8">
+    <div class="bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]">
       <p class="text-xs font-medium text-muted">
         {{ isAdmin ? 'Hệ thống Quản trị NextCode' : 'Không gian Giảng viên NextCode' }}
       </p>
@@ -334,7 +334,7 @@ onBeforeUnmount(() => {
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <router-link
           :to="{ name: 'ManageCourses' }"
-          class="bg-surface p-5 transition-colors hover:bg-surface-2"
+          class="bg-surface p-[var(--space-panel)] transition-colors hover:bg-surface-2"
         >
           <span class="text-xs font-medium text-muted">
             {{ isAdmin ? 'Tổng số khóa học' : 'Khóa được phân công' }}
@@ -347,7 +347,7 @@ onBeforeUnmount(() => {
 
         <router-link
           :to="{ name: 'ManageCourses', query: { status: 'DRAFT' } }"
-          class="bg-surface p-5 transition-colors hover:bg-surface-2"
+          class="bg-surface p-[var(--space-panel)] transition-colors hover:bg-surface-2"
         >
           <span class="text-xs font-medium text-muted">Đang biên soạn (Nháp)</span>
           <p class="mt-2 font-display text-3xl font-normal tabular-nums text-ink">
@@ -358,7 +358,7 @@ onBeforeUnmount(() => {
 
         <router-link
           :to="{ name: 'ManageCourses', query: { status: 'PENDING' } }"
-          class="bg-surface p-5 transition-colors hover:bg-surface-2"
+          class="bg-surface p-[var(--space-panel)] transition-colors hover:bg-surface-2"
         >
           <span class="text-xs font-medium text-muted">Chờ phê duyệt</span>
           <p class="mt-2 font-display text-3xl font-normal tabular-nums text-amber-300">
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
 
         <router-link
           :to="{ name: 'ManageCourses', query: { status: 'APPROVED' } }"
-          class="bg-surface p-5 transition-colors hover:bg-surface-2"
+          class="bg-surface p-[var(--space-panel)] transition-colors hover:bg-surface-2"
         >
           <span class="text-xs font-medium text-muted">Đã duyệt xuất bản</span>
           <p class="mt-2 font-display text-3xl font-normal tabular-nums text-emerald-300">
@@ -449,7 +449,7 @@ onBeforeUnmount(() => {
       <!-- Admin: Bộ 3 biểu đồ -->
       <div v-if="isAdmin" class="grid gap-4 lg:grid-cols-3">
         <!-- Biểu đồ 1: Phân bổ trạng thái khóa học (Donut SVG) -->
-        <div class="flex flex-col justify-between bg-surface p-5">
+        <div class="flex flex-col justify-between bg-surface p-[var(--space-panel)]">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-ink">Tỷ lệ trạng thái khóa học</span>
             <PieChart class="h-4 w-4 text-brand-soft" />
@@ -514,7 +514,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Biểu đồ 2: Cơ cấu tài khoản người dùng (Horizontal Bars) -->
-        <div class="flex flex-col justify-between bg-surface p-5">
+        <div class="flex flex-col justify-between bg-surface p-[var(--space-panel)]">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-ink">Cơ cấu tài khoản theo vai trò</span>
             <Users class="h-4 w-4 text-brand-soft" />
@@ -545,7 +545,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Biểu đồ 3: Tình trạng đơn hàng & Doanh thu khóa học Pro (Column Chart) -->
-        <div class="flex flex-col justify-between bg-surface p-5">
+        <div class="flex flex-col justify-between bg-surface p-[var(--space-panel)]">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-ink">Đơn hàng & Doanh thu khóa Pro</span>
             <CreditCard class="h-4 w-4 text-brand-soft" />
@@ -589,13 +589,13 @@ onBeforeUnmount(() => {
 
       <!-- Giảng viên: Bộ 2 biểu đồ khóa học được phân công -->
       <div v-else class="grid gap-4 lg:grid-cols-2">
-        <div class="flex flex-col justify-between bg-surface p-5">
+        <div class="flex flex-col justify-between bg-surface p-[var(--space-panel)]">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-ink">Phân bổ trạng thái khóa học</span>
             <PieChart class="h-4 w-4 text-brand-soft" />
           </div>
 
-          <div class="my-5 flex items-center gap-6">
+          <div class="my-5 flex items-center gap-[var(--space-layout)]">
             <div class="relative h-28 w-28 shrink-0">
               <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90">
                 <circle
@@ -646,7 +646,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="flex flex-col justify-between bg-surface p-5">
+        <div class="flex flex-col justify-between bg-surface p-[var(--space-panel)]">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-ink">Tiến độ biên soạn & xuất bản</span>
             <BarChart3 class="h-4 w-4 text-brand-soft" />
@@ -687,7 +687,7 @@ onBeforeUnmount(() => {
         </router-link>
       </div>
 
-      <div v-if="loading" class="space-y-2 p-5" aria-busy="true">
+      <div v-if="loading" class="space-y-2 p-[var(--space-panel)]" aria-busy="true">
         <div v-for="n in 3" :key="n" class="h-16 bg-surface-2" />
       </div>
 

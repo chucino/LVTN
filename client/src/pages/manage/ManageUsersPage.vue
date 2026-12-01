@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppPagination from '@/components/ui/AppPagination.vue';
 import { computed, onUnmounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -36,6 +37,7 @@ const loading = ref(false);
 const busyUserId = ref<string | null>(null);
 const error = ref<string | null>(null);
 const successMessage = ref<string | null>(null);
+let latestUserRequest = 0;
 
 const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
 
@@ -84,7 +86,7 @@ const roleTabs: Array<{ label: string; value?: Role }> = [
 function buildQuery(): ManageUserQuery {
   const query: ManageUserQuery = {
     page: currentPage.value,
-    limit: 12,
+    limit: 5,
     sort: currentSort.value,
   };
   if (typeof route.query.keyword === 'string' && route.query.keyword.trim()) {
@@ -96,21 +98,29 @@ function buildQuery(): ManageUserQuery {
 }
 
 async function fetchUsers() {
+  const requestId = ++latestUserRequest;
   loading.value = true;
   error.value = null;
   try {
     const res = await usersApi.listManageUsers(buildQuery());
+    if (requestId !== latestUserRequest) return;
+    const lastPage = Math.max(1, res.totalPages);
+    if (currentPage.value > lastPage) {
+      await router.replace({ query: { ...route.query, page: String(lastPage) } });
+      return;
+    }
     items.value = res.items;
     total.value = res.total;
     totalPages.value = res.totalPages;
     stats.value = res.stats;
   } catch (err: any) {
+    if (requestId !== latestUserRequest) return;
     error.value =
       err?.response?.data?.message ||
       err?.message ||
       'Không thể tải danh sách người dùng.';
   } finally {
-    loading.value = false;
+    if (requestId === latestUserRequest) loading.value = false;
   }
 }
 
@@ -284,7 +294,7 @@ async function submitCreateUser() {
 </script>
 
 <template>
-  <section data-ui class="space-y-6">
+  <section data-ui class="space-y-[var(--space-stack)]">
     <!-- Header -->
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
@@ -436,7 +446,7 @@ async function submitCreateUser() {
     </div>
 
     <!-- Loading Skeleton -->
-    <div v-if="loading" class="space-y-2 bg-surface p-5" aria-busy="true">
+    <div v-if="loading" class="space-y-2 bg-surface p-[var(--space-panel)]" aria-busy="true">
       <div
         v-for="n in 5"
         :key="n"
@@ -459,15 +469,15 @@ async function submitCreateUser() {
     <!-- Users Table & Mobile List -->
     <div v-else-if="!loading && !error" class="bg-surface">
       <div class="hidden overflow-x-auto lg:block">
-        <table class="w-full min-w-[940px] text-left text-sm">
+        <table class="manage-table w-full min-w-[940px] text-left text-sm">
           <thead class="bg-surface-2 text-xs font-medium text-muted">
             <tr>
-              <th class="px-5 py-3.5 font-medium">Người dùng</th>
-              <th class="px-4 py-3.5 font-medium">Nghề nghiệp / Ngày sinh</th>
-              <th class="px-4 py-3.5 font-medium">Trạng thái</th>
-              <th class="px-4 py-3.5 font-medium">Vai trò (Phân quyền)</th>
-              <th class="px-4 py-3.5 font-medium">Ngày tạo</th>
-              <th class="px-4 py-3.5 font-medium text-right">Thao tác</th>
+              <th class="manage-cell-heading font-medium">Người dùng</th>
+              <th class="manage-cell-heading font-medium">Nghề nghiệp / Ngày sinh</th>
+              <th class="manage-cell-heading font-medium">Trạng thái</th>
+              <th class="manage-cell-heading font-medium">Vai trò (Phân quyền)</th>
+              <th class="manage-cell-heading font-medium">Ngày tạo</th>
+              <th class="manage-cell-heading font-medium text-right">Thao tác</th>
             </tr>
           </thead>
           <tbody>
@@ -476,7 +486,7 @@ async function submitCreateUser() {
               :key="u.id"
               class="odd:bg-ground even:bg-surface transition-colors hover:bg-surface-2"
             >
-              <td class="px-5 py-4">
+              <td class="manage-cell">
                 <div class="flex items-center gap-3">
                   <img
                     v-if="u.avatar"
@@ -506,11 +516,11 @@ async function submitCreateUser() {
                   </div>
                 </div>
               </td>
-              <td class="px-4 py-4 text-xs text-ink">
+              <td class="manage-cell text-xs text-ink">
                 <span class="block">{{ u.occupation || 'Chưa cập nhật' }}</span>
                 <span class="tabular-nums text-muted">NS: {{ formatDate(u.dateOfBirth) }}</span>
               </td>
-              <td class="px-4 py-4">
+              <td class="manage-cell">
                 <span
                   class="inline-flex px-2.5 py-0.5 text-xs font-medium"
                   :class="statusBadgeClass(u.status)"
@@ -518,7 +528,7 @@ async function submitCreateUser() {
                   {{ statusLabel(u.status) }}
                 </span>
               </td>
-              <td class="px-4 py-4">
+              <td class="manage-cell">
                 <select
                   :value="u.role"
                   :disabled="busyUserId === u.id || u.id === authStore.user?.id"
@@ -537,10 +547,10 @@ async function submitCreateUser() {
                   <option value="ADMIN">ADMIN (Quản trị viên)</option>
                 </select>
               </td>
-              <td class="whitespace-nowrap px-4 py-4 text-xs tabular-nums text-muted">
+              <td class="manage-cell whitespace-nowrap text-xs tabular-nums text-muted">
                 {{ formatDate(u.createdAt) }}
               </td>
-              <td class="px-4 py-4 text-right">
+              <td class="manage-cell text-right">
                 <button
                   v-if="u.id !== authStore.user?.id"
                   type="button"
@@ -641,29 +651,13 @@ async function submitCreateUser() {
       </div>
     </div>
 
-    <!-- Pagination -->
-    <div
-      v-if="!loading && totalPages > 1"
-      class="flex items-center justify-center gap-3"
-    >
-      <button
-        type="button"
-        class="manage-button-secondary"
-        :disabled="currentPage <= 1"
-        @click="changeQuery({ page: String(currentPage - 1) })"
-      >
-        Trước
-      </button>
-      <span class="text-sm tabular-nums text-muted">{{ currentPage }} / {{ totalPages }}</span>
-      <button
-        type="button"
-        class="manage-button-secondary"
-        :disabled="currentPage >= totalPages"
-        @click="changeQuery({ page: String(currentPage + 1) })"
-      >
-        Tiếp
-      </button>
-    </div>
+    <AppPagination
+      :page="currentPage"
+      :total-pages="totalPages"
+      :busy="loading || !!error"
+      label="Phân trang người dùng"
+      @change="changeQuery({ page: String($event) })"
+    />
 
     <!-- Create User Modal Dialog -->
     <div
@@ -673,7 +667,7 @@ async function submitCreateUser() {
       aria-modal="true"
       aria-labelledby="create-user-title"
     >
-      <div class="w-full max-w-lg bg-surface p-6">
+      <div class="w-full max-w-lg bg-surface p-[var(--space-panel)]">
         <div class="flex items-center justify-between">
           <div>
             <h2 id="create-user-title" class="text-lg font-semibold text-ink">

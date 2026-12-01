@@ -9,6 +9,26 @@
   --font-display: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
 
+  /* Keep the 16px rem base; tune each type role rather than scaling the app. */
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-card: 1rem;
+  --text-card--line-height: 1.375rem;
+  --text-nav: 0.8125rem;
+  --text-nav--line-height: 1.25rem;
+  --text-xl: 1.1875rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.125rem;
+  --text-4xl: 2.125rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 2.625rem;
+  --text-5xl--line-height: 3rem;
+
   --color-ground: #f4f7fb;
   --color-surface: #ffffff;
   --color-surface-2: #eef2f8;
@@ -64,6 +84,29 @@
   --warning-bg: #fef3c7;
   --card-ring: 0 0 0 1px rgb(15 23 42 / 0.07), 0 1px 3px rgb(15 23 42 / 0.05);
   --margin: clamp(1rem, 2.4vw, 2rem);
+  --content-max: 100rem;
+  --manage-content-max: 112.5rem;
+  --public-header-height: 3.75rem;
+  --manage-header-height: 3.25rem;
+  --learning-header-height: 3.25rem;
+  --sidebar-width: 14rem;
+  --course-cover-ratio: 16 / 9;
+  --space-panel: 1.25rem;
+  --space-panel-lg: 1.5rem;
+  --space-layout: 1.25rem;
+  --space-stack: 1.25rem;
+  --space-page: 1.5rem;
+  --space-section: clamp(2rem, 3.2vw, 3rem);
+  --control-height: 2.375rem;
+  --control-height-sm: 2rem;
+  --control-pad-x: 0.75rem;
+  --control-pad-y: 0.4375rem;
+  --table-cell-x: 0.625rem;
+  --table-cell-y: 0.625rem;
+  --learning-video-height: min(62svh, 42rem);
+  --learning-document-height: clamp(20rem, 64svh, 48rem);
+  --chat-panel-width: 24rem;
+  --chat-panel-height: min(36rem, calc(100dvh - 6rem));
 
   font-family: var(--font-sans);
   font-size: 16px;
@@ -81,6 +124,7 @@ body {
   min-height: 100svh;
   background-color: var(--bg);
   color: var(--ink);
+  font-size: var(--text-base);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -194,21 +238,66 @@ thead.bg-surface-2 {
   flex-direction: column;
   gap: 0.4rem;
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 @layer components {
+  .section-space { padding-block: var(--space-section); }
+  .page-inset-y { padding-block: var(--space-page); }
+
+  .manage-cell { padding: var(--table-cell-y) var(--table-cell-x); }
+  .manage-cell-heading {
+    padding: 0.625rem var(--table-cell-x);
+    white-space: nowrap;
+    font-size: var(--text-xs);
+  }
+  .manage-table {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .manage-shell {
+    --space-panel: 1rem;
+    --space-panel-lg: 1.25rem;
+    --space-layout: 1rem;
+    --space-stack: 1rem;
+    --control-height: 2.25rem;
+    font-size: var(--text-sm);
+  }
+  .manage-nav-link {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.625rem;
+    font-size: var(--text-nav);
+    line-height: 1.25rem;
+  }
+  .course-card-cover {
+    --course-cover-ratio: 2 / 1;
+    max-height: 12rem;
+  }
+  .public-hero { padding-block: clamp(2rem, 3.8vw, 3.5rem); }
+  .public-hero-title { font-size: clamp(1.875rem, 3vw, 2.625rem); }
+  .learning-topbar { min-height: var(--learning-header-height); }
+  .learning-topbar :is(button, a) { min-height: var(--control-height-sm); }
+  .learning-curriculum {
+    max-height: calc(100svh - var(--learning-header-height) - 7rem);
+  }
+
   .manage-input {
     width: 100%;
     min-width: 0;
     border: 1px solid var(--surface-3);
     border-radius: var(--radius-md);
     background: var(--surface);
-    padding: 0.65rem 0.85rem;
+    min-height: var(--control-height);
+    padding: var(--control-pad-y) var(--control-pad-x);
     color: var(--ink);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
+    line-height: 1.375rem;
     font-weight: 400;
     outline: none;
     transition: border-color 150ms, box-shadow 150ms;
@@ -259,18 +348,27 @@ input.manage-input.pr-11 {
 .manage-button-secondary,
 .manage-button-danger {
   display: inline-flex;
-  min-height: 2.6rem;
+  min-height: var(--control-height);
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   border: 0;
   border-radius: var(--radius-md);
-  padding: 0.55rem 1.1rem;
+  padding: var(--control-pad-y) var(--control-pad-x);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 150ms, color 150ms, transform 150ms;
+}
+
+.manage-button-compact {
+  min-height: var(--control-height-sm);
+  padding: 0.375rem 0.625rem;
+  font-size: var(--text-xs);
+  gap: 0.25rem;
 }
 
 .manage-button-primary {
@@ -329,7 +427,7 @@ input.manage-input.pr-11 {
   border: 0;
   border-radius: var(--radius-md);
   padding: 0.8rem 1rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   line-height: 1.45rem;
   color: var(--ink);
 }
@@ -348,8 +446,8 @@ input.manage-input.pr-11 {
 
 .manage-icon-button {
   display: inline-flex;
-  min-height: 2.25rem;
-  min-width: 2.25rem;
+  min-height: var(--control-height);
+  min-width: var(--control-height);
   align-items: center;
   justify-content: center;
   border: 0;
@@ -359,6 +457,19 @@ input.manage-input.pr-11 {
   transition: background-color 150ms, color 150ms;
 }
 
+@media (max-width: 640px) {
+  :root {
+    --space-panel: 1rem;
+    --space-layout: 1rem;
+    --space-page: 1.25rem;
+    --control-height: 2.75rem;
+    --control-height-sm: 2.75rem;
+  }
+  .manage-shell { --control-height: 2.75rem; }
+  .manage-nav-link { min-height: 2.75rem; font-size: var(--text-sm); }
+  input.manage-input, select.manage-input { font-size: 1rem; }
+}
+
 .manage-icon-button:hover:not(:disabled) {
   background: var(--surface-3);
 }
@@ -366,6 +477,11 @@ input.manage-input.pr-11 {
 .manage-icon-button:disabled {
   cursor: not-allowed;
   opacity: 0.4;
+}
+
+.manage-icon-button-compact {
+  min-height: var(--control-height-sm);
+  min-width: var(--control-height-sm);
 }
 
 /* ---------- Hiệu ứng Skeleton Shimmer đồng bộ toàn hệ thống ---------- */

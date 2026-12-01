@@ -95,7 +95,7 @@ async function logout() {
 <template>
   <div data-ui class="manage-shell min-h-[100svh] text-ink">
     <header data-ui class="no-radius sticky top-0 z-30 border-b border-surface-3 bg-surface">
-      <div class="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6">
+      <div class="mx-auto flex h-[var(--manage-header-height)] max-w-[var(--manage-content-max)] items-center justify-between gap-4 px-4 sm:px-6">
         <div class="flex items-center gap-3">
           <button
             type="button"
@@ -152,9 +152,9 @@ async function logout() {
       </div>
     </header>
 
-    <div class="relative z-10 mx-auto flex max-w-[1600px]">
+    <div class="relative z-10 mx-auto flex max-w-[var(--manage-content-max)]">
       <aside
-        data-ui class="fixed inset-y-14 left-0 z-20 no-radius flex w-64 shrink-0 flex-col justify-between border-r border-surface-3 bg-surface p-4 transition-transform lg:sticky lg:top-14 lg:h-[calc(100svh-3.5rem)] lg:translate-x-0"
+        data-ui class="fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3 bg-surface p-3 transition-transform lg:sticky lg:top-[var(--manage-header-height)] lg:h-[calc(100svh-var(--manage-header-height))] lg:translate-x-0"
         :class="mobileNavOpen ? 'translate-x-0' : '-translate-x-full'"
       >
         <nav class="space-y-1" aria-label="Điều hướng quản lý">
@@ -162,7 +162,7 @@ async function logout() {
             v-for="link in links"
             :key="link.label"
             :to="link.to"
-            class="flex items-center gap-2.5 whitespace-nowrap px-3 py-2.5 text-sm font-medium transition-colors"
+            class="manage-nav-link font-medium transition-colors"
             :class="link.active ? 'bg-tint text-brand-soft' : 'text-muted hover:bg-surface-2 hover:text-ink'"
             @click="mobileNavOpen = false"
           >
@@ -186,12 +186,12 @@ async function logout() {
       <button
         v-if="mobileNavOpen"
         type="button"
-        class="fixed inset-14 z-10 bg-black/60 lg:hidden"
+        class="fixed bottom-0 left-0 right-0 top-[var(--manage-header-height)] z-10 bg-black/60 lg:hidden"
         aria-label="Đóng menu"
         @click="mobileNavOpen = false"
       />
 
-      <main class="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+      <main class="min-w-0 flex-1 px-4 py-[var(--space-page)] sm:px-6">
         <router-view />
       </main>
     </div>

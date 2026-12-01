@@ -266,20 +266,20 @@ function onSearchKeydown(event: KeyboardEvent) {
 
 <template>
   <header data-ui class="no-radius sticky top-0 z-40 border-b border-surface-3 bg-surface">
-    <div class="mx-auto flex min-h-[72px] max-w-[1440px] items-center gap-6 px-[var(--margin)]">
+    <div class="mx-auto flex min-h-[var(--public-header-height)] max-w-[var(--content-max)] items-center gap-4 px-[var(--margin)]">
       <router-link to="/" class="flex shrink-0 items-center gap-3" aria-label="NextCode - Trang chủ">
         <img
           src="/logo.jpg"
           alt="Logo NextCode"
           width="36"
           height="36"
-          class="h-9 w-9 rounded-lg bg-white object-contain p-1"
+          class="h-8 w-8 rounded-lg bg-white object-contain p-1"
         />
-        <span class="text-xl font-bold tracking-tight text-ink">NextCode</span>
+        <span class="text-lg font-bold tracking-tight text-ink">NextCode</span>
       </router-link>
 
       <nav
-        class="hidden shrink-0 items-center gap-5 text-sm font-medium text-muted lg:flex xl:gap-6"
+        class="hidden shrink-0 items-center gap-4 text-sm font-medium text-muted lg:flex xl:gap-5"
         aria-label="Điều hướng chính"
       >
         <router-link to="/" class="whitespace-nowrap transition-colors hover:text-ink">
@@ -713,7 +713,7 @@ function onSearchKeydown(event: KeyboardEvent) {
   gap: 0.625rem;
   padding: 0.625rem 0.75rem;
   text-align: left;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   color: var(--ink);
   transition: background-color 150ms, color 150ms;
 }

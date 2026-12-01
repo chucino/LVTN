@@ -713,7 +713,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Danh sách bình luận gốc -->
-          <div v-else class="space-y-6">
+          <div v-else class="space-y-[var(--space-stack)]">
             <article
               v-for="comment in comments"
               :key="comment.id"
@@ -1246,7 +1246,7 @@ onBeforeUnmount(() => {
         >
           <div
             data-ui
-            class="w-full max-w-md rounded-2xl border border-surface-3 bg-surface p-6 text-ink"
+            class="w-full max-w-md rounded-2xl border border-surface-3 bg-surface p-[var(--space-panel)] text-ink"
           >
             <div class="flex items-center justify-between">
               <h3 class="text-base font-bold text-ink">

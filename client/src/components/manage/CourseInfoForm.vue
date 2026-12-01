@@ -288,7 +288,7 @@ function save() {
 </script>
 
 <template>
-  <form data-ui class="space-y-6 bg-surface p-5 sm:p-6" novalidate @submit.prevent="save">
+  <form data-ui class="space-y-[var(--space-stack)] bg-surface p-5 sm:p-[var(--space-panel)]" novalidate @submit.prevent="save">
     <div v-if="readOnly" class="manage-alert-warning">
       <AlertTriangle class="h-4 w-4 shrink-0" />
       <span>{{ readOnlyReason }}</span>

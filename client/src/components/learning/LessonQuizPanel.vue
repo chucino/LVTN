@@ -104,7 +104,7 @@ function handleSubmit(): void {
 </script>
 
 <template>
-  <section v-if="hasQuiz" data-ui class="bg-surface p-6 sm:p-8" aria-labelledby="quiz-heading">
+  <section v-if="hasQuiz" data-ui class="bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]" aria-labelledby="quiz-heading">
     <div class="flex flex-wrap items-start justify-between gap-4 pb-2">
       <div>
         <div class="flex items-center gap-2 text-brand-soft">
@@ -152,7 +152,7 @@ function handleSubmit(): void {
     </div>
 
     <!-- Danh sách câu hỏi khi đã mở khóa -->
-    <form v-else class="mt-6 space-y-6" @submit.prevent="handleSubmit">
+    <form v-else class="mt-6 space-y-[var(--space-stack)]" @submit.prevent="handleSubmit">
       <!-- Thông báo kết quả lần nộp gần nhất -->
       <div
         v-if="lastSubmitResult"

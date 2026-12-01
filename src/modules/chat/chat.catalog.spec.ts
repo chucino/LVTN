@@ -11,19 +11,17 @@ function setup() {
     project: vi.fn().mockReturnThis(),
     sort: vi.fn().mockReturnThis(),
     limit: vi.fn().mockReturnThis(),
-    toArray: vi
-      .fn()
-      .mockResolvedValue([
-        {
-          _id: new Types.ObjectId(course),
-          title: 'Mới',
-          type: 'FREE',
-          description: 'Học HTML và CSS',
-          totalChapters: 4,
-          totalLessons: 20,
-          learningOutcomes: ['Xây dựng website'],
-        },
-      ]),
+    toArray: vi.fn().mockResolvedValue([
+      {
+        _id: new Types.ObjectId(course),
+        title: 'Mới',
+        type: 'FREE',
+        description: 'Học HTML và CSS',
+        totalChapters: 4,
+        totalLessons: 20,
+        learningOutcomes: ['Xây dựng website'],
+      },
+    ]),
   };
   const find = vi.fn(() => cursor);
   const distinct = vi.fn().mockResolvedValue([new Types.ObjectId(seen)]);

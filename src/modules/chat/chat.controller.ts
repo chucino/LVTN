@@ -1,5 +1,9 @@
+import { Public } from '../../common/decorators/public.decorator.js';
+import { ChatIdentityGuard, type ChatRequest } from './chat.identity.guard.js';
 import {
   Body,
+  Req,
+  UseGuards,
   Controller,
   Post,
   Res,
@@ -22,17 +26,21 @@ export class ChatController {
   private readonly logger = new Logger(ChatController.name);
   private readonly active = new Set<string>();
   constructor(private readonly chat: ChatService) {}
+  @Public()
+  @UseGuards(ChatIdentityGuard)
   @Post('stream')
   @HttpCode(200)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   async stream(
-    @CurrentUser('userId') userId: string,
+    @CurrentUser('userId') userId: string | undefined,
+    @Req() req: ChatRequest,
     @Body() body: ChatPromptDto,
     @Res() res: Response,
   ) {
-    if (this.active.has(userId))
+    const activeKey = userId ?? `guest-ip:${req.ip}`;
+    if (this.active.has(activeKey))
       throw new HttpException('Đang xử lý phản hồi', 429);
-    this.active.add(userId);
+    this.active.add(activeKey);
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 60000);
     res.on('close', () => abort.abort());
@@ -59,6 +67,7 @@ export class ChatController {
         emit,
         abort.signal,
         body.conversationId,
+        req.chatOwner,
       );
       emit('run.completed', { runId });
     } catch (error) {
@@ -77,7 +86,7 @@ export class ChatController {
     } finally {
       clearTimeout(timer);
       clearInterval(heartbeat);
-      this.active.delete(userId);
+      this.active.delete(activeKey);
       res.end();
     }
   }

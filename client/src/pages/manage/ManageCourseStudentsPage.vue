@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppPagination from '@/components/ui/AppPagination.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -147,7 +148,7 @@ watch(
 </script>
 
 <template>
-  <div data-ui class="space-y-6">
+  <div data-ui class="space-y-[var(--space-stack)]">
     <!-- Header & Breadcrumb -->
     <div>
       <router-link
@@ -313,7 +314,7 @@ watch(
     <!-- Student Table / Content -->
     <div data-ui class="bg-surface">
       <!-- Loading State -->
-      <div v-if="loading" class="p-8 space-y-4">
+      <div v-if="loading" class="p-[var(--space-panel-lg)] space-y-4">
         <div v-for="i in 5" :key="i" class="h-10 bg-ground"></div>
       </div>
 
@@ -342,14 +343,14 @@ watch(
 
       <!-- Table View (Desktop & Tablet) -->
       <div v-else-if="data && data.items.length > 0" class="hidden overflow-x-auto md:block">
-        <table class="w-full text-left text-xs">
+        <table class="manage-table w-full text-left text-xs">
           <thead class="bg-surface-2 font-medium text-muted">
             <tr>
-              <th class="px-4 py-3 font-medium">Học viên</th>
-              <th class="px-4 py-3 font-medium">Ngày đăng ký</th>
-              <th class="px-4 py-3 font-medium">Tiến độ học tập</th>
-              <th class="px-4 py-3 font-medium">Trạng thái</th>
-              <th class="px-4 py-3 font-medium">Chứng chỉ</th>
+              <th class="manage-cell-heading font-medium">Học viên</th>
+              <th class="manage-cell-heading font-medium">Ngày đăng ký</th>
+              <th class="manage-cell-heading font-medium">Tiến độ học tập</th>
+              <th class="manage-cell-heading font-medium">Trạng thái</th>
+              <th class="manage-cell-heading font-medium">Chứng chỉ</th>
             </tr>
           </thead>
           <tbody>
@@ -359,7 +360,7 @@ watch(
               class="odd:bg-ground even:bg-surface hover:bg-surface-2 transition-colors"
             >
               <!-- Student Info -->
-              <td class="px-4 py-3.5">
+              <td class="manage-cell">
                 <div class="flex items-center gap-2.5">
                   <div
                     class="h-8 w-8 shrink-0 flex items-center justify-center bg-surface-3 text-[11px] font-semibold text-ink overflow-hidden"
@@ -380,12 +381,12 @@ watch(
               </td>
 
               <!-- Enrolled At -->
-              <td class="px-4 py-3.5 tabular-nums text-muted whitespace-nowrap">
+              <td class="manage-cell tabular-nums text-muted whitespace-nowrap">
                 {{ formatDate(item.enrolledAt) }}
               </td>
 
               <!-- Progress Bar & % -->
-              <td class="px-4 py-3.5 tabular-nums">
+              <td class="manage-cell tabular-nums">
                 <div class="w-36 space-y-1">
                   <div class="flex justify-between text-[11px]">
                     <span class="text-muted">Đã học</span>
@@ -402,7 +403,7 @@ watch(
               </td>
 
               <!-- Status Badge -->
-              <td class="px-4 py-3.5 whitespace-nowrap">
+              <td class="manage-cell whitespace-nowrap">
                 <span
                   v-if="item.status === 'COMPLETED'"
                   class="inline-flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300"
@@ -420,7 +421,7 @@ watch(
               </td>
 
               <!-- Certificate Code -->
-              <td class="px-4 py-3.5 tabular-nums whitespace-nowrap">
+              <td class="manage-cell tabular-nums whitespace-nowrap">
                 <div v-if="item.certificateCode" class="flex items-center gap-1.5">
                   <span class="text-[11px] font-semibold text-emerald-300">
                     {{ item.certificateCode }}
@@ -510,32 +511,15 @@ watch(
         </article>
       </div>
 
-      <!-- Pagination -->
-      <div
-        v-if="data && data.totalPages > 1"
-        class="flex items-center justify-between bg-surface-2 px-4 py-3 text-xs text-muted"
-      >
-        <p class="tabular-nums">
-          Trang {{ data.page }} / {{ data.totalPages }} (Tổng số {{ data.total }} học viên)
-        </p>
-        <div class="flex items-center gap-1.5">
-          <button
-            type="button"
-            class="bg-surface px-2.5 py-1 text-ink disabled:opacity-40 disabled:pointer-events-none hover:bg-surface-3 transition-colors"
-            :disabled="data.page <= 1"
-            @click="changePage(data.page - 1)"
-          >
-            Trước
-          </button>
-          <button
-            type="button"
-            class="bg-surface px-2.5 py-1 text-ink disabled:opacity-40 disabled:pointer-events-none hover:bg-surface-3 transition-colors"
-            :disabled="data.page >= data.totalPages"
-            @click="changePage(data.page + 1)"
-          >
-            Sau
-          </button>
-        </div>
+      <div v-if="data" class="space-y-3 py-3">
+        <p class="text-center text-xs tabular-nums text-muted">Tổng số {{ data.total }} học viên</p>
+        <AppPagination
+          :page="data.page"
+          :total-pages="data.totalPages"
+          :busy="loading || !!error"
+          label="Phân trang học viên khóa học"
+          @change="changePage"
+        />
       </div>
     </div>
   </div>

@@ -42,7 +42,7 @@ function save() {
 
 <template>
   <dialog ref="dialog" data-ui class="manage-dialog m-auto w-[min(94vw,28rem)] bg-surface p-0 text-ink backdrop:bg-black/75" @cancel.prevent="emit('cancel')">
-    <form class="p-5 sm:p-6" @submit.prevent="save">
+    <form class="p-5 sm:p-[var(--space-panel)]" @submit.prevent="save">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-semibold text-ink">{{ title }}</h2>
         <button type="button" class="p-1.5 text-muted hover:bg-surface-2 hover:text-ink" aria-label="Đóng" :disabled="busy" @click="emit('cancel')"><X class="h-4 w-4" /></button>
