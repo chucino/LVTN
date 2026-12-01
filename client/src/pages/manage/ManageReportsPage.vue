@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  Flag,
   Gavel,
   RefreshCw,
   Trash2,
@@ -235,11 +234,7 @@ onMounted(() => {
     <!-- Tiêu đề trang & Mô tả phân quyền 2 tuyến -->
     <div class="flex flex-wrap items-start justify-between gap-4 bg-surface p-[var(--space-panel)]">
       <div>
-        <div class="flex items-center gap-2 text-xs font-semibold text-brand-soft">
-          <Flag class="h-4 w-4" />
-          <span>Kiểm duyệt Hỏi đáp và Cộng đồng</span>
-        </div>
-        <h1 class="mt-1 text-2xl font-extrabold text-ink">
+        <h1 class="text-2xl font-extrabold text-ink">
           Báo cáo vi phạm bình luận
         </h1>
       </div>

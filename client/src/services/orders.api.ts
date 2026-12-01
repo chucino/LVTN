@@ -5,11 +5,23 @@ import type {
   ManageOrdersQuery,
   ManageOrdersResponse,
   MyOrdersResponse,
+  MyOrderHistoryQuery,
+  MyOrderHistoryResponse,
   OrderDetail,
   OrderStatus,
 } from '@/types/order';
 
 export const ordersApi = {
+  async getMyHistory(
+    params: MyOrderHistoryQuery,
+    signal?: AbortSignal,
+  ): Promise<MyOrderHistoryResponse> {
+    const response = await http.get<ApiResponse<MyOrderHistoryResponse>>(
+      '/orders/my-history',
+      { params, signal },
+    );
+    return response.data.data;
+  },
   async previewCheckout(
     courseId: string,
     couponCode?: string,

@@ -156,7 +156,7 @@ onMounted(() => {
     <div class="flex flex-wrap items-center justify-between gap-4 bg-surface p-[var(--space-panel)]">
       <div>
         <h1 class="text-2xl font-bold text-ink">
-          Quản lý đơn hàng & Đối soát thanh toán
+          Quản lý đơn hàng & Thanh toán
         </h1>
       </div>
       <button
@@ -191,9 +191,9 @@ onMounted(() => {
         </p>
       </div>
       <div class="bg-surface p-[var(--space-panel)]">
-        <p class="text-xs font-medium text-muted">Đang chờ thanh toán</p>
-        <p class="mt-2 text-2xl font-extrabold tabular-nums text-amber-400">
-          {{ stats.pendingOrders }}
+        <p class="text-xs font-medium text-muted" title="Gồm đơn đã hủy và đơn quá hạn">Đã hủy</p>
+        <p class="mt-2 text-2xl font-extrabold tabular-nums text-ink">
+          {{ stats.cancelledOrders }}
         </p>
       </div>
     </div>
@@ -257,7 +257,7 @@ onMounted(() => {
           "
           @click="selectStatus('CANCELLED')"
         >
-          Đã hủy
+          Đã hủy ({{ stats.cancelledOrders }})
         </button>
       </div>
 

@@ -38,6 +38,8 @@ import {
   ManageOrdersResponseDto,
   MyOrdersQueryDto,
   MyOrdersResponseDto,
+  MyOrderHistoryQueryDto,
+  MyOrderHistoryResponseDto,
   OrderDetailResponseDto,
   PayosWebhookPayloadDto,
   ValidateCouponDto,
@@ -883,6 +885,180 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
+  /** Read-only history: all filters and summary stay scoped to the authenticated student. */
+  async getMyHistory(
+    studentId: string,
+    query: MyOrderHistoryQueryDto,
+  ): Promise<MyOrderHistoryResponseDto> {
+    const studentObjectId = new Types.ObjectId(studentId);
+    const scope = { studentId: studentObjectId };
+    const view = query.view ?? 'orders';
+    const filter: Record<string, unknown> = { ...scope };
+    if (view === 'transactions') filter.status = 'SUCCESS';
+    else if (query.status) filter.status = query.status;
+    if (query.orderId) {
+      filter[view === 'transactions' ? 'orderId' : '_id'] = new Types.ObjectId(
+        query.orderId,
+      );
+    }
+    if (query.from || query.to) {
+      const from = query.from ? new Date(query.from) : undefined;
+      const to = query.to ? new Date(query.to) : undefined;
+      if (from && to && from >= to)
+        throw new BadRequestException('Khoảng thời gian không hợp lệ');
+      filter.createdAt = {
+        ...(from ? { $gte: from } : {}),
+        ...(to ? { $lt: to } : {}),
+      };
+    }
+    const keyword = query.keyword?.trim();
+    if (keyword) {
+      const regex = new RegExp(
+        keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+        'i',
+      );
+      const courses = await this.courseModel
+        .find({ title: regex }, { _id: 1 })
+        .lean()
+        .exec();
+      filter.$or = [
+        { orderCode: regex },
+        { courseId: { $in: courses.map((course) => course._id) } },
+        ...(view === 'transactions' ? [{ reference: regex }] : []),
+      ];
+    }
+    const [orderStats, totalTransactions] = await Promise.all([
+      this.orderModel
+        .aggregate<{
+          totalOrders: number;
+          pendingOrders: number;
+          completedOrders: number;
+          cancelledOrders: number;
+          totalPaid: number;
+        }>([
+          { $match: scope },
+          {
+            $group: {
+              _id: null,
+              totalOrders: { $sum: 1 },
+              pendingOrders: {
+                $sum: {
+                  $cond: [{ $eq: ['$status', OrderStatus.PENDING] }, 1, 0],
+                },
+              },
+              completedOrders: {
+                $sum: {
+                  $cond: [{ $eq: ['$status', OrderStatus.COMPLETED] }, 1, 0],
+                },
+              },
+              cancelledOrders: {
+                $sum: {
+                  $cond: [
+                    {
+                      $in: [
+                        '$status',
+                        [OrderStatus.CANCELLED, OrderStatus.EXPIRED],
+                      ],
+                    },
+                    1,
+                    0,
+                  ],
+                },
+              },
+              totalPaid: {
+                $sum: {
+                  $cond: [
+                    { $eq: ['$status', OrderStatus.COMPLETED] },
+                    '$finalAmount',
+                    0,
+                  ],
+                },
+              },
+            },
+          },
+        ])
+        .exec(),
+      this.transactionModel
+        .countDocuments({ ...scope, status: 'SUCCESS' })
+        .exec(),
+    ]);
+    const limit = Math.min(50, Math.max(1, query.limit ?? 5));
+    const total =
+      view === 'transactions'
+        ? await this.transactionModel.countDocuments(filter).exec()
+        : await this.orderModel.countDocuments(filter).exec();
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const page = Math.min(totalPages, Math.max(1, query.page ?? 1));
+    const amountField = view === 'transactions' ? 'amount' : 'finalAmount';
+    const sort: Record<string, 1 | -1> =
+      query.sort === 'oldest'
+        ? { createdAt: 1, _id: 1 }
+        : query.sort === 'amount_asc' || query.sort === 'amount_desc'
+          ? {
+              [amountField]: query.sort === 'amount_asc' ? 1 : -1,
+              createdAt: -1,
+              _id: -1,
+            }
+          : { createdAt: -1, _id: -1 };
+    const response: MyOrderHistoryResponseDto = {
+      orders: [],
+      transactions: [],
+      total,
+      page,
+      limit,
+      totalPages,
+      summary: {
+        totalOrders: orderStats[0]?.totalOrders ?? 0,
+        pendingOrders: orderStats[0]?.pendingOrders ?? 0,
+        completedOrders: orderStats[0]?.completedOrders ?? 0,
+        cancelledOrders: orderStats[0]?.cancelledOrders ?? 0,
+        totalPaid: orderStats[0]?.totalPaid ?? 0,
+        totalTransactions,
+      },
+    };
+    if (view === 'orders') {
+      const orders = await this.orderModel
+        .find(filter)
+        .sort(sort)
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .exec();
+      response.orders = await Promise.all(
+        orders.map((order) => this.serializeOrder(order)),
+      );
+    } else {
+      const transactions = await this.transactionModel
+        .find(filter)
+        .sort(sort)
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .exec();
+      const courseIds = [
+        ...new Set(transactions.map((tx) => tx.courseId.toString())),
+      ].map((id) => new Types.ObjectId(id));
+      const courses = await this.courseModel
+        .find({ _id: { $in: courseIds } }, { title: 1 })
+        .lean()
+        .exec();
+      const titles = new Map(
+        courses.map((course) => [course._id.toString(), course.title]),
+      );
+      response.transactions = transactions.map((tx) => ({
+        id: tx._id.toString(),
+        orderId: tx.orderId.toString(),
+        orderCode: tx.orderCode,
+        courseId: tx.courseId.toString(),
+        courseTitle: titles.get(tx.courseId.toString()) ?? 'Khóa học NextCode',
+        amount: tx.amount,
+        reference: tx.reference,
+        provider: tx.provider,
+        transactionDateTime: tx.transactionDateTime,
+        createdAt: tx.createdAt.toISOString(),
+      }));
+    }
+    return response;
+  }
+
   async getManageOrders(
     query: ManageOrdersQueryDto,
   ): Promise<ManageOrdersResponseDto> {
@@ -891,7 +1067,10 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
 
     const filter: Record<string, unknown> = {};
     if (query.status) {
-      filter.status = query.status;
+      filter.status =
+        query.status === OrderStatus.CANCELLED
+          ? { $in: [OrderStatus.CANCELLED, OrderStatus.EXPIRED] }
+          : query.status;
     }
 
     const keyword = query.keyword?.trim();

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppPagination from '@/components/ui/AppPagination.vue';
+import { normalizePage } from '@/lib/pagination';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -37,9 +38,12 @@ const statusFilter = ref<ManageCourseStudentsStatusFilter>(
 const sortOption = ref<ManageCourseStudentsSort>(
   (route.query.sort as ManageCourseStudentsSort) || 'NEWEST',
 );
-const currentPage = ref(Number(route.query.page) || 1);
+const currentPage = ref(
+  normalizePage(Number(route.query.page), Number.MAX_SAFE_INTEGER),
+);
 
 let searchTimeout: ReturnType<typeof setTimeout> | undefined;
+let latestStudentRequest = 0;
 
 function formatDate(isoString: string | null): string {
   if (!isoString) return '-';
@@ -67,24 +71,36 @@ function getInitials(name: string): string {
 
 async function fetchStudents() {
   if (!courseId.value) return;
+  const requestId = ++latestStudentRequest;
+  const requestedPage = normalizePage(currentPage.value, Number.MAX_SAFE_INTEGER);
+  currentPage.value = requestedPage;
   loading.value = true;
   error.value = null;
 
   try {
     const params: ManageCourseStudentsQuery = {
-      page: currentPage.value,
+      page: requestedPage,
       limit: 10,
       search: keyword.value.trim() || undefined,
       status: statusFilter.value,
       sort: sortOption.value,
     };
-    data.value = await enrollmentsApi.getCourseStudents(courseId.value, params);
+    const res = await enrollmentsApi.getCourseStudents(courseId.value, params);
+    if (requestId !== latestStudentRequest) return;
+    const lastPage = Math.max(1, res.totalPages);
+    if (requestedPage > lastPage) {
+      currentPage.value = lastPage;
+      syncUrlAndFetch();
+      return;
+    }
+    data.value = res;
   } catch (err: any) {
+    if (requestId !== latestStudentRequest) return;
     error.value =
       err.response?.data?.message ||
       'Không thể tải danh sách học viên. Vui lòng thử lại sau.';
   } finally {
-    loading.value = false;
+    if (requestId === latestStudentRequest) loading.value = false;
   }
 }
 
@@ -122,8 +138,10 @@ function onSortChange() {
 }
 
 function changePage(page: number) {
-  if (page < 1 || (data.value && page > data.value.totalPages)) return;
-  currentPage.value = page;
+  const maxPage = data.value ? Math.max(1, data.value.totalPages) : Number.MAX_SAFE_INTEGER;
+  const nextPage = normalizePage(page, maxPage);
+  if (nextPage === currentPage.value) return;
+  currentPage.value = nextPage;
   syncUrlAndFetch();
 }
 

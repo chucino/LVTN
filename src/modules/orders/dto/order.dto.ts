@@ -2,9 +2,11 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
+  IsDateString,
   IsEnum,
   IsInt,
   IsNotEmpty,
+  IsMongoId,
   IsObject,
   IsOptional,
   IsString,
@@ -64,6 +66,63 @@ export class MyOrdersQueryDto {
   @IsOptional()
   @IsEnum(OrderStatus)
   status?: OrderStatus;
+}
+
+export class MyOrderHistoryQueryDto extends MyOrdersQueryDto {
+  @ApiPropertyOptional({ enum: ['orders', 'transactions'], default: 'orders' })
+  @IsOptional()
+  @IsEnum({ orders: 'orders', transactions: 'transactions' })
+  view?: 'orders' | 'transactions';
+
+  @ApiPropertyOptional({ default: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number;
+
+  @ApiPropertyOptional({ default: 5, maximum: 50 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  limit?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  keyword?: string;
+
+  @ApiPropertyOptional({ description: 'Thời điểm bắt đầu (bao gồm), ISO 8601' })
+  @IsOptional()
+  @IsDateString({ strict: true })
+  from?: string;
+
+  @ApiPropertyOptional({
+    description: 'Thời điểm kết thúc (không bao gồm), ISO 8601',
+  })
+  @IsOptional()
+  @IsDateString({ strict: true })
+  to?: string;
+
+  @ApiPropertyOptional({
+    enum: ['newest', 'oldest', 'amount_desc', 'amount_asc'],
+  })
+  @IsOptional()
+  @IsEnum({
+    newest: 'newest',
+    oldest: 'oldest',
+    amount_desc: 'amount_desc',
+    amount_asc: 'amount_asc',
+  })
+  sort?: 'newest' | 'oldest' | 'amount_desc' | 'amount_asc';
+
+  @ApiPropertyOptional({ description: 'Lọc giao dịch của một đơn hàng' })
+  @IsOptional()
+  @IsMongoId()
+  orderId?: string;
 }
 
 export class ManageOrdersQueryDto {
@@ -318,6 +377,22 @@ export class MyOrdersResponseDto {
 
   @ApiProperty({ type: [PaymentTransactionItemDto] })
   transactions!: PaymentTransactionItemDto[];
+}
+
+export class MyOrderHistoryResponseDto extends MyOrdersResponseDto {
+  @ApiProperty() page!: number;
+  @ApiProperty() limit!: number;
+  @ApiProperty() total!: number;
+  @ApiProperty() totalPages!: number;
+  @ApiProperty()
+  summary!: {
+    totalOrders: number;
+    pendingOrders: number;
+    completedOrders: number;
+    cancelledOrders: number;
+    totalPaid: number;
+    totalTransactions: number;
+  };
 }
 
 export class ManageOrdersStatsDto {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useClientPagination } from '@/composables/useClientPagination';
 import AppPagination from '@/components/ui/AppPagination.vue';
+import StudentOrdersPanel from '@/components/order/StudentOrdersPanel.vue';
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -11,7 +12,6 @@ import {
   Calendar,
   Camera,
   CheckCircle2,
-  Clock,
   Compass,
   CreditCard,
   Eye,
@@ -21,19 +21,16 @@ import {
   Lock,
   Mail,
   PlayCircle,
-  QrCode,
   Save,
   Trash2,
   UserRound,
-  XCircle,
 } from 'lucide-vue-next';
 import CertificateCardView from '@/components/certificate/CertificateCardView.vue';
 import CourseCover from '@/components/course/CourseCover.vue';
-import { formatCourseDuration, formatCoursePrice } from '@/lib/course-format';
+import { formatCourseDuration } from '@/lib/course-format';
 import { certificatesApi } from '@/services/certificates.api';
 import { coursesApi } from '@/services/courses.api';
 import { enrollmentsApi } from '@/services/enrollments.api';
-import { ordersApi } from '@/services/orders.api';
 import { uploadsApi } from '@/services/uploads.api';
 import { usersApi } from '@/services/users.api';
 import { useAuthStore } from '@/stores/auth.store';
@@ -42,11 +39,6 @@ import type {
   EnrollmentStatus,
   MyEnrolledCourseItem,
 } from '@/types/learning';
-import type {
-  OrderDetail,
-  OrderStatus,
-  PaymentTransactionItem,
-} from '@/types/order';
 import type { ProfileTab } from '@/types/user';
 
 const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
@@ -115,11 +107,6 @@ const courseStatusFilter = ref<'ALL' | EnrollmentStatus>('ALL');
 const myCertificates = ref<CertificateItem[]>([]);
 const certificatesLoading = ref(false);
 const selectedCertificate = ref<CertificateItem | null>(null);
-const myOrders = ref<OrderDetail[]>([]);
-const myTransactions = ref<PaymentTransactionItem[]>([]);
-const ordersLoading = ref(false);
-const orderStatusFilter = ref<'ALL' | OrderStatus>('ALL');
-
 const filteredMyCourses = computed(() => {
   if (courseStatusFilter.value === 'ALL') return myCourses.value;
   return myCourses.value.filter((item) => item.status === courseStatusFilter.value);
@@ -131,16 +118,6 @@ const {
   items: pagedMyCourses,
   setPage: setCoursesPage,
 } = useClientPagination(filteredMyCourses, 6, [courseStatusFilter, activeTab]);
-
-const filteredMyOrders = computed(() => {
-  if (orderStatusFilter.value === 'ALL') return myOrders.value;
-  if (orderStatusFilter.value === 'CANCELLED') {
-    return myOrders.value.filter(
-      (item) => item.status === 'CANCELLED' || item.status === 'EXPIRED',
-    );
-  }
-  return myOrders.value.filter((item) => item.status === orderStatusFilter.value);
-});
 
 const roleLabel = computed(() => {
   switch (authStore.user?.role) {
@@ -226,24 +203,19 @@ async function loadStudentLearningData(): Promise<void> {
   if (authStore.user?.role !== 'STUDENT') return;
   coursesLoading.value = true;
   certificatesLoading.value = true;
-  ordersLoading.value = true;
   try {
-    const [coursesData, certsData, ordersData] = await Promise.all([
+    const [coursesData, certsData] = await Promise.all([
       enrollmentsApi.getMyCourses().catch(() => []),
       certificatesApi.getMyCertificates().catch(() => []),
-      ordersApi.getMyOrders().catch(() => ({ orders: [], transactions: [] })),
     ]);
     myCourses.value = coursesData;
     myCertificates.value = certsData;
-    myOrders.value = ordersData.orders;
-    myTransactions.value = ordersData.transactions;
     if (certsData.length > 0 && !selectedCertificate.value) {
       selectedCertificate.value = certsData[0] ?? null;
     }
   } finally {
     coursesLoading.value = false;
     certificatesLoading.value = false;
-    ordersLoading.value = false;
   }
 }
 
@@ -928,230 +900,10 @@ async function handleChangePassword() {
     </section>
 
     <!-- Tab 4: Orders & Payment History -->
-    <section
+    <StudentOrdersPanel
       v-else-if="activeTab === 'orders'"
-      class="flex-1 space-y-[var(--space-stack)] bg-surface p-[var(--space-panel)] sm:p-[var(--space-panel-lg)]"
-    >
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h2 class="text-lg font-semibold text-ink">
-            Đơn hàng & Lịch sử thanh toán
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            class="px-3.5 py-2 text-xs font-semibold transition-colors"
-            :class="
-              orderStatusFilter === 'ALL'
-                ? 'bg-brand text-white'
-                : 'bg-ground text-ink hover:bg-surface-2'
-            "
-            @click="orderStatusFilter = 'ALL'"
-          >
-            Tất cả ({{ myOrders.length }})
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-xs font-semibold transition-colors"
-            :class="
-              orderStatusFilter === 'PENDING'
-                ? 'bg-brand text-white'
-                : 'bg-ground text-ink hover:bg-surface-2'
-            "
-            @click="orderStatusFilter = 'PENDING'"
-          >
-            Chờ thanh toán
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-xs font-semibold transition-colors"
-            :class="
-              orderStatusFilter === 'COMPLETED'
-                ? 'bg-brand text-white'
-                : 'bg-ground text-ink hover:bg-surface-2'
-            "
-            @click="orderStatusFilter = 'COMPLETED'"
-          >
-            Hoàn tất
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-xs font-semibold transition-colors"
-            :class="
-              orderStatusFilter === 'CANCELLED'
-                ? 'bg-brand text-white'
-                : 'bg-ground text-ink hover:bg-surface-2'
-            "
-            @click="orderStatusFilter = 'CANCELLED'"
-          >
-            Đã hủy
-          </button>
-        </div>
-      </div>
-
-      <div v-if="ordersLoading" class="space-y-3" aria-busy="true">
-        <div v-for="i in 3" :key="i" class="nc-skeleton h-24 bg-ground" />
-      </div>
-
-      <div
-        v-else-if="filteredMyOrders.length === 0"
-        class="flex flex-col items-center justify-center bg-ground px-6 py-14 text-center"
-      >
-        <CreditCard class="h-8 w-8 text-muted" />
-        <h3 class="mt-4 text-base font-semibold text-ink">
-          {{
-            myOrders.length === 0
-              ? 'Bạn chưa có đơn hàng nào'
-              : 'Không có đơn hàng nào trong bộ lọc này'
-          }}
-        </h3>
-        <p class="mt-2 max-w-md text-xs leading-5 text-muted sm:text-sm">
-          Khi bạn đăng ký mua khóa học Pro, thông tin mã đơn hàng, trạng thái thanh toán và lịch sử giao dịch sẽ hiển thị đầy đủ tại đây.
-        </p>
-        <router-link :to="{ name: 'Courses' }" class="manage-button-primary mt-5">
-          <Compass class="h-4 w-4" />
-          <span>Khám phá khóa học Pro</span>
-        </router-link>
-      </div>
-
-      <div v-else class="space-y-4">
-        <article
-          v-for="order in filteredMyOrders"
-          :key="order.id"
-          class="flex flex-col justify-between gap-4 bg-ground p-5 sm:flex-row sm:items-center"
-        >
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2.5 text-xs">
-              <span class="bg-surface px-2.5 py-1 font-extrabold tabular-nums text-brand-soft">
-                {{ order.orderCode }}
-              </span>
-              <span
-                class="inline-flex items-center gap-1 px-2.5 py-1 font-bold"
-                :class="
-                  order.status === 'COMPLETED'
-                    ? 'bg-teal-tint text-teal'
-                    : order.status === 'PENDING'
-                      ? 'bg-amber-500/15 text-amber-400'
-                      : 'bg-surface text-muted'
-                "
-              >
-                <CheckCircle2 v-if="order.status === 'COMPLETED'" class="h-3.5 w-3.5" />
-                <Clock v-else-if="order.status === 'PENDING'" class="h-3.5 w-3.5" />
-                <XCircle v-else class="h-3.5 w-3.5" />
-                <span>
-                  {{
-                    order.status === 'COMPLETED'
-                      ? 'Hoàn tất'
-                      : order.status === 'PENDING'
-                        ? 'Chờ thanh toán'
-                        : order.status === 'EXPIRED'
-                          ? 'Quá hạn'
-                          : 'Đã hủy'
-                  }}
-                </span>
-              </span>
-              <span class="tabular-nums text-muted">
-                Ngày tạo: {{ formatShortDate(order.createdAt) }}
-              </span>
-            </div>
-
-            <h3 class="text-base font-bold text-ink">
-              {{ order.courseTitle }}
-            </h3>
-            <p class="text-xs text-muted">
-              Giảng viên: {{ order.instructorName }}
-              <template v-if="order.couponCode">
-                · Đã áp mã <strong class="text-teal">{{ order.couponCode }}</strong> (-{{ formatCoursePrice(order.discountAmount) }})
-              </template>
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
-            <div class="sm:text-right">
-              <p class="text-xs text-muted">Tổng thanh toán</p>
-              <p class="text-lg font-extrabold tabular-nums text-[#f05123]">
-                {{ formatCoursePrice(order.finalAmount) }}
-              </p>
-            </div>
-
-            <router-link
-              v-if="order.status === 'PENDING'"
-              :to="{
-                name: 'CourseCheckout',
-                params: { courseId: order.courseId },
-                query: { orderId: order.id },
-              }"
-              class="manage-button-primary text-xs"
-            >
-              <QrCode class="h-4 w-4" />
-              <span>Tiếp tục thanh toán</span>
-            </router-link>
-
-            <router-link
-              v-else-if="order.status === 'COMPLETED'"
-              :to="{
-                name: 'CourseLearning',
-                params: { courseId: order.courseId },
-              }"
-              class="manage-button-primary text-xs"
-            >
-              <PlayCircle class="h-4 w-4" />
-              <span>Vào học ngay</span>
-            </router-link>
-
-            <router-link
-              v-else
-              :to="{
-                name: 'CourseCheckout',
-                params: { courseId: order.courseId },
-              }"
-              class="manage-button-secondary text-xs"
-            >
-              <span>Đặt mua lại</span>
-            </router-link>
-          </div>
-        </article>
-
-        <!-- Lịch sử giao dịch đã thanh toán -->
-        <div v-if="myTransactions.length > 0" class="pt-4">
-          <h3 class="text-sm font-bold text-ink">
-            Lịch sử giao dịch thành công ({{ myTransactions.length }})
-          </h3>
-          <div class="mt-3 overflow-x-auto bg-ground">
-            <table class="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr class="bg-surface text-muted">
-                  <th class="px-4 py-3">Mã giao dịch</th>
-                  <th class="px-4 py-3">Mã đơn</th>
-                  <th class="px-4 py-3">Khóa học</th>
-                  <th class="px-4 py-3">Số tiền</th>
-                  <th class="px-4 py-3">Ngày thanh toán</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="tx in myTransactions" :key="tx.id" class="even:bg-surface/40">
-                  <td class="px-4 py-3 font-semibold tabular-nums text-ink">
-                    {{ tx.reference }}
-                  </td>
-                  <td class="px-4 py-3 font-bold tabular-nums text-brand-soft">
-                    {{ tx.orderCode }}
-                  </td>
-                  <td class="px-4 py-3 text-ink">{{ tx.courseTitle }}</td>
-                  <td class="px-4 py-3 font-bold tabular-nums text-[#f05123]">
-                    {{ formatCoursePrice(tx.amount) }}
-                  </td>
-                  <td class="px-4 py-3 tabular-nums text-muted">
-                    {{ formatShortDate(tx.createdAt) }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
+      :owned-course-ids="myCourses.map(course => course.courseId)"
+    />
 
     <!-- Tab 5: Password & Security -->
     <section
@@ -1278,10 +1030,10 @@ async function handleChangePassword() {
 
       <!-- Left Vertical Navigation Sidebar -->
       <aside
-        class="order-first w-full shrink-0 bg-surface p-3.5 lg:w-[var(--sidebar-width)]"
+        class="order-first w-full shrink-0 bg-surface p-3.5 lg:w-max lg:min-w-[var(--sidebar-width)]"
       >
         <nav
-          class="flex flex-col gap-1"
+          class="flex flex-col gap-1 overflow-x-auto whitespace-nowrap"
           role="tablist"
           aria-label="Các mục trang cá nhân"
         >

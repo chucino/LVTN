@@ -81,6 +81,37 @@ export interface MyOrdersResponse {
   transactions: PaymentTransactionItem[];
 }
 
+export type OrderHistoryView = 'orders' | 'transactions';
+export type OrderHistorySort =
+  'newest' | 'oldest' | 'amount_desc' | 'amount_asc';
+export interface MyOrderHistoryQuery {
+  view?: OrderHistoryView;
+  page?: number;
+  limit?: number;
+  keyword?: string;
+  status?: OrderStatus;
+  from?: string;
+  to?: string;
+  sort?: OrderHistorySort;
+  orderId?: string;
+}
+export interface MyOrderHistoryResponse extends MyOrdersResponse {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  summary: {
+    totalOrders: number;
+    pendingOrders: number;
+    completedOrders: number;
+    /** Cancelled and expired orders, consistent with the admin summary. */
+    cancelledOrders: number;
+    /** Sum of completed order values, consistent with the admin revenue definition. */
+    totalPaid: number;
+    totalTransactions: number;
+  };
+}
+
 export interface ManageOrdersQuery {
   keyword?: string;
   status?: OrderStatus;

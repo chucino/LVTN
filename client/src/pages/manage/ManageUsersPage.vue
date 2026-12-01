@@ -60,7 +60,7 @@ const currentPage = computed(() => {
 
 const selectedRole = computed<Role | undefined>(() => {
   const r = route.query.role;
-  return r === 'STUDENT' || r === 'INSTRUCTOR' || r === 'ACCOUNTANT' || r === 'ADMIN'
+  return r === 'STUDENT' || r === 'INSTRUCTOR' || r === 'ADMIN'
     ? r
     : undefined;
 });
@@ -79,7 +79,6 @@ const roleTabs: Array<{ label: string; value?: Role }> = [
   { label: 'Tất cả vai trò' },
   { label: 'Học viên', value: 'STUDENT' },
   { label: 'Giảng viên', value: 'INSTRUCTOR' },
-  { label: 'Kế toán', value: 'ACCOUNTANT' },
   { label: 'Quản trị viên', value: 'ADMIN' },
 ];
 
@@ -302,7 +301,7 @@ async function submitCreateUser() {
           Admin Control Center
         </p>
         <h1 class="mt-1 font-display text-2xl font-normal tracking-tight text-ink sm:text-3xl">
-          Quản lý người dùng & Phân quyền
+          Quản lý người dùng
         </h1>
       </div>
       <button
@@ -322,15 +321,15 @@ async function submitCreateUser() {
         <p class="mt-1 font-display text-2xl font-normal tabular-nums text-ink">{{ stats.total }}</p>
       </div>
       <div class="bg-surface p-4">
-        <span class="text-xs font-medium text-muted">Học viên (STUDENT)</span>
+        <span class="text-xs font-medium text-muted">Học viên</span>
         <p class="mt-1 font-display text-2xl font-normal tabular-nums text-ink">{{ stats.students }}</p>
       </div>
       <div class="bg-surface p-4">
-        <span class="text-xs font-medium text-muted">Giảng viên (INSTRUCTOR)</span>
+        <span class="text-xs font-medium text-muted">Giảng viên</span>
         <p class="mt-1 font-display text-2xl font-normal tabular-nums text-ink">{{ stats.instructors }}</p>
       </div>
       <div class="bg-surface p-4">
-        <span class="text-xs font-medium text-muted">Quản trị (ADMIN)</span>
+        <span class="text-xs font-medium text-muted">Quản trị viên</span>
         <p class="mt-1 font-display text-2xl font-normal tabular-nums text-ink">{{ stats.admins }}</p>
       </div>
       <div class="col-span-2 bg-surface p-4 sm:col-span-1">
@@ -475,7 +474,7 @@ async function submitCreateUser() {
               <th class="manage-cell-heading font-medium">Người dùng</th>
               <th class="manage-cell-heading font-medium">Nghề nghiệp / Ngày sinh</th>
               <th class="manage-cell-heading font-medium">Trạng thái</th>
-              <th class="manage-cell-heading font-medium">Vai trò (Phân quyền)</th>
+              <th class="manage-cell-heading font-medium">Vai trò</th>
               <th class="manage-cell-heading font-medium">Ngày tạo</th>
               <th class="manage-cell-heading font-medium text-right">Thao tác</th>
             </tr>
@@ -541,10 +540,9 @@ async function submitCreateUser() {
                     )
                   "
                 >
-                  <option value="STUDENT">STUDENT (Học viên)</option>
-                  <option value="INSTRUCTOR">INSTRUCTOR (Giảng viên)</option>
-                  <option value="ACCOUNTANT">ACCOUNTANT (Kế toán)</option>
-                  <option value="ADMIN">ADMIN (Quản trị viên)</option>
+                  <option value="STUDENT">Học viên</option>
+                  <option value="INSTRUCTOR">Giảng viên</option>
+                  <option value="ADMIN">Quản trị viên</option>
                 </select>
               </td>
               <td class="manage-cell whitespace-nowrap text-xs tabular-nums text-muted">
@@ -624,10 +622,9 @@ async function submitCreateUser() {
                 )
               "
             >
-              <option value="STUDENT">STUDENT (Học viên)</option>
-              <option value="INSTRUCTOR">INSTRUCTOR (Giảng viên)</option>
-              <option value="ACCOUNTANT">ACCOUNTANT (Kế toán)</option>
-              <option value="ADMIN">ADMIN (Quản trị viên)</option>
+              <option value="STUDENT">Học viên</option>
+              <option value="INSTRUCTOR">Giảng viên</option>
+              <option value="ADMIN">Quản trị viên</option>
             </select>
 
             <button
@@ -735,12 +732,11 @@ async function submitCreateUser() {
             </label>
 
             <label class="manage-field">
-              <span>Vai trò (RBAC) <span class="text-brand-soft">*</span></span>
+              <span>Vai trò <span class="text-brand-soft">*</span></span>
               <select v-model="createForm.role" class="manage-input">
-                <option value="INSTRUCTOR">Giảng viên (INSTRUCTOR)</option>
-                <option value="STUDENT">Học viên (STUDENT)</option>
-                <option value="ACCOUNTANT">Kế toán (ACCOUNTANT)</option>
-                <option value="ADMIN">Quản trị viên (ADMIN)</option>
+                <option value="INSTRUCTOR">Giảng viên</option>
+                <option value="STUDENT">Học viên</option>
+                <option value="ADMIN">Quản trị viên</option>
               </select>
             </label>
           </div>

@@ -363,12 +363,8 @@ watch(
               : (selected?.name ?? 'Mã giảm giá')
           }}
         </h1>
-        <p class="mt-2 text-sm text-muted">
-          {{
-            editing
-              ? 'Thiết lập chính sách chung trước khi phát hành mã.'
-              : 'Mỗi mã có số lượt riêng. Giới hạn mỗi học viên được tính trên toàn chương trình.'
-          }}
+        <p v-if="editing" class="mt-2 text-sm text-muted">
+          Thiết lập chính sách chung trước khi phát hành mã.
         </p>
       </div>
       <div v-if="!editing" class="flex gap-2">

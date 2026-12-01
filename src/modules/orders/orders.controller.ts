@@ -30,6 +30,8 @@ import {
   ManageOrdersResponseDto,
   MyOrdersQueryDto,
   MyOrdersResponseDto,
+  MyOrderHistoryQueryDto,
+  MyOrderHistoryResponseDto,
   OrderDetailResponseDto,
   PayosWebhookPayloadDto,
   ValidateCouponDto,
@@ -88,6 +90,22 @@ export class OrdersController {
     @CurrentUser() user: CurrentUserData,
   ): Promise<MyOrdersResponseDto> {
     return this.ordersService.getMyOrders(user.userId, query);
+  }
+
+  @Get('orders/my-history')
+  @ApiBearerAuth()
+  @UseGuards(RolesGuard)
+  @Roles(Role.STUDENT)
+  @ApiOperation({
+    summary:
+      'Tra cứu đơn hàng/giao dịch của học viên, phân trang và thống kê toàn bộ',
+  })
+  @ApiResponse({ status: 200, type: MyOrderHistoryResponseDto })
+  getMyHistory(
+    @Query() query: MyOrderHistoryQueryDto,
+    @CurrentUser() user: CurrentUserData,
+  ): Promise<MyOrderHistoryResponseDto> {
+    return this.ordersService.getMyHistory(user.userId, query);
   }
 
   @Get('orders/:id')
@@ -149,7 +167,8 @@ export class OrdersController {
   @Roles(Role.STUDENT, Role.ADMIN, Role.ACCOUNTANT)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
-    summary: 'Hủy đơn hàng đang chờ thanh toán và hủy link thanh toán trên payOS',
+    summary:
+      'Hủy đơn hàng đang chờ thanh toán và hủy link thanh toán trên payOS',
   })
   @ApiParam({ name: 'id', description: 'Mongo ObjectId của đơn hàng' })
   @ApiResponse({ status: 200, type: OrderDetailResponseDto })
