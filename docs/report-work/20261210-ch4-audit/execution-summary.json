@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Jakarta",
+  "runs": [
+    {
+      "file": "server-current.json",
+      "layer": "service/unit",
+      "tests": 156,
+      "passed": 156,
+      "failed": 0,
+      "skipped": 0,
+      "test_files": 18,
+      "start_epoch_ms": 1796907446422
+    },
+    {
+      "file": "client-current.json",
+      "layer": "client unit",
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "test_files": 5,
+      "start_epoch_ms": 1796907453445
+    },
+    {
+      "file": "mongo-current.json",
+      "layer": "isolated MongoDB integration",
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "test_files": 1,
+      "start_epoch_ms": 1796907560131
+    }
+  ],
+  "total_tests": 197,
+  "current_browser_run": false,
+  "historical_browser_evidence_date": "2026-12-08",
+  "report_modified": false
+}

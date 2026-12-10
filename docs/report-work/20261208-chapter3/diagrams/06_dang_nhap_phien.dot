@@ -1,0 +1,35 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Người dùng\nGửi email và mật khẩu", shape="box", style="rounded"];
+b [label="Tài khoản được phép\nvà mật khẩu đúng?", shape="diamond"];
+x [label="Máy chủ\nTừ chối đăng nhập", shape="box", style="rounded"];
+c [label="Máy chủ\nCấp JWT; lưu bản băm refresh token", shape="box", style="rounded"];
+d [label="Trình duyệt\nGiữ JWT trong bộ nhớ; cookie HttpOnly", shape="box", style="rounded"];
+e [label="Giao diện\nGọi API nghiệp vụ", shape="box", style="rounded"];
+f [label="JWT cần làm mới?", shape="diamond"];
+g [label="Giao diện\nGửi một yêu cầu /auth/refresh", shape="box", style="rounded"];
+h [label="Refresh token\nhợp lệ, chưa thu hồi?", shape="diamond"];
+i [label="Máy chủ\nThu hồi mã cũ, cấp cặp mã mới", shape="box", style="rounded"];
+j [label="Máy chủ / giao diện\nTừ chối; tái dùng mã: thu hồi phiên tài khoản", shape="box", style="rounded"];
+k [label="Máy chủ\nKiểm tra vai trò và quyền dữ liệu", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> x [label="Không"];
+x -> z [label=""];
+b -> c [label="Có"];
+c -> d [label=""];
+d -> e [label=""];
+e -> f [label=""];
+f -> g [label="Có"];
+g -> h [label=""];
+h -> i [label="Có"];
+i -> k [label="Thử lại API một lần"];
+h -> j [label="Không"];
+j -> z [label=""];
+f -> k [label="Không"];
+k -> z [label=""];
+}

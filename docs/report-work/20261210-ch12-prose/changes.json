@@ -1,0 +1,642 @@
+[
+  {
+    "body_index": 196,
+    "before": "Các tác nhân chính được trình bày theo bốn nhóm sử dụng: khách truy cập, học viên, giảng viên và quản trị viên. Ngoài ra còn có các dịch vụ bên ngoài gồm: dịch vụ email, thanh toán payOS và dịch vụ AI hỗ trợ chatbot.",
+    "after": "Hệ thống phục vụ bốn nhóm người dùng chính: khách truy cập, học viên, giảng viên và quản trị viên. Các dịch vụ bên ngoài hỗ trợ gửi email, thanh toán qua payOS và xử lý câu hỏi bằng trí tuệ nhân tạo (AI) trong chatbot, tức trợ lý trao đổi với người dùng qua tin nhắn."
+  },
+  {
+    "body_index": 211,
+    "before": "Hình 1.1 trình bày các nhóm chức năng chính của NextCode. Khách truy cập tra cứu thông tin và đăng ký tài khoản; học viên đăng ký khóa học, thanh toán và học tập; giảng viên biên soạn nội dung, theo dõi và hỗ trợ học viên; quản trị viên quản lý và vận hành hệ thống.",
+    "after": "Sơ đồ use case (trường hợp sử dụng) mô tả những công việc mà mỗi nhóm người dùng có thể thực hiện với hệ thống. Hình 1.1 trình bày các nhóm chức năng chính của NextCode: khách truy cập tìm hiểu thông tin và đăng ký tài khoản; học viên đăng ký khóa học, thanh toán và học tập; giảng viên biên soạn, theo dõi và hỗ trợ học viên; quản trị viên quản lý và vận hành hệ thống."
+  },
+  {
+    "body_index": 222,
+    "before": "Hình 1.2 minh họa quy trình học tập của khách truy cập và học viên trên hệ thống, từ giai đoạn tìm hiểu khóa học, đăng ký tham gia đến hoàn thành khóa học. Trong quy trình này, người dùng cần tạo tài khoản để truy cập hệ thống và thực hiện đăng ký khóa học. Sau khi đăng ký, hệ thống ghi nhận thông tin tham gia, đồng thời theo dõi quyền truy cập và tiến độ học tập của học viên đối với từng khóa học.",
+    "after": "Hình 1.2 trình bày các chức năng của khách truy cập và học viên, từ tìm hiểu khóa học đến hoàn thành khóa. Người dùng có thể xem thông tin công khai trước khi tạo tài khoản. Để đăng ký và học, người dùng cần đăng nhập; hệ thống sau đó ghi nhận quyền tham gia và tiến độ riêng cho từng học viên."
+  },
+  {
+    "body_index": 223,
+    "before": "Đối với khóa học Pro, quy trình tạo đơn hàng và xác nhận thanh toán được thể hiện thành hai trường hợp riêng biệt nhằm xác định rõ thời điểm học viên được cấp quyền truy cập khóa học. Các chức năng mở bài học tiếp theo và cấp chứng chỉ chỉ được thực hiện khi đáp ứng những điều kiện tương ứng. Riêng các bài học có câu hỏi trắc nghiệm, học viên cần hoàn thành phần kiểm tra và đạt yêu cầu trước khi được ghi nhận hoàn thành bài học. Do đó, việc xem nội dung bài học hoặc truy cập trang chứng chỉ không tự động làm thay đổi trạng thái và kết quả học tập của học viên.",
+    "after": "Với khóa Pro, tạo đơn hàng và xác nhận thanh toán là hai trường hợp riêng để làm rõ thời điểm cấp quyền học. Bài tiếp theo chỉ được mở khi bài trước hoàn thành; chứng chỉ chỉ được cấp khi hoàn thành toàn bộ khóa. Nếu bài có trắc nghiệm, học viên cần đạt yêu cầu của phần kiểm tra để được ghi nhận hoàn thành bài."
+  },
+  {
+    "body_index": 537,
+    "before": "Đơn hàng có bốn trạng thái: chờ thanh toán, hoàn tất, đã hủy và hết hạn. Thời hạn thanh toán mặc định là 15 phút. Hệ thống tự động kiểm tra mỗi phút, xử lý tối đa 100 đơn quá hạn trong mỗi đợt và hoàn trả lượt giữ mã theo trạng thái đơn hàng. Các đơn cần đối soát không được tự động cấp quyền học. Khi xác nhận thủ công, hệ thống lưu phương thức, người xác nhận và thời điểm xác nhận; giao dịch giả lập được phân biệt khi thống kê doanh thu.",
+    "after": "Đơn hàng có bốn trạng thái: chờ thanh toán, hoàn tất, đã hủy và hết hạn. Thời hạn thanh toán mặc định là 15 phút. Hệ thống kiểm tra định kỳ để cập nhật đơn quá hạn và hoàn trả lượt mã giảm giá đang giữ. Giao dịch cần đối soát chưa được tự động cấp quyền học. Khi xác nhận thủ công, hệ thống lưu phương thức, người xác nhận và thời điểm thực hiện; giao dịch giả lập được phân biệt khi thống kê doanh thu."
+  },
+  {
+    "body_index": 547,
+    "before": "Đối với bài học kết hợp nhiều loại nội dung, học viên phải đáp ứng đầy đủ các điều kiện tương ứng. Nếu bài học có cả video và trắc nghiệm, phần trắc nghiệm chỉ được mở khi học viên đạt điều kiện xem video. Kết quả trắc nghiệm được chấm trên máy chủ và học viên có thể làm lại nếu chưa đạt yêu cầu. Các điều kiện trên là căn cứ để hệ thống ghi nhận tiến độ, xác định trạng thái hoàn thành bài học và mở khóa bài học tiếp theo.",
+    "after": "Với bài kết hợp nhiều loại nội dung, học viên phải đáp ứng đầy đủ các điều kiện tương ứng. Nếu bài có video và trắc nghiệm, phần trắc nghiệm chỉ được mở sau khi đạt điều kiện xem video. Hệ thống chấm kết quả và cho phép làm lại khi chưa đạt; khi bài hoàn thành, tiến độ được cập nhật và bài kế tiếp được mở."
+  },
+  {
+    "body_index": 554,
+    "before": "Đánh giá khóa học được gắn với từng học viên và mỗi người có một đánh giá cho một khóa. Tạo đánh giá mới yêu cầu đã hoàn thành khóa. Nếu học viên đã có đánh giá trước khi khóa bổ sung bài mới, chương trình vẫn giữ quyền sửa đánh giá hợp lệ theo quy tắc hiện tại. Đánh giá đã bị ẩn do vi phạm không được sửa để tự đưa trở lại hiển thị. Điểm tổng hợp chỉ tính từ những đánh giá đang được hiển thị.",
+    "after": "Mỗi học viên có một đánh giá cho mỗi khóa học và chỉ được tạo đánh giá sau khi hoàn thành khóa. Nếu khóa bổ sung bài mới, học viên đã có đánh giá hợp lệ vẫn được sửa đánh giá của mình. Đánh giá bị ẩn do vi phạm không được sửa để tự hiển thị lại. Điểm trung bình của khóa chỉ tính từ các đánh giá đang hiển thị."
+  },
+  {
+    "body_index": 555,
+    "before": "Báo cáo nội dung được xử lý theo hai tuyến. Giảng viên xem xét trong khóa phụ trách, có thể giữ nội dung, ẩn và nhắc nhở hoặc chuyển lên quản trị viên. Báo cáo về nội dung của giảng viên phụ trách và báo cáo của tài khoản đã tích lũy từ 3 lần vi phạm được chuyển lên quản trị viên theo quy tắc phân tuyến. Quản trị viên xử lý tuyến cuối và có thể áp dụng hạn chế tài khoản. Các báo cáo đang mở cùng trỏ đến một nội dung được cập nhật theo nhóm để tránh cộng lặp cùng một vi phạm; kết quả được lưu và thông báo cho người liên quan.",
+    "after": "Báo cáo nội dung được xử lý theo hai tuyến. Giảng viên xem xét trong khóa phụ trách, có thể giữ nội dung, ẩn và nhắc nhở hoặc chuyển lên quản trị viên. Báo cáo về nội dung do giảng viên phụ trách viết và về người đã tích lũy từ 3 lần vi phạm được chuyển lên quản trị viên. Quản trị viên xem xét các trường hợp này và có quyền hạn chế tài khoản. Nhiều báo cáo về cùng một nội dung được xử lý cùng nhau để tránh tính lặp một vi phạm; kết quả được lưu và thông báo cho người liên quan."
+  },
+  {
+    "body_index": 556,
+    "before": "Tình trạng cấm bình luận ngăn việc gửi nội dung nhận xét bằng chữ; học viên đủ điều kiện vẫn có thể gửi đánh giá chỉ gồm điểm sao theo quy tắc phía máy chủ. Các mức hạn chế được phân biệt với quyết định ẩn một nội dung cụ thể.",
+    "after": "Khi bị hạn chế bình luận, học viên không được gửi nhận xét bằng chữ nhưng vẫn có thể chấm sao nếu đủ điều kiện đánh giá. Việc hạn chế tài khoản và việc ẩn một nội dung cụ thể là hai biện pháp riêng."
+  },
+  {
+    "body_index": 563,
+    "before": "Các mức trong Bảng 1.28 được áp dụng khi quản trị viên chọn biện pháp hạn chế tài khoản. Người xử lý vẫn phải xem xét báo cáo và mức độ vi phạm. Chatbot không có công cụ kết luận vi phạm, ẩn nội dung hoặc áp dụng hình phạt; kiểm duyệt nội dung vẫn do người có thẩm quyền thực hiện.",
+    "after": "Các mức trong Bảng 1.28 được áp dụng khi quản trị viên quyết định hạn chế tài khoản sau khi xem xét báo cáo và mức độ vi phạm. Chatbot chỉ hỗ trợ tra cứu, không quyết định vi phạm hoặc thực hiện các biện pháp xử lý."
+  },
+  {
+    "body_index": 568,
+    "before": "Chương trình giảm giá quy định chính sách chung gồm loại giảm giá (theo phần trăm hoặc số tiền cố định), mức giảm, mức giảm tối đa, giá trị đơn hàng tối thiểu, phạm vi khóa học, thời hạn và giới hạn sử dụng của mỗi học viên. Mỗi mã giảm giá có giới hạn lượt sử dụng riêng, không giới hạn tổng lượt trên toàn chương trình. Giới hạn của mỗi học viên được tính chung trong chương trình, kể cả khi sử dụng các mã khác nhau.",
+    "after": "Chương trình giảm giá quy định mức ưu đãi và điều kiện áp dụng, gồm cách giảm theo phần trăm hoặc số tiền cố định, mức giảm tối đa, giá trị đơn hàng tối thiểu, khóa học được áp dụng, thời hạn và số lượt mỗi học viên được dùng. Mỗi mã phát hành có giới hạn lượt riêng; chương trình không đặt thêm giới hạn tổng lượt. Giới hạn của một học viên được tính chung trong chương trình, kể cả khi dùng các mã khác nhau."
+  },
+  {
+    "body_index": 569,
+    "before": "Mã giảm giá được phân thành ba loại: công khai, không công khai và gán riêng cho học viên. Mã không công khai không xuất hiện trong danh sách gợi ý chung nhưng không giới hạn người sử dụng. Mã gán riêng chỉ dành cho học viên được chỉ định. Máy chủ kiểm tra trạng thái, thời hạn, phạm vi áp dụng, giá trị đơn hàng và điều kiện kết hợp ưu đãi trước khi chấp nhận mã.",
+    "after": "Có ba loại mã: công khai, không công khai và gán riêng cho học viên. Mã không công khai không xuất hiện trong danh sách gợi ý nhưng vẫn có thể dùng khi người học biết mã và đáp ứng điều kiện. Mã gán riêng chỉ dành cho học viên được chỉ định. Trước khi áp dụng, hệ thống kiểm tra trạng thái, thời hạn, khóa học, giá trị đơn hàng và khả năng kết hợp với ưu đãi khác."
+  },
+  {
+    "body_index": 570,
+    "before": "Việc xem trước số tiền thanh toán không làm giảm lượt sử dụng mã. Khi tạo đơn hàng, hệ thống giữ lượt sử dụng của mã và học viên trong chương trình. Khi thanh toán thành công, lượt giữ được chuyển thành lượt đã sử dụng. Nếu đơn hàng bị hủy, hết hạn hoặc lỗi tạo yêu cầu thanh toán, lượt giữ được hoàn trả. Trường hợp nhận thanh toán sau khi đã hoàn trả lượt giữ, hệ thống lưu giao dịch để đối soát và không tự động cấp quyền học. Hệ thống chưa hỗ trợ hoàn tiền tự động.",
+    "after": "Xem trước số tiền thanh toán chưa làm giảm lượt mã. Khi tạo đơn, hệ thống tạm giữ một lượt của mã và một lượt trong hạn mức của học viên. Thanh toán thành công chuyển lượt đang giữ thành đã sử dụng; hủy đơn, hết hạn hoặc lỗi tạo yêu cầu thanh toán sẽ hoàn trả lượt. Nếu tiền đến sau khi lượt đã hoàn trả, hệ thống lưu giao dịch để đối soát và chưa tự động cấp quyền học. Hệ thống chưa hỗ trợ hoàn tiền tự động."
+  },
+  {
+    "body_index": 575,
+    "before": "Chatbot hỗ trợ tra cứu thông tin theo vai trò và quyền hạn của người dùng. Khách truy cập có thể hỏi về hướng dẫn sử dụng, danh mục, thông tin khóa học và giảng viên của các khóa đã công bố. Người dùng đã đăng nhập có thể tra cứu khóa học đã tham gia, tiến độ, đơn hàng và chứng chỉ cá nhân. Giảng viên được tra cứu thông tin khóa học phụ trách, số liệu học viên và báo cáo vi phạm. Quản trị viên được tra cứu danh sách khóa học chờ duyệt, số liệu tổng quan và tài chính.",
+    "after": "Chatbot trả thông tin theo quyền của người hỏi. Khách truy cập được hỏi về cách sử dụng website, khóa học và giảng viên công khai. Học viên được tra cứu khóa đã tham gia, tiến độ, đơn hàng và chứng chỉ của mình. Giảng viên được xem thông tin khóa phụ trách, số liệu tổng hợp về học viên và báo cáo vi phạm. Quản trị viên được tra cứu khóa chờ duyệt, số liệu tổng quan và tài chính."
+  },
+  {
+    "body_index": 576,
+    "before": "Máy chủ thực hiện xác thực, kiểm tra quyền hạn, truy xuất và kiểm chứng dữ liệu trước khi phản hồi. Mô hình AI chỉ được sử dụng các công cụ tra cứu trong phạm vi cho phép. Câu trả lời có thể kèm nguồn thông tin và liên kết điều hướng. Khi không tìm thấy dữ liệu phù hợp, chatbot thông báo hoặc yêu cầu người dùng làm rõ câu hỏi, không tự tạo thông tin về khóa học, tiến độ hay số tiền.",
+    "after": "Trước khi trả lời, hệ thống kiểm tra người hỏi được xem thông tin nào, tìm dữ liệu phù hợp và đối chiếu lại nguồn. Câu trả lời có thể kèm nguồn và liên kết đến trang chức năng. Nếu không tìm thấy dữ liệu hoặc chưa rõ khóa học được hỏi, chatbot thông báo, yêu cầu làm rõ hoặc gợi ý từ các khóa thực có trong hệ thống."
+  },
+  {
+    "body_index": 578,
+    "before": "Ngữ cảnh hội thoại được lưu riêng cho từng người dùng trên máy chủ trong 24 giờ, giúp xử lý các câu hỏi nối tiếp. Nội dung tin nhắn được lưu trong bộ nhớ trình duyệt; hệ thống chưa hỗ trợ trang lịch sử hội thoại đầy đủ. Người dùng có thể dừng yêu cầu đang xử lý. Khi dịch vụ AI gặp lỗi, hệ thống có thể chuyển sang nhà cung cấp dự phòng đã cấu hình nhưng vẫn bảo đảm các điều kiện kiểm tra quyền hạn và tính hợp lệ của dữ liệu.",
+    "after": "Để hiểu câu hỏi nối tiếp như “khóa đầu tiên” hoặc “xem thêm”, hệ thống tạm lưu thông tin về các khóa vừa được nhắc đến, tách riêng theo người dùng và cuộc trò chuyện. Thông tin này có thời hạn 24 giờ; các tin nhắn chỉ được giữ trong bộ nhớ trình duyệt, chưa có trang lịch sử hội thoại đầy đủ. Người dùng có thể dừng yêu cầu. Khi dịch vụ AI gặp lỗi thuộc trường hợp được hỗ trợ, hệ thống có thể chuyển sang dịch vụ dự phòng đã cấu hình và tiếp tục kiểm tra quyền, nguồn dữ liệu như trước."
+  },
+  {
+    "body_index": 584,
+    "before": "Bản đăng ký nối học viên với khóa học và lưu tình trạng tham gia. Tiến độ bài học gắn với bản đăng ký và bài cụ thể, nhờ đó hai học viên học cùng bài vẫn có kết quả độc lập. Kết quả trắc nghiệm cung cấp thông tin về câu trả lời. Chứng chỉ nối người hoàn thành với khóa và mã tra cứu tương ứng.",
+    "after": "Thông tin đăng ký xác định học viên đã tham gia khóa nào. Tiến độ được lưu theo từng học viên và từng bài, nên những người cùng học một bài vẫn có kết quả riêng. Kết quả trắc nghiệm ghi nhận câu trả lời và mức đạt. Chứng chỉ gắn người hoàn thành với khóa học và mã tra cứu tương ứng."
+  },
+  {
+    "body_index": 586,
+    "before": "Dữ liệu giảm giá tách chương trình, mã con và lượt áp dụng. Lượt áp dụng liên kết học viên, đơn hàng, mã và chương trình để tính giới hạn và lưu lịch sử. Đơn lưu bản chụp chính sách giảm giá để việc thay đổi trạng thái sau này không làm sai số tiền đã chốt. Ngữ cảnh chatbot lưu riêng các tham chiếu phục vụ tra cứu tiếp nối, không thay thế dữ liệu nghiệp vụ hoặc bằng chứng quyền truy cập.",
+    "after": "Thông tin giảm giá gồm chính sách chương trình, các mã phát hành và lịch sử áp dụng theo học viên, đơn hàng. Đơn hàng giữ lại chính sách cùng số tiền tại thời điểm áp dụng để có thể đối soát về sau. Chatbot chỉ tạm lưu thông tin cần để hiểu câu hỏi tiếp nối; dữ liệu này không thay thế hồ sơ học tập, thanh toán hoặc việc kiểm tra quyền truy cập."
+  },
+  {
+    "body_index": 602,
+    "before": "Máy chủ phải kiểm tra phiên, vai trò và đối tượng được phép thao tác. Học viên chỉ truy cập dữ liệu cá nhân và nội dung đủ điều kiện; giảng viên chỉ quản lý trong phạm vi phân công. Chatbot phải kiểm tra danh tính và quyền trước khi tra cứu dữ liệu riêng, không lấy vai trò từ câu hỏi. API học tập kiểm soát việc trả nội dung bài; tệp trong thư mục public hiện vẫn được phục vụ qua đường dẫn tĩnh, nên chưa thể xem đây là cơ chế bảo vệ video bằng URL có thời hạn. Tệp tải lên cần được kiểm tra loại và dung lượng. Môi trường Internet cần kết nối được bảo vệ và cấu hình truy cập phù hợp.",
+    "after": "Hệ thống phải kiểm tra người đang sử dụng, vai trò và phạm vi dữ liệu được phép thao tác. Học viên chỉ được xem dữ liệu của mình và bài đủ điều kiện; giảng viên chỉ quản lý khóa được phân công. Câu hỏi gửi cho chatbot không được dùng để tự nhận thêm quyền. Tệp tải lên cần được kiểm tra loại và dung lượng; kết nối Internet cần được bảo vệ. Hiện các chức năng học tập đã kiểm tra quyền, nhưng tệp học liệu vẫn được cung cấp qua đường dẫn cố định, chưa có liên kết tự hết hạn để bảo vệ video."
+  },
+  {
+    "body_index": 608,
+    "before": "Khi nhiều người cùng dùng mã giảm giá, hệ thống cần ngăn vượt giới hạn lượt và giới hạn theo học viên. Webhook gửi lặp không được dùng thêm lượt. Thanh toán đến sau khi lượt đã được trả phải được phân biệt với thanh toán còn đủ điều kiện xử lý tự động. Với chatbot, không có nguồn phù hợp hoặc lỗi provider phải được hiển thị đúng tình trạng, không thay bằng dữ liệu giả.",
+    "after": "Khi nhiều người cùng dùng mã giảm giá, hệ thống cần ngăn vượt giới hạn của mã và của từng học viên. Thông báo thanh toán gửi lại không được tính thêm lượt sử dụng. Khoản tiền đến sau khi lượt đã hoàn trả cần được đối soát. Với chatbot, thiếu nguồn dữ liệu hoặc lỗi dịch vụ AI phải được thông báo rõ ràng."
+  },
+  {
+    "body_index": 614,
+    "before": "Các danh sách cần giới hạn lượng dữ liệu trả về theo từng lần tải và hỗ trợ phân trang khi cần. Giao diện cần phân biệt trạng thái đang tải, rỗng và lỗi, đồng thời hạn chế thao tác lặp khi gửi tệp, gửi OTP hoặc đồng bộ thanh toán. Các trang công khai có thể hiển thị trong lúc khôi phục phiên; trang cần quyền vẫn phải chờ kết quả xác thực. Với chatbot, người dùng cần thấy trạng thái xử lý, có thể dừng yêu cầu và nhận thông báo khi dịch vụ AI không phản hồi.",
+    "after": "Danh sách cần hỗ trợ phân trang và giới hạn lượng dữ liệu trong mỗi lần tải. Giao diện phải thể hiện rõ khi đang tải, chưa có dữ liệu hoặc gặp lỗi, đồng thời hạn chế gửi lặp các thao tác như tải tệp, gửi mã xác thực hay kiểm tra lại thanh toán. Trang yêu cầu đăng nhập phải chờ xác thực trước khi hiển thị dữ liệu riêng. Với chatbot, người dùng cần thấy trạng thái xử lý và có thể dừng yêu cầu."
+  },
+  {
+    "body_index": 621,
+    "before": "Hệ thống phụ thuộc vào cơ sở dữ liệu, email, thanh toán, dịch vụ mô hình AI và nơi lưu học liệu. Môi trường triển khai cần giữ được dữ liệu, tệp sau khi khởi động lại hoặc cập nhật. Cấu hình AI cần tách khỏi mã nguồn; giới hạn đồng thời của chatbot hiện nằm trong từng tiến trình, nên việc triển khai nhiều bản chạy cần có cơ chế phối hợp tương ứng. Cách cài đặt phải ghi rõ các thành phần và cách kiểm tra kết nối trước khi sử dụng.",
+    "after": "Hệ thống cần kết nối được với cơ sở dữ liệu, email, thanh toán, dịch vụ AI và nơi lưu học liệu. Dữ liệu và tệp phải được giữ lại sau khi khởi động hoặc cập nhật. Khi mở rộng sang nhiều máy chủ, cần bổ sung cơ chế phối hợp giới hạn số yêu cầu chatbot đang xử lý. Hướng dẫn cài đặt cần nêu rõ các thành phần phải chuẩn bị và cách kiểm tra kết nối."
+  },
+  {
+    "body_index": 634,
+    "before": "Chương này trình bày các kiến thức và công nghệ được sử dụng để xây dựng website học lập trình trực tuyến NextCode. Nội dung đi từ cách ứng dụng web trao đổi dữ liệu đến công nghệ giao diện, xử lý nghiệp vụ, lưu trữ và các dịch vụ hỗ trợ. Mỗi công nghệ được giải thích theo chức năng của nó và liên hệ với công việc cụ thể trong hệ thống. Đây là cơ sở để trình bày thiết kế và cài đặt giải pháp ở các chương sau.",
+    "after": "Chương này trình bày những kiến thức và công nghệ được sử dụng trong NextCode, từ giao tiếp web, giao diện và máy chủ đến lưu trữ, bảo mật, thanh toán và chatbot. Mỗi nội dung làm rõ khái niệm, vai trò và mối liên hệ với đề tài; thiết kế và cách cài đặt cụ thể được trình bày ở Chương 3."
+  },
+  {
+    "body_index": 643,
+    "before": "Ứng dụng web là phần mềm người dùng truy cập thông qua trình duyệt. Trong mô hình máy khách và máy chủ, máy khách tiếp nhận thao tác và hiển thị kết quả. Máy chủ nhận yêu cầu, thực hiện công việc cần thiết rồi gửi phản hồi. Cơ sở dữ liệu lưu giữ thông tin để có thể sử dụng lại sau khi người dùng đóng trình duyệt hoặc kết thúc phiên làm việc.",
+    "after": "Ứng dụng web là phần mềm được truy cập qua trình duyệt. Trong mô hình máy khách và máy chủ, trình duyệt tiếp nhận thao tác, gửi yêu cầu và hiển thị kết quả; máy chủ xử lý yêu cầu, còn cơ sở dữ liệu lưu thông tin để sử dụng lâu dài."
+  },
+  {
+    "body_index": 644,
+    "before": "NextCode tổ chức giao diện bằng Vue và phần xử lý máy chủ bằng NestJS. MongoDB lưu dữ liệu về tài khoản, khóa học, đăng ký học, đơn hàng và kết quả học tập. Khi học viên mở danh sách khóa học, trình duyệt yêu cầu dữ liệu từ máy chủ. Máy chủ truy vấn các khóa được phép hiển thị rồi trả kết quả để giao diện trình bày. Khi giảng viên sửa bài học, dữ liệu cũng đi qua máy chủ để kiểm tra quyền và điều kiện trước khi được lưu.",
+    "after": "NextCode sử dụng Vue cho giao diện, NestJS cho máy chủ và MongoDB để lưu dữ liệu. Chẳng hạn, khi học viên xem danh sách khóa học, máy chủ lấy các khóa được công bố rồi trả về trình duyệt. Khi giảng viên sửa bài, máy chủ kiểm tra quyền và điều kiện trước khi lưu."
+  },
+  {
+    "body_index": 645,
+    "before": "Việc phân chia trách nhiệm giúp xác định nơi xử lý từng công việc. Giao diện có thể kiểm tra một ô nhập liệu để người dùng sửa ngay, nhưng quyết định chấp nhận dữ liệu vẫn thuộc máy chủ. Tương tự, việc ẩn một nút trên màn hình chỉ hỗ trợ cách sử dụng. Máy chủ vẫn cần kiểm tra quyền đối với yêu cầu thực sự được gửi đến.",
+    "after": "Việc kiểm tra trên giao diện giúp người dùng sửa lỗi nhập liệu và chọn đúng thao tác. Máy chủ vẫn là nơi quyết định chấp nhận yêu cầu và kiểm soát quyền truy cập."
+  },
+  {
+    "body_index": 656,
+    "before": "HTTP (Hypertext Transfer Protocol) là giao thức trao đổi dữ liệu giữa máy khách và máy chủ trên web. Yêu cầu HTTP bao gồm địa chỉ tài nguyên, phương thức, thông tin đi kèm và dữ liệu gửi lên (nếu có). Máy chủ tiếp nhận, xử lý và trả về mã trạng thái cùng nội dung phản hồi tương ứng.",
+    "after": "HTTP (Hypertext Transfer Protocol) là giao thức trao đổi dữ liệu trên web theo yêu cầu và phản hồi. Trình duyệt gửi địa chỉ, loại thao tác và dữ liệu cần thiết; máy chủ trả nội dung cùng mã trạng thái cho biết kết quả xử lý."
+  },
+  {
+    "body_index": 657,
+    "before": "API (Application Programming Interface) là giao diện lập trình ứng dụng, cho phép các thành phần phần mềm giao tiếp và trao đổi dữ liệu. Trong NextCode, API được tổ chức theo các nhóm tài nguyên như người dùng, khóa học và đơn hàng, sử dụng các phương thức HTTP sau:",
+    "after": "API (Application Programming Interface) là giao diện để các phần mềm giao tiếp với nhau. NextCode cung cấp API cho tài khoản, khóa học, học tập và đơn hàng, với các phương thức HTTP chính:"
+  },
+  {
+    "body_index": 660,
+    "before": "PUT: Tạo hoặc cập nhật dữ liệu, chẳng hạn đánh giá khóa học.",
+    "after": "PUT: Tạo hoặc cập nhật dữ liệu tại địa chỉ xác định."
+  },
+  {
+    "body_index": 662,
+    "before": "DELETE: Xóa dữ liệu theo quy tắc của từng tài nguyên, bao gồm xóa mềm mã giảm giá.",
+    "after": "DELETE: Xóa hoặc đánh dấu ngừng sử dụng dữ liệu theo quy tắc của chức năng."
+  },
+  {
+    "body_index": 663,
+    "before": "JSON (JavaScript Object Notation) là định dạng trao đổi dữ liệu chủ yếu giữa máy khách và máy chủ. Dữ liệu được biểu diễn dưới dạng các cặp tên và giá trị, hỗ trợ danh sách và đối tượng lồng nhau. Các nội dung như video, hình ảnh và tài liệu được truy cập thông qua đường dẫn tệp tương ứng.",
+    "after": "JSON (JavaScript Object Notation) biểu diễn dữ liệu bằng các cặp tên và giá trị, danh sách hoặc đối tượng lồng nhau. NextCode chủ yếu dùng JSON để trao đổi dữ liệu qua API; video, ảnh và tài liệu được truy cập bằng đường dẫn tương ứng."
+  },
+  {
+    "body_index": 664,
+    "before": "Trong NextCode, các API nghiệp vụ sử dụng tiền tố /api/v1. Giao diện trao đổi dữ liệu thông qua API thay vì kết nối trực tiếp với MongoDB. Máy chủ chịu trách nhiệm xử lý nghiệp vụ, kiểm tra quyền truy cập và xác định kết quả. Riêng chatbot sử dụng SSE (Server-Sent Events) để truyền phản hồi theo luồng sự kiện chứa dữ liệu JSON, được tiếp nhận thông qua Fetch API thay vì cơ chế phản hồi JSON thông thường.",
+    "after": "Giao diện gửi yêu cầu qua API; máy chủ kiểm tra quyền, xử lý nghiệp vụ và truy cập cơ sở dữ liệu. Riêng phản hồi chatbot được truyền dần bằng SSE (Server-Sent Events), cơ chế gửi sự kiện từ máy chủ đến trình duyệt, trình bày tại mục 2.11.3."
+  },
+  {
+    "body_index": 669,
+    "before": "TypeScript là ngôn ngữ lập trình được phát triển từ JavaScript, bổ sung khả năng khai báo và kiểm tra kiểu dữ liệu. TypeScript giúp phát hiện lỗi liên quan đến kiểu dữ liệu trong quá trình phát triển, trước khi chương trình được thực thi, đồng thời nâng cao khả năng đọc hiểu và bảo trì mã nguồn.",
+    "after": "TypeScript mở rộng JavaScript bằng khả năng khai báo và kiểm tra kiểu dữ liệu trong quá trình phát triển. Nhờ đó, người lập trình có thể phát hiện sớm một số lỗi và mô tả rõ dữ liệu mà từng thành phần sử dụng."
+  },
+  {
+    "body_index": 670,
+    "before": "Trong NextCode, TypeScript được sử dụng ở cả phía giao diện và máy chủ. Phía giao diện sử dụng TypeScript để định nghĩa cấu trúc dữ liệu nhận từ API. Phía máy chủ sử dụng các lớp và kiểu dữ liệu để mô tả dữ liệu đầu vào, dữ liệu lưu trữ và kết quả xử lý. Chẳng hạn, học phí được khai báo dưới dạng số, còn trạng thái khóa học được biểu diễn bằng một tập giá trị xác định. Do TypeScript không bảo đảm tính hợp lệ của dữ liệu tại thời điểm thực thi, hệ thống kết hợp kiểm tra kiểu dữ liệu với kiểm tra dữ liệu đầu vào và các ràng buộc nghiệp vụ tại máy chủ. Điều này giúp hạn chế lỗi lập trình và bảo đảm dữ liệu được xử lý đúng theo quy tắc của hệ thống.",
+    "after": "NextCode dùng TypeScript ở cả giao diện và máy chủ để thống nhất cách mô tả dữ liệu như tài khoản, khóa học và đơn hàng. Kiểm tra kiểu khi phát triển không thay thế việc kiểm tra dữ liệu thực nhận từ người dùng; bước này vẫn được thực hiện tại máy chủ."
+  },
+  {
+    "body_index": 679,
+    "before": "Vue là framework JavaScript dùng để xây dựng giao diện người dùng dựa trên HTML, CSS và JavaScript. Vue cho phép chia giao diện thành các thành phần (Component) độc lập, có khả năng tái sử dụng. Cơ chế phản ứng (Reactivity) giúp tự động cập nhật giao diện khi dữ liệu thay đổi mà không cần thao tác trực tiếp với các phần tử HTML.",
+    "after": "Vue là khung phát triển giao diện dựa trên HTML để tổ chức nội dung, CSS để định dạng và JavaScript để xử lý tương tác. Giao diện được chia thành các thành phần có thể tái sử dụng, như thanh điều hướng, biểu mẫu và hộp thoại. Khi dữ liệu thay đổi, Vue cập nhật phần hiển thị tương ứng."
+  },
+  {
+    "body_index": 680,
+    "before": "NextCode sử dụng Vue 3 kết hợp với Composition API để tổ chức dữ liệu và logic xử lý trong các thành phần. Khi dữ liệu từ API thay đổi hoặc người dùng thực hiện thao tác, giao diện tự động cập nhật nội dung tương ứng, chẳng hạn danh sách khóa học hoặc nội dung bài giảng.",
+    "after": "NextCode dùng Vue 3 để xây dựng các trang khóa học, học tập và quản lý. Các thành phần dùng chung giúp giao diện nhất quán; dữ liệu như danh sách khóa và tiến độ được lấy từ máy chủ qua API."
+  },
+  {
+    "body_index": 686,
+    "before": "Vue Router quản lý việc điều hướng giữa các màn hình của ứng dụng Vue. Thư viện liên kết địa chỉ trên trình duyệt với thành phần cần hiển thị và hỗ trợ truyền tham số qua đường dẫn. Nhờ đó, một ứng dụng có thể cung cấp nhiều màn hình trong cùng một hệ thống giao diện.",
+    "after": "Vue Router quản lý điều hướng trong ứng dụng Vue, liên kết địa chỉ trên trình duyệt với màn hình cần hiển thị. Tham số trong đường dẫn giúp xác định nội dung cụ thể, như một khóa học hoặc bài học."
+  },
+  {
+    "body_index": 687,
+    "before": "Trong NextCode, Vue Router được sử dụng để tổ chức các tuyến đường cho khu vực khóa học, học tập, quản lý nội dung và quản trị. Các tham số như mã khóa học và mã bài học giúp xác định dữ liệu cần truy xuất. Hệ thống sử dụng cơ chế bảo vệ tuyến đường để kiểm tra trạng thái đăng nhập và vai trò trước khi cho phép truy cập. Việc kiểm soát tuyến đường giúp điều hướng người dùng đến các màn hình phù hợp với quyền hạn. Đồng thời, máy chủ thực hiện kiểm tra quyền đối với từng yêu cầu API nhằm ngăn chặn các thao tác truy cập và xử lý dữ liệu trái phép.",
+    "after": "Trong NextCode, thư viện tổ chức các khu vực công khai, học tập và quản lý. Trước khi mở trang cần quyền, giao diện kiểm tra đăng nhập và vai trò để điều hướng phù hợp. Máy chủ tiếp tục kiểm tra quyền đối với dữ liệu được yêu cầu."
+  },
+  {
+    "body_index": 692,
+    "before": "Pinia là thư viện quản lý trạng thái (State Management) dành cho Vue, cho phép các thành phần chia sẻ, truy xuất và cập nhật dữ liệu tập trung. Việc sử dụng Pinia giúp bảo đảm tính nhất quán của dữ liệu giữa các thành phần giao diện.",
+    "after": "Pinia là thư viện quản lý trạng thái dùng chung cho các thành phần Vue. Trạng thái là dữ liệu hiện thời mà giao diện cần sử dụng, như thông tin người đang đăng nhập."
+  },
+  {
+    "body_index": 693,
+    "before": "Trong NextCode, Pinia được sử dụng để quản lý trạng thái xác thực, bao gồm thông tin người dùng, mã truy cập (Access Token) và trạng thái đăng nhập. Các thành phần như thanh điều hướng, trang tài khoản và bộ định tuyến sử dụng chung dữ liệu này. Khi người dùng đăng xuất hoặc khôi phục phiên thất bại, trạng thái xác thực được xóa.",
+    "after": "NextCode dùng Pinia để chia sẻ thông tin người dùng, mã truy cập và tình trạng đăng nhập giữa thanh điều hướng, trang tài khoản và các trang chức năng. Khi tải lại trang, ứng dụng kiểm tra khả năng khôi phục phiên; khi đăng xuất, dữ liệu xác thực trên giao diện được xóa. Pinia không thay thế cơ sở dữ liệu lưu hồ sơ học tập và đơn hàng."
+  },
+  {
+    "body_index": 699,
+    "before": "Vuetify là thư viện thành phần giao diện dành cho Vue, cung cấp các thành phần có sẵn như nút bấm, trường nhập liệu, hộp thoại và bảng. Thư viện giúp giảm thời gian phát triển và bảo đảm tính nhất quán của giao diện. Trong NextCode, Vuetify đã được cấu hình và khởi tạo nhưng chưa có thành phần nào được sử dụng trực tiếp trên các màn hình hiện tại. ",
+    "after": "Vuetify cung cấp các thành phần giao diện có sẵn cho Vue, như nút bấm, biểu mẫu và bảng. Trong NextCode, thư viện đã được khởi tạo và nạp định dạng nền; các màn hình hiện tại chủ yếu dùng thành phần tự xây dựng."
+  },
+  {
+    "body_index": 700,
+    "before": "Tailwind CSS là framework CSS hoạt động theo phương pháp Utility-first, cung cấp các lớp định dạng có sẵn để thiết lập màu sắc, kích thước, khoảng cách và bố cục. Tailwind CSS cũng hỗ trợ thiết kế giao diện thích ứng (Responsive Design) với nhiều kích thước màn hình. NextCode sử dụng Tailwind CSS kết hợp với CSS tùy chỉnh để xây dựng giao diện. Các biến CSS dùng chung giúp thống nhất màu sắc, cỡ chữ, khoảng cách và kích thước các thành phần. Những thành phần như phân trang, trạng thái đơn hàng và hộp thoại được tái sử dụng nhằm giảm trùng lặp mã nguồn và bảo đảm tính nhất quán. Khả năng thích ứng của giao diện được đánh giá thông qua bố cục và kết quả kiểm thử thực tế trên các kích thước màn hình khác nhau.\\",
+    "after": "Tailwind CSS cung cấp các lớp định dạng để thiết lập bố cục, màu sắc, kích thước và khoảng cách ngay trong giao diện. NextCode kết hợp Tailwind CSS với CSS riêng để thống nhất cách trình bày và điều chỉnh bố cục theo kích thước màn hình."
+  },
+  {
+    "body_index": 705,
+    "before": "Vite là công cụ hỗ trợ phát triển và đóng gói ứng dụng web phía giao diện. Vite cung cấp máy chủ phát triển và cơ chế cập nhật mô-đun tức thời (Hot Module Replacement – HMR), giúp hiển thị nhanh các thay đổi trong mã nguồn mà không cần tải lại toàn bộ trang. ",
+    "after": "Vite hỗ trợ phát triển và đóng gói giao diện web. Máy chủ phát triển của công cụ giúp xem nhanh thay đổi; bản dựng tập hợp các tệp cần thiết để triển khai giao diện."
+  },
+  {
+    "body_index": 706,
+    "before": "Trong NextCode, Vite được cấu hình để hỗ trợ Vue và Tailwind CSS. Trong môi trường phát triển, các yêu cầu có tiền tố /api và /public được chuyển tiếp đến máy chủ NestJS thông qua cơ chế Proxy, giúp giao diện truy cập API và các tệp tài nguyên. Quá trình tạo bản dựng kết hợp kiểm tra kiểu dữ liệu bằng vue-tsc và đóng gói mã nguồn bằng Vite.",
+    "after": "NextCode dùng Vite để phát triển giao diện Vue và tạo bản dựng. Trong môi trường phát triển, Vite còn chuyển tiếp yêu cầu dữ liệu và tệp đến máy chủ NestJS. Quá trình tạo bản dựng có kiểm tra kiểu dữ liệu bằng công cụ hỗ trợ TypeScript cho Vue."
+  },
+  {
+    "body_index": 712,
+    "before": "Axios là thư viện hỗ trợ gửi yêu cầu HTTP và tiếp nhận phản hồi từ máy chủ. Thư viện cung cấp cơ chế cấu hình dùng chung và bộ chặn (Interceptor), giúp tập trung xử lý các yêu cầu, phản hồi và lỗi phát sinh khi gọi API. ",
+    "after": "Axios là thư viện gửi yêu cầu HTTP và nhận phản hồi. Cấu hình dùng chung giúp ứng dụng thống nhất địa chỉ máy chủ, thông tin xác thực và cách xử lý lỗi khi gọi API."
+  },
+  {
+    "body_index": 713,
+    "before": "Trong NextCode, Axios được cấu hình tập trung để tự động bổ sung mã truy cập vào yêu cầu API. Khi nhận phản hồi 401 đủ điều kiện làm mới phiên, hệ thống sử dụng chung một yêu cầu làm mới và gửi lại mỗi yêu cầu ban đầu tối đa một lần. Các API xác thực được giới hạn thời gian chờ nhằm tránh tình trạng chờ kéo dài khi xảy ra lỗi kết nối. Riêng chatbot sử dụng Fetch API để tiếp nhận luồng phản hồi SSE và không sử dụng cơ chế làm mới phiên của Axios. Axios đảm nhiệm việc trao đổi dữ liệu với máy chủ, hỗ trợ giao diện xử lý trạng thái tải, hiển thị kết quả và thông báo lỗi. Việc xác thực, kiểm tra quyền hạn và xử lý nghiệp vụ vẫn được thực hiện tại máy chủ.",
+    "after": "Trong NextCode, Axios trao đổi dữ liệu cho các chức năng nghiệp vụ, gửi kèm mã truy cập và phối hợp làm mới phiên khi cần. Riêng chatbot dùng Fetch API, chức năng gửi yêu cầu có sẵn trong trình duyệt, để đọc phản hồi theo luồng. Máy chủ vẫn chịu trách nhiệm xác thực và quyết định kết quả xử lý."
+  },
+  {
+    "body_index": 722,
+    "before": "Node.js là môi trường thực thi JavaScript bên ngoài trình duyệt. Node.js cung cấp các chức năng để xây dựng máy chủ, làm việc với tệp và giao tiếp qua mạng. Cơ chế xử lý vào ra bất đồng bộ cho phép chương trình tiếp tục xử lý công việc khác trong khi chờ một thao tác như đọc dữ liệu hoặc nhận phản hồi mạng hoàn thành.",
+    "after": "Node.js là môi trường chạy JavaScript bên ngoài trình duyệt, thường được dùng để xây dựng máy chủ web. Khả năng xử lý bất đồng bộ cho phép chương trình tiếp tục công việc khác trong khi chờ truy vấn dữ liệu hoặc phản hồi từ dịch vụ bên ngoài."
+  },
+  {
+    "body_index": 723,
+    "before": "Trong NextCode, Node.js chạy phần ứng dụng NestJS sau khi mã nguồn được dựng. Các công việc như truy vấn MongoDB, gửi email và gọi dịch vụ thanh toán thường phải chờ hệ thống khác phản hồi. Mã nguồn sử dụng các hàm bất đồng bộ để tiếp nhận và xử lý kết quả khi chúng có sẵn. Khả năng đáp ứng thực tế vẫn phụ thuộc nội dung công việc, cách viết chương trình và tài nguyên của môi trường chạy.",
+    "after": "NextCode chạy máy chủ NestJS trên Node.js để tiếp nhận yêu cầu, làm việc với MongoDB và kết nối các dịch vụ email, thanh toán, AI. Khả năng đáp ứng phụ thuộc vào công việc xử lý và tài nguyên triển khai."
+  },
+  {
+    "body_index": 728,
+    "before": "NestJS là khung phát triển ứng dụng máy chủ trong hệ sinh thái Node.js. Chương trình được chia thành các module theo chức năng. Bên trong module, controller tiếp nhận yêu cầu còn service thực hiện công việc xử lý. NestJS hỗ trợ cơ chế cung cấp phụ thuộc, nghĩa là khung chương trình tạo và truyền các đối tượng cần thiết cho thành phần sử dụng chúng.",
+    "after": "NestJS là khung phát triển ứng dụng máy chủ trên Node.js, hỗ trợ TypeScript và tổ chức chương trình theo mô-đun chức năng. Mỗi mô-đun phân chia trách nhiệm giữa bộ phận tiếp nhận yêu cầu (controller) và bộ phận xử lý nghiệp vụ (service)."
+  },
+  {
+    "body_index": 729,
+    "before": "NextCode phân chia máy chủ thành các module như xác thực, người dùng, khóa học, đăng ký học, đơn hàng và chứng chỉ. Một yêu cầu sửa khóa học được controller tương ứng tiếp nhận rồi chuyển cho service. Service kiểm tra điều kiện nghiệp vụ và sử dụng lớp truy cập dữ liệu để lấy hoặc cập nhật thông tin. Kết quả sau đó được trả về giao diện qua API.",
+    "after": "NextCode tổ chức các mô-đun cho tài khoản, khóa học, đăng ký học, đơn hàng, mã giảm giá và chứng chỉ. Cách phân chia này giúp theo dõi, sửa đổi và kiểm tra từng nhóm chức năng; máy chủ trả dữ liệu qua API để giao diện Vue hiển thị."
+  },
+  {
+    "body_index": 735,
+    "before": "Dữ liệu đầu vào cần được kiểm tra trước khi tham gia xử lý nghiệp vụ. NestJS hỗ trợ mô tả dữ liệu nhận vào bằng các lớp DTO và kiểm tra chúng thông qua ValidationPipe. Các thư viện class-validator và class-transformer hỗ trợ khai báo điều kiện hợp lệ và chuyển dữ liệu nhận được sang dạng đối tượng cần dùng.",
+    "after": "Dữ liệu từ người dùng cần được kiểm tra trước khi xử lý. NestJS hỗ trợ mô tả dữ liệu đầu vào bằng DTO (Data Transfer Object), tức đối tượng quy định các trường được tiếp nhận, và kiểm tra chúng theo những điều kiện đã khai báo."
+  },
+  {
+    "body_index": 736,
+    "before": "Trong NextCode, bước kiểm tra chung được cấu hình tại điểm khởi động máy chủ. Các thuộc tính gửi lên phải phù hợp với khai báo kiểm tra của DTO. Khi yêu cầu có thuộc tính ngoài danh sách cho phép, cấu hình hiện tại từ chối yêu cầu. Những kiểm tra như email có đúng định dạng hoặc một giá trị có phải số thuộc phạm vi kiểm tra dữ liệu. Những điều kiện như ai sở hữu khóa học hoặc đơn hàng đã được thanh toán chưa tiếp tục được xử lý trong các thành phần nghiệp vụ.",
+    "after": "NextCode kiểm tra định dạng, kiểu dữ liệu và các trường được phép gửi lên; sau đó kiểm tra điều kiện nghiệp vụ như quyền sửa khóa học hoặc trạng thái đơn hàng. Phản hồi thành công và lỗi được trả theo cấu trúc thống nhất để giao diện hiển thị kết quả phù hợp."
+  },
+  {
+    "body_index": 746,
+    "before": "MongoDB là hệ quản trị cơ sở dữ liệu tổ chức dữ liệu dưới dạng tài liệu. Mỗi tài liệu chứa các trường dữ liệu và được lưu trong một tập hợp. Trường có thể chứa giá trị đơn, một tài liệu con hoặc một danh sách. Các đối tượng liên quan có thể được lưu lồng trong một tài liệu hoặc liên kết bằng mã tham chiếu, tùy cách ứng dụng truy cập và cập nhật dữ liệu.",
+    "after": "MongoDB là hệ quản trị cơ sở dữ liệu lưu thông tin dưới dạng tài liệu, được nhóm trong các tập hợp. Một tài liệu có thể chứa giá trị đơn, danh sách và tài liệu con; dữ liệu liên quan có thể được lưu lồng nhau hoặc liên kết bằng mã tham chiếu."
+  },
+  {
+    "body_index": 747,
+    "before": "Một khóa học trong NextCode có nhiều chương, mỗi chương có các bài học và những thông tin liên quan. Cấu trúc lồng nhau của MongoDB được dùng để lưu các thành phần nội dung này trong dữ liệu khóa học. Khi lấy nội dung khóa học, chương trình có thể đọc cấu trúc chương và bài từ dữ liệu tương ứng.",
+    "after": "NextCode lưu chương và bài học bên trong dữ liệu khóa học vì các nội dung này thường được đọc cùng nhau. Tài khoản, đăng ký học, tiến độ và đơn hàng được lưu riêng, liên kết bằng mã tham chiếu để thuận tiện theo dõi và cập nhật."
+  },
+  {
+    "body_index": 753,
+    "before": "Mongoose là thư viện làm việc với MongoDB trong ứng dụng Node.js. Schema mô tả cấu trúc dữ liệu, kiểu của từng trường và các quy định liên quan. Model được tạo từ schema cung cấp các thao tác để tạo, đọc, sửa và xóa dữ liệu. Những khai báo này giúp ứng dụng làm việc với các tài liệu theo cấu trúc đã xác định.",
+    "after": "Mongoose là thư viện làm việc với MongoDB trong Node.js. Schema mô tả cấu trúc và quy định của dữ liệu; model cung cấp các thao tác đọc, tạo, sửa và xóa theo cấu trúc đó."
+  },
+  {
+    "body_index": 754,
+    "before": "NextCode khai báo schema cho người dùng, khóa học, đơn hàng, đăng ký học và các dữ liệu nghiệp vụ khác. Các module NestJS nhận model tương ứng để truy vấn MongoDB. Chẳng hạn, service đăng ký học dùng model để tìm bản ghi giữa một học viên và một khóa học, từ đó xử lý quyền học hoặc cập nhật tiến độ.",
+    "after": "NextCode dùng Mongoose để mô tả và truy cập dữ liệu tài khoản, khóa học, đăng ký học, đơn hàng cùng các nhóm nghiệp vụ khác. Các quy tắc như điều kiện thanh toán và quyền học vẫn được kiểm tra trong quá trình xử lý."
+  },
+  {
+    "body_index": 755,
+    "before": "Chỉ mục hỗ trợ tìm dữ liệu theo trường xác định. Chỉ mục duy nhất ngăn trùng tổ hợp giá trị trong phạm vi đã khai báo; ví dụ, Enrollment ràng buộc duy nhất cặp học viên và khóa học. Phân hệ mã giảm giá còn dùng chỉ mục duy nhất có điều kiện, chỉ áp dụng khi bản ghi lượt đang hoạt động. Nhờ đó, lịch sử lượt đã trả được giữ lại mà vị trí của lượt có thể được sử dụng cho đơn khác.",
+    "after": "Chỉ mục hỗ trợ tìm dữ liệu; chỉ mục duy nhất ngăn trùng các giá trị đã quy định. NextCode dùng chúng để ngăn đăng ký trùng khóa và kiểm soát lượt mã giảm giá. Chỉ mục TTL (Time to Live) tự dọn ngữ cảnh chatbot hết hạn; lịch sử đơn hàng vẫn được giữ."
+  },
+  {
+    "body_index": 766,
+    "before": "Xác thực là bước xác định người đang sử dụng tài khoản. Sau khi thông tin đăng nhập được kiểm tra, máy chủ có thể cấp một mã để người dùng gửi kèm các yêu cầu tiếp theo. JWT là định dạng biểu diễn các thông tin xác nhận trong một mã có thể trao đổi giữa các bên. Với JWT được ký, bên nhận có thể kiểm tra chữ ký để phát hiện dữ liệu bị thay đổi.",
+    "after": "Xác thực giúp xác định tài khoản gửi yêu cầu. JWT (JSON Web Token) là định dạng mã chứa thông tin xác nhận có thể trao đổi giữa các bên. Chữ ký cho phép bên nhận kiểm tra mã có bị thay đổi hay không; nội dung của mã được ký không mặc nhiên được giữ bí mật."
+  },
+  {
+    "body_index": 767,
+    "before": "NextCode sử dụng JWT làm mã truy cập. Mã chứa các thông tin như mã người dùng, email, vai trò và thời hạn hiệu lực. Khi giao diện gọi API cần đăng nhập, Axios gửi mã này theo dạng Bearer trong phần đầu yêu cầu. Guard xác thực của máy chủ kiểm tra mã rồi cung cấp thông tin người dùng cho bước xử lý tiếp theo. Chữ ký dùng để kiểm tra tính hợp lệ; nội dung JWT được ký không vì thế trở thành dữ liệu bí mật.",
+    "after": "NextCode cấp JWT làm mã truy cập sau khi đăng nhập. Giao diện gửi kèm mã khi gọi chức năng cần xác thực; máy chủ kiểm tra tính hợp lệ và thời hạn trước khi tiếp tục xử lý."
+  },
+  {
+    "body_index": 768,
+    "before": "Mã truy cập có thời hạn ngắn. Để duy trì phiên, hệ thống cấp mã làm mới có phần định danh bản ghi và phần bí mật sinh ngẫu nhiên; toàn bộ giá trị được lưu dưới dạng băm Argon2 trong cơ sở dữ liệu. Phần định danh giúp tìm một bản ghi trước khi xác minh, không thay thế kiểm tra bí mật. Cookie chứa mã làm mới có thuộc tính HttpOnly; môi trường production cấu hình Secure. Cookie định dạng cũ vẫn được hỗ trợ để chuyển dần khi làm mới phiên.",
+    "after": "Để duy trì đăng nhập khi mã truy cập hết hạn, hệ thống sử dụng thêm mã làm mới, được lưu trên trình duyệt bằng cookie. Cookie là dữ liệu trình duyệt giữ và gửi theo điều kiện đã thiết lập; thuộc tính HttpOnly ngăn mã JavaScript của trang đọc trực tiếp giá trị này. Máy chủ chỉ lưu bản băm của mã làm mới để phục vụ đối chiếu."
+  },
+  {
+    "body_index": 769,
+    "before": "Khi làm mới phiên hợp lệ, máy chủ thu hồi mã làm mới cũ rồi cấp bộ mã mới. Máy chủ cũng kiểm tra trạng thái tài khoản trong bước này. Giao diện giữ mã truy cập trong bộ nhớ và có thể khôi phục phiên qua cookie khi tải lại trang. Đăng xuất thu hồi mã làm mới để chấm dứt khả năng tiếp tục làm mới phiên. Các bước này cần được hiểu cùng thời hạn của mã truy cập đang có.",
+    "after": "Mỗi lần làm mới hợp lệ, máy chủ kiểm tra trạng thái tài khoản, thu hồi mã làm mới cũ và cấp bộ mã mới. Đăng xuất thu hồi mã làm mới của phiên; mã truy cập đã cấp vẫn chịu thời hạn hiệu lực của nó."
+  },
+  {
+    "body_index": 774,
+    "before": "Băm là cách chuyển một giá trị thành kết quả dùng để kiểm tra đối chiếu, thay vì lưu giá trị gốc. Khi người dùng đăng nhập, hệ thống kiểm tra mật khẩu nhập vào với bản băm đã lưu. Argon2 là thuật toán được thư viện node-argon2 cung cấp để băm và xác minh mật khẩu trong ứng dụng Node.js.",
+    "after": "Băm chuyển giá trị gốc thành dữ liệu dùng để đối chiếu mà không cần lưu trực tiếp giá trị đó. Argon2 là thuật toán băm mật khẩu, được dùng trong NextCode qua thư viện cho Node.js. Khi đăng nhập, thư viện kiểm tra mật khẩu người dùng nhập với bản băm đã lưu."
+  },
+  {
+    "body_index": 775,
+    "before": "NextCode dùng Argon2 cho mật khẩu, mã làm mới và mã xác minh OTP. Mật khẩu không được lưu trực tiếp ở dạng người dùng đã nhập. Khi kiểm tra một giá trị, chương trình sử dụng chức năng xác minh của thư viện với bản băm tương ứng. Người dùng quên mật khẩu được thực hiện quy trình đặt mật khẩu mới sau khi xác minh, thay vì yêu cầu hệ thống cung cấp lại mật khẩu cũ.",
+    "after": "NextCode dùng Argon2 để bảo vệ mật khẩu, mã làm mới và mã xác thực dùng một lần. Khi quên mật khẩu, người dùng xác minh qua email rồi đặt mật khẩu mới; hệ thống không cung cấp lại mật khẩu cũ."
+  },
+  {
+    "body_index": 776,
+    "before": "OTP là mã xác minh có thời hạn, được dùng cho một mục đích cụ thể. NextCode tạo mã gồm sáu chữ số bằng chức năng sinh số ngẫu nhiên của Node.js rồi gửi qua email khi đăng ký hoặc đặt lại mật khẩu. Bản ghi OTP chứa mục đích, thời điểm hết hạn, số lần nhập sai và tình trạng đã sử dụng. Những điều kiện này giúp máy chủ quyết định một mã còn được chấp nhận hay cần yêu cầu gửi mã mới.",
+    "after": "OTP (One-Time Password) là mã xác thực dùng một lần và có thời hạn. NextCode gửi mã sáu chữ số qua email khi đăng ký hoặc khôi phục mật khẩu, đồng thời kiểm tra mục đích, hạn dùng, số lần nhập sai và tình trạng đã sử dụng."
+  },
+  {
+    "body_index": 781,
+    "before": "Phân quyền xác định người đã đăng nhập được thực hiện những công việc nào. NextCode kiểm tra vai trò cho các API học tập, biên soạn, quản trị. Chương trình tiếp tục kiểm tra quan hệ với từng đối tượng, như giảng viên phụ trách khóa hay học viên đã đăng ký. Trong chatbot, tài khoản và vai trò hiện tại còn được đọc lại từ cơ sở dữ liệu trước khi truy xuất dữ liệu riêng; câu hỏi và kết quả mô hình không được dùng để tự cấp thêm quyền.",
+    "after": "Phân quyền xác định tài khoản được thực hiện công việc nào và với dữ liệu nào. NextCode kết hợp vai trò với quan hệ thực tế: giảng viên quản lý khóa được phân công, học viên truy cập khóa đã tham gia và bài đủ điều kiện. Chatbot cũng kiểm tra quyền hiện tại trước khi đọc dữ liệu riêng; nội dung câu hỏi không quyết định quyền truy cập."
+  },
+  {
+    "body_index": 782,
+    "before": "Máy chủ sử dụng Helmet để thiết lập một số trường HTTP hỗ trợ bảo vệ trình duyệt, cấu hình CORS để quy định nguồn giao diện được phép trao đổi dữ liệu và dùng Throttler để giới hạn tần suất yêu cầu. Các cơ chế này hỗ trợ kiểm soát cách ứng dụng được truy cập. Chúng cần được kết hợp với xác thực, kiểm tra quyền và điều kiện nghiệp vụ của từng thao tác.",
+    "after": "Máy chủ còn giới hạn tần suất yêu cầu, quy định địa chỉ giao diện được phép kết nối và thiết lập các thông tin HTTP hỗ trợ bảo vệ trình duyệt. Những biện pháp này bổ sung cho xác thực và kiểm tra nghiệp vụ của từng chức năng."
+  },
+  {
+    "body_index": 787,
+    "before": "SMTP là giao thức dùng để chuyển thư điện tử. Nodemailer là thư viện giúp ứng dụng Node.js tạo và gửi email thông qua máy chủ thư. Chương trình thiết lập nơi nhận thư gửi đi, phương thức kết nối và thông tin xác thực của tài khoản gửi. Nội dung thư được cung cấp khi thực hiện thao tác gửi.",
+    "after": "SMTP (Simple Mail Transfer Protocol) là giao thức chuyển thư điện tử. Nodemailer giúp ứng dụng Node.js tạo và gửi email qua máy chủ thư theo thông tin kết nối đã cấu hình."
+  },
+  {
+    "body_index": 788,
+    "before": "Trong NextCode, dịch vụ email sử dụng Nodemailer để gửi mã xác minh đăng ký và mã đặt lại mật khẩu. Máy chủ tạo mã, lưu thông tin phục vụ kiểm tra rồi yêu cầu dịch vụ email gửi mã đến địa chỉ của người dùng. Người dùng nhập mã nhận được trên giao diện, còn máy chủ kiểm tra thời hạn, mục đích và tình trạng sử dụng trước khi chấp nhận.",
+    "after": "NextCode dùng Nodemailer để gửi mã xác minh đăng ký và đặt lại mật khẩu. Máy chủ tạo, lưu thông tin kiểm tra rồi gửi mã đến email của người dùng. Nếu chưa nhận được thư, người dùng có thể yêu cầu gửi lại sau khoảng chờ; lỗi kết nối hoặc xác thực với dịch vụ thư được hệ thống xử lý và thông báo."
+  },
+  {
+    "body_index": 798,
+    "before": "payOS cung cấp API tạo liên kết thanh toán và tra cứu thông tin thanh toán. Khi tạo liên kết, hệ thống gửi các thông tin như mã đơn hàng, số tiền, nội dung thanh toán và địa chỉ quay lại. Dữ liệu yêu cầu có chữ ký kiểm tra theo quy định của dịch vụ.",
+    "after": "payOS cung cấp API tạo liên kết thanh toán và tra cứu kết quả giao dịch. Liên kết được tạo theo mã đơn, số tiền và nội dung thanh toán; mã QR giúp người học điền thông tin chuyển khoản thuận tiện bằng ứng dụng ngân hàng."
+  },
+  {
+    "body_index": 799,
+    "before": "NextCode thực hiện việc tích hợp tại máy chủ bằng các yêu cầu HTTP đến payOS. Sau khi xác định số tiền phải thanh toán từ dữ liệu của hệ thống, máy chủ tạo thông tin thanh toán để giao diện hiển thị. Mã QR chứa thông tin chuyển khoản giúp học viên dùng ứng dụng ngân hàng điền thông tin thuận tiện hơn. Mã QR là phương tiện cung cấp thông tin thanh toán; kết quả giao dịch phải được kiểm tra qua dữ liệu xác nhận.",
+    "after": "Trong NextCode, máy chủ xác định số tiền rồi yêu cầu payOS tạo thông tin thanh toán cho khóa Pro. Quyền học được cấp theo kết quả giao dịch đã kiểm tra; việc hiển thị mã QR hoặc quay lại website sau thanh toán chưa đủ để xác nhận đã nhận tiền."
+  },
+  {
+    "body_index": 805,
+    "before": "Webhook là cách một dịch vụ chủ động gửi thông báo đến địa chỉ của hệ thống khi có sự kiện. Với thanh toán, payOS gửi thông tin giao dịch cho máy chủ NextCode. Máy chủ có thể tiếp nhận kết quả mà không phụ thuộc việc người dùng còn mở màn hình thanh toán hay không. Ngoài thông báo này, chương trình còn có thao tác lấy trạng thái liên kết thanh toán để cập nhật kết quả.",
+    "after": "Webhook là cơ chế dịch vụ chủ động gửi thông báo đến hệ thống khi có sự kiện. payOS dùng cơ chế này để báo kết quả thanh toán cho NextCode. Hệ thống cũng có thể hỏi lại trạng thái giao dịch khi cần cập nhật hoặc đối chiếu."
+  },
+  {
+    "body_index": 806,
+    "before": "Thông báo nhận được cần được kiểm tra trước khi làm thay đổi đơn hàng. NextCode sử dụng HMAC SHA-256 với khóa kiểm tra được cấu hình để đối chiếu chữ ký dữ liệu từ payOS. Cơ chế này giúp kiểm tra thông báo theo dữ liệu và khóa mà hai bên sử dụng. Khóa kiểm tra thuộc cấu hình phía máy chủ và không được gửi cho giao diện.",
+    "after": "NextCode kiểm tra chữ ký thông báo bằng HMAC SHA-256, cơ chế tạo mã kiểm tra từ dữ liệu và khóa bí mật dùng chung với dịch vụ thanh toán. Khóa được giữ tại máy chủ. Sau bước xác minh, hệ thống đối chiếu mã đơn, số tiền và giao dịch trước khi ghi nhận kết quả."
+  },
+  {
+    "body_index": 807,
+    "before": "Sau khi kiểm tra thông báo, chương trình đối chiếu mã đơn, số tiền và thông tin giao dịch theo điều kiện xử lý. Khi kết quả được chấp nhận, máy chủ ghi nhận thanh toán và xử lý đăng ký học tương ứng. Việc xử lý cần nhận biết giao dịch đã ghi nhận vì thông báo có thể được gửi lại. Các bước này liên kết dữ liệu thanh toán với quyền học và là cơ sở cho quy trình mua khóa học trong đề tài.",
+    "after": "Thông báo thanh toán có thể được gửi nhiều lần. Vì vậy, hệ thống cần nhận biết giao dịch đã xử lý để không cấp trùng quyền học hoặc tính lặp lượt mã giảm giá."
+  },
+  {
+    "body_index": 816,
+    "before": "Kiểm thử tự động thực hiện những tình huống đã được mô tả bằng mã rồi so sánh kết quả nhận được với kết quả mong đợi. Vitest là công cụ chạy kiểm thử trong hệ sinh thái JavaScript và TypeScript. Công cụ hỗ trợ khai báo các trường hợp kiểm tra, kiểm tra kết quả và thay thế thành phần phụ thuộc khi cần tách riêng phần đang được kiểm thử.",
+    "after": "Vitest là công cụ kiểm thử tự động cho JavaScript và TypeScript, thực hiện các tình huống đã khai báo rồi so sánh kết quả với mong đợi. Thành phần phụ thuộc có thể được mô phỏng để kiểm tra riêng một quy tắc."
+  },
+  {
+    "body_index": 817,
+    "before": "NextCode cấu hình Vitest cho các tệp kiểm thử máy chủ và một cấu hình riêng cho các tệp kiểm thử phía giao diện. Các phép kiểm tra bao gồm xử lý nghiệp vụ, refresh token, dữ liệu đơn hàng, phân trang và các ranh giới của chatbot. Kiểm thử đơn vị có thể dùng model hoặc dịch vụ mô phỏng để tách quy tắc cần kiểm tra khỏi hệ thống bên ngoài.",
+    "after": "NextCode dùng Vitest để kiểm tra nghiệp vụ máy chủ và các phần xử lý của giao diện. Mã giảm giá còn có kiểm thử tích hợp trên cơ sở dữ liệu thử nghiệm riêng cho các tình huống sử dụng đồng thời và nhận lại thông báo thanh toán. Phạm vi, môi trường và kết quả thực hiện được trình bày tại Chương 4."
+  },
+  {
+    "body_index": 823,
+    "before": "OpenAPI là cách mô tả API HTTP theo một cấu trúc có thể đọc và xử lý bằng công cụ. Nội dung mô tả gồm đường dẫn, phương thức, dữ liệu đầu vào và các phản hồi. Thư viện Swagger dành cho NestJS hỗ trợ tạo tài liệu từ khai báo trong chương trình và cung cấp giao diện xem, gửi thử yêu cầu API.",
+    "after": "OpenAPI mô tả API HTTP theo cấu trúc thống nhất, gồm địa chỉ, phương thức, dữ liệu đầu vào và phản hồi. Swagger hỗ trợ tạo giao diện đọc tài liệu và gửi thử yêu cầu từ các mô tả này."
+  },
+  {
+    "body_index": 824,
+    "before": "NextCode cấu hình Swagger tại đường dẫn /api/docs. Người phát triển có thể xem các nhóm API, dữ liệu cần gửi và yêu cầu xác thực khi kiểm tra từng chức năng. Những khai báo tại controller và DTO giúp tài liệu gắn với cấu trúc chương trình. Nội dung mô tả vẫn cần được cập nhật khi hành vi API thay đổi để người sử dụng tài liệu hiểu đúng.",
+    "after": "NextCode dùng Swagger để người phát triển xem, thử các nhóm API và yêu cầu xác thực. Tài liệu API hỗ trợ tích hợp, còn kiểm thử tự động kiểm tra các tình huống đã xác định; hai công cụ bổ sung cho nhau trong quá trình phát triển."
+  },
+  {
+    "body_index": 834,
+    "before": "Chính sách giảm giá xác định điều kiện áp dụng và cách tính mức ưu đãi. Việc tách chương trình giảm giá và mã giảm giá cho phép nhiều mã sử dụng chung một chính sách, đồng thời có thời hạn và giới hạn lượt sử dụng riêng. Mức giảm được tính theo tỷ lệ phần trăm hoặc số tiền cố định, kết hợp với các điều kiện về mức giảm tối đa và giá trị đơn hàng tối thiểu.",
+    "after": "Chính sách giảm giá xác định mức ưu đãi và điều kiện áp dụng. Tách chương trình khỏi mã phát hành cho phép nhiều mã dùng chung chính sách nhưng có hạn mức riêng. Mức giảm có thể theo phần trăm hoặc số tiền cố định, đi kèm giá trị đơn tối thiểu và mức giảm tối đa nếu có."
+  },
+  {
+    "body_index": 835,
+    "before": "Trong NextCode, chương trình giảm giá, mã giảm giá và lượt sử dụng được lưu thành ba nhóm dữ liệu riêng biệt. Máy chủ tính toán số tiền thanh toán dựa trên học phí và chính sách giảm giá trong cơ sở dữ liệu. Đơn hàng lưu thông tin chính sách tại thời điểm áp dụng cùng số tiền đã xác định, bảo đảm dữ liệu giao dịch không bị thay đổi khi chính sách giảm giá được cập nhật sau đó.",
+    "after": "NextCode xác định số tiền tại máy chủ và lưu chính sách, mức giảm trên đơn hàng ở thời điểm áp dụng. Nhờ đó, thông tin dùng để đối soát không phụ thuộc trạng thái chương trình giảm giá về sau."
+  },
+  {
+    "body_index": 840,
+    "before": "Khi nhiều yêu cầu sử dụng mã giảm giá được thực hiện đồng thời, việc kiểm tra và cập nhật lượt sử dụng riêng biệt có thể dẫn đến tranh chấp dữ liệu (Race Condition). Tính nguyên tử (Atomicity) và chỉ mục duy nhất có điều kiện (Partial Unique Index) được sử dụng để kiểm soát việc cấp phát lượt sử dụng.",
+    "after": "Khi nhiều người cùng dùng một mã, kiểm tra còn lượt rồi mới ghi nhận ở bước riêng có thể khiến số lượt vượt giới hạn. Chỉ mục duy nhất có điều kiện là ràng buộc ngăn dữ liệu trùng trong nhóm bản ghi đáp ứng điều kiện xác định. NextCode dùng ràng buộc này khi giữ lượt của mã và hạn mức theo học viên."
+  },
+  {
+    "body_index": 841,
+    "before": "Trong NextCode, mỗi bản ghi lượt sử dụng đồng thời ghi nhận vị trí sử dụng của mã giảm giá và học viên trong chương trình. Hai chỉ mục duy nhất với điều kiện active = true giúp kiểm soát giới hạn lượt sử dụng, đồng thời orderId được ràng buộc duy nhất. Lượt đang giữ và đã sử dụng chiếm vị trí hoạt động, còn lượt đã hoàn trả chỉ được lưu để theo dõi lịch sử. Cơ chế này không yêu cầu sử dụng giao dịch nhiều tài liệu cho toàn bộ quy trình thanh toán.",
+    "after": "Lượt đang giữ và lượt đã dùng đều được tính vào hạn mức; lượt đã hoàn trả được giữ làm lịch sử và không tiếp tục chiếm hạn mức. Nhờ đó, hệ thống có thể kiểm soát số lượt ngay khi tạo đơn chờ thanh toán."
+  },
+  {
+    "body_index": 842,
+    "before": "Hệ thống áp dụng tính lũy đẳng (Idempotency) nhằm tránh xử lý trùng lặp khi nhận nhiều thông báo thanh toán. Lượt sử dụng mã giảm giá gồm ba trạng thái:",
+    "after": "Xử lý lũy đẳng (idempotency) nghĩa là nhận lại cùng một yêu cầu hoặc thông báo không làm phát sinh thêm kết quả nghiệp vụ. NextCode áp dụng nguyên tắc này khi xử lý thanh toán và lượt mã, với ba trạng thái:"
+  },
+  {
+    "body_index": 843,
+    "before": "RESERVED: Đang giữ lượt sử dụng.",
+    "after": "Đang giữ: Lượt được dành cho đơn chờ thanh toán."
+  },
+  {
+    "body_index": 844,
+    "before": "USED: Đã sử dụng.",
+    "after": "Đã sử dụng: Thanh toán đã được chấp nhận và lượt được ghi nhận đã dùng."
+  },
+  {
+    "body_index": 845,
+    "before": "RELEASED: Đã hoàn trả lượt sử dụng.",
+    "after": "Đã hoàn trả: Lượt không còn dành cho đơn và được trả về hạn mức."
+  },
+  {
+    "body_index": 846,
+    "before": "Việc chuyển đổi trạng thái được kiểm soát dựa trên trạng thái hiện tại. Webhook trùng lặp không làm phát sinh thêm lượt sử dụng. Đơn hàng nhận thanh toán sau khi lượt đã được hoàn trả sẽ được ghi nhận để đối soát. Cơ chế này giúp bảo đảm tính nhất quán của dữ liệu và hạn chế sai lệch trong quá trình thanh toán.",
+    "after": "Chuyển trạng thái chỉ được thực hiện khi phù hợp với trạng thái hiện tại. Thông báo lặp không làm tính thêm lượt; tiền đến sau khi lượt đã hoàn trả được ghi nhận để đối soát. Luồng xử lý cụ thể được trình bày ở Chương 3."
+  },
+  {
+    "body_index": 851,
+    "before": "Xóa mềm là cơ chế đánh dấu dữ liệu không còn được sử dụng thay vì xóa vĩnh viễn khỏi cơ sở dữ liệu. Trong NextCode, khi xóa chương trình hoặc mã giảm giá, hệ thống lưu thời điểm và người thực hiện, đồng thời bảo toàn dữ liệu lịch sử của đơn hàng và lượt sử dụng. Khi khôi phục, chương trình trở về trạng thái tạm dừng, mã giảm giá trở về trạng thái vô hiệu hóa, không tự động gia hạn, đặt lại lượt sử dụng hoặc kích hoạt. Cơ chế này giúp kiểm soát việc áp dụng ưu đãi mới, đồng thời bảo đảm tính toàn vẹn của dữ liệu phục vụ tra cứu và đối soát giao dịch.",
+    "after": "Xóa mềm đánh dấu dữ liệu ngừng sử dụng thay vì xóa vĩnh viễn. NextCode áp dụng cho chương trình và mã giảm giá để giữ lịch sử tra cứu, đối soát. Dữ liệu được khôi phục chưa tự hoạt động trở lại; người quản lý cần kiểm tra và kích hoạt theo điều kiện còn hiệu lực."
+  },
+  {
+    "body_index": 860,
+    "before": "Mô hình ngôn ngữ lớn xử lý yêu cầu viết bằng ngôn ngữ tự nhiên nhưng không tự có quyền đọc dữ liệu cập nhật của ứng dụng. Cách tiếp cận RAG kết hợp truy xuất nguồn bên ngoài với xử lý của mô hình để câu trả lời có ngữ cảnh từ tài liệu hoặc dữ liệu liên quan. Truy xuất có thể dựa trên từ khóa; embedding và tìm kiếm vector là một lựa chọn triển khai, không phải điều kiện bắt buộc của mọi cách truy xuất.",
+    "after": "Mô hình ngôn ngữ lớn có thể xử lý yêu cầu bằng ngôn ngữ tự nhiên nhưng cần được cung cấp dữ liệu cập nhật của ứng dụng. RAG (Retrieval-Augmented Generation) là cách kết hợp truy xuất thông tin với mô hình ngôn ngữ để phản hồi dựa trên nguồn liên quan. Nguồn có thể được tìm theo từ khóa, không bắt buộc dùng tìm kiếm theo độ tương đồng nội dung bằng vector."
+  },
+  {
+    "body_index": 861,
+    "before": "Chatbot NextCode dùng tìm kiếm từ khóa trên các hướng dẫn được duyệt và các truy vấn dữ liệu nghiệp vụ có giới hạn. Danh mục và chi tiết chỉ dùng khóa đã công bố; tiến độ, đơn và chứng chỉ lấy theo danh tính tài khoản. Hệ thống chưa triển khai embedding, kho vector, huấn luyện lại mô hình hoặc mô hình đánh giá độ phù hợp học tập cá nhân. Gợi ý thay thế chủ đề dựa trên bảng quan hệ được định nghĩa và metadata của khóa có thật.",
+    "after": "Chatbot NextCode tra cứu hướng dẫn đã duyệt bằng từ khóa và lấy dữ liệu nghiệp vụ theo quyền người hỏi. Gợi ý khóa liên quan dựa vào chủ đề đã quy định và thông tin của khóa thực có. Hệ thống chưa dùng tìm kiếm vector, chưa huấn luyện lại mô hình và chưa cá nhân hóa lộ trình học."
+  },
+  {
+    "body_index": 862,
+    "before": "Mỗi kết quả truy xuất được biểu diễn thành bằng chứng có mã định danh. Mô hình chỉ lựa chọn trong tập bằng chứng đã cho; máy chủ kiểm tra mã hợp lệ và dữ liệu còn phù hợp trước khi định dạng câu trả lời. Văn bản và thẻ điều hướng được dựng từ dữ liệu máy chủ chấp nhận, thay vì phát trực tiếp mọi nội dung mô hình sinh ra. Cơ chế này tạo căn cứ kiểm tra nhưng không chứng minh hệ thống loại bỏ được mọi sai sót diễn giải hoặc mọi tấn công qua câu hỏi.",
+    "after": "Kết quả tra cứu được dùng làm bằng chứng, tức thông tin nguồn để đối chiếu câu trả lời. Mô hình chỉ chọn trong các kết quả được cung cấp; máy chủ kiểm tra lại dữ liệu trước khi tạo nội dung và liên kết hiển thị. Cách này tăng khả năng kiểm soát nguồn nhưng không bảo đảm loại bỏ mọi sai sót khi hiểu câu hỏi."
+  },
+  {
+    "body_index": 867,
+    "before": "LangChain cung cấp các thành phần kết nối mô hình, mô tả công cụ và xử lý thông điệp. LangGraph tổ chức luồng xử lý bằng đồ thị có trạng thái: mỗi nút thực hiện một bước, còn cạnh xác định bước tiếp theo. Zod mô tả cấu trúc dữ liệu và kiểm tra giá trị nhận được. Các công cụ này giúp tách việc hiểu yêu cầu khỏi truy vấn dữ liệu và kiểm tra kết quả.",
+    "after": "LangChain hỗ trợ kết nối mô hình ngôn ngữ với các công cụ và nguồn dữ liệu. LangGraph tổ chức quá trình xử lý thành các bước có trạng thái, tức giữ lại kết quả cần thiết để quyết định bước tiếp theo. Zod kiểm tra dữ liệu theo cấu trúc và điều kiện đã khai báo."
+  },
+  {
+    "body_index": 868,
+    "before": "NextCode sử dụng đồ thị gồm scope, retrieve và verify, tương ứng kiểm tra phạm vi, truy xuất và kiểm chứng. Công cụ lookup_nextcode chỉ có các loại tra cứu được máy chủ khai báo. Kết quả kiểm tra phạm vi và danh sách mã bằng chứng phải theo schema; đúng schema vẫn chưa đủ để được truy cập dữ liệu, vì quyền và quan hệ sở hữu tiếp tục được kiểm tra bằng mã xử lý độc lập với mô hình.",
+    "after": "NextCode phối hợp các công cụ này để kiểm tra phạm vi câu hỏi, tra cứu thông tin và kiểm chứng kết quả. Công cụ tra cứu chỉ đọc dữ liệu theo những chức năng được cho phép. Máy chủ kiểm tra quyền riêng với kết quả do mô hình lựa chọn, nên việc trả đúng cấu trúc không tự tạo thêm quyền truy cập."
+  },
+  {
+    "body_index": 869,
+    "before": "Thư viện @langchain/openai kết nối provider qua API tương thích OpenAI. Mã nguồn hỗ trợ Gemini hoặc OpenAI theo cấu hình chính và dự phòng; Gemini dùng điểm cuối tương thích do Google cung cấp. Khi gặp nhóm lỗi dịch vụ cho phép, một lượt có thể chuyển sang provider dự phòng tối đa một lần. Sai schema, yêu cầu bị từ chối hoặc người dùng hủy không phải lý do tự chuyển provider. Cả hai provider phải tuân cùng phạm vi dữ liệu và bước kiểm chứng.",
+    "after": "Hệ thống có thể kết nối Gemini hoặc OpenAI qua giao diện API tương thích OpenAI. Dịch vụ chính và dự phòng được lựa chọn bằng cấu hình. Khi gặp lỗi dịch vụ thuộc nhóm được hỗ trợ, hệ thống có thể chuyển sang dự phòng, đồng thời giữ nguyên giới hạn dữ liệu và bước kiểm chứng."
+  },
+  {
+    "body_index": 874,
+    "before": "Server-Sent Events, viết tắt SSE, truyền các sự kiện từ máy chủ đến máy khách trong một phản hồi HTTP được giữ mở. Luồng sử dụng kiểu nội dung text/event-stream; các trường event, data và id mô tả tên sự kiện, dữ liệu và định danh khi có. Trình duyệt có thể cập nhật giao diện khi nhận từng phần thay vì chờ toàn bộ phản hồi hoàn tất.",
+    "after": "Server-Sent Events (SSE) là cơ chế truyền sự kiện một chiều từ máy chủ đến trình duyệt qua kết nối HTTP được giữ mở. Trình duyệt có thể hiển thị từng phần nhận được thay vì chờ toàn bộ phản hồi hoàn tất."
+  },
+  {
+    "body_index": 875,
+    "before": "NextCode gửi câu hỏi bằng POST /api/v1/chat/stream và đọc response.body bằng Fetch API, không dùng EventSource cho yêu cầu POST này. Máy chủ phát các sự kiện bắt đầu, trạng thái bước, nội dung trả lời, thẻ, nguồn và kết thúc hoặc lỗi. Dữ liệu được giải mã UTF-8 theo luồng rồi tách thành các khung sự kiện. Phản hồi là những phần dữ liệu đã được kiểm tra, không phải mô phỏng tốc độ gõ bằng khoảng trễ hoặc phát thẳng mọi token của mô hình.",
+    "after": "NextCode dùng SSE để gửi trạng thái xử lý, nội dung trả lời đã kiểm chứng, nguồn và liên kết của chatbot. Giao diện đọc luồng bằng Fetch API và cập nhật theo dữ liệu nhận được."
+  },
+  {
+    "body_index": 876,
+    "before": "AbortController hỗ trợ dừng lượt khi người dùng hủy hoặc kết nối đóng. Máy chủ đặt giới hạn thời gian cho lượt xử lý và cho lời gọi provider; heartbeat giúp duy trì hoạt động của kết nối. Các giới hạn tần suất và lượt đang chạy giảm yêu cầu chồng lặp trong phạm vi tiến trình. Đây là cơ chế điều khiển luồng hiện có, chưa phải bằng chứng về khả năng chịu tải của một triển khai nhiều máy chủ.",
+    "after": "Người dùng có thể dừng yêu cầu; hệ thống cũng giới hạn thời gian xử lý và số yêu cầu để hạn chế chờ kéo dài hoặc gửi chồng lặp. Khả năng đáp ứng khi triển khai nhiều máy chủ vẫn cần được kiểm tra riêng."
+  },
+  {
+    "body_index": 881,
+    "before": "Trong chatbot của ứng dụng có dữ liệu riêng, nội dung câu hỏi không phải bằng chứng danh tính. NextCode cho phép khách hỏi thông tin công khai; nếu có Bearer token thì token phải hợp lệ. Khi đọc dữ liệu riêng, máy chủ lấy vai trò hiện tại và trạng thái hoạt động từ cơ sở dữ liệu, đồng thời kiểm tra phạm vi tài khoản hoặc khóa phụ trách. Công cụ chỉ đọc không có hành động đăng ký, thanh toán hay sửa dữ liệu nghiệp vụ.",
+    "after": "Chatbot chỉ được truy cập dữ liệu theo danh tính và quyền do máy chủ xác minh. Khách nhận thông tin công khai; tài khoản đăng nhập được xem dữ liệu cá nhân hoặc dữ liệu thuộc phạm vi phụ trách. Mô hình không được tự cấp quyền hay thực hiện đăng ký, thanh toán và sửa dữ liệu nghiệp vụ."
+  },
+  {
+    "body_index": 882,
+    "before": "Ngữ cảnh giúp giải nghĩa những câu tiếp nối như “khóa đầu tiên” và “xem thêm”. NextCode lưu mã, tên khóa đã trả và dữ liệu phân trang trong chat_contexts, tách theo tài khoản, vai trò và mã hội thoại; khách có định danh cookie do máy chủ ký. Ngữ cảnh có thời hạn 24 giờ và không chứa toàn bộ lịch sử prompt, câu trả lời hay bản sao tiến độ. Mỗi lượt vẫn đọc lại dữ liệu; tham chiếu cũ không được dùng thay kiểm tra quyền.",
+    "after": "Ngữ cảnh hội thoại là thông tin tạm giúp hiểu các câu tiếp nối như “khóa đầu tiên” hoặc “xem thêm”. NextCode giữ mã, tên các khóa vừa trả và thông tin danh sách đã xem, tách theo người dùng, vai trò và cuộc trò chuyện, với thời hạn 24 giờ. Hệ thống không lưu toàn bộ nội dung trao đổi trong phần ngữ cảnh này và vẫn đọc lại dữ liệu, kiểm tra quyền ở mỗi lượt."
+  },
+  {
+    "body_index": 883,
+    "before": "Mô hình phụ thuộc dịch vụ ngoài nên câu trả lời có thể chậm, lỗi hoặc không chọn được bằng chứng phù hợp. Hệ thống cần trả trạng thái rõ ràng và giữ khả năng dùng các chức năng thông thường khi không tra cứu được bằng AI. Việc đánh giá chatbot phải xét tính đúng của nội dung, nguồn, ranh giới quyền và phản ứng trước yêu cầu không hợp lệ; không suy ra độ chính xác tuyệt đối từ một số câu hỏi đã thử.",
+    "after": "Chatbot có thể trả chậm, gặp lỗi dịch vụ hoặc không tìm được thông tin phù hợp. Giao diện cần thông báo rõ tình trạng và cho phép người dùng tra cứu qua các trang chức năng. Việc đánh giá cần xét nội dung, nguồn và quyền truy cập; một số câu hỏi thử chưa đủ để kết luận độ chính xác chung."
+  },
+  {
+    "body_index": 888,
+    "before": "Bảng tóm tắt vai trò của các nhóm công nghệ trong NextCode.",
+    "after": "Bảng 2.1 tổng hợp vai trò của các công nghệ được sử dụng. Những kiến thức này là cơ sở cho thiết kế kiến trúc, dữ liệu và các luồng xử lý ở Chương 3."
+  },
+  {
+    "body_index": 202,
+    "before": "Hỗ trợ phân loại và lựa chọn bằng chứng trong chatbot.",
+    "after": "Hỗ trợ hiểu câu hỏi và lựa chọn thông tin nguồn để trả lời chatbot."
+  },
+  {
+    "body_index": 202,
+    "before": "Nhận ngữ cảnh được máy chủ cung cấp; không được cấp quyền trực tiếp thao tác cơ sở dữ liệu.",
+    "after": "Chỉ sử dụng thông tin hệ thống cung cấp; không trực tiếp thay đổi dữ liệu nghiệp vụ."
+  },
+  {
+    "body_index": 262,
+    "before": "Quản lý chính sách, phát hành mã, trạng thái, xóa mềm và lịch sử áp dụng.",
+    "after": "Thiết lập chính sách, phát hành mã, quản lý trạng thái và lưu lịch sử áp dụng."
+  },
+  {
+    "body_index": 287,
+    "before": "4. Khi cần tiếp tục phiên, ứng dụng sử dụng thông tin làm mới phiên còn hợp lệ để xác thực lại.",
+    "after": "4. Hệ thống tự duy trì đăng nhập khi thông tin phiên còn hợp lệ."
+  },
+  {
+    "body_index": 287,
+    "before": "5. Khi người dùng đăng xuất, hệ thống thu hồi thông tin làm mới phiên tương ứng và xóa trạng thái đăng nhập trên trình duyệt.",
+    "after": "5. Khi người dùng đăng xuất, hệ thống xóa trạng thái đăng nhập và hủy thông tin dùng để duy trì phiên đó."
+  },
+  {
+    "body_index": 297,
+    "before": "5. Hệ thống thu hồi thông tin làm mới phiên cũ. Người dùng đăng nhập lại bằng mật khẩu mới.",
+    "after": "5. Hệ thống hủy thông tin dùng để duy trì các phiên cũ. Người dùng đăng nhập lại bằng mật khẩu mới."
+  },
+  {
+    "body_index": 307,
+    "before": "5. Hệ thống xác minh mật khẩu hiện tại, cập nhật mật khẩu mới và thu hồi thông tin làm mới phiên cũ.",
+    "after": "5. Hệ thống kiểm tra mật khẩu hiện tại, lưu mật khẩu mới và hủy thông tin dùng để duy trì các phiên cũ."
+  },
+  {
+    "body_index": 397,
+    "before": "4. Website hiển thị chứng chỉ, mã và liên kết tra cứu. Học viên tải PDF một trang theo chiều ngang do trình duyệt tạo từ dữ liệu chứng chỉ.",
+    "after": "4. Website hiển thị chứng chỉ, mã và liên kết tra cứu. Học viên có thể tải chứng chỉ dưới dạng tệp PDF."
+  },
+  {
+    "body_index": 437,
+    "before": "5. Quản trị viên có thể chỉnh sửa thông tin, thay đổi giảng viên phụ trách hoặc xóa khóa học khi khóa học ở trạng thái ẩn. ",
+    "after": "5. Quản trị viên có thể chỉnh sửa thông tin, thay đổi giảng viên phụ trách hoặc xóa khóa ở trạng thái nháp hoặc ẩn. "
+  },
+  {
+    "body_index": 497,
+    "before": "5. Khi thay đổi vai trò hoặc khóa tài khoản, hệ thống thu hồi mã làm mới phiên đăng nhập liên quan.",
+    "after": "5. Khi thay đổi vai trò hoặc khóa tài khoản, hệ thống hủy thông tin dùng để duy trì các phiên đăng nhập liên quan."
+  },
+  {
+    "body_index": 507,
+    "before": "Chức năng tra cứu dữ liệu cần mô hình có cấu hình AI hợp lệ; dữ liệu riêng yêu cầu tài khoản hoạt động và quyền tương ứng.",
+    "after": "Dịch vụ AI đã được thiết lập cho chức năng tra cứu; dữ liệu riêng yêu cầu tài khoản đang hoạt động và có quyền tương ứng."
+  },
+  {
+    "body_index": 517,
+    "before": "2. Hệ thống kiểm tra chính sách. Quản trị viên tạo mã dùng chung, mã không công khai hoặc mã riêng cho học viên; hỗ trợ tạo hàng loạt và xuất tệp CSV.",
+    "after": "2. Hệ thống kiểm tra chính sách. Quản trị viên tạo mã dùng chung, mã không công khai hoặc mã riêng cho học viên; hỗ trợ tạo hàng loạt và xuất danh sách mã ra tệp dữ liệu dạng bảng (CSV)."
+  },
+  {
+    "body_index": 517,
+    "before": "5. Quản trị viên thực hiện xóa mềm hoặc khôi phục chương trình, mã giảm giá. Hệ thống kiểm tra trạng thái trước khi cho phép sử dụng lại.",
+    "after": "5. Quản trị viên có thể đưa chương trình, mã vào thùng rác hoặc khôi phục. Thao tác này là xóa mềm: dữ liệu ngừng được sử dụng nhưng vẫn được giữ để tra cứu. Hệ thống kiểm tra trạng thái trước khi cho phép dùng lại."
+  },
+  {
+    "body_index": 894,
+    "before": "Mô tả kiểu dữ liệu và xây dựng mã nguồn của giao diện, máy chủ.",
+    "after": "Xây dựng giao diện, máy chủ và kiểm tra kiểu dữ liệu khi phát triển."
+  },
+  {
+    "body_index": 894,
+    "before": "SSE, Fetch API, AbortController",
+    "after": "SSE, Fetch API"
+  },
+  {
+    "body_index": 894,
+    "before": "Truyền trạng thái, nội dung đã kiểm chứng và hỗ trợ dừng yêu cầu.",
+    "after": "Truyền dần trạng thái và nội dung chatbot; hỗ trợ dừng yêu cầu."
+  },
+  {
+    "body_index": 800,
+    "before": "Mã nguồn cũng có chức năng tạo đường dẫn hình mã QR theo thông tin chuyển khoản. Việc hiển thị hình mã QR và việc xác định đã nhận tiền là hai bước khác nhau. Quyền học khóa có phí được xử lý theo trạng thái thanh toán mà máy chủ đã xác minh, không chỉ dựa vào thao tác đóng trang thanh toán hoặc quay lại giao diện.",
+    "after": null
+  },
+  {
+    "body_index": 737,
+    "before": "Máy chủ còn sử dụng guard để kiểm tra điều kiện truy cập, interceptor để định dạng kết quả và bộ xử lý ngoại lệ để trả thông báo lỗi theo cấu trúc chung. Việc thống nhất cách phản hồi giúp giao diện đọc kết quả và hiển thị lỗi theo một quy ước. Một lỗi về định dạng dữ liệu, thiếu quyền hoặc không tìm thấy đối tượng cần được thông báo phù hợp để người dùng biết có thể làm gì tiếp theo.",
+    "after": null
+  },
+  {
+    "body_index": 707,
+    "before": "Vite giúp rút ngắn thời gian phát triển, kiểm tra mã nguồn và tạo các tệp giao diện phục vụ triển khai. Việc cấu hình địa chỉ API và phân phối tài nguyên khi triển khai được thực hiện phù hợp với từng môi trường vận hành.",
+    "after": null
+  },
+  {
+    "body_index": 681,
+    "before": "Mỗi thành phần Vue có thể bao gồm phần giao diện, logic xử lý bằng TypeScript và phần định dạng CSS. Các thành phần dùng chung như biểu mẫu, hộp thoại và thanh điều hướng được tái sử dụng trên nhiều trang, giúp bảo đảm tính nhất quán, giảm trùng lặp mã nguồn và thuận tiện cho việc bảo trì. Các dữ liệu nghiệp vụ như tiến độ học tập và đơn hàng được trao đổi với máy chủ thông qua API.",
+    "after": null
+  },
+  {
+    "body_index": 748,
+    "before": "Những thông tin có vòng đời hoặc cách sử dụng riêng được tổ chức thành các tập hợp riêng. Chẳng hạn, bản ghi đăng ký học liên kết học viên với khóa học, còn đơn hàng lưu thông tin của quá trình mua khóa. Cách tham chiếu giúp biểu diễn quan hệ giữa các đối tượng mà không phải đưa toàn bộ dữ liệu tài khoản hoặc khóa học vào từng bản ghi liên quan. Việc chọn lưu lồng hay tham chiếu cần dựa vào nhu cầu đọc, cập nhật và quản lý dữ liệu của từng chức năng.",
+    "after": null
+  },
+  {
+    "body_index": 818,
+    "before": "Phân hệ mã giảm giá có bộ kiểm thử tích hợp trên MongoDB thử nghiệm riêng, chỉ chạy khi được bật bằng cấu hình tương ứng. Các tình huống xét giữ lượt đồng thời, giới hạn theo người dùng, webhook lặp và thanh toán đến muộn. Kiểm thử chatbot xét quyền, dữ liệu bằng chứng, ngắt luồng và chuyển provider dự phòng. Việc có mã kiểm thử chưa chứng minh mọi tình huống đã được chạy trong một đợt đánh giá; kết quả cụ thể phải đi kèm lần thực hiện và môi trường được ghi nhận riêng.",
+    "after": null
+  },
+  {
+    "body_index": 756,
+    "before": "Cấu trúc dữ liệu và chỉ mục cần đi cùng các điều kiện xử lý của ứng dụng. Việc lưu được một tài liệu đúng schema chưa đủ để kết luận thao tác đúng nghiệp vụ. Với đăng ký học, máy chủ còn phải kiểm tra điều kiện của khóa và kết quả thanh toán khi cần. Những quan hệ và ràng buộc cụ thể sẽ được trình bày trong phần thiết kế dữ liệu.",
+    "after": null
+  },
+  {
+    "body_index": 757,
+    "before": "TTL là cơ chế chỉ mục cho phép MongoDB dọn tài liệu đã quá hạn. Ngữ cảnh chatbot dùng chỉ mục TTL trên expiresAt, đồng thời truy vấn cũng kiểm tra thời hạn để không sử dụng ngữ cảnh cũ trong lúc chờ tác vụ dọn. Các bản ghi đơn hàng và lịch sử dùng mã giảm giá không bị xóa theo thời hạn ngữ cảnh này.",
+    "after": null
+  },
+  {
+    "body_index": 694,
+    "before": "Mã truy cập được lưu trong bộ nhớ ứng dụng. Khi tải lại trang, hệ thống khôi phục phiên thông qua cookie và sử dụng chung yêu cầu khôi phục để tránh gửi nhiều yêu cầu trùng lặp. Các trang công khai có thể hiển thị trong quá trình khôi phục phiên, trong khi các trang yêu cầu xác thực hoặc phân quyền phải chờ kết quả kiểm tra. Pinia chỉ quản lý trạng thái phía giao diện, không thay thế cơ sở dữ liệu của hệ thống.",
+    "after": null
+  },
+  {
+    "body_index": 789,
+    "before": "Thông tin kết nối máy chủ thư được đọc từ cấu hình môi trường để có thể thay đổi theo nơi vận hành. Việc gửi yêu cầu thành công đến máy chủ thư không đồng nghĩa người dùng chắc chắn đã đọc được email. Vì vậy, giao diện có chức năng gửi lại mã theo điều kiện của hệ thống, còn dịch vụ gửi thư cần xử lý trường hợp kết nối hoặc xác thực không thành công.",
+    "after": null
+  },
+  {
+    "body_index": 825,
+    "before": "Giao diện Swagger hỗ trợ kiểm tra từng yêu cầu và theo dõi phản hồi. Kết quả một lần gửi thử chỉ phản ánh tình huống đã thực hiện. Vì vậy, tài liệu API và kiểm thử tự động bổ sung cho nhau trong quá trình phát triển: một bên làm rõ cách gọi API, bên còn lại kiểm tra có hệ thống các điều kiện đã được xác định.",
+    "after": null
+  },
+  {
+    "body_index": 730,
+    "before": "Sự phân chia này giúp giữ trách nhiệm rõ ràng trong mã nguồn. Controller mô tả đầu vào và đường dẫn của thao tác. Service quyết định có chấp nhận thao tác hay không và cần thay đổi dữ liệu nào. Các model Mongoose thực hiện công việc với MongoDB. Phần hiển thị được Vue xử lý tại trình duyệt, còn máy chủ NestJS chủ yếu trả dữ liệu cho các API.",
+    "after": null
+  }
+]

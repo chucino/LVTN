@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-10",
+  "db": "nextcode_report_qa_1796916654888_25816",
+  "external": {
+    "email": "captured in memory; not sent",
+    "payos": "stub",
+    "ai": "disabled"
+  },
+  "results": [
+    {
+      "id": "B01-authoring-and-publication",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "admin creates and assigns",
+          "instructor ownership enforced",
+          "chapter and lesson creation",
+          "TXT multipart upload and retrieval",
+          "video link, duration and text saved",
+          "quiz saved",
+          "submit, reject, approve, hide, restore",
+          "pending edit rejected"
+        ],
+        "limit": "Video URL was stored; no full video upload/playback checked."
+      }
+    },
+    {
+      "id": "B02-moderation-actions",
+      "status": "passed",
+      "observed": {
+        "variants": [
+          {
+            "name": "dismiss",
+            "status": "DISMISSED",
+            "violations": 0,
+            "locked": false
+          },
+          {
+            "name": "delete-remind",
+            "status": "RESOLVED",
+            "violations": 1,
+            "locked": false
+          },
+          {
+            "name": "warn",
+            "status": "RESOLVED",
+            "violations": 1,
+            "locked": false
+          },
+          {
+            "name": "ban24h",
+            "status": "RESOLVED",
+            "violations": 4,
+            "banHours": 24,
+            "locked": false
+          },
+          {
+            "name": "ban7days",
+            "status": "RESOLVED",
+            "violations": 7,
+            "banHours": 168,
+            "locked": false
+          },
+          {
+            "name": "lock",
+            "status": "RESOLVED",
+            "violations": 11,
+            "locked": true
+          }
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b56a13042ad9ba093f",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/chapters",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/chapters",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/chapters/6b1ac5b56a13042ad9ba0940/lessons",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/chapters/6b1ac5b56a13042ad9ba0940/lessons/6b1ac5b56a13042ad9ba0945/quiz-questions",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/chapters/6b1ac5b56a13042ad9ba0940/lessons/6b1ac5b56a13042ad9ba0945",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/submit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/chapters/6b1ac5b56a13042ad9ba0940/lessons/6b1ac5b56a13042ad9ba0945",
+      "method": "PATCH",
+      "status": 409
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/reject",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/submit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/approve",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b56a13042ad9ba093f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/hide",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b56a13042ad9ba093f",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/manage/courses/6b1ac5b56a13042ad9ba093f/approve",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments/6b1ac5b66a13042ad9ba09aa/report",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/reports/6b1ac5b6493bdbfcdeeb31f5/resolve",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments/6b1ac5b66a13042ad9ba09b7/report",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/reports/6b1ac5b6493bdbfcdeeb31f6/resolve",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments/6b1ac5b76a13042ad9ba09c5/report",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/reports/6b1ac5b7493bdbfcdeeb31f7/resolve",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments/6b1ac5b76a13042ad9ba09d3/report",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/reports/6b1ac5b7493bdbfcdeeb31f8/resolve",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments/6b1ac5b76a13042ad9ba09e3/report",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/reports/6b1ac5b7493bdbfcdeeb31f9/resolve",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1ac5b66a13042ad9ba099a/lessons/6b1ac5b66a13042ad9ba099b/comments/6b1ac5b86a13042ad9ba09f3/report",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/reports/6b1ac5b8493bdbfcdeeb31fa/resolve",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/refresh",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 401
+    }
+  ]
+}

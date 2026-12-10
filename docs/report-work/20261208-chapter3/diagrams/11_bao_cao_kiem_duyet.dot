@@ -1,0 +1,35 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Người dùng\nBáo cáo bình luận / đánh giá", shape="box", style="rounded"];
+b [label="Máy chủ\nKiểm tra quyền; lưu Report PENDING", shape="box", style="rounded"];
+c [label="Thuộc tuyến\ngiảng viên phụ trách?", shape="diamond"];
+d [label="Giảng viên\nXem báo cáo trong khóa được giao", shape="box", style="rounded"];
+e [label="Quyết định\ncủa giảng viên?", shape="diamond"];
+f [label="Máy chủ\nBác bỏ hoặc xóa / ẩn và nhắc nhở", shape="box", style="rounded"];
+g [label="Máy chủ\nChuyển ESCALATED đến quản trị viên", shape="box", style="rounded"];
+h [label="Quản trị viên\nXem xét nội dung, lịch sử và mức độ", shape="box", style="rounded"];
+i [label="Xác nhận vi phạm?", shape="diamond"];
+j [label="Máy chủ\nBác bỏ báo cáo", shape="box", style="rounded"];
+k [label="Máy chủ\nÁp dụng chế tài; tránh cộng lặp vi phạm", shape="box", style="rounded"];
+l [label="Máy chủ\nCập nhật nhóm báo cáo, lịch sử, thông báo", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label="Có"];
+c -> h [label="Không"];
+d -> e [label=""];
+e -> f [label="Bác bỏ / nhắc nhở"];
+e -> g [label="Chuyển cấp"];
+g -> h [label=""];
+h -> i [label=""];
+i -> j [label="Không"];
+i -> k [label="Có"];
+f -> l [label=""];
+j -> l [label=""];
+k -> l [label=""];
+l -> z [label=""];
+}

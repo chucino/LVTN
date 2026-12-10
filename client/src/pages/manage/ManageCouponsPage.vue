@@ -339,7 +339,7 @@ watch(
 </script>
 
 <template>
-  <div data-ui class="coupon-page space-y-5">
+  <div data-ui class="coupon-page min-w-0 space-y-5">
     <header class="flex flex-wrap items-start justify-between gap-4">
       <div class="min-w-0">
         <button
@@ -363,11 +363,8 @@ watch(
               : (selected?.name ?? 'Mã giảm giá')
           }}
         </h1>
-        <p v-if="editing" class="mt-2 text-sm text-muted">
-          Thiết lập chính sách chung trước khi phát hành mã.
-        </p>
       </div>
-      <div v-if="!editing" class="flex gap-2">
+      <div v-if="!editing" class="flex flex-wrap gap-2">
         <button
           class="manage-button-secondary"
           type="button"
@@ -462,7 +459,7 @@ watch(
           </button>
         </form>
       </div>
-      <div class="overflow-x-auto bg-surface">
+      <div class="relative overflow-x-auto bg-surface">
         <table class="manage-table w-full min-w-[700px] text-left text-sm">
           <thead class="text-xs text-muted">
             <tr>
@@ -470,7 +467,7 @@ watch(
               <th class="manage-cell-heading">Ưu đãi</th>
               <th class="manage-cell-heading">Hiệu lực</th>
               <th class="manage-cell-heading">Trạng thái</th>
-              <th class="manage-cell-heading"><span class="sr-only">Chi tiết</span></th>
+              <th class="manage-cell-heading relative"><span class="sr-only">Chi tiết</span></th>
             </tr>
           </thead>
           <tbody>
@@ -687,13 +684,6 @@ watch(
             </dd>
           </div>
         </dl>
-        <p
-          v-if="selected.policyLocked"
-          class="border-t border-surface-3 pt-3 text-sm text-muted"
-        >
-          Chính sách đã khóa vì chương trình đã phát hành mã. Tạo chương trình
-          mới nếu cần thay đổi mức giảm hoặc thời hạn.
-        </p>
       </section>
 
       <div
@@ -883,7 +873,7 @@ watch(
         </button>
       </div>
 
-      <div v-if="tab === 'codes'" class="overflow-x-auto bg-surface">
+      <div v-if="tab === 'codes'" class="relative overflow-x-auto bg-surface">
         <table class="manage-table w-full min-w-[800px] text-left text-sm">
           <thead class="text-xs text-muted">
             <tr>
@@ -985,7 +975,7 @@ watch(
           </tbody>
         </table>
       </div>
-      <div v-else class="overflow-x-auto bg-surface">
+      <div v-else class="relative overflow-x-auto bg-surface">
         <table class="manage-table w-full min-w-[750px] text-left text-sm">
           <thead class="text-xs text-muted">
             <tr>

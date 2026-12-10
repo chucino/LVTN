@@ -1,0 +1,39 @@
+{
+  "status": "Review complete; ending sections not yet written into the report",
+  "review_date": "2026-12-08",
+  "report_id": "1CJI3WMARIrKRH7V__prCvlSSkw3zXZOb",
+  "reference_id": "1TuH2pMCZFU_wHyVNTJMszIQ4WrO0XUgQ",
+  "scope": ["PHẦN III. KẾT LUẬN", "TÀI LIỆU THAM KHẢO", "PHỤ LỤC"],
+  "source_state": "The report ends after Chapter 4. None of the three ending sections has a body section yet.",
+  "conclusion": [
+    {"heading": "1. Kết quả đạt được", "children": [
+      {"heading": "1.1. Về nghiên cứu, phân tích và thiết kế", "content": "Synthesize requirements, role boundaries, use cases, data and activity design, and selection of the web application architecture. Avoid invented personal learning experiences."},
+      {"heading": "1.2. Về hệ thống và mức độ đáp ứng yêu cầu", "content": "Assess the connected course publication, enrollment, learning, payment and administration processes; explain coupon lifecycle and read-only chatbot contribution; qualify findings by the published testing scope. Do not claim improved learning outcomes, production readiness or absolute security."}
+    ]},
+    {"heading": "2. Hạn chế", "content": "Explain incomplete real-service and full-flow validation; static public learning media without expiring signed access; payment steps stored sequentially rather than in a multi-document transaction; late payments with released coupon slots require reconciliation; learning completion is a system rule rather than proof of mastery. Keep the discussion selective and tied to evidence."},
+    {"heading": "3. Hướng phát triển", "content": "Prioritize real-service and end-to-end validation, controlled trial use, protected media distribution, payment recovery/reconciliation, and chatbot evaluation using an explicit question set. Distinguish each proposal from current implementation."}
+  ],
+  "bibliography": {
+    "basis": "27 distinct sources cited in native Word footnotes, not a dependency inventory",
+    "format": "[n] Author or responsible organization, exact document title, official site/publication, verified date if stated, URL and actual access date. Order by first appearance. Preserve existing footnotes outside scope.",
+    "verified_access_date": "2026-12-08",
+    "no_extra_sources_proposed": true,
+    "metadata_notes": [
+      "RFC 7519 identifies M. Jones, J. Bradley and N. Sakimura and May 2015; use these actual authors rather than inventing metadata.",
+      "Axios old URL redirects to the official First steps page. Keep the relationship to the old cited URL explicit in the review; do not silently edit the earlier footnote.",
+      "Vuetify old page has no readable body via direct open; official search returned the current Why Vuetify? page. Do not describe the source as unreachable or as proving extensive use of Vuetify components.",
+      "Do not infer use of textbooks appearing only in the sample report."
+    ]
+  },
+  "appendix": [
+    {"heading": "1. Hướng dẫn sử dụng cơ bản", "content": "Short, role-based procedures for learner, assigned instructor and administrator; explain the existing limits of the chatbot. Refer to Chapter 3 figures instead of repeating them."},
+    {"heading": "2. Lưu ý khi chuẩn bị và sử dụng bản chạy", "content": "Refer to Section 3.5 for installation; add a compact checklist for local address, database, external-service readiness and simulation versus live operation. No secrets, account credentials or invented deployment/repository links."},
+    {"heading": "3. Chỉ dẫn tài liệu và bằng chứng kiểm thử", "content": "Provide a compact index to real evidence and explain how to distinguish the original run from the successful KT65 rerun; do not reproduce raw logs or source code in the report.", "current_evidence_url": "https://drive.google.com/file/d/1dkj1YqCWKamaRqoz77QL8l1ucMfLE4EK/view"}
+  ],
+  "outside_scope_findings": [
+    "The official project title on the cover differs from the title in the introduction, acknowledgements and declaration. Ask the author which title is official before repeating it in the conclusion.",
+    "The student number differs between the two cover pages. Notify the author without modifying those pages.",
+    "The existing cached table of contents includes Content not found and stale page values. Do not globally update fields or redesign earlier chapters as part of this scope.",
+    "The introduction's report-organization description currently mentions only Parts I and II; notify the author after adding Part III rather than silently rewriting it."
+  ]
+}

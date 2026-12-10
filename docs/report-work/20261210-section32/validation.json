@@ -1,0 +1,19 @@
+{
+  "source_sha256": "41cd224bee23d5bc469346bcc9f6aa35bd09fee68b21e3468816bb3fe1e8beb3",
+  "output_sha256": "1f843ee17379fc71931569c1704463f8943b4d48f0f72107571250abca552eb0",
+  "changed_parts": [
+    "word/document.xml"
+  ],
+  "all_other_body_elements_identical": true,
+  "tables_preserved": 63,
+  "native_display_equations": 5,
+  "native_inline_symbols": 4,
+  "new_headings": [
+    "3.2.5 Tính giá thanh toán và áp dụng mã giảm giá",
+    "3.2.6 Chatbot và cơ chế tra cứu dữ liệu"
+  ],
+  "new_bookmarks": [
+    "nc_s32_payment",
+    "nc_s32_chat"
+  ]
+}

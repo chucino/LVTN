@@ -51,17 +51,33 @@ const scroll = ref<HTMLElement>();
 const input = ref<HTMLTextAreaElement>();
 const launcher = ref<HTMLButtonElement>();
 
+function readViewportWidth(): number {
+  if (typeof document !== 'undefined' && document.documentElement.clientWidth > 0) {
+    return document.documentElement.clientWidth;
+  }
+  return typeof window !== 'undefined' ? window.innerWidth : 1280;
+}
+
+function readViewportHeight(): number {
+  if (typeof document !== 'undefined' && document.documentElement.clientHeight > 0) {
+    return document.documentElement.clientHeight;
+  }
+  return typeof window !== 'undefined' ? window.innerHeight : 800;
+}
+
 // Trạng thái vị trí kéo thả & tự động hít 2 bên (trái / phải)
 const side = ref<'left' | 'right'>('right');
 const yRatio = ref(1); // 0 = sát mép trên, 1 = sát mép dưới (mặc định góc dưới bên phải)
-const viewportW = ref(typeof window !== 'undefined' ? window.innerWidth : 1280);
-const viewportH = ref(typeof window !== 'undefined' ? window.innerHeight : 800);
+const viewportW = ref(readViewportWidth());
+const viewportH = ref(readViewportHeight());
 const launcherW = ref(50);
 const launcherH = ref(50);
 
 const dragging = ref(false);
+const snapping = ref(false);
 const dragLeft = ref(0);
 const dragTop = ref(0);
+let snapTimer: number | null = null;
 let activePointerId: number | null = null;
 let dragStartX = 0;
 let dragStartY = 0;
@@ -100,10 +116,24 @@ const snappedLeft = computed(() =>
 );
 
 const launcherStyle = computed(() => {
-  const left = dragging.value ? dragLeft.value : snappedLeft.value;
   const top = dragging.value ? dragTop.value : snappedTop.value;
+  if (dragging.value) {
+    return {
+      left: `${dragLeft.value}px`,
+      right: 'auto',
+      top: `${top}px`,
+    };
+  }
+  if (side.value === 'left') {
+    return {
+      left: `${edgeMargin.value}px`,
+      right: 'auto',
+      top: `${top}px`,
+    };
+  }
   return {
-    left: `${left}px`,
+    left: 'auto',
+    right: `${edgeMargin.value}px`,
     top: `${top}px`,
   };
 });
@@ -149,8 +179,8 @@ function measureLauncher() {
 }
 
 function handleWindowResize() {
-  viewportW.value = window.innerWidth;
-  viewportH.value = window.innerHeight;
+  viewportW.value = readViewportWidth();
+  viewportH.value = readViewportHeight();
   measureLauncher();
 }
 
@@ -202,13 +232,18 @@ function clampTop(y: number): number {
 function onLauncherPointerDown(event: PointerEvent) {
   if (event.button !== 0 && event.pointerType === 'mouse') return;
   measureLauncher();
+  viewportW.value = readViewportWidth();
+  viewportH.value = readViewportHeight();
+  const rect = launcher.value?.getBoundingClientRect();
+  const currentLeft = rect && rect.width > 0 ? Math.round(rect.left) : snappedLeft.value;
+  const currentTop = rect && rect.height > 0 ? Math.round(rect.top) : snappedTop.value;
   activePointerId = event.pointerId;
   dragStartX = event.clientX;
   dragStartY = event.clientY;
-  dragOffsetX = event.clientX - snappedLeft.value;
-  dragOffsetY = event.clientY - snappedTop.value;
-  dragLeft.value = snappedLeft.value;
-  dragTop.value = snappedTop.value;
+  dragOffsetX = event.clientX - currentLeft;
+  dragOffsetY = event.clientY - currentTop;
+  dragLeft.value = currentLeft;
+  dragTop.value = currentTop;
   hasMovedDuringDrag = false;
 }
 
@@ -246,6 +281,12 @@ function finishPointerDrag(event: PointerEvent) {
       Math.max(0, (dragTop.value - minTop.value) / range),
     );
     savePosition();
+    snapping.value = true;
+    if (snapTimer !== null) window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(() => {
+      snapping.value = false;
+      snapTimer = null;
+    }, 360);
   }
 
   try {
@@ -467,6 +508,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   controller?.abort();
   window.removeEventListener('resize', handleWindowResize);
+  if (snapTimer !== null) window.clearTimeout(snapTimer);
 });
 </script>
 <template>
@@ -666,6 +708,7 @@ onBeforeUnmount(() => {
       class="chat-launcher"
       :class="{
         'is-dragging': dragging,
+        'is-snapping': snapping,
         'is-open': open,
         'is-left': side === 'left',
       }"
@@ -689,13 +732,14 @@ onBeforeUnmount(() => {
 .ai-chat {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 1000;
   font-family: inherit;
   color: #172033;
 }
 .chat-launcher {
-  position: fixed;
+  position: absolute;
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -716,11 +760,17 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: 0.01em;
   transition:
-    left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.2s ease,
     box-shadow 0.2s ease;
   animation: launcherFloat 3.6s ease-in-out infinite;
+}
+.chat-launcher.is-snapping {
+  transition:
+    left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .chat-launcher:hover:not(.is-dragging) {
   transform: translateY(-2px) scale(1.03);

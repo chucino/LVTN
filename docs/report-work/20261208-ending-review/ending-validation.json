@@ -1,0 +1,404 @@
+{
+  "source_sha256": "f757a1ceebb0f8ec2341bbc7ab06769c0d54fb7adf6f10f1bd6a386d84fbfa65",
+  "output_sha256": "f0c1a8c4b0f7d1f801f8ef3170c103375328ca9ec0dc1dd9fc6753e92e5312ce",
+  "original_body_nodes_preserved": 1334,
+  "original_section_properties_preserved": true,
+  "changed_package_parts": [
+    "word/document.xml",
+    "word/_rels/document.xml.rels",
+    "word/numbering.xml"
+  ],
+  "added_body_elements": 81,
+  "new_hyperlinks": [
+    {
+      "label": "https://docs.moodle.org/501/en/Activity_completion",
+      "url": "https://docs.moodle.org/501/en/Activity_completion",
+      "id": "rIdNextCodeEnd1"
+    },
+    {
+      "label": "https://f8.edu.vn/",
+      "url": "https://f8.edu.vn/",
+      "id": "rIdNextCodeEnd2"
+    },
+    {
+      "label": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "id": "rIdNextCodeEnd3"
+    },
+    {
+      "label": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
+      "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
+      "id": "rIdNextCodeEnd4"
+    },
+    {
+      "label": "https://vuejs.org/guide/introduction.html",
+      "url": "https://vuejs.org/guide/introduction.html",
+      "id": "rIdNextCodeEnd5"
+    },
+    {
+      "label": "https://router.vuejs.org/introduction.html",
+      "url": "https://router.vuejs.org/introduction.html",
+      "id": "rIdNextCodeEnd6"
+    },
+    {
+      "label": "https://pinia.vuejs.org/introduction.html",
+      "url": "https://pinia.vuejs.org/introduction.html",
+      "id": "rIdNextCodeEnd7"
+    },
+    {
+      "label": "https://vuetifyjs.com/vuetify/why-vuetify",
+      "url": "https://vuetifyjs.com/vuetify/why-vuetify",
+      "id": "rIdNextCodeEnd8"
+    },
+    {
+      "label": "https://tailwindcss.com/docs/styling-with-utility-classes",
+      "url": "https://tailwindcss.com/docs/styling-with-utility-classes",
+      "id": "rIdNextCodeEnd9"
+    },
+    {
+      "label": "https://vite.dev/guide/",
+      "url": "https://vite.dev/guide/",
+      "id": "rIdNextCodeEnd10"
+    },
+    {
+      "label": "https://axios-http.com/docs/intro",
+      "url": "https://axios-http.com/docs/intro",
+      "id": "rIdNextCodeEnd11"
+    },
+    {
+      "label": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+      "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+      "id": "rIdNextCodeEnd12"
+    },
+    {
+      "label": "https://docs.nestjs.com/providers",
+      "url": "https://docs.nestjs.com/providers",
+      "id": "rIdNextCodeEnd13"
+    },
+    {
+      "label": "https://docs.nestjs.com/techniques/validation",
+      "url": "https://docs.nestjs.com/techniques/validation",
+      "id": "rIdNextCodeEnd14"
+    },
+    {
+      "label": "https://www.mongodb.com/docs/manual/data-modeling/",
+      "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+      "id": "rIdNextCodeEnd15"
+    },
+    {
+      "label": "https://mongoosejs.com/docs/guide.html",
+      "url": "https://mongoosejs.com/docs/guide.html",
+      "id": "rIdNextCodeEnd16"
+    },
+    {
+      "label": "https://www.rfc-editor.org/rfc/rfc7519.html",
+      "url": "https://www.rfc-editor.org/rfc/rfc7519.html",
+      "id": "rIdNextCodeEnd17"
+    },
+    {
+      "label": "https://github.com/ranisalt/node-argon2",
+      "url": "https://github.com/ranisalt/node-argon2",
+      "id": "rIdNextCodeEnd18"
+    },
+    {
+      "label": "https://nodemailer.com/smtp",
+      "url": "https://nodemailer.com/smtp",
+      "id": "rIdNextCodeEnd19"
+    },
+    {
+      "label": "https://payos.vn/docs/api/",
+      "url": "https://payos.vn/docs/api/",
+      "id": "rIdNextCodeEnd20"
+    },
+    {
+      "label": "https://vitest.dev/guide/",
+      "url": "https://vitest.dev/guide/",
+      "id": "rIdNextCodeEnd21"
+    },
+    {
+      "label": "https://docs.nestjs.com/openapi/introduction",
+      "url": "https://docs.nestjs.com/openapi/introduction",
+      "id": "rIdNextCodeEnd22"
+    },
+    {
+      "label": "https://www.mongodb.com/docs/manual/core/index-unique/",
+      "url": "https://www.mongodb.com/docs/manual/core/index-unique/",
+      "id": "rIdNextCodeEnd23"
+    },
+    {
+      "label": "https://docs.langchain.com/oss/javascript/deepagents/retrieval",
+      "url": "https://docs.langchain.com/oss/javascript/deepagents/retrieval",
+      "id": "rIdNextCodeEnd24"
+    },
+    {
+      "label": "https://docs.langchain.com/oss/javascript/langgraph/overview",
+      "url": "https://docs.langchain.com/oss/javascript/langgraph/overview",
+      "id": "rIdNextCodeEnd25"
+    },
+    {
+      "label": "https://aistudio.google.com/docs/openai",
+      "url": "https://aistudio.google.com/docs/openai",
+      "id": "rIdNextCodeEnd26"
+    },
+    {
+      "label": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "id": "rIdNextCodeEnd27"
+    },
+    {
+      "label": "Bộ bằng chứng kiểm thử ban đầu ngày 08/12/2026",
+      "url": "https://drive.google.com/file/d/1bWKaXV7o1B8LolPFbN7EB4fo_73NFRvM/view",
+      "id": "rIdNextCodeEnd28"
+    },
+    {
+      "label": "Bộ bằng chứng rà soát và kiểm thử lại ngày 08/12/2026",
+      "url": "https://drive.google.com/file/d/1dkj1YqCWKamaRqoz77QL8l1ucMfLE4EK/view",
+      "id": "rIdNextCodeEnd29"
+    }
+  ],
+  "bibliography": [
+    {
+      "number": 1,
+      "author": "Moodle",
+      "title": "Activity completion",
+      "site": "MoodleDocs 5.1",
+      "url": "https://docs.moodle.org/501/en/Activity_completion",
+      "original_citation": "Moodle, Activity completion, MoodleDocs, truy cập ngày 21 tháng 11 năm 2026.",
+      "original_url": "https://docs.moodle.org/501/en/Activity_completion"
+    },
+    {
+      "number": 2,
+      "author": "F8",
+      "title": "F8 – Học lập trình để đi làm",
+      "site": "F8",
+      "url": "https://f8.edu.vn/",
+      "original_citation": "F8, F8 Học lập trình để đi làm, truy cập ngày 21 tháng 11 năm 2026.",
+      "original_url": "https://f8.edu.vn/"
+    },
+    {
+      "number": 3,
+      "author": "MDN Web Docs",
+      "title": "Overview of HTTP",
+      "site": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "original_citation": "MDN Web Docs, Overview of HTTP, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+      "number": 4,
+      "author": "Microsoft",
+      "title": "TypeScript for the New Programmer",
+      "site": "TypeScript Documentation",
+      "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
+      "original_citation": "Microsoft, TypeScript for the New Programmer, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+    },
+    {
+      "number": 5,
+      "author": "Vue.js",
+      "title": "Introduction",
+      "site": "Vue.js Guide",
+      "url": "https://vuejs.org/guide/introduction.html",
+      "original_citation": "Vue.js, Introduction, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://vuejs.org/guide/introduction.html"
+    },
+    {
+      "number": 6,
+      "author": "Vue Router",
+      "title": "Introduction",
+      "site": "Vue Router Documentation",
+      "url": "https://router.vuejs.org/introduction.html",
+      "original_citation": "Vue Router, Introduction, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://router.vuejs.org/introduction.html"
+    },
+    {
+      "number": 7,
+      "author": "Pinia",
+      "title": "Introduction",
+      "site": "Pinia Documentation",
+      "url": "https://pinia.vuejs.org/introduction.html",
+      "original_citation": "Pinia, Introduction, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://pinia.vuejs.org/introduction.html"
+    },
+    {
+      "number": 8,
+      "author": "Vuetify",
+      "title": "Why Vuetify?",
+      "site": "Vuetify Documentation",
+      "url": "https://vuetifyjs.com/vuetify/why-vuetify",
+      "original_citation": "Vuetify, Why Vuetify, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://vuetifyjs.com/en/introduction/why-vuetify/"
+    },
+    {
+      "number": 9,
+      "author": "Tailwind CSS",
+      "title": "Styling with utility classes",
+      "site": "Tailwind CSS Documentation",
+      "url": "https://tailwindcss.com/docs/styling-with-utility-classes",
+      "original_citation": "Tailwind CSS, Styling with utility classes, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+    },
+    {
+      "number": 10,
+      "author": "Vite",
+      "title": "Getting Started",
+      "site": "Vite Guide",
+      "url": "https://vite.dev/guide/",
+      "original_citation": "Vite, Getting Started, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://vite.dev/guide/"
+    },
+    {
+      "number": 11,
+      "author": "Axios",
+      "title": "First steps",
+      "site": "Axios Documentation",
+      "url": "https://axios-http.com/docs/intro",
+      "original_citation": "Axios, Getting Started, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://axios-http.com/docs/intro"
+    },
+    {
+      "number": 12,
+      "author": "Node.js",
+      "title": "Introduction to Node.js",
+      "site": "Node.js Learn",
+      "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+      "original_citation": "Node.js, Introduction to Node.js, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+    },
+    {
+      "number": 13,
+      "author": "NestJS",
+      "title": "Providers",
+      "site": "NestJS Documentation",
+      "url": "https://docs.nestjs.com/providers",
+      "original_citation": "NestJS, Providers, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://docs.nestjs.com/providers"
+    },
+    {
+      "number": 14,
+      "author": "NestJS",
+      "title": "Validation",
+      "site": "NestJS Documentation",
+      "url": "https://docs.nestjs.com/techniques/validation",
+      "original_citation": "NestJS, Validation, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://docs.nestjs.com/techniques/validation"
+    },
+    {
+      "number": 15,
+      "author": "MongoDB",
+      "title": "Data Modeling in MongoDB",
+      "site": "MongoDB Manual",
+      "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+      "original_citation": "MongoDB, Data Modeling in MongoDB, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://www.mongodb.com/docs/manual/data-modeling/"
+    },
+    {
+      "number": 16,
+      "author": "Mongoose",
+      "title": "Schemas",
+      "site": "Mongoose Documentation",
+      "url": "https://mongoosejs.com/docs/guide.html",
+      "original_citation": "Mongoose, Schemas, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://mongoosejs.com/docs/guide.html"
+    },
+    {
+      "number": 17,
+      "author": "M. Jones, J. Bradley và N. Sakimura",
+      "title": "JSON Web Token (JWT)",
+      "site": "IETF, RFC 7519, tháng 5 năm 2015",
+      "url": "https://www.rfc-editor.org/rfc/rfc7519.html",
+      "original_citation": "IETF, RFC 7519: JSON Web Token, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://www.rfc-editor.org/rfc/rfc7519.html"
+    },
+    {
+      "number": 18,
+      "author": "Dự án node-argon2",
+      "title": "node-argon2",
+      "site": "GitHub",
+      "url": "https://github.com/ranisalt/node-argon2",
+      "original_citation": "node-argon2, Tài liệu thư viện băm Argon2 cho Node.js, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://github.com/ranisalt/node-argon2"
+    },
+    {
+      "number": 19,
+      "author": "Nodemailer",
+      "title": "SMTP transport",
+      "site": "Nodemailer Documentation",
+      "url": "https://nodemailer.com/smtp",
+      "original_citation": "Nodemailer, SMTP transport, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://nodemailer.com/smtp"
+    },
+    {
+      "number": 20,
+      "author": "payOS",
+      "title": "payOS API",
+      "site": "payOS Documentation",
+      "url": "https://payos.vn/docs/api/",
+      "original_citation": "payOS, Tài liệu API thanh toán, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://payos.vn/docs/api/"
+    },
+    {
+      "number": 21,
+      "author": "Vitest",
+      "title": "Getting Started",
+      "site": "Vitest Guide",
+      "url": "https://vitest.dev/guide/",
+      "original_citation": "Vitest, Getting Started, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://vitest.dev/guide/"
+    },
+    {
+      "number": 22,
+      "author": "NestJS",
+      "title": "OpenAPI (Swagger)",
+      "site": "NestJS Documentation",
+      "url": "https://docs.nestjs.com/openapi/introduction",
+      "original_citation": "NestJS, OpenAPI và Swagger, truy cập ngày 22 tháng 11 năm 2026.",
+      "original_url": "https://docs.nestjs.com/openapi/introduction"
+    },
+    {
+      "number": 23,
+      "author": "MongoDB",
+      "title": "Unique Indexes and Duplicate Values",
+      "site": "MongoDB Database Manual",
+      "url": "https://www.mongodb.com/docs/manual/core/index-unique/",
+      "original_citation": "MongoDB, “Unique Indexes and Duplicate Values,” Database Manual; xem mục về unique partial indexes, truy cập ngày 7 tháng 12 năm 2026.",
+      "original_url": "https://www.mongodb.com/docs/manual/core/index-unique/"
+    },
+    {
+      "number": 24,
+      "author": "LangChain",
+      "title": "Retrieval",
+      "site": "Docs by LangChain",
+      "url": "https://docs.langchain.com/oss/javascript/deepagents/retrieval",
+      "original_citation": "LangChain, “Retrieval,” tài liệu về kết hợp truy xuất thông tin với mô hình ngôn ngữ, truy cập ngày 7 tháng 12 năm 2026.",
+      "original_url": "https://docs.langchain.com/oss/javascript/deepagents/retrieval"
+    },
+    {
+      "number": 25,
+      "author": "LangChain",
+      "title": "LangGraph overview",
+      "site": "Docs by LangChain",
+      "url": "https://docs.langchain.com/oss/javascript/langgraph/overview",
+      "original_citation": "LangChain, “LangGraph overview,” tài liệu về tổ chức luồng có trạng thái; cấu trúc áp dụng trong NextCode được đối chiếu với src/modules/chat/chat.service.ts, truy cập ngày 7 tháng 12 năm 2026.",
+      "original_url": "https://docs.langchain.com/oss/javascript/langgraph/overview"
+    },
+    {
+      "number": 26,
+      "author": "Google",
+      "title": "OpenAI compatibility",
+      "site": "Gemini API Documentation",
+      "url": "https://aistudio.google.com/docs/openai",
+      "original_citation": "Google, “OpenAI compatibility,” Gemini API Documentation, truy cập ngày 7 tháng 12 năm 2026.",
+      "original_url": "https://aistudio.google.com/docs/openai"
+    },
+    {
+      "number": 27,
+      "author": "MDN Web Docs",
+      "title": "Using server-sent events",
+      "site": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "original_citation": "MDN Web Docs, “Using server-sent events,” các mục về định dạng luồng và sự kiện, truy cập ngày 7 tháng 12 năm 2026.",
+      "original_url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "baseline": "latest-source.docx",
+  "index_map": {
+    "292": 295,
+    "1051": 1315,
+    "1053": 1318,
+    "1056": 1322,
+    "1058": 1325,
+    "1060": 1327,
+    "1061": 1328,
+    "1062": 1330
+  },
+  "changed_passages": 406,
+  "figure_part": "word/media/image1.png",
+  "sha256": "8cad3e0c85ea488fa5339033c50f033c1bc345003a75c0d6c61db6ad5bf18ab2"
+}

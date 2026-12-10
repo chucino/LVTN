@@ -13,6 +13,7 @@ import { ChatService } from './chat.service.js';
 import type { ChatProvider } from './chat.provider.js';
 import type { ChatContextService } from './chat.context.js';
 import { AIMessage } from '@langchain/core/messages';
+import { CourseStatus } from '../../common/constants/course.enum.js';
 const actorId = '507f1f77bcf86cd799439011',
   foreign = '507f1f77bcf86cd799439012';
 function ctx(req: Record<string, unknown>) {
@@ -155,6 +156,24 @@ describe('Role and ownership boundaries', () => {
     const filter = find.mock.calls[0]![0];
     expect(String(filter.instructorId)).toBe(actorId);
     expect(filter._id.$in.map(String)).toEqual([foreign]);
+  });
+  it('counts admin courses across instructors and keeps a requested status without loading rows', async () => {
+    const find = vi.fn();
+    const countDocuments = vi.fn().mockResolvedValue(8);
+    const staff = new ChatStaffService({
+      collection: () => ({ countDocuments, find }),
+    } as unknown as Connection);
+    const result = await staff.read(
+      { userId: actorId, role: 'ADMIN' },
+      'manage_courses',
+      '',
+      [],
+      [],
+      { view: 'count', courseStatus: CourseStatus.HIDDEN },
+    );
+    expect(countDocuments).toHaveBeenCalledWith({ status: 'HIDDEN' });
+    expect(find).not.toHaveBeenCalled();
+    expect(result[0]?.courseCount).toBe(8);
   });
   it('takes account role freshly from DB, not claimed JWT role', async () => {
     const staff = { read: vi.fn() };
@@ -308,5 +327,144 @@ describe('Basic language and empty states', () => {
       }),
     );
     expect(reader.read.mock.calls.some((c) => c[1] === 'recommend')).toBe(true);
+  });
+});
+
+describe('Course scope and conversational follow-ups', () => {
+  function setup(role: string, verifiedIds = [foreign]) {
+    const course = {
+      id: foreign,
+      text: 'Trạng thái: Đã ẩn.',
+      source: 'db',
+      card: {
+        title: 'Vue nâng cao',
+        subtitle: 'Đã ẩn',
+        path: '/dashboard/courses/' + foreign + '/edit',
+      },
+    };
+    const reader = {
+      actor: vi.fn().mockResolvedValue({ role }),
+      read: vi.fn().mockResolvedValue([course]),
+    };
+    let context: unknown;
+    const contexts = {
+      load: vi.fn(async () => context),
+      save: vi.fn(async (_owner, _id, value) => {
+        context = value;
+      }),
+    };
+    const emit = vi.fn();
+    const run = async (
+      prompt: string,
+      kind: string,
+      options: Record<string, unknown> = {},
+    ) => {
+      const model = {
+        withStructuredOutput: () => ({
+          invoke: async ([, request]) =>
+            JSON.parse(request.content).evidence
+              ? { ids: verifiedIds }
+              : { allowed: true },
+        }),
+        bindTools: () => ({
+          invoke: async () =>
+            new AIMessage({
+              content: '',
+              tool_calls: [
+                {
+                  id: 'call',
+                  name: 'lookup_nextcode',
+                  args: {
+                    kind,
+                    query: '',
+                    lessonId: null,
+                    courseIds: [],
+                    more: false,
+                    courseType: 'ANY',
+                    instructorName: '',
+                    ...options,
+                  },
+                },
+              ],
+            }),
+        }),
+      };
+      const provider = {
+        session: () => ({ invoke: async (call) => call(model) }),
+      };
+      await new ChatService(
+        provider as unknown as ChatProvider,
+        reader as unknown as ChatReadService,
+        contexts as unknown as ChatContextService,
+      ).run(actorId, prompt, emit, new AbortController().signal, 'new-chat');
+    };
+    return { run, reader, emit };
+  }
+
+  it.each([
+    ['ADMIN', 'manage_courses', 'phạm vi quản trị'],
+    ['INSTRUCTOR', 'my_teaching', 'phân công giảng dạy'],
+    ['STUDENT', 'my_courses', 'đã đăng ký'],
+  ])(
+    'uses the authenticated %s scope from the first turn',
+    async (role, scope, label) => {
+      const t = setup(role);
+      await t.run(
+        'Cho mình xem bên mình đang có những lớp nào nhé',
+        'my_courses',
+      );
+      expect(t.reader.read).toHaveBeenCalledWith(
+        actorId,
+        scope,
+        '',
+        undefined,
+        expect.objectContaining({ view: 'summary' }),
+      );
+      expect(t.emit).toHaveBeenCalledWith(
+        'answer.content',
+        expect.objectContaining({ intro: expect.stringContaining(label) }),
+      );
+    },
+  );
+
+  it('keeps management filters for the next page and resolves a specific prior result', async () => {
+    const t = setup('ADMIN');
+    await t.run('Lọc giúp các khóa Pro đang ẩn bên tôi', 'my_courses', {
+      courseType: 'PRO',
+      courseStatus: 'HIDDEN',
+    });
+    await t.run('Khóa đầu tiên có nội dung gì?', 'manage_courses', {
+      courseIds: [foreign],
+      view: 'detail',
+    });
+    expect(t.reader.read).toHaveBeenLastCalledWith(
+      actorId,
+      'manage_courses',
+      '',
+      undefined,
+      expect.objectContaining({ courseIds: [foreign], view: 'detail' }),
+    );
+    await t.run('Còn khóa nào nữa?', 'courses', { more: true });
+    expect(t.reader.read).toHaveBeenLastCalledWith(
+      actorId,
+      'manage_courses',
+      '',
+      undefined,
+      expect.objectContaining({
+        courseType: 'PRO',
+        courseStatus: 'HIDDEN',
+        excludeIds: [foreign],
+        view: 'summary',
+      }),
+    );
+  });
+
+  it('reports an unverified response without claiming that the course list is empty', async () => {
+    const t = setup('ADMIN', []);
+    await t.run('Khóa học của tôi', 'my_courses');
+    expect(t.emit).toHaveBeenCalledWith('answer.delta', {
+      text: expect.stringContaining('chưa xác minh'),
+    });
+    expect(t.reader.read).toHaveBeenCalledTimes(1);
   });
 });

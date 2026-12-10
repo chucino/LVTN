@@ -1,0 +1,4 @@
+{
+  "original_sha256": "857dff758393b59388e90d169993b82cc20caebc090213ffce9c24d7a0ace612",
+  "changes": "Chỉ đổi đường dẫn import và thư mục đầu ra; giữ nguyên toàn bộ assertion."
+}

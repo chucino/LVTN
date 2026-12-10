@@ -1,0 +1,27 @@
+[
+  [
+    "Tên rủi ro",
+    "Mức độ",
+    "Kế hoạch"
+  ],
+  [
+    "Thiết bị kiểm thử bị hỏng hoặc không đủ quyền cần thiết",
+    "Cao",
+    "Chuẩn bị thiết bị dự phòng; kiểm tra quyền vị trí, thông báo và cài đặt pin trước lượt thử."
+  ],
+  [
+    "Đường truyền hoặc dịch vụ ngoài gián đoạn",
+    "Trung bình",
+    "Ghi rõ thời điểm và phạm vi gián đoạn; kiểm tra lại khi môi trường ổn định, đối chiếu trạng thái máy chủ trước khi gửi lại thao tác."
+  ],
+  [
+    "Dữ liệu thử ảnh hưởng dữ liệu dùng chung",
+    "Cao",
+    "Dùng dữ liệu có thể nhận diện trong môi trường cách ly; ghi mã đối tượng, dọn sau kiểm thử và kiểm chứng không còn dữ liệu dư."
+  ],
+  [
+    "Trễ tiến độ thực hiện kiểm thử",
+    "Trung bình",
+    "Ưu tiên chức năng cốt lõi và tình huống có ảnh hưởng cao; ghi rõ các ca chưa thực hiện, không thay bằng kết quả giả định."
+  ]
+]

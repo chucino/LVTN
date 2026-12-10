@@ -1,0 +1,33 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Quản trị viên\nTạo khóa nền, giá; phân công giảng viên", shape="box", style="rounded"];
+b [label="Giảng viên phụ trách\nBiên soạn chương, bài, học liệu, trắc nghiệm", shape="box", style="rounded"];
+c [label="Giảng viên / quản trị viên\nGửi khóa DRAFT để xét duyệt", shape="box", style="rounded"];
+d [label="Quyền, trạng thái\nvà readiness đạt?", shape="diamond"];
+x [label="Máy chủ\nThông báo thiếu sót cần sửa", shape="box", style="rounded"];
+e [label="Máy chủ\nChuyển DRAFT → PENDING", shape="box", style="rounded"];
+f [label="Quản trị viên\nXem nội dung và quyết định", shape="box", style="rounded"];
+g [label="Kết quả xét duyệt\nvà kiểm tra readiness?", shape="diamond"];
+h [label="Quản trị viên / máy chủ\nTừ chối kèm lý do → DRAFT", shape="box", style="rounded"];
+i [label="Máy chủ\nChuyển PENDING → APPROVED", shape="box", style="rounded"];
+j [label="Khách / học viên\nTra cứu và đăng ký khóa được công bố", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label=""];
+d -> x [label="Không"];
+x -> b [label=""];
+d -> e [label="Có"];
+e -> f [label=""];
+f -> g [label=""];
+g -> h [label="Từ chối"];
+h -> b [label=""];
+g -> i [label="Duyệt, đủ điều kiện"];
+i -> j [label=""];
+j -> z [label=""];
+g -> f [label="Chưa đủ điều kiện: giữ PENDING"];
+}

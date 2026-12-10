@@ -1,0 +1,656 @@
+[
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/list-1440.png",
+    "innerWidth": 1440,
+    "screenWidth": 800,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "visualWidth": 1440,
+    "devicePixelRatio": 1,
+    "offenders": []
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/list-768.png",
+    "innerWidth": 768,
+    "screenWidth": 800,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "bodyScrollWidth": 768,
+    "visualWidth": 768,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -107.96875,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/list-390.png",
+    "innerWidth": 548,
+    "screenWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 548,
+    "bodyScrollWidth": 548,
+    "visualWidth": 548,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -102.75,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/form-1440.png",
+    "innerWidth": 1440,
+    "screenWidth": 800,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "visualWidth": 1440,
+    "devicePixelRatio": 1,
+    "offenders": []
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/form-390.png",
+    "innerWidth": 390,
+    "screenWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "visualWidth": 390,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -102.75,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/detail-1440.png",
+    "innerWidth": 1440,
+    "screenWidth": 800,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "visualWidth": 1440,
+    "devicePixelRatio": 1,
+    "offenders": []
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/detail-768.png",
+    "innerWidth": 768,
+    "screenWidth": 800,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "bodyScrollWidth": 768,
+    "visualWidth": 768,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -107.96875,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/detail-390.png",
+    "innerWidth": 390,
+    "screenWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "visualWidth": 390,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -102.75,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/recipient-1440.png",
+    "innerWidth": 1440,
+    "screenWidth": 800,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "visualWidth": 1440,
+    "devicePixelRatio": 1,
+    "offenders": []
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/recipient-768.png",
+    "innerWidth": 768,
+    "screenWidth": 800,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "bodyScrollWidth": 768,
+    "visualWidth": 768,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -107.96875,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/recipient-390.png",
+    "innerWidth": 390,
+    "screenWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "visualWidth": 390,
+    "devicePixelRatio": 1,
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "fixed bottom-0 top-[var(--manage-header-height)] left-0 z-20 no-radius flex w-[var(--sidebar-width)] shrink-0 flex-col justify-between border-r border-surface-3",
+        "right": 0,
+        "left": -224
+      },
+      {
+        "tag": "NAV",
+        "cls": "space-y-1",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "A",
+        "cls": "router-link-active manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -188,
+        "left": -192.6666717529297
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "right": -195.3333282470703,
+        "left": -200
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": -102.75,
+        "left": -176
+      },
+      {
+        "tag": "A",
+        "cls": "manage-nav-link font-medium transition-colors text-muted hover:bg-surface-2 hover:text-ink",
+        "right": -13,
+        "left": -212
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "right": -186,
+        "left": -202
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "right": -194,
+        "left": -194
+      }
+    ]
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/checkout-1440.png",
+    "innerWidth": 1440,
+    "screenWidth": 800,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "visualWidth": 1440,
+    "devicePixelRatio": 1,
+    "offenders": []
+  },
+  {
+    "path": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261208-chapter4\\browser-layout-review/checkout-390.png",
+    "innerWidth": 390,
+    "screenWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "visualWidth": 390,
+    "devicePixelRatio": 1,
+    "offenders": []
+  }
+]

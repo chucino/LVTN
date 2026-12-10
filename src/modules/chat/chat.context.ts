@@ -1,17 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import type { Connection } from 'mongoose';
+import type { CourseStatus } from '../../common/constants/course.enum.js';
+type CourseRef = { id: string; title: string; instructorName?: string };
 export interface ChatContext {
   _id: string;
   kind: string;
   query: string;
-  refs: { id: string; title: string; instructorName?: string }[];
+  refs: CourseRef[];
   seenIds: string[];
   listing?: {
     kind: string;
     query: string;
     seenIds: string[];
+    refs?: CourseRef[];
     courseType?: 'ANY' | 'FREE' | 'PRO';
+    courseStatus?: CourseStatus;
     courseIds?: string[];
     instructorName?: string;
   };

@@ -1,0 +1,18 @@
+{
+  "changed_parts": [
+    "word/document.xml",
+    "word/media/image24.png"
+  ],
+  "all_other_body_elements_identical": true,
+  "figure_used_in_one_place": true,
+  "caption_preserved": true,
+  "legend_symbols_before": 5,
+  "legend_symbols_after": 7,
+  "added_symbols": [
+    "Thanh đen ngang",
+    "Các làn trách nhiệm"
+  ],
+  "diamond_definition_expanded": true,
+  "source_sha256": "0da15a93a45cdd70bb1248206bd9e08d6df2294bd06e7310016a8992e3fa500d",
+  "final_sha256": "97b1c9453c581588eabb6fe23cc478f20cc2ee3feac9f4b1f5d3f57a4b9f7744"
+}

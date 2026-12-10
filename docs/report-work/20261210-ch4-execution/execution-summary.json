@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-10",
+  "representative": {
+    "total": 83,
+    "passed": 81,
+    "failed": 2,
+    "failed_ids": [
+      "KT49",
+      "KT75"
+    ]
+  },
+  "vitest": {
+    "server": 171,
+    "client": 26,
+    "total": 197,
+    "server_mongodb_integration_included": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser_http_previous_KT62_to_KT66": {
+    "new_ids": [
+      "KT66",
+      "KT67",
+      "KT68",
+      "KT69",
+      "KT70"
+    ],
+    "checkpoints_passed": 5
+  },
+  "new_flow_checkpoints": {
+    "total": 13,
+    "passed": 12,
+    "failed": [
+      "M05"
+    ]
+  },
+  "extended_checkpoints": [
+    {
+      "id": "M01",
+      "status": "passed"
+    },
+    {
+      "id": "M02",
+      "status": "passed"
+    },
+    {
+      "id": "M03",
+      "status": "passed"
+    },
+    {
+      "id": "M04",
+      "status": "passed"
+    },
+    {
+      "id": "M05",
+      "status": "failed"
+    },
+    {
+      "id": "M06",
+      "status": "passed"
+    },
+    {
+      "id": "M09",
+      "status": "passed"
+    },
+    {
+      "id": "M07",
+      "status": "passed"
+    },
+    {
+      "id": "M08",
+      "status": "passed"
+    },
+    {
+      "id": "M10",
+      "status": "passed"
+    },
+    {
+      "id": "M11",
+      "status": "passed"
+    },
+    {
+      "id": "M12",
+      "status": "passed"
+    },
+    {
+      "id": "M13",
+      "status": "passed"
+    },
+    {
+      "id": "EX-price",
+      "status": "passed"
+    },
+    {
+      "id": "EX-underpay",
+      "status": "passed"
+    },
+    {
+      "id": "EX-switch",
+      "status": "passed"
+    },
+    {
+      "id": "EX-duplicate-race",
+      "status": "failed"
+    },
+    {
+      "id": "EX-video",
+      "status": "passed"
+    },
+    {
+      "id": "EX-upload",
+      "status": "passed"
+    }
+  ],
+  "concurrency_reproduction": {
+    "attempts": 8,
+    "attempts_with_callback_error": 8,
+    "all_one_enrollment_one_transaction": true
+  },
+  "external": {
+    "email": "captured in memory; not sent",
+    "payos": "stub",
+    "ai": "disabled"
+  },
+  "limits": [
+    "No real bank/payOS transactions",
+    "No actual SMTP delivery",
+    "No live AI response quality",
+    "Video progress HTTP checked; full video playback not checked",
+    "No production load, physical mobile device, operational backup/restore tests"
+  ],
+  "source_code_modified": false,
+  "after_fix_results": null
+}

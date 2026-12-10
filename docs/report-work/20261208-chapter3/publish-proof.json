@@ -1,0 +1,88 @@
+{
+  "verified_report_sha256": true,
+  "files": [
+    {
+      "id": "1ph2886O4GW57ynpSrrrc_ADDs5sY4hV7",
+      "title": "LUANVAN.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size": null,
+      "url": "https://docs.google.com/document/d/1ph2886O4GW57ynpSrrrc_ADDs5sY4hV7/edit?usp=drivesdk&ouid=111508692285027479947&rtpof=true&sd=true",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-08T01:47:31.957Z",
+      "parent_ids": [
+        "1phrj8AFrhK14BiZpIO1d59dgrFXzCVSG"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "4df217b44f89ba1b3009e92934f6faf04ed9b93b0477cf60b277edf21baf31a5"
+    },
+    {
+      "id": "19YgjDzVFIn90ZYuVWuPoEynjLS65x2Bn",
+      "title": "NextCode_So_do_lop.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "size": null,
+      "url": "https://drive.google.com/file/d/19YgjDzVFIn90ZYuVWuPoEynjLS65x2Bn/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/19YgjDzVFIn90ZYuVWuPoEynjLS65x2Bn/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-08T01:43:50.000Z",
+      "parent_ids": [
+        "13LDxrmCdRsC0t3tpWnCTXYEel0IF5j3d"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "c8b1222a6545b789f58fd78c754a22c8ee26e5f90c0f0b1c07d236902d239f5f"
+    },
+    {
+      "id": "1S6arg3QSPT99SfMShBTO0mBPF62hzBM5",
+      "title": "NextCode_Cac_luong_xu_ly.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "size": null,
+      "url": "https://drive.google.com/file/d/1S6arg3QSPT99SfMShBTO0mBPF62hzBM5/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1S6arg3QSPT99SfMShBTO0mBPF62hzBM5/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-08T01:43:53.250Z",
+      "parent_ids": [
+        "13LDxrmCdRsC0t3tpWnCTXYEel0IF5j3d"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "f99cfeb2960c92a34264222187761fe2ca798029b04ba21588045df5c010348c"
+    },
+    {
+      "id": "1ofgeQ_VsrOwu-c5rOpxjeicU3_HNU-yh",
+      "title": "NextCode_Xem_truoc_so_do.pdf",
+      "mime_type": "application/pdf",
+      "size": null,
+      "url": "https://drive.google.com/file/d/1ofgeQ_VsrOwu-c5rOpxjeicU3_HNU-yh/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1ofgeQ_VsrOwu-c5rOpxjeicU3_HNU-yh/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-12-08T01:44:00.072Z",
+      "parent_ids": [
+        "13LDxrmCdRsC0t3tpWnCTXYEel0IF5j3d"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "eed63c9ec8a19f2aba2f39015466b9fe8697f047880b9eccadbe550937f61114"
+    }
+  ]
+}

@@ -381,7 +381,7 @@ async function handleChangePassword() {
 
   savingPassword.value = true;
   try {
-    const result = await usersApi.changePassword({
+    await usersApi.changePassword({
       currentPassword: passwordForm.currentPassword,
       newPassword: passwordForm.newPassword,
       confirmPassword: passwordForm.confirmPassword,
@@ -389,8 +389,11 @@ async function handleChangePassword() {
     passwordForm.currentPassword = '';
     passwordForm.newPassword = '';
     passwordForm.confirmPassword = '';
-    passwordSuccess.value =
-      result.message || 'Đổi mật khẩu thành công.';
+    authStore.clearSession();
+    await router.replace({
+      name: 'Login',
+      query: { passwordChanged: '1' },
+    });
   } catch (err: any) {
     passwordError.value =
       err?.response?.data?.message ||
@@ -501,9 +504,6 @@ async function handleChangePassword() {
 
           <p v-if="selectedAvatarFile" class="mt-3 text-xs font-medium text-ink">
             Đã chọn: {{ selectedAvatarFile.name }} (Xem trước, chưa lưu)
-          </p>
-          <p v-else class="mt-3 text-xs text-muted">
-            JPG, PNG hoặc WEBP (Tối đa 5MB)
           </p>
 
           <div class="mt-4 flex flex-wrap justify-center gap-2">

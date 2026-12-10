@@ -1,0 +1,2187 @@
+{
+  "headings": [
+    {
+      "text": "LỜI CẢM ƠN",
+      "level": 1,
+      "numbered": false,
+      "original_i": 3,
+      "anchor": "nc_fmt_h001"
+    },
+    {
+      "text": "DANH MỤC BẢNG",
+      "level": 1,
+      "numbered": false,
+      "original_i": 201,
+      "anchor": "nc_fmt_h002"
+    },
+    {
+      "text": "DANH MỤC HÌNH",
+      "level": 1,
+      "numbered": false,
+      "original_i": 265,
+      "anchor": "nc_fmt_h003"
+    },
+    {
+      "text": "CAM KẾT KẾT QUẢ",
+      "level": 1,
+      "numbered": false,
+      "original_i": 296,
+      "anchor": "nc_fmt_h004"
+    },
+    {
+      "text": "TÓM LƯỢC",
+      "level": 1,
+      "numbered": false,
+      "original_i": 306,
+      "anchor": "nc_fmt_h005"
+    },
+    {
+      "text": "ABSTRACT",
+      "level": 1,
+      "numbered": false,
+      "original_i": 313,
+      "anchor": "nc_fmt_h006"
+    },
+    {
+      "text": "PHẦN I GIỚI THIỆU",
+      "level": 1,
+      "numbered": true,
+      "original_i": 320,
+      "anchor": "nc_fmt_h007"
+    },
+    {
+      "text": "1. Đặt vấn đề",
+      "level": 2,
+      "numbered": true,
+      "original_i": 322,
+      "anchor": "nc_fmt_h008"
+    },
+    {
+      "text": "2. Lịch sử giải quyết vấn đề",
+      "level": 2,
+      "numbered": true,
+      "original_i": 328,
+      "anchor": "nc_fmt_h009"
+    },
+    {
+      "text": "2.1. Các nền tảng học tập đã có",
+      "level": 3,
+      "numbered": true,
+      "original_i": 330,
+      "anchor": "nc_fmt_h010"
+    },
+    {
+      "text": "2.2. Hướng giải quyết được kế thừa",
+      "level": 3,
+      "numbered": true,
+      "original_i": 336,
+      "anchor": "nc_fmt_h011"
+    },
+    {
+      "text": "3. Mục tiêu đề tài",
+      "level": 2,
+      "numbered": true,
+      "original_i": 340,
+      "anchor": "nc_fmt_h012"
+    },
+    {
+      "text": "3.1. Mục tiêu tổng quát",
+      "level": 3,
+      "numbered": true,
+      "original_i": 342,
+      "anchor": "nc_fmt_h013"
+    },
+    {
+      "text": "3.2. Mục tiêu cụ thể",
+      "level": 3,
+      "numbered": true,
+      "original_i": 345,
+      "anchor": "nc_fmt_h014"
+    },
+    {
+      "text": "4. Đối tượng và phạm vi nghiên cứu",
+      "level": 2,
+      "numbered": true,
+      "original_i": 353,
+      "anchor": "nc_fmt_h015"
+    },
+    {
+      "text": "4.1. Đối tượng nghiên cứu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 355,
+      "anchor": "nc_fmt_h016"
+    },
+    {
+      "text": "4.2. Phạm vi nghiên cứu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 359,
+      "anchor": "nc_fmt_h017"
+    },
+    {
+      "text": "5. Nội dung nghiên cứu",
+      "level": 2,
+      "numbered": true,
+      "original_i": 365,
+      "anchor": "nc_fmt_h018"
+    },
+    {
+      "text": "5.1. Quy trình thực hiện",
+      "level": 3,
+      "numbered": true,
+      "original_i": 367,
+      "anchor": "nc_fmt_h019"
+    },
+    {
+      "text": "5.2. Công nghệ và công cụ sử dụng",
+      "level": 3,
+      "numbered": true,
+      "original_i": 373,
+      "anchor": "nc_fmt_h020"
+    },
+    {
+      "text": "6. Những đóng góp chính của đề tài",
+      "level": 2,
+      "numbered": true,
+      "original_i": 378,
+      "anchor": "nc_fmt_h021"
+    },
+    {
+      "text": "7. Bố cục luận văn",
+      "level": 2,
+      "numbered": true,
+      "original_i": 383,
+      "anchor": "nc_fmt_h022"
+    },
+    {
+      "text": "PHẦN II NỘI DUNG",
+      "level": 1,
+      "numbered": true,
+      "original_i": 394,
+      "anchor": "nc_fmt_h023"
+    },
+    {
+      "text": "CHƯƠNG 1 MÔ TẢ BÀI TOÁN",
+      "level": 1,
+      "numbered": true,
+      "original_i": 396,
+      "anchor": "nc_fmt_h024"
+    },
+    {
+      "text": "1.1. Mô tả bài toán",
+      "level": 2,
+      "numbered": true,
+      "original_i": 399,
+      "anchor": "nc_fmt_h025"
+    },
+    {
+      "text": "1.1.1. Hoạt động cung cấp và học khóa học trực tuyến",
+      "level": 3,
+      "numbered": true,
+      "original_i": 401,
+      "anchor": "nc_fmt_h026"
+    },
+    {
+      "text": "1.1.2. Nội dung khóa học và hình thức tham gia",
+      "level": 3,
+      "numbered": true,
+      "original_i": 407,
+      "anchor": "nc_fmt_h027"
+    },
+    {
+      "text": "1.1.3. Các tác nhân và phạm vi sử dụng",
+      "level": 3,
+      "numbered": true,
+      "original_i": 411,
+      "anchor": "nc_fmt_h028"
+    },
+    {
+      "text": "1.2. Các yêu cầu chức năng của hệ thống",
+      "level": 2,
+      "numbered": true,
+      "original_i": 418,
+      "anchor": "nc_fmt_h029"
+    },
+    {
+      "text": "1.2.1. Sơ đồ use case tổng quát",
+      "level": 3,
+      "numbered": true,
+      "original_i": 420,
+      "anchor": "nc_fmt_h030"
+    },
+    {
+      "text": "1.2.2. Sơ đồ use case của khách truy cập và học viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 427,
+      "anchor": "nc_fmt_h031"
+    },
+    {
+      "text": "1.2.3 Sơ đồ use case của giảng viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 435,
+      "anchor": "nc_fmt_h032"
+    },
+    {
+      "text": "1.2.4 Sơ đồ use case của quản trị viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 442,
+      "anchor": "nc_fmt_h033"
+    },
+    {
+      "text": "1.2.5. Danh mục chức năng của hệ thống",
+      "level": 3,
+      "numbered": true,
+      "original_i": 449,
+      "anchor": "nc_fmt_h034"
+    },
+    {
+      "text": "1.3. Đặc tả các trường hợp sử dụng",
+      "level": 2,
+      "numbered": true,
+      "original_i": 456,
+      "anchor": "nc_fmt_h035"
+    },
+    {
+      "text": "1.3.1. Đăng ký tài khoản và xác thực email",
+      "level": 3,
+      "numbered": true,
+      "original_i": 459,
+      "anchor": "nc_fmt_h036"
+    },
+    {
+      "text": "1.3.2. Đăng nhập, duy trì phiên và đăng xuất",
+      "level": 3,
+      "numbered": true,
+      "original_i": 465,
+      "anchor": "nc_fmt_h037"
+    },
+    {
+      "text": "1.3.3. Khôi phục mật khẩu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 471,
+      "anchor": "nc_fmt_h038"
+    },
+    {
+      "text": "1.3.4. Quản lý hồ sơ cá nhân",
+      "level": 3,
+      "numbered": true,
+      "original_i": 477,
+      "anchor": "nc_fmt_h039"
+    },
+    {
+      "text": "1.3.5. Xem và đánh dấu đã đọc thông báo",
+      "level": 3,
+      "numbered": true,
+      "original_i": 483,
+      "anchor": "nc_fmt_h040"
+    },
+    {
+      "text": "1.3.6. Tìm kiếm, lọc và xem chi tiết khóa học",
+      "level": 3,
+      "numbered": true,
+      "original_i": 489,
+      "anchor": "nc_fmt_h041"
+    },
+    {
+      "text": "1.3.7. Tra cứu chứng chỉ công khai",
+      "level": 3,
+      "numbered": true,
+      "original_i": 495,
+      "anchor": "nc_fmt_h042"
+    },
+    {
+      "text": "1.3.8. Đăng ký khóa học miễn phí",
+      "level": 3,
+      "numbered": true,
+      "original_i": 501,
+      "anchor": "nc_fmt_h043"
+    },
+    {
+      "text": "1.3.9. Đặt mua khóa Pro và tạo yêu cầu thanh toán",
+      "level": 3,
+      "numbered": true,
+      "original_i": 507,
+      "anchor": "nc_fmt_h044"
+    },
+    {
+      "text": "1.3.10. Thanh toán và quản lý đơn hàng cá nhân",
+      "level": 3,
+      "numbered": true,
+      "original_i": 513,
+      "anchor": "nc_fmt_h045"
+    },
+    {
+      "text": "1.3.11. Học bài giảng và lưu tiến độ",
+      "level": 3,
+      "numbered": true,
+      "original_i": 519,
+      "anchor": "nc_fmt_h046"
+    },
+    {
+      "text": "1.3.12. Làm trắc nghiệm cuối bài",
+      "level": 3,
+      "numbered": true,
+      "original_i": 525,
+      "anchor": "nc_fmt_h047"
+    },
+    {
+      "text": "1.3.13. Nhận, xem và tải chứng chỉ hoàn thành",
+      "level": 3,
+      "numbered": true,
+      "original_i": 531,
+      "anchor": "nc_fmt_h048"
+    },
+    {
+      "text": "1.3.14. Đánh giá và nhận xét khóa học",
+      "level": 3,
+      "numbered": true,
+      "original_i": 537,
+      "anchor": "nc_fmt_h049"
+    },
+    {
+      "text": "1.3.15. Thảo luận hỏi đáp tại bài giảng",
+      "level": 3,
+      "numbered": true,
+      "original_i": 543,
+      "anchor": "nc_fmt_h050"
+    },
+    {
+      "text": "1.3.16. Báo cáo bình luận hoặc đánh giá vi phạm",
+      "level": 3,
+      "numbered": true,
+      "original_i": 549,
+      "anchor": "nc_fmt_h051"
+    },
+    {
+      "text": "1.3.17. Tạo và quản lý thông tin khóa học",
+      "level": 3,
+      "numbered": true,
+      "original_i": 555,
+      "anchor": "nc_fmt_h052"
+    },
+    {
+      "text": "1.3.18 Biên soạn chương, bài giảng và trắc nghiệm",
+      "level": 3,
+      "numbered": true,
+      "original_i": 561,
+      "anchor": "nc_fmt_h053"
+    },
+    {
+      "text": "1.3.19. Gửi duyệt và quản lý công bố khóa học",
+      "level": 3,
+      "numbered": true,
+      "original_i": 567,
+      "anchor": "nc_fmt_h054"
+    },
+    {
+      "text": "1.3.20. Theo dõi học viên và tiến độ theo khóa",
+      "level": 3,
+      "numbered": true,
+      "original_i": 573,
+      "anchor": "nc_fmt_h055"
+    },
+    {
+      "text": "1.3.21. Xử lý báo cáo vi phạm",
+      "level": 3,
+      "numbered": true,
+      "original_i": 579,
+      "anchor": "nc_fmt_h056"
+    },
+    {
+      "text": "1.3.22. Quản lý đơn hàng và xác nhận thanh toán",
+      "level": 3,
+      "numbered": true,
+      "original_i": 585,
+      "anchor": "nc_fmt_h057"
+    },
+    {
+      "text": "1.3.23. Quản lý người dùng và phân quyền",
+      "level": 3,
+      "numbered": true,
+      "original_i": 591,
+      "anchor": "nc_fmt_h058"
+    },
+    {
+      "text": "1.3.24. Tra cứu thông tin bằng chatbot",
+      "level": 3,
+      "numbered": true,
+      "original_i": 597,
+      "anchor": "nc_fmt_h059"
+    },
+    {
+      "text": "1.3.25. Quản lý chương trình và mã giảm giá",
+      "level": 3,
+      "numbered": true,
+      "original_i": 603,
+      "anchor": "nc_fmt_h060"
+    },
+    {
+      "text": "1.4. Quy trình nghiệp vụ và các quy tắc xử lý",
+      "level": 2,
+      "numbered": true,
+      "original_i": 609,
+      "anchor": "nc_fmt_h061"
+    },
+    {
+      "text": "1.4.1. Từ chuẩn bị khóa học đến cung cấp cho học viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 611,
+      "anchor": "nc_fmt_h062"
+    },
+    {
+      "text": "1.4.2. Đăng ký và xác nhận quyền học",
+      "level": 3,
+      "numbered": true,
+      "original_i": 617,
+      "anchor": "nc_fmt_h063"
+    },
+    {
+      "text": "1.4.3. Học tuần tự và ghi nhận hoàn thành",
+      "level": 3,
+      "numbered": true,
+      "original_i": 623,
+      "anchor": "nc_fmt_h064"
+    },
+    {
+      "text": "1.4.4. Hỏi đáp, đánh giá và xử lý phản ánh",
+      "level": 3,
+      "numbered": true,
+      "original_i": 632,
+      "anchor": "nc_fmt_h065"
+    },
+    {
+      "text": "1.4.5. Quản lý và sử dụng mã giảm giá",
+      "level": 3,
+      "numbered": true,
+      "original_i": 643,
+      "anchor": "nc_fmt_h066"
+    },
+    {
+      "text": "1.4.6. Tra cứu bằng chatbot và kiểm soát phạm vi",
+      "level": 3,
+      "numbered": true,
+      "original_i": 648,
+      "anchor": "nc_fmt_h067"
+    },
+    {
+      "text": "1.5. Dữ liệu và các mối liên hệ nghiệp vụ",
+      "level": 2,
+      "numbered": true,
+      "original_i": 654,
+      "anchor": "nc_fmt_h068"
+    },
+    {
+      "text": "1.6. Yêu cầu phi chức năng",
+      "level": 2,
+      "numbered": true,
+      "original_i": 660,
+      "anchor": "nc_fmt_h069"
+    },
+    {
+      "text": "1.6.1. Dễ sử dụng và dễ tiếp cận",
+      "level": 3,
+      "numbered": true,
+      "original_i": 662,
+      "anchor": "nc_fmt_h070"
+    },
+    {
+      "text": "1.6.2. Bảo vệ tài khoản và dữ liệu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 666,
+      "anchor": "nc_fmt_h071"
+    },
+    {
+      "text": "1.6.3. Tính đúng đắn và khả năng phục hồi",
+      "level": 3,
+      "numbered": true,
+      "original_i": 670,
+      "anchor": "nc_fmt_h072"
+    },
+    {
+      "text": "1.6.4. Khả năng đáp ứng",
+      "level": 3,
+      "numbered": true,
+      "original_i": 675,
+      "anchor": "nc_fmt_h073"
+    },
+    {
+      "text": "1.6.5. Khả năng bảo trì và điều kiện vận hành",
+      "level": 3,
+      "numbered": true,
+      "original_i": 679,
+      "anchor": "nc_fmt_h074"
+    },
+    {
+      "text": "1.7. Phân tích và lựa chọn hướng giải quyết",
+      "level": 2,
+      "numbered": true,
+      "original_i": 683,
+      "anchor": "nc_fmt_h075"
+    },
+    {
+      "text": "CHƯƠNG 2 CƠ SỞ LÝ THUYẾT",
+      "level": 1,
+      "numbered": true,
+      "original_i": 689,
+      "anchor": "nc_fmt_h076"
+    },
+    {
+      "text": "2.1. Mô hình ứng dụng web và phương thức trao đổi dữ liệu",
+      "level": 2,
+      "numbered": true,
+      "original_i": 692,
+      "anchor": "nc_fmt_h077"
+    },
+    {
+      "text": "2.1.1. Mô hình máy khách và máy chủ",
+      "level": 3,
+      "numbered": true,
+      "original_i": 694,
+      "anchor": "nc_fmt_h078"
+    },
+    {
+      "text": "2.1.2. HTTP, API và dữ liệu JSON",
+      "level": 3,
+      "numbered": true,
+      "original_i": 703,
+      "anchor": "nc_fmt_h079"
+    },
+    {
+      "text": "2.2. Ngôn ngữ lập trình TypeScript",
+      "level": 2,
+      "numbered": true,
+      "original_i": 714,
+      "anchor": "nc_fmt_h080"
+    },
+    {
+      "text": "2.3. Các công nghệ xây dựng giao diện",
+      "level": 2,
+      "numbered": true,
+      "original_i": 718,
+      "anchor": "nc_fmt_h081"
+    },
+    {
+      "text": "2.3.1. Vue 3",
+      "level": 3,
+      "numbered": true,
+      "original_i": 720,
+      "anchor": "nc_fmt_h082"
+    },
+    {
+      "text": "2.3.2. Vue Router",
+      "level": 3,
+      "numbered": true,
+      "original_i": 725,
+      "anchor": "nc_fmt_h083"
+    },
+    {
+      "text": "2.3.3. Pinia",
+      "level": 3,
+      "numbered": true,
+      "original_i": 729,
+      "anchor": "nc_fmt_h084"
+    },
+    {
+      "text": "2.3.4. Vuetify và Tailwind CSS",
+      "level": 3,
+      "numbered": true,
+      "original_i": 734,
+      "anchor": "nc_fmt_h085"
+    },
+    {
+      "text": "2.3.5. Vite",
+      "level": 3,
+      "numbered": true,
+      "original_i": 738,
+      "anchor": "nc_fmt_h086"
+    },
+    {
+      "text": "2.3.6. Axios",
+      "level": 3,
+      "numbered": true,
+      "original_i": 743,
+      "anchor": "nc_fmt_h087"
+    },
+    {
+      "text": "2.4. Các công nghệ xây dựng máy chủ",
+      "level": 2,
+      "numbered": true,
+      "original_i": 747,
+      "anchor": "nc_fmt_h088"
+    },
+    {
+      "text": "2.4.1. Node.js",
+      "level": 3,
+      "numbered": true,
+      "original_i": 749,
+      "anchor": "nc_fmt_h089"
+    },
+    {
+      "text": "2.4.2. NestJS và cách tổ chức chương trình",
+      "level": 3,
+      "numbered": true,
+      "original_i": 753,
+      "anchor": "nc_fmt_h090"
+    },
+    {
+      "text": "2.4.3. Kiểm tra đầu vào và xử lý phản hồi",
+      "level": 3,
+      "numbered": true,
+      "original_i": 758,
+      "anchor": "nc_fmt_h091"
+    },
+    {
+      "text": "2.5. Cơ sở dữ liệu MongoDB và thư viện Mongoose",
+      "level": 2,
+      "numbered": true,
+      "original_i": 763,
+      "anchor": "nc_fmt_h092"
+    },
+    {
+      "text": "2.5.1 Mô hình dữ liệu MongoDB",
+      "level": 3,
+      "numbered": true,
+      "original_i": 765,
+      "anchor": "nc_fmt_h093"
+    },
+    {
+      "text": "2.5.2. Schema, model và chỉ mục trong Mongoose",
+      "level": 3,
+      "numbered": true,
+      "original_i": 770,
+      "anchor": "nc_fmt_h094"
+    },
+    {
+      "text": "2.6. Xác thực và kiểm soát quyền truy cập",
+      "level": 2,
+      "numbered": true,
+      "original_i": 777,
+      "anchor": "nc_fmt_h095"
+    },
+    {
+      "text": "2.6.1. Xác thực bằng JWT và duy trì phiên đăng nhập",
+      "level": 3,
+      "numbered": true,
+      "original_i": 779,
+      "anchor": "nc_fmt_h096"
+    },
+    {
+      "text": "2.6.2. Băm mật khẩu bằng Argon2 và xác minh OTP",
+      "level": 3,
+      "numbered": true,
+      "original_i": 785,
+      "anchor": "nc_fmt_h097"
+    },
+    {
+      "text": "2.6.3. Phân quyền và các biện pháp hỗ trợ",
+      "level": 3,
+      "numbered": true,
+      "original_i": 790,
+      "anchor": "nc_fmt_h098"
+    },
+    {
+      "text": "2.7. Gửi email bằng Nodemailer và SMTP",
+      "level": 2,
+      "numbered": true,
+      "original_i": 794,
+      "anchor": "nc_fmt_h099"
+    },
+    {
+      "text": "2.8. Thanh toán qua payOS và mã QR chuyển khoản",
+      "level": 2,
+      "numbered": true,
+      "original_i": 799,
+      "anchor": "nc_fmt_h100"
+    },
+    {
+      "text": "2.8.1. Liên kết thanh toán và mã QR",
+      "level": 3,
+      "numbered": true,
+      "original_i": 801,
+      "anchor": "nc_fmt_h101"
+    },
+    {
+      "text": "2.8.2. Webhook và kiểm tra dữ liệu giao dịch",
+      "level": 3,
+      "numbered": true,
+      "original_i": 806,
+      "anchor": "nc_fmt_h102"
+    },
+    {
+      "text": "2.9. Công cụ kiểm thử và tài liệu API",
+      "level": 2,
+      "numbered": true,
+      "original_i": 811,
+      "anchor": "nc_fmt_h103"
+    },
+    {
+      "text": "2.9.1. Kiểm thử bằng Vitest",
+      "level": 3,
+      "numbered": true,
+      "original_i": 813,
+      "anchor": "nc_fmt_h104"
+    },
+    {
+      "text": "2.9.2. Tài liệu API bằng OpenAPI và Swagger",
+      "level": 3,
+      "numbered": true,
+      "original_i": 818,
+      "anchor": "nc_fmt_h105"
+    },
+    {
+      "text": "2.10. Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng",
+      "level": 2,
+      "numbered": true,
+      "original_i": 823,
+      "anchor": "nc_fmt_h106"
+    },
+    {
+      "text": "2.10.1. Chính sách giảm giá",
+      "level": 3,
+      "numbered": true,
+      "original_i": 825,
+      "anchor": "nc_fmt_h107"
+    },
+    {
+      "text": "2.10.2. Giữ lượt và xử lý lặp",
+      "level": 3,
+      "numbered": true,
+      "original_i": 829,
+      "anchor": "nc_fmt_h108"
+    },
+    {
+      "text": "2.10.3. Xóa mềm và bảo toàn lịch sử",
+      "level": 3,
+      "numbered": true,
+      "original_i": 838,
+      "anchor": "nc_fmt_h109"
+    },
+    {
+      "text": "2.11. Cơ sở xây dựng chatbot tra cứu có kiểm soát",
+      "level": 2,
+      "numbered": true,
+      "original_i": 841,
+      "anchor": "nc_fmt_h110"
+    },
+    {
+      "text": "2.11.1. Mô hình ngôn ngữ và truy xuất nguồn dữ liệu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 843,
+      "anchor": "nc_fmt_h111"
+    },
+    {
+      "text": "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc",
+      "level": 3,
+      "numbered": true,
+      "original_i": 848,
+      "anchor": "nc_fmt_h112"
+    },
+    {
+      "text": "2.11.3. Truyền phản hồi bằng Server-Sent Events",
+      "level": 3,
+      "numbered": true,
+      "original_i": 853,
+      "anchor": "nc_fmt_h113"
+    },
+    {
+      "text": "2.11.4. Phân quyền, bằng chứng và ngữ cảnh hội thoại",
+      "level": 3,
+      "numbered": true,
+      "original_i": 858,
+      "anchor": "nc_fmt_h114"
+    },
+    {
+      "text": "2.12 Tổng kết chương",
+      "level": 2,
+      "numbered": true,
+      "original_i": 863,
+      "anchor": "nc_fmt_h115"
+    },
+    {
+      "text": "CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP",
+      "level": 1,
+      "numbered": true,
+      "original_i": 871,
+      "anchor": "nc_fmt_h116"
+    },
+    {
+      "text": "3.1. Kiến trúc tổng quan của hệ thống",
+      "level": 2,
+      "numbered": true,
+      "original_i": 874,
+      "anchor": "nc_fmt_h117"
+    },
+    {
+      "text": "3.1.1. Các thành phần và sự liên kết",
+      "level": 3,
+      "numbered": true,
+      "original_i": 876,
+      "anchor": "nc_fmt_h118"
+    },
+    {
+      "text": "3.1.2. Tổ chức mã nguồn",
+      "level": 3,
+      "numbered": true,
+      "original_i": 885,
+      "anchor": "nc_fmt_h119"
+    },
+    {
+      "text": "3.2. Cài đặt các thành phần hệ thống",
+      "level": 2,
+      "numbered": true,
+      "original_i": 893,
+      "anchor": "nc_fmt_h120"
+    },
+    {
+      "text": "3.2.1. Giao diện web và quản lý trạng thái",
+      "level": 3,
+      "numbered": true,
+      "original_i": 900,
+      "anchor": "nc_fmt_h121"
+    },
+    {
+      "text": "3.2.2. Máy chủ nghiệp vụ và kiểm soát truy cập",
+      "level": 3,
+      "numbered": true,
+      "original_i": 904,
+      "anchor": "nc_fmt_h122"
+    },
+    {
+      "text": "3.2.3. Truy cập dữ liệu và lưu trữ học liệu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 907,
+      "anchor": "nc_fmt_h123"
+    },
+    {
+      "text": "3.2.4. Tích hợp email",
+      "level": 3,
+      "numbered": true,
+      "original_i": 911,
+      "anchor": "nc_fmt_h124"
+    },
+    {
+      "text": "3.2.5. Tính giá thanh toán và áp dụng mã giảm giá",
+      "level": 3,
+      "numbered": true,
+      "original_i": 914,
+      "anchor": "nc_fmt_h125"
+    },
+    {
+      "text": "3.2.6. Chatbot và cơ chế tra cứu dữ liệu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 935,
+      "anchor": "nc_fmt_h126"
+    },
+    {
+      "text": "3.3. Thiết kế lớp và cơ sở dữ liệu",
+      "level": 2,
+      "numbered": true,
+      "original_i": 955,
+      "anchor": "nc_fmt_h127"
+    },
+    {
+      "text": "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 957,
+      "anchor": "nc_fmt_h128"
+    },
+    {
+      "text": "3.3.2. Bảng users",
+      "level": 3,
+      "numbered": true,
+      "original_i": 962,
+      "anchor": "nc_fmt_h129"
+    },
+    {
+      "text": "3.3.3. Bảng otps",
+      "level": 3,
+      "numbered": true,
+      "original_i": 968,
+      "anchor": "nc_fmt_h130"
+    },
+    {
+      "text": "3.3.4. Bảng refreshtokens",
+      "level": 3,
+      "numbered": true,
+      "original_i": 974,
+      "anchor": "nc_fmt_h131"
+    },
+    {
+      "text": "3.3.5. Bảng categories",
+      "level": 3,
+      "numbered": true,
+      "original_i": 980,
+      "anchor": "nc_fmt_h132"
+    },
+    {
+      "text": "3.3.6. Bảng courses",
+      "level": 3,
+      "numbered": true,
+      "original_i": 986,
+      "anchor": "nc_fmt_h133"
+    },
+    {
+      "text": "3.3.7. Bảng chapters",
+      "level": 3,
+      "numbered": true,
+      "original_i": 992,
+      "anchor": "nc_fmt_h134"
+    },
+    {
+      "text": "3.3.8. Bảng lessons",
+      "level": 3,
+      "numbered": true,
+      "original_i": 998,
+      "anchor": "nc_fmt_h135"
+    },
+    {
+      "text": "3.3.9. Bảng quizQuestions",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1004,
+      "anchor": "nc_fmt_h136"
+    },
+    {
+      "text": "3.3.10. Bảng enrollments",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1010,
+      "anchor": "nc_fmt_h137"
+    },
+    {
+      "text": "3.3.11. Bảng lesson_progresses",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1016,
+      "anchor": "nc_fmt_h138"
+    },
+    {
+      "text": "3.3.12. Bảng quiz_attempts",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1022,
+      "anchor": "nc_fmt_h139"
+    },
+    {
+      "text": "3.3.13. Bảng certificates",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1028,
+      "anchor": "nc_fmt_h140"
+    },
+    {
+      "text": "3.3.14. Bảng orders",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1034,
+      "anchor": "nc_fmt_h141"
+    },
+    {
+      "text": "3.3.15. Bảng payment_transactions",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1040,
+      "anchor": "nc_fmt_h142"
+    },
+    {
+      "text": "3.3.16. Bảng lesson_comments",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1046,
+      "anchor": "nc_fmt_h143"
+    },
+    {
+      "text": "3.3.17. Bảng course_reviews",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1052,
+      "anchor": "nc_fmt_h144"
+    },
+    {
+      "text": "3.3.18. Bảng reports",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1058,
+      "anchor": "nc_fmt_h145"
+    },
+    {
+      "text": "3.3.19. Bảng notifications",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1064,
+      "anchor": "nc_fmt_h146"
+    },
+    {
+      "text": "3.3.20. Bảng coupon_campaigns",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1070,
+      "anchor": "nc_fmt_h147"
+    },
+    {
+      "text": "3.3.21. Bảng coupon_codes",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1076,
+      "anchor": "nc_fmt_h148"
+    },
+    {
+      "text": "3.3.22. Bảng coupon_redemptions",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1082,
+      "anchor": "nc_fmt_h149"
+    },
+    {
+      "text": "3.3.23. Bảng chat_contexts",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1088,
+      "anchor": "nc_fmt_h150"
+    },
+    {
+      "text": "3.4. Các luồng xử lý chính",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1095,
+      "anchor": "nc_fmt_h151"
+    },
+    {
+      "text": "3.4.1. Đăng ký tài khoản và xác minh email",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1103,
+      "anchor": "nc_fmt_h152"
+    },
+    {
+      "text": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1117,
+      "anchor": "nc_fmt_h153"
+    },
+    {
+      "text": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1131,
+      "anchor": "nc_fmt_h154"
+    },
+    {
+      "text": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1149,
+      "anchor": "nc_fmt_h155"
+    },
+    {
+      "text": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1174,
+      "anchor": "nc_fmt_h156"
+    },
+    {
+      "text": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1191,
+      "anchor": "nc_fmt_h157"
+    },
+    {
+      "text": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1214,
+      "anchor": "nc_fmt_h158"
+    },
+    {
+      "text": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1231,
+      "anchor": "nc_fmt_h159"
+    },
+    {
+      "text": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1250,
+      "anchor": "nc_fmt_h160"
+    },
+    {
+      "text": "3.4.10. Tải học liệu và các API phối hợp",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1272,
+      "anchor": "nc_fmt_h161"
+    },
+    {
+      "text": "3.5. Cấu hình và chạy hệ thống",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1283,
+      "anchor": "nc_fmt_h162"
+    },
+    {
+      "text": "3.5.1. Cấu hình môi trường",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1285,
+      "anchor": "nc_fmt_h163"
+    },
+    {
+      "text": "3.5.2. Chạy chương trình trong môi trường phát triển",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1293,
+      "anchor": "nc_fmt_h164"
+    },
+    {
+      "text": "3.5.3. Phân phối bản dựng và kết nối dịch vụ",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1298,
+      "anchor": "nc_fmt_h165"
+    },
+    {
+      "text": "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ",
+      "level": 1,
+      "numbered": true,
+      "original_i": 1302,
+      "anchor": "nc_fmt_h166"
+    },
+    {
+      "text": "4.1. Giới thiệu",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1304,
+      "anchor": "nc_fmt_h167"
+    },
+    {
+      "text": "4.1.1. Mục tiêu kiểm thử",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1306,
+      "anchor": "nc_fmt_h168"
+    },
+    {
+      "text": "4.1.2. Phạm vi kiểm thử",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1313,
+      "anchor": "nc_fmt_h169"
+    },
+    {
+      "text": "4.2. Chi tiết kế hoạch kiểm thử",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1316,
+      "anchor": "nc_fmt_h170"
+    },
+    {
+      "text": "4.2.1. Các chức năng được kiểm thử",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1318,
+      "anchor": "nc_fmt_h171"
+    },
+    {
+      "text": "4.2.2. Cách tiếp cận",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1337,
+      "anchor": "nc_fmt_h172"
+    },
+    {
+      "text": "4.2.3. Tiêu chí kiểm thử thành công / thất bại",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1349,
+      "anchor": "nc_fmt_h173"
+    },
+    {
+      "text": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1356,
+      "anchor": "nc_fmt_h174"
+    },
+    {
+      "text": "4.2.5. Sản phẩm bàn giao của kiểm thử",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1360,
+      "anchor": "nc_fmt_h175"
+    },
+    {
+      "text": "4.2.6. Môi trường kiểm thử",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1366,
+      "anchor": "nc_fmt_h176"
+    },
+    {
+      "text": "4.2.7. Tài nguyên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1377,
+      "anchor": "nc_fmt_h177"
+    },
+    {
+      "text": "4.2.8. Các rủi ro",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1388,
+      "anchor": "nc_fmt_h178"
+    },
+    {
+      "text": "4.3. Kịch bản kiểm thử",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1394,
+      "anchor": "nc_fmt_h179"
+    },
+    {
+      "text": "4.4. Các trường hợp kiểm thử",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1400,
+      "anchor": "nc_fmt_h180"
+    },
+    {
+      "text": "4.5. Đánh giá kết quả kiểm thử",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1409,
+      "anchor": "nc_fmt_h181"
+    },
+    {
+      "text": "PHẦN III. KẾT LUẬN",
+      "level": 1,
+      "numbered": true,
+      "original_i": 1416,
+      "anchor": "nc_fmt_h182"
+    },
+    {
+      "text": "1. Kết quả đạt được",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1418,
+      "anchor": "nc_fmt_h183"
+    },
+    {
+      "text": "1.1. Về nghiên cứu, phân tích và thiết kế",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1419,
+      "anchor": "nc_fmt_h184"
+    },
+    {
+      "text": "1.2. Về hệ thống và mức độ đáp ứng yêu cầu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1422,
+      "anchor": "nc_fmt_h185"
+    },
+    {
+      "text": "2. Hạn chế",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1425,
+      "anchor": "nc_fmt_h186"
+    },
+    {
+      "text": "3. Hướng phát triển",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1430,
+      "anchor": "nc_fmt_h187"
+    },
+    {
+      "text": "TÀI LIỆU THAM KHẢO",
+      "level": 1,
+      "numbered": true,
+      "original_i": 1437,
+      "anchor": "nc_fmt_h188"
+    },
+    {
+      "text": "PHỤ LỤC",
+      "level": 1,
+      "numbered": true,
+      "original_i": 1454,
+      "anchor": "nc_fmt_h189"
+    },
+    {
+      "text": "1. Yêu cầu môi trường",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1457,
+      "anchor": "nc_fmt_h190"
+    },
+    {
+      "text": "2. Hướng dẫn sử dụng cơ bản",
+      "level": 2,
+      "numbered": true,
+      "original_i": 1462,
+      "anchor": "nc_fmt_h191"
+    },
+    {
+      "text": "2.1. Đối với học viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1463,
+      "anchor": "nc_fmt_h192"
+    },
+    {
+      "text": "2.2. Đối với giảng viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1469,
+      "anchor": "nc_fmt_h193"
+    },
+    {
+      "text": "2.3. Đối với quản trị viên",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1474,
+      "anchor": "nc_fmt_h194"
+    },
+    {
+      "text": "2.4. Sử dụng chatbot tra cứu",
+      "level": 3,
+      "numbered": true,
+      "original_i": 1479,
+      "anchor": "nc_fmt_h195"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Bảng 1.1 Các tác nhân và phạm vi sử dụng",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 1,
+      "original_i": 415,
+      "anchor": "nc_fmt_c001"
+    },
+    {
+      "text": "Hình 1.1 Sơ đồ use case tổng thể của hệ thống",
+      "kind": "Hình",
+      "group": "1",
+      "number": 1,
+      "original_i": 425,
+      "anchor": "nc_fmt_c002"
+    },
+    {
+      "text": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên",
+      "kind": "Hình",
+      "group": "1",
+      "number": 2,
+      "original_i": 433,
+      "anchor": "nc_fmt_c003"
+    },
+    {
+      "text": "Hình 1.3 Sơ đồ use case của giảng viên",
+      "kind": "Hình",
+      "group": "1",
+      "number": 3,
+      "original_i": 440,
+      "anchor": "nc_fmt_c004"
+    },
+    {
+      "text": "Hình 1.4 Sơ đồ use case của quản trị viên",
+      "kind": "Hình",
+      "group": "1",
+      "number": 4,
+      "original_i": 447,
+      "anchor": "nc_fmt_c005"
+    },
+    {
+      "text": "Bảng 1.2 Danh mục chức năng của NextCode",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 2,
+      "original_i": 453,
+      "anchor": "nc_fmt_c006"
+    },
+    {
+      "text": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 3,
+      "original_i": 462,
+      "anchor": "nc_fmt_c007"
+    },
+    {
+      "text": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 4,
+      "original_i": 468,
+      "anchor": "nc_fmt_c008"
+    },
+    {
+      "text": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 5,
+      "original_i": 474,
+      "anchor": "nc_fmt_c009"
+    },
+    {
+      "text": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 6,
+      "original_i": 480,
+      "anchor": "nc_fmt_c010"
+    },
+    {
+      "text": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 7,
+      "original_i": 486,
+      "anchor": "nc_fmt_c011"
+    },
+    {
+      "text": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 8,
+      "original_i": 492,
+      "anchor": "nc_fmt_c012"
+    },
+    {
+      "text": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 9,
+      "original_i": 498,
+      "anchor": "nc_fmt_c013"
+    },
+    {
+      "text": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 10,
+      "original_i": 504,
+      "anchor": "nc_fmt_c014"
+    },
+    {
+      "text": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 11,
+      "original_i": 510,
+      "anchor": "nc_fmt_c015"
+    },
+    {
+      "text": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 12,
+      "original_i": 516,
+      "anchor": "nc_fmt_c016"
+    },
+    {
+      "text": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 13,
+      "original_i": 522,
+      "anchor": "nc_fmt_c017"
+    },
+    {
+      "text": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 14,
+      "original_i": 528,
+      "anchor": "nc_fmt_c018"
+    },
+    {
+      "text": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 15,
+      "original_i": 534,
+      "anchor": "nc_fmt_c019"
+    },
+    {
+      "text": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 16,
+      "original_i": 540,
+      "anchor": "nc_fmt_c020"
+    },
+    {
+      "text": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 17,
+      "original_i": 546,
+      "anchor": "nc_fmt_c021"
+    },
+    {
+      "text": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 18,
+      "original_i": 552,
+      "anchor": "nc_fmt_c022"
+    },
+    {
+      "text": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 19,
+      "original_i": 558,
+      "anchor": "nc_fmt_c023"
+    },
+    {
+      "text": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 20,
+      "original_i": 564,
+      "anchor": "nc_fmt_c024"
+    },
+    {
+      "text": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 21,
+      "original_i": 570,
+      "anchor": "nc_fmt_c025"
+    },
+    {
+      "text": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 22,
+      "original_i": 576,
+      "anchor": "nc_fmt_c026"
+    },
+    {
+      "text": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 23,
+      "original_i": 582,
+      "anchor": "nc_fmt_c027"
+    },
+    {
+      "text": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 24,
+      "original_i": 588,
+      "anchor": "nc_fmt_c028"
+    },
+    {
+      "text": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 25,
+      "original_i": 594,
+      "anchor": "nc_fmt_c029"
+    },
+    {
+      "text": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 26,
+      "original_i": 600,
+      "anchor": "nc_fmt_c030"
+    },
+    {
+      "text": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 27,
+      "original_i": 606,
+      "anchor": "nc_fmt_c031"
+    },
+    {
+      "text": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm",
+      "kind": "Bảng",
+      "group": "1",
+      "number": 28,
+      "original_i": 639,
+      "anchor": "nc_fmt_c032"
+    },
+    {
+      "text": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode",
+      "kind": "Hình",
+      "group": "2",
+      "number": 1,
+      "original_i": 701,
+      "anchor": "nc_fmt_c033"
+    },
+    {
+      "text": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode",
+      "kind": "Bảng",
+      "group": "2",
+      "number": 1,
+      "original_i": 867,
+      "anchor": "nc_fmt_c034"
+    },
+    {
+      "text": "Hình 3.1 Kiến trúc tổng quan của NextCode",
+      "kind": "Hình",
+      "group": "3",
+      "number": 1,
+      "original_i": 881,
+      "anchor": "nc_fmt_c035"
+    },
+    {
+      "text": "Bảng 3.1 Tổ chức mã nguồn của NextCode",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 1,
+      "original_i": 889,
+      "anchor": "nc_fmt_c036"
+    },
+    {
+      "text": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode",
+      "kind": "Hình",
+      "group": "3",
+      "number": 2,
+      "original_i": 898,
+      "anchor": "nc_fmt_c037"
+    },
+    {
+      "text": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode",
+      "kind": "Hình",
+      "group": "3",
+      "number": 3,
+      "original_i": 960,
+      "anchor": "nc_fmt_c038"
+    },
+    {
+      "text": "Bảng 3.2 Các thuộc tính của User",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 2,
+      "original_i": 965,
+      "anchor": "nc_fmt_c039"
+    },
+    {
+      "text": "Bảng 3.3 Các thuộc tính của Otp",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 3,
+      "original_i": 971,
+      "anchor": "nc_fmt_c040"
+    },
+    {
+      "text": "Bảng 3.4 Các thuộc tính của RefreshToken",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 4,
+      "original_i": 977,
+      "anchor": "nc_fmt_c041"
+    },
+    {
+      "text": "Bảng 3.5 Các thuộc tính của Category",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 5,
+      "original_i": 983,
+      "anchor": "nc_fmt_c042"
+    },
+    {
+      "text": "Bảng 3.6 Các thuộc tính của Course",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 6,
+      "original_i": 989,
+      "anchor": "nc_fmt_c043"
+    },
+    {
+      "text": "Bảng 3.7 Các thuộc tính của Chapter",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 7,
+      "original_i": 995,
+      "anchor": "nc_fmt_c044"
+    },
+    {
+      "text": "Bảng 3.8 Các thuộc tính của Lesson",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 8,
+      "original_i": 1001,
+      "anchor": "nc_fmt_c045"
+    },
+    {
+      "text": "Bảng 3.9 Các thuộc tính của QuizQuestion",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 9,
+      "original_i": 1007,
+      "anchor": "nc_fmt_c046"
+    },
+    {
+      "text": "Bảng 3.10 Các thuộc tính của Enrollment",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 10,
+      "original_i": 1013,
+      "anchor": "nc_fmt_c047"
+    },
+    {
+      "text": "Bảng 3.11 Các thuộc tính của LessonProgress",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 11,
+      "original_i": 1019,
+      "anchor": "nc_fmt_c048"
+    },
+    {
+      "text": "Bảng 3.12 Các thuộc tính của QuizAttempt",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 12,
+      "original_i": 1025,
+      "anchor": "nc_fmt_c049"
+    },
+    {
+      "text": "Bảng 3.13 Các thuộc tính của Certificate",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 13,
+      "original_i": 1031,
+      "anchor": "nc_fmt_c050"
+    },
+    {
+      "text": "Bảng 3.14 Các thuộc tính của Order",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 14,
+      "original_i": 1037,
+      "anchor": "nc_fmt_c051"
+    },
+    {
+      "text": "Bảng 3.15 Các thuộc tính của PaymentTransaction",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 15,
+      "original_i": 1043,
+      "anchor": "nc_fmt_c052"
+    },
+    {
+      "text": "Bảng 3.16 Các thuộc tính của LessonComment",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 16,
+      "original_i": 1049,
+      "anchor": "nc_fmt_c053"
+    },
+    {
+      "text": "Bảng 3.17 Các thuộc tính của CourseReview",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 17,
+      "original_i": 1055,
+      "anchor": "nc_fmt_c054"
+    },
+    {
+      "text": "Bảng 3.18 Các thuộc tính của Report",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 18,
+      "original_i": 1061,
+      "anchor": "nc_fmt_c055"
+    },
+    {
+      "text": "Bảng 3.19 Các thuộc tính của Notification",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 19,
+      "original_i": 1067,
+      "anchor": "nc_fmt_c056"
+    },
+    {
+      "text": "Bảng 3.20 Các thuộc tính của CouponCampaign",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 20,
+      "original_i": 1073,
+      "anchor": "nc_fmt_c057"
+    },
+    {
+      "text": "Bảng 3.21 Các thuộc tính của CouponCode",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 21,
+      "original_i": 1079,
+      "anchor": "nc_fmt_c058"
+    },
+    {
+      "text": "Bảng 3.22 Các thuộc tính của CouponRedemption",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 22,
+      "original_i": 1085,
+      "anchor": "nc_fmt_c059"
+    },
+    {
+      "text": "Bảng 3.23 Các trường của ChatContext",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 23,
+      "original_i": 1091,
+      "anchor": "nc_fmt_c060"
+    },
+    {
+      "text": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 24,
+      "original_i": 1099,
+      "anchor": "nc_fmt_c061"
+    },
+    {
+      "text": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP",
+      "kind": "Hình",
+      "group": "3",
+      "number": 4,
+      "original_i": 1108,
+      "anchor": "nc_fmt_c062"
+    },
+    {
+      "text": "Hình 3.5 Giao diện đăng ký tài khoản",
+      "kind": "Hình",
+      "group": "3",
+      "number": 5,
+      "original_i": 1114,
+      "anchor": "nc_fmt_c063"
+    },
+    {
+      "text": "Hình 3.6 Luồng đăng nhập và làm mới phiên",
+      "kind": "Hình",
+      "group": "3",
+      "number": 6,
+      "original_i": 1122,
+      "anchor": "nc_fmt_c064"
+    },
+    {
+      "text": "Hình 3.7 Giao diện đăng nhập tài khoản",
+      "kind": "Hình",
+      "group": "3",
+      "number": 7,
+      "original_i": 1129,
+      "anchor": "nc_fmt_c065"
+    },
+    {
+      "text": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí",
+      "kind": "Hình",
+      "group": "3",
+      "number": 8,
+      "original_i": 1136,
+      "anchor": "nc_fmt_c066"
+    },
+    {
+      "text": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học",
+      "kind": "Hình",
+      "group": "3",
+      "number": 9,
+      "original_i": 1142,
+      "anchor": "nc_fmt_c067"
+    },
+    {
+      "text": "Hình 3.10 Giao diện chi tiết khóa học",
+      "kind": "Hình",
+      "group": "3",
+      "number": 10,
+      "original_i": 1147,
+      "anchor": "nc_fmt_c068"
+    },
+    {
+      "text": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học",
+      "kind": "Hình",
+      "group": "3",
+      "number": 11,
+      "original_i": 1154,
+      "anchor": "nc_fmt_c069"
+    },
+    {
+      "text": "Bảng 3.25 Chuyển trạng thái công bố khóa học",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 25,
+      "original_i": 1159,
+      "anchor": "nc_fmt_c070"
+    },
+    {
+      "text": "Hình 3.12 Giao diện danh sách khóa học được phân công",
+      "kind": "Hình",
+      "group": "3",
+      "number": 12,
+      "original_i": 1167,
+      "anchor": "nc_fmt_c071"
+    },
+    {
+      "text": "Hình 3.13 Giao diện biên soạn nội dung khóa học",
+      "kind": "Hình",
+      "group": "3",
+      "number": 13,
+      "original_i": 1172,
+      "anchor": "nc_fmt_c072"
+    },
+    {
+      "text": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học",
+      "kind": "Hình",
+      "group": "3",
+      "number": 14,
+      "original_i": 1179,
+      "anchor": "nc_fmt_c073"
+    },
+    {
+      "text": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro",
+      "kind": "Hình",
+      "group": "3",
+      "number": 15,
+      "original_i": 1189,
+      "anchor": "nc_fmt_c074"
+    },
+    {
+      "text": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ",
+      "kind": "Hình",
+      "group": "3",
+      "number": 16,
+      "original_i": 1196,
+      "anchor": "nc_fmt_c075"
+    },
+    {
+      "text": "Hình 3.17 Giao diện tra cứu chứng chỉ",
+      "kind": "Hình",
+      "group": "3",
+      "number": 17,
+      "original_i": 1212,
+      "anchor": "nc_fmt_c076"
+    },
+    {
+      "text": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến",
+      "kind": "Hình",
+      "group": "3",
+      "number": 18,
+      "original_i": 1219,
+      "anchor": "nc_fmt_c077"
+    },
+    {
+      "text": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã",
+      "kind": "Hình",
+      "group": "3",
+      "number": 19,
+      "original_i": 1236,
+      "anchor": "nc_fmt_c078"
+    },
+    {
+      "text": "Hình 3.20 Giao diện quản lý chương trình giảm giá",
+      "kind": "Hình",
+      "group": "3",
+      "number": 20,
+      "original_i": 1248,
+      "anchor": "nc_fmt_c079"
+    },
+    {
+      "text": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng",
+      "kind": "Hình",
+      "group": "3",
+      "number": 21,
+      "original_i": 1255,
+      "anchor": "nc_fmt_c080"
+    },
+    {
+      "text": "Hình 3.22 Giao diện chatbot với khách truy cập",
+      "kind": "Hình",
+      "group": "3",
+      "number": 22,
+      "original_i": 1270,
+      "anchor": "nc_fmt_c081"
+    },
+    {
+      "text": "Bảng 3.26 Một số API đại diện của hệ thống",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 26,
+      "original_i": 1279,
+      "anchor": "nc_fmt_c082"
+    },
+    {
+      "text": "Bảng 3.27 Các nhóm cấu hình đang sử dụng",
+      "kind": "Bảng",
+      "group": "3",
+      "number": 27,
+      "original_i": 1289,
+      "anchor": "nc_fmt_c083"
+    },
+    {
+      "text": "Bảng 4.1 Bảng các rủi ro",
+      "kind": "Bảng",
+      "group": "4",
+      "number": 1,
+      "original_i": 1391,
+      "anchor": "nc_fmt_c084"
+    },
+    {
+      "text": "Bảng 4.2 Bảng kịch bản kiểm thử",
+      "kind": "Bảng",
+      "group": "4",
+      "number": 2,
+      "original_i": 1397,
+      "anchor": "nc_fmt_c085"
+    },
+    {
+      "text": "Bảng 4.3 Bảng các trường hợp kiểm thử",
+      "kind": "Bảng",
+      "group": "4",
+      "number": 3,
+      "original_i": 1405,
+      "anchor": "nc_fmt_c086"
+    },
+    {
+      "text": "Bảng 4.4 Bảng kết quả kiểm thử",
+      "kind": "Bảng",
+      "group": "4",
+      "number": 4,
+      "original_i": 1413,
+      "anchor": "nc_fmt_c087"
+    },
+    {
+      "text": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode",
+      "kind": "Bảng",
+      "group": "PL",
+      "number": 1,
+      "original_i": 1460,
+      "anchor": "nc_fmt_c088"
+    }
+  ],
+  "start_anchor": "nc_fmt_h007",
+  "navigation_counts": {
+    "toc": 195,
+    "tables": 61,
+    "figures": 27
+  },
+  "caption_sequences": {
+    "('Bảng', '1')": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "('Hình', '1')": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "('Hình', '2')": [
+      1
+    ],
+    "('Bảng', '2')": [
+      1
+    ],
+    "('Hình', '3')": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "('Bảng', '3')": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "('Bảng', '4')": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "('Bảng', 'PL')": [
+      1
+    ]
+  }
+}

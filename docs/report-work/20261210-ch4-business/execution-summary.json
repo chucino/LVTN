@@ -1,0 +1,152 @@
+{
+  "representative": 38,
+  "scenarios": 21,
+  "mapped_use_cases": 25,
+  "selected_passed": 38,
+  "automatic": {
+    "server_passed": 177,
+    "client_passed": 26,
+    "total": 203,
+    "failed": 0,
+    "skipped": 0
+  },
+  "new_business_checks": [
+    {
+      "id": "B01-authoring-and-publication",
+      "status": "passed",
+      "file": "additional/results.json",
+      "observed": {
+        "verified": [
+          "admin creates and assigns",
+          "instructor ownership enforced",
+          "chapter and lesson creation",
+          "TXT multipart upload and retrieval",
+          "video link, duration and text saved",
+          "quiz saved",
+          "submit, reject, approve, hide, restore",
+          "pending edit rejected"
+        ],
+        "limit": "Video URL was stored; no full video upload/playback checked."
+      }
+    },
+    {
+      "id": "B02-moderation-actions",
+      "status": "passed",
+      "file": "additional/results.json",
+      "observed": {
+        "variants": [
+          {
+            "name": "dismiss",
+            "status": "DISMISSED",
+            "violations": 0,
+            "locked": false
+          },
+          {
+            "name": "delete-remind",
+            "status": "RESOLVED",
+            "violations": 1,
+            "locked": false
+          },
+          {
+            "name": "warn",
+            "status": "RESOLVED",
+            "violations": 1,
+            "locked": false
+          },
+          {
+            "name": "ban24h",
+            "status": "RESOLVED",
+            "violations": 4,
+            "banHours": 24,
+            "locked": false
+          },
+          {
+            "name": "ban7days",
+            "status": "RESOLVED",
+            "violations": 7,
+            "banHours": 168,
+            "locked": false
+          },
+          {
+            "name": "lock",
+            "status": "RESOLVED",
+            "violations": 11,
+            "locked": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "B03-reviews",
+      "status": "passed",
+      "file": "extended/results.json",
+      "observed": {
+        "verified": [
+          "completed learner creates and edits one review",
+          "average rating updated",
+          "non-completed user rejected",
+          "text comment blocked during ban, star-only allowed"
+        ]
+      }
+    },
+    {
+      "id": "B04-profile-avatar",
+      "status": "passed",
+      "file": "extended/results.json",
+      "observed": {
+        "verified": [
+          "uploaded PNG bound to own profile",
+          "name and occupation saved",
+          "email edit rejected and unchanged"
+        ]
+      }
+    },
+    {
+      "id": "B05-quiz-70",
+      "status": "passed",
+      "file": "boundary/results.json",
+      "observed": {
+        "verified": [
+          "real HTTP and MongoDB",
+          "6/10 fails",
+          "7/10 passes",
+          "completion and certificate at 70 percent"
+        ]
+      }
+    }
+  ],
+  "extended_failures_retained": [
+    {
+      "id": "KT75-refresh-in-flight",
+      "status": "failed",
+      "file": "extended/results.json",
+      "error": "Yêu cầu refresh bắt đầu trước đổi mật khẩu vẫn tạo được phiên tiếp tục dùng sau đổi mật khẩu\n\n200 !== 401\n",
+      "observed": {
+        "inFlightRefreshStatus": 200,
+        "refreshFromOldSessionAfterChange": 200,
+        "activeRefreshRecords": 1
+      }
+    },
+    {
+      "id": "KT75-stale-after-new-login",
+      "status": "failed",
+      "file": "extended/results.json",
+      "error": "Thiết bị cũ gửi lại mã đã thu hồi làm phiên đăng nhập mới bị thu hồi\n\n401 !== 200\n",
+      "observed": {
+        "staleRefreshStatus": 401,
+        "newSessionRefreshStatus": 401
+      }
+    }
+  ],
+  "first_combined_run_limit": "B01 and B02 initially reached the login rate limit after earlier checks. They were rerun in a separate disposable application instance with normal rate limits unchanged; both passed. Original 429 results remain archived.",
+  "external_limits": [
+    "Real SMTP delivery",
+    "Real banking/payOS transactions",
+    "Live AI quality",
+    "Complete video upload and playback",
+    "Load and physical mobile device tests",
+    "Operational backup and restore"
+  ],
+  "application_sources_modified": false,
+  "reference": "B2303801_LVTN.pdf, chapter 3, physical pages 142–164: 18 scenarios and 40 cases; organization/style only, no business content copied."
+}

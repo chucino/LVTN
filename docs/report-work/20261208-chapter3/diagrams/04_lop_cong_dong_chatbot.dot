@@ -1,0 +1,19 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+graph [ranksep="0.55",nodesep="0.40"];
+User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>User</B></TD></TR><HR/><TR><TD ALIGN="LEFT">violationHistory: object[]<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+LessonComment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>LessonComment</B></TD></TR><HR/><TR><TD ALIGN="LEFT">authorId: ObjectId<BR ALIGN="LEFT"/>parentId: ObjectId?<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+CourseReview [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>CourseReview</B></TD></TR><HR/><TR><TD ALIGN="LEFT">studentId, courseId: ObjectId<BR ALIGN="LEFT"/>rating: number<BR ALIGN="LEFT"/>violationRecorded: boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Report [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Report</B></TD></TR><HR/><TR><TD ALIGN="LEFT">targetType: ReportTargetType<BR ALIGN="LEFT"/>targetId: ObjectId<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Notification [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Notification</B></TD></TR><HR/><TR><TD ALIGN="LEFT">recipientId: ObjectId<BR ALIGN="LEFT"/>type: NotificationType<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+ViolationHistoryItem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>ViolationHistoryItem</B></TD></TR><HR/><TR><TD ALIGN="LEFT">reportId, commentId, courseId<BR ALIGN="LEFT"/>resolvedBy, resolvedAt<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+User -> LessonComment [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> CourseReview [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> Report [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> Notification [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> ViolationHistoryItem [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", dir="both", arrowtail="diamond", arrowhead="none"];
+Report -> LessonComment [label="theo targetType", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="0..*", headlabel="0..1", arrowhead="none"];
+Report -> CourseReview [label="theo targetType", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="0..*", headlabel="0..1", arrowhead="none"];
+}

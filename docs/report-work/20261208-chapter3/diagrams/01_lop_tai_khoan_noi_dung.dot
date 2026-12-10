@@ -1,0 +1,32 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+graph [ranksep="0.55",nodesep="0.40"];
+User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>User</B></TD></TR><HR/><TR><TD ALIGN="LEFT">email: string<BR ALIGN="LEFT"/>role: Role<BR ALIGN="LEFT"/>status: UserStatus<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Otp [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Otp</B></TD></TR><HR/><TR><TD ALIGN="LEFT">email: string<BR ALIGN="LEFT"/>purpose: OtpPurpose<BR ALIGN="LEFT"/>expiresAt: Date<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+RefreshToken [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>RefreshToken</B></TD></TR><HR/><TR><TD ALIGN="LEFT">userId: ObjectId<BR ALIGN="LEFT"/>tokenHash: string<BR ALIGN="LEFT"/>isRevoked: boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Category [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Category</B></TD></TR><HR/><TR><TD ALIGN="LEFT">name: string<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Course [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Course</B></TD></TR><HR/><TR><TD ALIGN="LEFT">instructorId: ObjectId<BR ALIGN="LEFT"/>categoryId: ObjectId?<BR ALIGN="LEFT"/>status: CourseStatus<BR ALIGN="LEFT"/>chapters: Chapter[]<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Chapter [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Chapter</B></TD></TR><HR/><TR><TD ALIGN="LEFT">title: string<BR ALIGN="LEFT"/>order: number<BR ALIGN="LEFT"/>lessons: Lesson[]<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Lesson [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Lesson</B></TD></TR><HR/><TR><TD ALIGN="LEFT">videoUrl: string<BR ALIGN="LEFT"/>duration: number<BR ALIGN="LEFT"/>quizQuestions: QuizQuestion[]<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+QuizQuestion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>QuizQuestion</B></TD></TR><HR/><TR><TD ALIGN="LEFT">content: string<BR ALIGN="LEFT"/>options: string[]<BR ALIGN="LEFT"/>correctOption: number<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+{rank=same; User;Otp;}
+User -> Otp [style=invis,weight=100];
+User -> RefreshToken [style=invis,weight=100,minlen=2];
+{rank=same; RefreshToken;Category;}
+RefreshToken -> Category [style=invis,weight=100];
+RefreshToken -> Course [style=invis,weight=100,minlen=2];
+{rank=same; Course;Chapter;}
+Course -> Chapter [style=invis,weight=100];
+Course -> Lesson [style=invis,weight=100,minlen=2];
+{rank=same; Lesson;QuizQuestion;}
+Lesson -> QuizQuestion [style=invis,weight=100];
+User -> RefreshToken [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> Otp [label="email (liên kết logic)", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", style="dashed", arrowhead="open"];
+User -> Course [label="phụ trách", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+Category -> Course [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="0..1", headlabel="0..*", arrowhead="none"];
+Course -> Chapter [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", dir="both", arrowtail="diamond", arrowhead="none"];
+Chapter -> Lesson [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", dir="both", arrowtail="diamond", arrowhead="none"];
+Lesson -> QuizQuestion [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", dir="both", arrowtail="diamond", arrowhead="none"];
+}

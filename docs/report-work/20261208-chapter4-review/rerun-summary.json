@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-08",
+  "timezone": "UTC+7",
+  "server": {
+    "passed": 165,
+    "failed": 0,
+    "skipped": 0
+  },
+  "client": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "checkpoints": 5,
+    "passed": 5,
+    "screenshots": 13,
+    "layout_measurements": 13,
+    "list_390": {
+      "clientWidth": 390,
+      "scrollWidth": 390
+    }
+  },
+  "builds": {
+    "server_exit_code": 0,
+    "client_exit_code": 0
+  },
+  "external_services": "SMTP, payOS and AI are not verified live. payOS uses a stub; learning access uses mocks in relevant integration cases.",
+  "old_evidence": "https://drive.google.com/file/d/1bWKaXV7o1B8LolPFbN7EB4fo_73NFRvM/view",
+  "formatting": "No table, cell, paragraph or run properties changed; only text values and the authorized Figure 4.1 bitmap changed."
+}

@@ -1,0 +1,878 @@
+[
+  {
+    "id": "KT01",
+    "scenario": "TS_01",
+    "group": 1,
+    "req": "UC01",
+    "title": "Đăng ký và xác minh tài khoản hợp lệ.",
+    "condition": "Email chưa được sử dụng; kiểm tra HTTP trên dữ liệu riêng, mã email được tiếp nhận trong môi trường thử.",
+    "steps": [
+      "Gửi thông tin đăng ký hợp lệ.",
+      "Đối chiếu tài khoản chờ xác minh; nhập đúng mã nhận được.",
+      "Thử sử dụng lại mã vừa xác minh."
+    ],
+    "expected": "Tài khoản chuyển sang hoạt động sau xác minh; mã đã dùng không được chấp nhận lại.",
+    "actual": "Tạo được tài khoản chờ; mã đúng kích hoạt tài khoản và mã đã dùng bị từ chối. Không gửi email thật.",
+    "status": "Đạt",
+    "old": [
+      3,
+      71
+    ],
+    "evidence": [
+      "M01"
+    ]
+  },
+  {
+    "id": "KT02",
+    "scenario": "TS_01",
+    "group": 1,
+    "req": "UC01",
+    "title": "Từ chối đăng ký hoặc xác minh không hợp lệ.",
+    "condition": "Kiểm thử quy tắc đăng ký và kiểm tra HTTP với tài khoản, mã xác minh thử.",
+    "steps": [
+      "Đăng ký bằng email đã có hoặc mật khẩu xác nhận không khớp.",
+      "Thử mã sai, hết hạn và vượt giới hạn nhập sai."
+    ],
+    "expected": "Yêu cầu không hợp lệ bị từ chối; không tạo tài khoản trùng hoặc kích hoạt bằng mã không hợp lệ.",
+    "actual": "Các kiểm tra từ chối đúng dữ liệu sai và email trùng; mã sai, hết hạn hoặc quá giới hạn không kích hoạt tài khoản.",
+    "status": "Đạt",
+    "old": [
+      1,
+      2,
+      71
+    ],
+    "evidence": [
+      "M01"
+    ]
+  },
+  {
+    "id": "KT03",
+    "scenario": "TS_02",
+    "group": 2,
+    "req": "UC02",
+    "title": "Đăng nhập, tiếp tục phiên và đăng xuất.",
+    "condition": "Tài khoản hoạt động, chờ xác minh và bị khóa; kết hợp HTTP với kiểm thử quy tắc duy trì phiên.",
+    "steps": [
+      "Đăng nhập bằng thông tin đúng; kiểm tra tiếp tục phiên hợp lệ.",
+      "Thử mật khẩu sai và tài khoản chưa được phép đăng nhập.",
+      "Đăng xuất rồi thử duy trì lại phiên đã kết thúc."
+    ],
+    "expected": "Tài khoản hợp lệ truy cập được; thông tin sai hoặc trạng thái không phù hợp bị từ chối; phiên đã đăng xuất không được làm mới.",
+    "actual": "Đăng nhập và làm mới hợp lệ thành công; tài khoản chờ, bị khóa và mật khẩu sai bị từ chối. Kiểm thử đăng xuất thu hồi đúng phiên.",
+    "status": "Đạt",
+    "old": [
+      4,
+      7,
+      10,
+      72
+    ],
+    "evidence": [
+      "M02"
+    ]
+  },
+  {
+    "id": "KT04",
+    "scenario": "TS_03",
+    "group": 3,
+    "req": "UC03",
+    "title": "Khôi phục mật khẩu bằng mã xác minh.",
+    "condition": "Tài khoản thử có phiên đang hoạt động; mã khôi phục được tiếp nhận trong môi trường thử.",
+    "steps": [
+      "Yêu cầu khôi phục; thử mã sai hoặc mã dành cho đăng ký.",
+      "Đặt mật khẩu mới bằng mã đúng.",
+      "Thử mật khẩu cũ, mật khẩu mới và mã làm mới của phiên cũ."
+    ],
+    "expected": "Chỉ mã đúng mục đích được chấp nhận; mật khẩu mới dùng được và thông tin duy trì phiên cũ bị thu hồi.",
+    "actual": "Mã sai mục đích bị từ chối; đăng nhập bằng mật khẩu mới thành công, mật khẩu và mã làm mới cũ bị từ chối.",
+    "status": "Đạt",
+    "old": [
+      73
+    ],
+    "evidence": [
+      "M03"
+    ]
+  },
+  {
+    "id": "KT05",
+    "scenario": "TS_04",
+    "group": 4,
+    "req": "UC04",
+    "title": "Cập nhật hồ sơ và ảnh đại diện.",
+    "condition": "Kiểm tra HTTP với hai học viên và ảnh PNG thử; chỉ thao tác trên dữ liệu riêng.",
+    "steps": [
+      "Cập nhật họ tên, nghề nghiệp và ảnh đã tải lên.",
+      "Đọc lại hồ sơ; thử gửi ngày sinh sai hoặc tự sửa vai trò."
+    ],
+    "expected": "Thông tin hợp lệ được lưu đúng tài khoản; dữ liệu sai và thay đổi vượt quyền bị từ chối.",
+    "actual": "Họ tên, nghề nghiệp và ảnh được lưu, đọc lại đúng; ngày sinh sai và yêu cầu sửa vai trò bị từ chối, hồ sơ người khác giữ nguyên.",
+    "status": "Đạt",
+    "old": [
+      64,
+      74
+    ],
+    "evidence": [
+      "M04",
+      "B04-profile-avatar"
+    ]
+  },
+  {
+    "id": "KT06",
+    "scenario": "TS_04",
+    "group": 4,
+    "req": "UC04",
+    "title": "Đổi mật khẩu và kết thúc các phiên cũ.",
+    "condition": "Tài khoản có hai phiên độc lập; kiểm tra HTTP và trình duyệt sau sửa.",
+    "steps": [
+      "Thử mật khẩu hiện tại sai, sau đó đổi bằng thông tin đúng.",
+      "Thử làm mới cả hai phiên cũ; đăng nhập bằng mật khẩu cũ và mới.",
+      "Đối chiếu trạng thái giao diện sau đổi mật khẩu."
+    ],
+    "expected": "Đổi hợp lệ thu hồi thông tin duy trì phiên cũ và yêu cầu đăng nhập lại; thông tin sai bị từ chối.",
+    "actual": "Cả hai mã làm mới cũ bị từ chối; mật khẩu mới được chấp nhận. Giao diện xóa cookie, về trang đăng nhập và hiện thông báo. Giới hạn của kiểm tra mở rộng được nêu ở mục 4.5.",
+    "status": "Đạt",
+    "old": [
+      75
+    ],
+    "evidence": [
+      "M05",
+      "KT75-browser"
+    ]
+  },
+  {
+    "id": "KT07",
+    "scenario": "TS_05",
+    "group": 5,
+    "req": "UC05",
+    "title": "Xem và đánh dấu đã đọc thông báo.",
+    "condition": "Hai tài khoản có thông báo riêng; kiểm tra HTTP và dữ liệu lưu.",
+    "steps": [
+      "Lấy danh sách và số thông báo chưa đọc của tài khoản hiện tại.",
+      "Đánh dấu tất cả đã đọc và đối chiếu tài khoản còn lại."
+    ],
+    "expected": "Chỉ thấy thông báo của mình; cập nhật trạng thái không ảnh hưởng người khác.",
+    "actual": "Danh sách và số chưa đọc đúng chủ tài khoản; đánh dấu đã đọc chỉ cập nhật thông báo tương ứng.",
+    "status": "Đạt",
+    "old": [
+      76
+    ],
+    "evidence": [
+      "M06"
+    ]
+  },
+  {
+    "id": "KT08",
+    "scenario": "TS_06",
+    "group": 6,
+    "req": "UC06",
+    "title": "Tìm kiếm, lọc và sắp xếp khóa học.",
+    "condition": "Dữ liệu khóa học mô phỏng có nhiều loại, mức giá và trạng thái.",
+    "steps": [
+      "Tìm khóa học và kết hợp các bộ lọc được hỗ trợ.",
+      "Sắp xếp theo học phí, kiểm tra danh sách và phân trang.",
+      "Thử khoảng giá không hợp lệ."
+    ],
+    "expected": "Chỉ trả khóa đã công bố phù hợp điều kiện; sắp xếp theo học phí áp dụng; bộ lọc sai bị từ chối.",
+    "actual": "Kiểm thử quy tắc giữ đúng điều kiện lọc, thứ tự giá và phân trang; khoảng giá ngược bị từ chối.",
+    "status": "Đạt",
+    "old": [
+      13
+    ],
+    "evidence": []
+  },
+  {
+    "id": "KT09",
+    "scenario": "TS_06",
+    "group": 6,
+    "req": "UC06",
+    "title": "Xem chi tiết khóa học theo quyền truy cập.",
+    "condition": "Kiểm thử quy tắc dữ liệu công khai, kết hợp HTTP với khóa nháp và khóa đã duyệt.",
+    "steps": [
+      "Xem khóa đã công bố bằng quyền khách.",
+      "Thử xem khóa nháp, khóa bị ẩn hoặc mã không hợp lệ."
+    ],
+    "expected": "Khách chỉ nhận thông tin được công khai; học liệu nội bộ, thông tin riêng và khóa chưa công bố được bảo vệ.",
+    "actual": "Kiểm thử không cung cấp học liệu và thông tin riêng; HTTP chỉ tìm thấy khóa đã duyệt, khóa nháp hoặc bị ẩn trả không tìm thấy.",
+    "status": "Đạt",
+    "old": [
+      14,
+      15
+    ],
+    "evidence": [
+      "B01-authoring-and-publication"
+    ]
+  },
+  {
+    "id": "KT10",
+    "scenario": "TS_07",
+    "group": 7,
+    "req": "UC08",
+    "title": "Đăng ký và bắt đầu khóa miễn phí.",
+    "condition": "Học viên chưa đăng ký; khóa miễn phí đã công bố có các bài theo thứ tự.",
+    "steps": [
+      "Đăng ký khóa miễn phí.",
+      "Đối chiếu quyền học và thử truy cập bài tiếp theo khi chưa hoàn thành bài đầu."
+    ],
+    "expected": "Tạo quyền học và tiến độ ban đầu; chỉ bài đầu mở, bài sau chưa đủ điều kiện bị chặn.",
+    "actual": "Kiểm thử đăng ký tạo quyền học, mở bài đầu và giữ khóa bài tiếp theo; kiểm tra HTTP xác nhận không truy cập sớm được.",
+    "status": "Đạt",
+    "old": [
+      22
+    ],
+    "evidence": [
+      "M09"
+    ]
+  },
+  {
+    "id": "KT11",
+    "scenario": "TS_08",
+    "group": 8,
+    "req": "UC09, UC10",
+    "title": "Đặt mua khóa Pro và áp dụng mã giảm giá.",
+    "condition": "Học viên chưa sở hữu khóa; payOS được mô phỏng, mã thử còn hiệu lực.",
+    "steps": [
+      "Xem giá và áp dụng mã trên trang thanh toán.",
+      "Tạo đơn, gửi lại cùng lựa chọn hoặc đổi mã trên đơn chờ.",
+      "Thử đăng ký Pro bằng đường đăng ký miễn phí hoặc mua lại khóa đã sở hữu."
+    ],
+    "expected": "Giá do máy chủ xác định; xem trước chưa giữ lượt, tạo đơn mới giữ lượt; không cấp quyền học trước thanh toán hoặc bán lại khóa đã sở hữu.",
+    "actual": "Xem trước trên trình duyệt áp dụng đúng mã; kiểm tra tạo đơn giữ đúng lượt, dùng lại đơn phù hợp và trả lượt cũ khi đổi mã. Yêu cầu đăng ký Pro trực tiếp hoặc mua lại bị từ chối.",
+    "status": "Đạt",
+    "old": [
+      23,
+      35,
+      45,
+      48,
+      70
+    ],
+    "evidence": [
+      "EX-price",
+      "EX-switch"
+    ]
+  },
+  {
+    "id": "KT12",
+    "scenario": "TS_08",
+    "group": 8,
+    "req": "UC09, UC10",
+    "title": "Xác nhận thanh toán và cấp quyền học một lần.",
+    "condition": "Dữ liệu đơn thử và MongoDB cách ly; mô phỏng phía thanh toán ngoài, dùng chức năng cấp quyền học thật.",
+    "steps": [
+      "Gửi thông báo thanh toán hợp lệ cho đơn chờ.",
+      "Thử khoản tiền chưa đủ và thông tin thanh toán không hợp lệ.",
+      "Gửi đồng thời thông báo lặp rồi đối chiếu giao dịch, lượt mã và quyền học."
+    ],
+    "expected": "Chỉ thanh toán đủ và hợp lệ mới hoàn tất đơn; xử lý lặp an toàn, không cấp trùng quyền học hoặc tính thêm lượt mã.",
+    "actual": "Kiểm thử xác thực và lượt mã đạt; khoản thiếu 1đ chưa hoàn tất đơn. Sau sửa, tám lượt xử lý đồng thời không lỗi và mỗi lượt chỉ có một giao dịch, một đăng ký học.",
+    "status": "Đạt",
+    "old": [
+      34,
+      35,
+      36,
+      49
+    ],
+    "evidence": [
+      "EX-underpay",
+      "EX-duplicate-race"
+    ]
+  },
+  {
+    "id": "KT13",
+    "scenario": "TS_08",
+    "group": 8,
+    "req": "UC09, UC10",
+    "title": "Hủy, hết hạn và tiếp nhận thanh toán đến muộn.",
+    "condition": "Đơn chờ đã giữ lượt mã; kiểm tra dữ liệu và quy tắc xử lý, không chuyển tiền thật.",
+    "steps": [
+      "Hủy đơn hoặc để đơn hết hạn; kiểm tra lượt mã được trả.",
+      "Kiểm tra thất bại khi tạo liên kết thanh toán.",
+      "Gửi thanh toán đến sau khi lượt mã đã được trả."
+    ],
+    "expected": "Đơn không tiếp tục chờ và lượt giữ được giải phóng; thanh toán đến muộn được ghi nhận để đối soát, chưa tự cấp quyền học.",
+    "actual": "Các kiểm thử trả lượt đúng khi hủy, hết hạn hoặc tạo liên kết thất bại. Thanh toán đến muộn lưu lý do đối soát và chưa cấp quyền học.",
+    "status": "Đạt",
+    "old": [
+      46,
+      47,
+      50
+    ],
+    "evidence": []
+  },
+  {
+    "id": "KT14",
+    "scenario": "TS_09",
+    "group": 9,
+    "req": "UC11, UC12",
+    "title": "Học video theo thứ tự và ngưỡng 60%.",
+    "condition": "Kiểm thử quy tắc và HTTP; bài video thử dài 300 giây, chưa kiểm tra phát video thực tế.",
+    "steps": [
+      "Thử vào bài sau khi bài trước chưa hoàn thành.",
+      "Gửi tiến độ chưa đủ 60%, kể cả vị trí phát đã đến cuối.",
+      "Ghi nhận đủ 180 giây và kiểm tra bài tiếp theo."
+    ],
+    "expected": "Không mở bài sớm; chỉ đạt ngưỡng xem mới hoàn thành phần video. Bài có trắc nghiệm còn phải đạt phần kiểm tra.",
+    "actual": "Truy cập sớm bị chặn; 179 giây chưa hoàn thành, 180 giây đạt ngưỡng. Kiểm thử quy tắc xác nhận mở bài kế tiếp và bài có trắc nghiệm chưa tự hoàn thành.",
+    "status": "Đạt",
+    "old": [
+      24
+    ],
+    "evidence": [
+      "EX-video"
+    ]
+  },
+  {
+    "id": "KT15",
+    "scenario": "TS_09",
+    "group": 9,
+    "req": "UC11, UC12",
+    "title": "Làm trắc nghiệm và ghi nhận kết quả học.",
+    "condition": "Kiểm tra HTTP với bài mười câu và kiểm thử quy tắc bài có một câu; đã đáp ứng điều kiện nội dung.",
+    "steps": [
+      "Thử nộp khi chưa đủ điều kiện học.",
+      "Làm bài dưới ngưỡng, sau đó làm lại đủ ngưỡng.",
+      "Đối chiếu tiến độ, trạng thái bài và điều kiện hoàn thành khóa."
+    ],
+    "expected": "Bài nhiều câu cần ít nhất 70% câu đúng; bài một câu phải trả lời đúng. Chỉ khi đủ điều kiện mới hoàn thành và cập nhật tiến độ.",
+    "actual": "Kiểm thử chặn nộp sớm và cho làm lại. HTTP ghi 6/10 chưa đạt, 7/10 đạt và cập nhật hoàn thành; bài một câu sai chưa đạt, đúng được chấp nhận.",
+    "status": "Đạt",
+    "old": [
+      24,
+      79
+    ],
+    "evidence": [
+      "B05-quiz-70",
+      "M09"
+    ]
+  },
+  {
+    "id": "KT16",
+    "scenario": "TS_09",
+    "group": 9,
+    "req": "UC11, UC12",
+    "title": "Xác nhận bài đọc và mở bài tiếp theo.",
+    "condition": "Khóa thử có bài đọc không kèm video và bài đọc có trắc nghiệm; kiểm tra HTTP.",
+    "steps": [
+      "Thử truy cập bài sau trước khi xác nhận bài đầu.",
+      "Xác nhận đã đọc; kiểm tra tiến độ và bài kế tiếp.",
+      "Với bài có trắc nghiệm, hoàn thành thêm phần kiểm tra."
+    ],
+    "expected": "Bài đọc chỉ hoàn thành sau xác nhận; bài có trắc nghiệm phải đạt kiểm tra trước khi hoàn thành.",
+    "actual": "HTTP từ chối truy cập sớm, hoàn thành bài đọc sau xác nhận; bài kết hợp chỉ hoàn thành khi trả lời đúng và tiến độ khóa được cập nhật.",
+    "status": "Đạt",
+    "old": [
+      79
+    ],
+    "evidence": [
+      "M09"
+    ]
+  },
+  {
+    "id": "KT17",
+    "scenario": "TS_10",
+    "group": 10,
+    "req": "UC07, UC13",
+    "title": "Nhận, xem, tra cứu và tải chứng chỉ.",
+    "condition": "Khóa thử đã hoàn thành; chứng chỉ lưu thật, kiểm tra HTTP và trình duyệt.",
+    "steps": [
+      "Đối chiếu chứng chỉ sau khi hoàn thành và gửi lại yêu cầu hoàn thành.",
+      "Xem danh sách chứng chỉ của từng học viên.",
+      "Tra cứu công khai bằng mã đúng, mã sai và tải PDF."
+    ],
+    "expected": "Chỉ cấp một chứng chỉ tương ứng; danh sách cá nhân đúng chủ, tra cứu đúng thông tin và tải được tệp PDF.",
+    "actual": "Chỉ lưu một chứng chỉ; danh sách tách theo tài khoản. Mã đúng trả thông tin hợp lệ, mã không tồn tại bị từ chối; trình duyệt tải được PDF.",
+    "status": "Đạt",
+    "old": [
+      24,
+      77,
+      78
+    ],
+    "evidence": [
+      "M07",
+      "M08",
+      "M09"
+    ]
+  },
+  {
+    "id": "KT18",
+    "scenario": "TS_11",
+    "group": 11,
+    "req": "UC14",
+    "title": "Gửi và cập nhật đánh giá khóa học.",
+    "condition": "Học viên đã hoàn thành khóa thử; kiểm tra HTTP và dữ liệu đánh giá.",
+    "steps": [
+      "Gửi số sao và nhận xét.",
+      "Cập nhật đánh giá đã gửi.",
+      "Đối chiếu bản ghi và điểm trung bình của khóa."
+    ],
+    "expected": "Lưu đúng một đánh giá của học viên cho khóa; cập nhật nội dung và điểm tổng hợp đúng.",
+    "actual": "HTTP tạo và cập nhật đánh giá từ 5 xuống 4 sao; chỉ có một bản ghi, điểm trung bình được cập nhật thành 4.",
+    "status": "Đạt",
+    "old": [
+      32
+    ],
+    "evidence": [
+      "B03-reviews"
+    ]
+  },
+  {
+    "id": "KT19",
+    "scenario": "TS_11",
+    "group": 11,
+    "req": "UC14",
+    "title": "Giới hạn đánh giá theo điều kiện học và bình luận.",
+    "condition": "Kiểm tra HTTP kết hợp quy tắc đánh giá; có tài khoản chưa hoàn thành và tài khoản bị cấm bình luận.",
+    "steps": [
+      "Gửi đánh giá khi chưa hoàn thành.",
+      "Thử gửi nhận xét chữ trong thời gian bị cấm; đối chiếu đánh giá chỉ có số sao.",
+      "Kiểm tra quy tắc sửa đánh giá khi khóa được bổ sung bài."
+    ],
+    "expected": "Người chưa đủ điều kiện không được đánh giá; cấm bình luận chặn nhận xét chữ. Đánh giá đã có được sửa theo quy định của hệ thống.",
+    "actual": "HTTP từ chối người chưa hoàn thành và nhận xét chữ khi bị cấm; chấp nhận số sao phù hợp. Kiểm thử quy tắc giữ quyền sửa đánh giá đã có khi khóa thêm bài.",
+    "status": "Đạt",
+    "old": [
+      32,
+      33
+    ],
+    "evidence": [
+      "B03-reviews"
+    ]
+  },
+  {
+    "id": "KT20",
+    "scenario": "TS_12",
+    "group": 12,
+    "req": "UC15",
+    "title": "Trao đổi và phản hồi tại bài học.",
+    "condition": "Học viên có quyền học; kiểm tra HTTP cho hỏi đáp và kiểm thử quy tắc hiển thị nội dung bị ẩn.",
+    "steps": [
+      "Gửi câu hỏi, trả lời và thích hoặc bỏ thích.",
+      "Đối chiếu nội dung và người gửi.",
+      "Kiểm tra mạch trao đổi khi bình luận gốc bị ẩn nhưng còn phản hồi."
+    ],
+    "expected": "Trao đổi lưu đúng bài và người viết; phản ứng cập nhật đúng, nội dung bị ẩn không làm mất phản hồi còn được hiển thị.",
+    "actual": "HTTP tạo câu hỏi, phản hồi và bật/tắt lượt thích; kiểm thử hiển thị giữ phần thay thế của bình luận gốc khi còn phản hồi hợp lệ.",
+    "status": "Đạt",
+    "old": [
+      28,
+      80
+    ],
+    "evidence": [
+      "M10"
+    ]
+  },
+  {
+    "id": "KT21",
+    "scenario": "TS_12",
+    "group": 12,
+    "req": "UC15",
+    "title": "Ngăn bình luận khi chưa được phép.",
+    "condition": "Kiểm tra HTTP và quy tắc với học viên chưa đăng ký, bài chưa mở và tài khoản đang bị cấm bình luận.",
+    "steps": [
+      "Thử bình luận bằng từng tài khoản chưa đủ điều kiện.",
+      "Đối chiếu phản hồi và việc lưu nội dung."
+    ],
+    "expected": "Yêu cầu bị từ chối và không tạo bình luận trái điều kiện truy cập.",
+    "actual": "HTTP từ chối người chưa đăng ký và tài khoản bị cấm; kiểm thử quy tắc từ chối bình luận ở bài chưa mở.",
+    "status": "Đạt",
+    "old": [
+      27,
+      80
+    ],
+    "evidence": [
+      "M10",
+      "B02-moderation-actions"
+    ]
+  },
+  {
+    "id": "KT22",
+    "scenario": "TS_13",
+    "group": 13,
+    "req": "UC16, UC21",
+    "title": "Báo cáo nội dung và chuyển đúng cấp xử lý.",
+    "condition": "Kiểm tra HTTP và quy tắc báo cáo, với nội dung của học viên hoặc giảng viên.",
+    "steps": [
+      "Báo cáo bình luận hoặc nhận xét cần xem xét.",
+      "Kiểm tra hàng đợi theo tác giả và số lần vi phạm.",
+      "Thử xử lý bằng giảng viên không có thẩm quyền."
+    ],
+    "expected": "Báo cáo đến đúng giảng viên hoặc quản trị viên; người không có thẩm quyền không được xử lý.",
+    "actual": "Kiểm thử chuyển báo cáo của giảng viên và trường hợp đủ ngưỡng lên quản trị. HTTP ghi đúng trạng thái chờ hoặc chuyển cấp theo số vi phạm.",
+    "status": "Đạt",
+    "old": [
+      29
+    ],
+    "evidence": [
+      "B02-moderation-actions"
+    ]
+  },
+  {
+    "id": "KT23",
+    "scenario": "TS_13",
+    "group": 13,
+    "req": "UC16, UC21",
+    "title": "Bỏ qua hoặc ẩn nội dung vi phạm và gửi thông báo.",
+    "condition": "Kiểm tra HTTP cho bình luận và kiểm thử quy tắc cho đánh giá, báo cáo trùng.",
+    "steps": [
+      "Bỏ qua báo cáo không cần xử lý.",
+      "Ẩn nội dung vi phạm và gửi nhắc nhở.",
+      "Đối chiếu các báo cáo cùng nội dung, số vi phạm và điểm khóa nếu là đánh giá."
+    ],
+    "expected": "Bỏ qua giữ nội dung; xử lý vi phạm ẩn đúng nội dung, thông báo cho người liên quan, không cộng trùng vi phạm; điểm đánh giá được tính lại.",
+    "actual": "HTTP xác nhận bỏ qua không ẩn hoặc cộng vi phạm; ẩn và nhắc nhở lưu một vi phạm, tạo thông báo. Kiểm thử quy tắc đồng bộ báo cáo trùng và tính lại điểm sau ẩn đánh giá.",
+    "status": "Đạt",
+    "old": [
+      30,
+      33
+    ],
+    "evidence": [
+      "B02-moderation-actions"
+    ]
+  },
+  {
+    "id": "KT24",
+    "scenario": "TS_13",
+    "group": 13,
+    "req": "UC16, UC21",
+    "title": "Áp dụng hình thức xử lý tài khoản vi phạm.",
+    "condition": "Các tài khoản thử ở những mức vi phạm khác nhau; kiểm tra HTTP, dữ liệu và thời hạn được lưu.",
+    "steps": [
+      "Quản trị viên xử lý ở mức cảnh báo, cấm bình luận 24 giờ và 7 ngày.",
+      "Thử bình luận trong thời gian bị cấm.",
+      "Xử lý mức khóa tài khoản; kiểm tra đăng nhập và duy trì phiên."
+    ],
+    "expected": "Hình thức xử lý đúng mức vi phạm; cấm bình luận đúng thời hạn, tài khoản bị khóa không đăng nhập hoặc làm mới phiên được.",
+    "actual": "HTTP xác nhận cảnh báo, thời hạn 24 giờ và 7 ngày; bình luận bị từ chối khi bị cấm. Mức khóa cập nhật tài khoản và từ chối đăng nhập, làm mới phiên.",
+    "status": "Đạt",
+    "old": [
+      31
+    ],
+    "evidence": [
+      "B02-moderation-actions"
+    ]
+  },
+  {
+    "id": "KT25",
+    "scenario": "TS_14",
+    "group": 14,
+    "req": "UC17",
+    "title": "Tạo khóa học và phân công giảng viên.",
+    "condition": "Quản trị viên, học viên và giảng viên thử đang hoạt động; kiểm tra HTTP.",
+    "steps": [
+      "Quản trị viên tạo khóa Pro, nhập học phí và chọn giảng viên.",
+      "Đối chiếu thông tin và trạng thái khóa.",
+      "Thử tạo bằng tài khoản học viên."
+    ],
+    "expected": "Khóa được tạo ở trạng thái nháp với thông tin và phân công đúng; học viên không được tạo khóa.",
+    "actual": "HTTP lưu khóa nháp, đúng học phí và giảng viên; học viên bị từ chối.",
+    "status": "Đạt",
+    "old": [
+      81
+    ],
+    "evidence": [
+      "M11",
+      "B01-authoring-and-publication"
+    ]
+  },
+  {
+    "id": "KT26",
+    "scenario": "TS_15",
+    "group": 15,
+    "req": "UC18",
+    "title": "Biên soạn chương, bài học và học liệu.",
+    "condition": "Giảng viên phụ trách khóa nháp; kiểm tra HTTP, tệp TXT thử và quy tắc sắp xếp.",
+    "steps": [
+      "Tạo chương và bài; gắn nội dung chữ, liên kết video thử và thời lượng.",
+      "Tải tệp TXT, gắn vào bài và tạo câu hỏi trắc nghiệm.",
+      "Cập nhật nội dung, kiểm tra dữ liệu lưu và thứ tự chương."
+    ],
+    "expected": "Lưu đúng cấu trúc, học liệu và câu hỏi của khóa; sắp xếp chương nhất quán.",
+    "actual": "HTTP lưu và cập nhật chương, bài, nội dung chữ, liên kết video, tài liệu TXT cùng trắc nghiệm; tải lại được tài liệu. Kiểm thử quy tắc đổi thứ tự chương đạt. Chưa kiểm tra tải lên video hoàn chỉnh.",
+    "status": "Đạt",
+    "old": [
+      18,
+      64
+    ],
+    "evidence": [
+      "B01-authoring-and-publication"
+    ]
+  },
+  {
+    "id": "KT27",
+    "scenario": "TS_15",
+    "group": 15,
+    "req": "UC18",
+    "title": "Kiểm soát quyền và tính hợp lệ khi biên soạn.",
+    "condition": "Khóa được phân công và dữ liệu nội dung thử; kết hợp HTTP với kiểm thử quy tắc.",
+    "steps": [
+      "Thử sửa khóa của giảng viên khác hoặc sửa khi đang chờ duyệt.",
+      "Kiểm tra nội dung thiếu điều kiện gửi duyệt, thời lượng và đáp án không hợp lệ.",
+      "Đối chiếu chế độ xem thử của giảng viên."
+    ],
+    "expected": "Chặn thao tác vượt quyền và nội dung không hợp lệ; xem thử không ghi tiến độ học viên.",
+    "actual": "HTTP từ chối giảng viên ngoài phạm vi và sửa khi chờ duyệt. Kiểm thử quy tắc phát hiện thiếu nội dung, thời lượng hoặc đáp án sai; xem thử không lưu tiến độ.",
+    "status": "Đạt",
+    "old": [
+      16,
+      17,
+      19,
+      26
+    ],
+    "evidence": [
+      "B01-authoring-and-publication"
+    ]
+  },
+  {
+    "id": "KT28",
+    "scenario": "TS_16",
+    "group": 16,
+    "req": "UC19",
+    "title": "Gửi duyệt, xét duyệt và quản lý công bố khóa.",
+    "condition": "Khóa thử đã có nội dung; kiểm tra HTTP và dữ liệu trạng thái.",
+    "steps": [
+      "Giảng viên gửi duyệt; quản trị viên từ chối kèm lý do.",
+      "Gửi lại và phê duyệt khóa.",
+      "Ẩn rồi công bố lại; đối chiếu truy cập công khai."
+    ],
+    "expected": "Chuyển trạng thái đúng quyền và điều kiện; chỉ khóa đã công bố xuất hiện công khai.",
+    "actual": "HTTP xác nhận nháp, chờ duyệt, từ chối, duyệt, ẩn và hiện lại đúng trạng thái; khóa chưa công bố không được trả công khai.",
+    "status": "Đạt",
+    "old": [
+      20,
+      21
+    ],
+    "evidence": [
+      "B01-authoring-and-publication"
+    ]
+  },
+  {
+    "id": "KT29",
+    "scenario": "TS_17",
+    "group": 17,
+    "req": "UC20",
+    "title": "Theo dõi học viên và tiến độ theo khóa.",
+    "condition": "Kiểm thử quy tắc bằng dữ liệu mô phỏng, với giảng viên phụ trách, giảng viên khác và quản trị viên.",
+    "steps": [
+      "Lấy danh sách học viên và thông tin tiến độ của khóa được phép.",
+      "Thử cùng thao tác trên khóa không được phân công."
+    ],
+    "expected": "Giảng viên chỉ xem khóa phụ trách; quản trị viên được xem theo quyền quản lý.",
+    "actual": "Kiểm thử trả dữ liệu trong phạm vi được phép và từ chối giảng viên không phụ trách.",
+    "status": "Đạt",
+    "old": [
+      25
+    ],
+    "evidence": []
+  },
+  {
+    "id": "KT30",
+    "scenario": "TS_18",
+    "group": 18,
+    "req": "UC10, UC22",
+    "title": "Xem lịch sử đơn hàng và giao dịch cá nhân.",
+    "condition": "Kiểm thử quy tắc truy vấn và xử lý danh sách; dữ liệu có nhiều đơn thuộc hai học viên.",
+    "steps": [
+      "Tra cứu, lọc và chuyển trang lịch sử của học viên hiện tại.",
+      "Thử xem đơn của người khác.",
+      "Đối chiếu số liệu tổng hợp và thao tác theo trạng thái đơn."
+    ],
+    "expected": "Lịch sử, tổng hợp và thao tác đúng trạng thái; không cung cấp đơn của người khác.",
+    "actual": "Kiểm thử giữ đúng chủ tài khoản, phân trang và tổng hợp; truy cập đơn người khác bị từ chối, gợi ý thanh toán hoặc vào học phù hợp trạng thái.",
+    "status": "Đạt",
+    "old": [
+      37,
+      38,
+      41
+    ],
+    "evidence": []
+  },
+  {
+    "id": "KT31",
+    "scenario": "TS_18",
+    "group": 18,
+    "req": "UC10, UC22",
+    "title": "Quản lý đơn và xác nhận thanh toán thủ công.",
+    "condition": "Dữ liệu đơn thử; kiểm tra HTTP, mô phỏng thanh toán ngoài và kiểm thử bộ lọc quản lý.",
+    "steps": [
+      "Lọc danh sách đơn theo trạng thái.",
+      "Xác nhận thủ công đơn đủ điều kiện rồi gửi lại yêu cầu.",
+      "Thử xác nhận bằng học viên hoặc với đơn đã hủy."
+    ],
+    "expected": "Chỉ người có quyền xác nhận; lưu giao dịch và người xác nhận, cấp quyền học một lần; đơn hủy bị từ chối.",
+    "actual": "Kiểm thử bộ lọc đạt. HTTP chấp nhận đơn chờ và hết hạn đủ điều kiện, lưu thông tin xác nhận; gửi lại không cấp trùng. Học viên và đơn đã hủy bị từ chối.",
+    "status": "Đạt",
+    "old": [
+      39,
+      50,
+      82
+    ],
+    "evidence": [
+      "M12"
+    ]
+  },
+  {
+    "id": "KT32",
+    "scenario": "TS_19",
+    "group": 19,
+    "req": "UC23",
+    "title": "Tạo tài khoản từ khu vực quản lý.",
+    "condition": "Quản trị viên và học viên thử; kiểm tra HTTP.",
+    "steps": [
+      "Quản trị viên tạo tài khoản với vai trò được hỗ trợ.",
+      "Đọc lại thông tin; thử cùng thao tác bằng học viên."
+    ],
+    "expected": "Tài khoản được lưu đúng thông tin và vai trò; chỉ quản trị viên được tạo.",
+    "actual": "HTTP tạo tài khoản quản lý đúng dữ liệu; học viên không được phép.",
+    "status": "Đạt",
+    "old": [
+      83
+    ],
+    "evidence": [
+      "M13"
+    ]
+  },
+  {
+    "id": "KT33",
+    "scenario": "TS_19",
+    "group": 19,
+    "req": "UC23",
+    "title": "Khóa, mở khóa và thay đổi quyền tài khoản.",
+    "condition": "Tài khoản đích có phiên cũ; kiểm tra HTTP và dữ liệu lưu.",
+    "steps": [
+      "Quản trị viên khóa, mở khóa và đổi vai trò tài khoản đích.",
+      "Thử duy trì phiên đã cấp trước khi khóa hoặc đổi quyền.",
+      "Thử tự khóa và tự hạ quyền quản trị."
+    ],
+    "expected": "Trạng thái, vai trò được lưu đúng; phiên cũ bị thu hồi khi cần, không cho quản trị viên tự khóa hoặc tự hạ quyền.",
+    "actual": "HTTP cập nhật và đọc lại đúng; mã làm mới cũ bị từ chối. Các thao tác tự khóa, tự hạ quyền bị chặn.",
+    "status": "Đạt",
+    "old": [
+      11,
+      12,
+      83
+    ],
+    "evidence": [
+      "M13"
+    ]
+  },
+  {
+    "id": "KT34",
+    "scenario": "TS_20",
+    "group": 20,
+    "req": "UC25",
+    "title": "Tạo chương trình và phát hành mã giảm giá.",
+    "condition": "Quản trị viên quản lý dữ liệu thử; kiểm tra HTTP, trình duyệt và quy tắc chính sách.",
+    "steps": [
+      "Tạo chương trình và phát hành mã công khai hoặc chỉ định người nhận.",
+      "Tra cứu thông tin và tạm dừng chương trình.",
+      "Thử thao tác quản lý bằng học viên."
+    ],
+    "expected": "Lưu đúng chương trình, mã và người nhận; tạm dừng chặn áp dụng mới, chỉ quản trị viên được quản lý.",
+    "actual": "HTTP và trình duyệt tạo, xem mã, chọn đúng người nhận và tạm dừng thành công; học viên bị từ chối. Kiểm thử giữ chính sách của đơn đã tạo.",
+    "status": "Đạt",
+    "old": [
+      51,
+      66,
+      67,
+      68
+    ],
+    "evidence": [
+      "browser:HT01",
+      "browser:HT02",
+      "browser:HT03",
+      "browser:HT04"
+    ]
+  },
+  {
+    "id": "KT35",
+    "scenario": "TS_20",
+    "group": 20,
+    "req": "UC25",
+    "title": "Áp dụng điều kiện và hạn mức mã giảm giá.",
+    "condition": "MongoDB cách ly có mã theo khóa, thời hạn, người nhận và hạn mức; thanh toán ngoài được mô phỏng.",
+    "steps": [
+      "Thử mã đúng và sai điều kiện; đối chiếu số tiền giảm và mức trần.",
+      "Sử dụng các mã cùng chương trình với giới hạn mỗi người.",
+      "Cho nhiều người cùng yêu cầu lượt cuối còn lại."
+    ],
+    "expected": "Chỉ chấp nhận mã phù hợp; tính giảm đúng chính sách, không vượt hạn mức mã hoặc giới hạn mỗi người.",
+    "actual": "Các kiểm thử kiểm tra đúng phạm vi, thời hạn và người nhận; mức giảm chịu trần và giữ số tiền tối thiểu. Yêu cầu đồng thời không vượt lượt cuối hoặc giới hạn mỗi người.",
+    "status": "Đạt",
+    "old": [
+      42,
+      43,
+      44,
+      45,
+      56,
+      67
+    ],
+    "evidence": [
+      "EX-price"
+    ]
+  },
+  {
+    "id": "KT36",
+    "scenario": "TS_20",
+    "group": 20,
+    "req": "UC25",
+    "title": "Đưa mã vào thùng rác và khôi phục an toàn.",
+    "condition": "Chương trình và mã thử đã có lịch sử; kiểm tra MongoDB và trình duyệt.",
+    "steps": [
+      "Xóa chương trình hoặc mã; đối chiếu đơn và lịch sử áp dụng.",
+      "Xem thùng rác và khôi phục.",
+      "Kiểm tra trạng thái sau khôi phục và mã con đã xóa riêng."
+    ],
+    "expected": "Không mất lịch sử hoặc làm sai đơn đã lập; khôi phục về trạng thái chưa hoạt động, không tự khôi phục mã con đã xóa riêng.",
+    "actual": "Kiểm thử giữ lịch sử, đơn và quan hệ chương trình–mã. Trình duyệt xóa, xem thùng rác và khôi phục được; trạng thái trở về tắt hoặc tạm dừng an toàn.",
+    "status": "Đạt",
+    "old": [
+      52,
+      53,
+      54,
+      68
+    ],
+    "evidence": [
+      "browser:HT03"
+    ]
+  },
+  {
+    "id": "KT37",
+    "scenario": "TS_21",
+    "group": 21,
+    "req": "UC24",
+    "title": "Tra cứu bằng chatbot và đối chiếu nguồn.",
+    "condition": "Kiểm thử truy xuất bằng dữ liệu mô phỏng; không gọi mô hình AI thật.",
+    "steps": [
+      "Tra cứu khóa học hoặc thông tin cá nhân được phép theo vai trò.",
+      "Đối chiếu kết quả với nguồn dữ liệu và điều kiện lọc.",
+      "Thử nguồn không tồn tại hoặc lặp."
+    ],
+    "expected": "Thông tin dựa trên dữ liệu được phép, giữ đúng điều kiện tra cứu; nguồn không hợp lệ bị loại.",
+    "actual": "Kiểm thử truy xuất trả đúng dữ liệu theo phạm vi; giữ bộ lọc, không nhầm chủ đề gần tên và từ chối nguồn giả hoặc lặp. Chưa kết luận chất lượng trả lời của AI thật.",
+    "status": "Đạt",
+    "old": [
+      59,
+      61
+    ],
+    "evidence": []
+  },
+  {
+    "id": "KT38",
+    "scenario": "TS_21",
+    "group": 21,
+    "req": "UC24",
+    "title": "Giới hạn quyền truy vấn và yêu cầu chatbot.",
+    "condition": "Bộ kiểm thử danh tính và phạm vi chatbot với khách, học viên, giảng viên và người quản lý.",
+    "steps": [
+      "Thử truy vấn dữ liệu riêng bằng khách hoặc mã đăng nhập không hợp lệ.",
+      "Thử yêu cầu xem dữ liệu người khác, vượt vai trò hoặc thay đổi dữ liệu."
+    ],
+    "expected": "Từ chối danh tính và truy vấn không hợp lệ; không cung cấp dữ liệu ngoài quyền hoặc thực hiện thay đổi qua chatbot.",
+    "actual": "Các kiểm thử từ chối mã sai, dữ liệu ngoài quyền và những yêu cầu vượt phạm vi đã chọn; không suy rộng thành khả năng chống mọi cách đặt câu hỏi.",
+    "status": "Đạt",
+    "old": [
+      57,
+      58,
+      60
+    ],
+    "evidence": []
+  }
+]

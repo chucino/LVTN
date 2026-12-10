@@ -1,0 +1,158 @@
+[
+  {
+    "case": "KT75",
+    "priority": "High: security requirement",
+    "cause": "Profile changePassword updates password without revoking refresh sessions. resetPassword does revoke refresh sessions; those are separate paths.",
+    "observed": {
+      "id": "M05",
+      "status": "failed",
+      "error": "Phiên hiện tại vẫn làm mới được sau đổi mật khẩu\n\n200 !== 401\n",
+      "observed": {
+        "activeOldRefreshRecords": 2,
+        "currentSessionRefreshStatus": 200,
+        "otherSessionRefreshStatus": 200,
+        "oldAccessStatus": 200
+      }
+    },
+    "impact": "Both current and other-device refresh sessions remain usable; old access JWT stays usable within its lifetime.",
+    "proposal": "After successful password change revoke all refresh sessions and require login again on current/other devices. If immediate access-token invalidation is required, validate session/security version per request. Back up and follow change control before a separately authorized code change.",
+    "regression": [
+      "change password correct/incorrect current password",
+      "two devices refresh/access behavior",
+      "reset password",
+      "login/logout",
+      "session refresh rotation/reuse",
+      "role change"
+    ],
+    "fixed": false
+  },
+  {
+    "case": "KT49",
+    "priority": "Payment processing reliability",
+    "cause": "Concurrent read-then-create of real enrollment can collide on the student/course unique index. Prior mocked enrollment missed this.",
+    "observed": {
+      "id": "EX-duplicate-race",
+      "status": "failed",
+      "error": "Tái hiện lỗi xử lý thông báo đồng thời; yêu cầu lặp phải hoàn tất an toàn ở mọi lượt thử",
+      "observed": {
+        "attempts": [
+          {
+            "iteration": 1,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b887da') }"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 2,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b887e3') }"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 3,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b887ec') }"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 4,
+            "callbacks": [
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b887f5') }"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 5,
+            "callbacks": [
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b887fe') }"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 6,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b88807') }"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 7,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b88810') }"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 8,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "rejected",
+                "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909998128_27880.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aabb55b623607c0b88769'), courseId: ObjectId('6b1aabc75b623607c0b88819') }"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          }
+        ]
+      }
+    },
+    "impact": "Database preserves one enrollment and one successful transaction, but one callback can fail. No duplicate enrollment observed.",
+    "proposal": "Make enrollment grant safe to repeat under concurrency; atomically create or validate/reuse existing enrollment on unique conflict. Re-run parallel callback/underpayment/refund-coupon-state regressions after an authorized fix.",
+    "fixed": false
+  }
+]

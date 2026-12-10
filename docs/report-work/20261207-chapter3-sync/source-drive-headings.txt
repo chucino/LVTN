@@ -1,0 +1,193 @@
+0003 ['Heading1']: LỜI CẢM ƠN
+0208 ['Heading1']: DANH MỤC BẢNG VÀ HÌNH
+0210 ['Heading2']: Danh mục bảng
+0278 ['Heading2']: Danh mục hình
+0301 ['Heading1']: CAM KẾT KẾT QUẢ
+0310 ['Heading1']: TÓM LƯỢC
+0317 ['Heading1']: ABSTRACT
+0324 ['Heading1']: PHẦN I GIỚI THIỆU
+0326 ['Heading2']: 1 Đặt vấn đề
+0332 ['Heading2']: 2 Lịch sử giải quyết vấn đề
+0334 ['Heading3']: 2.1 Các nền tảng học tập đã có
+0340 ['Heading3']: 2.2 Hướng giải quyết được kế thừa
+0344 ['Heading2']: 3 Mục tiêu đề tài
+0346 ['Heading3']: 3.1 Mục tiêu tổng quát
+0349 ['Heading3']: 3.2 Mục tiêu cụ thể
+0357 ['Heading2']: 4 Đối tượng và phạm vi nghiên cứu
+0359 ['Heading3']: 4.1 Đối tượng nghiên cứu
+0363 ['Heading3']: 4.2 Phạm vi nghiên cứu
+0369 ['Heading2']: 5 Nội dung nghiên cứu
+0371 ['Heading3']: 5.1 Quy trình thực hiện
+0377 ['Heading3']: 5.2 Công nghệ và công cụ sử dụng
+0382 ['Heading2']: 6 Những đóng góp chính của đề tài
+0387 ['Heading2']: 7 Bố cục luận văn
+0396 ['Heading1']: PHẦN II NỘI DUNG
+0398 ['Heading1']: CHƯƠNG 1 MÔ TẢ BÀI TOÁN
+0401 ['Heading2']: 1.1 Mô tả bài toán
+0403 ['Heading3']: 1.1.1 Hoạt động cung cấp và học khóa học trực tuyến
+0410 ['Heading3']: 1.1.2 Nội dung khóa học và hình thức tham gia
+0415 ['Heading3']: 1.1.3 Các tác nhân và phạm vi sử dụng
+0421 ['Heading2']: 1.2 Các yêu cầu chức năng của hệ thống
+0423 ['Heading3']: 1.2.1 Sơ đồ use case tổng quát
+0429 ['Heading3']: 1.2.2 Sơ đồ use case của khách truy cập và học viên
+0436 ['Heading3']: 1.2.3 Sơ đồ use case của giảng viên
+0442 ['Heading3']: 1.2.4 Sơ đồ use case của quản trị viên
+0448 ['Heading3']: 1.2.5 Danh mục chức năng của hệ thống
+0453 ['Heading3']: 1.2.6 Các trường hợp sử dụng bổ sung về chatbot và mã giảm giá
+0458 ['Heading2']: 1.3 Đặc tả các trường hợp sử dụng
+0461 ['Heading3']: 1.3.1 Đăng ký tài khoản và xác thực email
+0466 ['Heading3']: 1.3.2 Đăng nhập, duy trì phiên và đăng xuất
+0471 ['Heading3']: 1.3.3 Khôi phục mật khẩu
+0476 ['Heading3']: 1.3.4 Quản lý hồ sơ cá nhân và đổi mật khẩu
+0481 ['Heading3']: 1.3.5 Xem và đánh dấu đã đọc thông báo
+0486 ['Heading3']: 1.3.6 Tìm kiếm, lọc và xem chi tiết khóa học
+0491 ['Heading3']: 1.3.7 Tra cứu chứng chỉ công khai
+0496 ['Heading3']: 1.3.8 Đăng ký khóa học miễn phí
+0501 ['Heading3']: 1.3.9 Đặt mua khóa Pro và tạo yêu cầu thanh toán
+0506 ['Heading3']: 1.3.10 Thanh toán và quản lý đơn hàng cá nhân
+0511 ['Heading3']: 1.3.11 Học bài giảng và lưu tiến độ
+0516 ['Heading3']: 1.3.12 Làm trắc nghiệm cuối bài
+0521 ['Heading3']: 1.3.13 Nhận, xem và tải chứng chỉ hoàn thành
+0526 ['Heading3']: 1.3.14 Đánh giá và nhận xét khóa học
+0531 ['Heading3']: 1.3.15 Thảo luận hỏi đáp tại bài giảng
+0536 ['Heading3']: 1.3.16 Báo cáo bình luận hoặc đánh giá vi phạm
+0541 ['Heading3']: 1.3.17 Tạo và quản lý thông tin khóa học
+0546 ['Heading3']: 1.3.18 Biên soạn chương, bài giảng và trắc nghiệm
+0551 ['Heading3']: 1.3.19 Gửi duyệt và quản lý công bố khóa học
+0556 ['Heading3']: 1.3.20 Theo dõi học viên và tiến độ theo khóa
+0561 ['Heading3']: 1.3.21 Xử lý báo cáo vi phạm
+0566 ['Heading3']: 1.3.22 Quản lý đơn hàng và xác nhận thanh toán
+0571 ['Heading3']: 1.3.23 Quản lý người dùng và phân quyền
+0575 ['Heading3']: 1.3.24 Tra cứu thông tin bằng chatbot
+0578 ['Heading3']: 1.3.25 Quản lý chương trình và mã giảm giá
+0582 ['Heading2']: 1.4 Quy trình nghiệp vụ và các quy tắc xử lý
+0584 ['Heading3']: 1.4.1 Từ chuẩn bị khóa học đến cung cấp cho học viên
+0590 ['Heading3']: 1.4.2 Đăng ký và xác nhận quyền học
+0596 ['Heading3']: 1.4.3 Học tuần tự và ghi nhận hoàn thành
+0602 ['Heading3']: 1.4.4 Hỏi đáp, đánh giá và xử lý phản ánh
+0611 ['Heading3']: 1.4.5 Quản lý và sử dụng mã giảm giá
+0616 ['Heading3']: 1.4.6 Tra cứu bằng chatbot và kiểm soát phạm vi
+0622 ['Heading2']: 1.5 Dữ liệu và các mối liên hệ nghiệp vụ
+0628 ['Heading2']: 1.6 Yêu cầu phi chức năng
+0631 ['Heading3']: 1.6.1 Dễ sử dụng và dễ tiếp cận
+0635 ['Heading3']: 1.6.2 Bảo vệ tài khoản và dữ liệu
+0639 ['Heading3']: 1.6.3 Tính đúng đắn và khả năng phục hồi
+0644 ['Heading3']: 1.6.4 Khả năng đáp ứng
+0648 ['Heading3']: 1.6.5 Khả năng bảo trì và điều kiện vận hành
+0652 ['Heading2']: 1.7 Phân tích và lựa chọn hướng giải quyết
+0658 ['Heading2']: 1.8 Tổng kết chương
+0661 ['Heading1']: CHƯƠNG 2 CƠ SỞ LÝ THUYẾT
+0664 ['Heading2']: 2.1 Mô hình ứng dụng web và phương thức trao đổi dữ liệu
+0666 ['Heading3']: 2.1.1 Mô hình máy khách và máy chủ
+0674 ['Heading3']: 2.1.2 HTTP, API và dữ liệu JSON
+0680 ['Heading2']: 2.2 Ngôn ngữ lập trình TypeScript
+0685 ['Heading2']: 2.3 Các công nghệ xây dựng giao diện
+0687 ['Heading3']: 2.3.1 Vue 3
+0692 ['Heading3']: 2.3.2 Vue Router
+0697 ['Heading3']: 2.3.3 Pinia
+0702 ['Heading3']: 2.3.4 Vuetify và Tailwind CSS
+0708 ['Heading3']: 2.3.5 Vite
+0713 ['Heading3']: 2.3.6 Axios
+0718 ['Heading2']: 2.4 Các công nghệ xây dựng máy chủ
+0720 ['Heading3']: 2.4.1 Node.js
+0724 ['Heading3']: 2.4.2 NestJS và cách tổ chức chương trình
+0729 ['Heading3']: 2.4.3 Kiểm tra đầu vào và xử lý phản hồi
+0734 ['Heading2']: 2.5 Cơ sở dữ liệu MongoDB và thư viện Mongoose
+0736 ['Heading3']: 2.5.1 Mô hình dữ liệu MongoDB
+0741 ['Heading3']: 2.5.2 Schema, model và chỉ mục trong Mongoose
+0748 ['Heading2']: 2.6 Xác thực và kiểm soát quyền truy cập
+0750 ['Heading3']: 2.6.1 Xác thực bằng JWT và duy trì phiên đăng nhập
+0756 ['Heading3']: 2.6.2 Băm mật khẩu bằng Argon2 và xác minh OTP
+0761 ['Heading3']: 2.6.3 Phân quyền và các biện pháp hỗ trợ
+0765 ['Heading2']: 2.7 Gửi email bằng Nodemailer và SMTP
+0770 ['Heading2']: 2.8 Thanh toán qua payOS và mã QR chuyển khoản
+0772 ['Heading3']: 2.8.1 Liên kết thanh toán và mã QR
+0777 ['Heading3']: 2.8.2 Webhook và kiểm tra dữ liệu giao dịch
+0782 ['Heading2']: 2.9 Công cụ kiểm thử và tài liệu API
+0784 ['Heading3']: 2.9.1 Kiểm thử bằng Vitest
+0789 ['Heading3']: 2.9.2 Tài liệu API bằng OpenAPI và Swagger
+0793 ['Heading2']: 2.10 Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng
+0794 ['Heading3']: 2.10.1 Chính sách giảm giá và bản chụp tại thời điểm giao dịch
+0797 ['Heading3']: 2.10.2 Giữ lượt, tính nguyên tử và xử lý lặp
+0801 ['Heading3']: 2.10.3 Xóa mềm và bảo toàn lịch sử
+0803 ['Heading2']: 2.11 Cơ sở xây dựng chatbot tra cứu có kiểm soát
+0804 ['Heading3']: 2.11.1 Mô hình ngôn ngữ và truy xuất nguồn dữ liệu
+0808 ['Heading3']: 2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc
+0812 ['Heading3']: 2.11.3 Truyền phản hồi bằng Server-Sent Events
+0816 ['Heading3']: 2.11.4 Phân quyền, bằng chứng và ngữ cảnh hội thoại
+0821 ['Heading2']: 2.12 Tổng kết chương
+0828 ['Heading1']: CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP
+0831 ['Heading2']: 3.1 Kiến trúc tổng quan của hệ thống
+0833 ['Heading3']: 3.1.1 Các thành phần và sự liên kết
+0842 ['Heading3']: 3.1.2 Tổ chức mã nguồn
+0849 ['Heading2']: 3.2 Sơ đồ phân rã chức năng
+0851 ['Heading3']: 3.2.1 Phân rã chức năng tổng quát
+0858 ['Heading3']: 3.2.2 Chức năng của khách truy cập và học viên
+0865 ['Heading3']: 3.2.3 Chức năng của giảng viên
+0872 ['Heading3']: 3.2.4 Chức năng của quản trị viên
+0879 ['Heading2']: 3.3 Thiết kế dữ liệu
+0881 ['Heading3']: 3.3.1 Mối liên hệ và cách lưu trữ
+0894 ['Heading3']: 3.3.2 Tài khoản người dùng
+0901 ['Heading3']: 3.3.3 Mã xác minh qua email
+0908 ['Heading3']: 3.3.4 Mã làm mới phiên
+0915 ['Heading3']: 3.3.5 Danh mục khóa học
+0922 ['Heading3']: 3.3.6 Khóa học
+0929 ['Heading3']: 3.3.7 Cấu trúc chương trong khóa học
+0935 ['Heading3']: 3.3.8 Cấu trúc bài học trong chương
+0941 ['Heading3']: 3.3.9 Cấu trúc câu hỏi trắc nghiệm
+0947 ['Heading3']: 3.3.10 Đăng ký học
+0954 ['Heading3']: 3.3.11 Tiến độ từng bài học
+0961 ['Heading3']: 3.3.12 Kết quả trả lời câu hỏi
+0968 ['Heading3']: 3.3.13 Chứng chỉ hoàn thành
+0975 ['Heading3']: 3.3.14 Đơn hàng mua khóa học
+0982 ['Heading3']: 3.3.15 Giao dịch thanh toán
+0989 ['Heading3']: 3.3.16 Hỏi đáp tại bài học
+0996 ['Heading3']: 3.3.17 Đánh giá khóa học
+1003 ['Heading3']: 3.3.18 Báo cáo vi phạm
+1010 ['Heading3']: 3.3.19 Thông báo trong hệ thống
+1017 ['Heading2']: 3.4 Thiết kế giao diện
+1019 ['Heading3']: 3.4.1 Tổ chức các khu vực sử dụng
+1023 ['Heading3']: 3.4.2 Giao diện đăng nhập và đăng ký
+1033 ['Heading3']: 3.4.3 Giao diện tìm kiếm và xem khóa học
+1043 ['Heading3']: 3.4.4 Giao diện học tập và tra cứu chứng chỉ
+1051 ['Heading3']: 3.4.5 Giao diện quản lý khóa học và biên soạn
+1062 ['Heading2']: 3.5 Cài đặt các chức năng và luồng xử lý chính
+1064 ['Heading3']: 3.5.1 Xác thực tài khoản và xử lý yêu cầu API
+1073 ['Heading3']: 3.5.2 Biên soạn, xét duyệt và công bố khóa học
+1081 ['Heading3']: 3.5.3 Đăng ký học và thanh toán khóa Pro
+1091 ['Heading3']: 3.5.4 Học tuần tự, ghi nhận tiến độ và chấm trắc nghiệm
+1101 ['Heading3']: 3.5.5 Cấp và tra cứu chứng chỉ
+1106 ['Heading3']: 3.5.6 Hỏi đáp, đánh giá và xử lý vi phạm
+1112 ['Heading3']: 3.5.7 Tải lên và cung cấp học liệu
+1117 ['Heading2']: 3.6 Cấu hình và chạy hệ thống
+1119 ['Heading3']: 3.6.1 Cấu hình môi trường
+1126 ['Heading3']: 3.6.2 Chạy chương trình trong môi trường phát triển
+1131 ['Heading3']: 3.6.3 Phân phối bản dựng và kết nối dịch vụ
+1135 ['Heading2']: 3.7 Tổng kết chương
+1138 ['Heading1']: CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ
+1142 ['Heading2']: 4.1 Mục tiêu và phạm vi kiểm thử
+1144 ['Heading3']: 4.1.1 Mục tiêu kiểm thử
+1149 ['Heading3']: 4.1.2 Phạm vi đã thực hiện
+1154 ['Heading3']: 4.1.3 Những nội dung chưa được kiểm chứng trong đợt này
+1158 ['Heading2']: 4.2 Môi trường và cách thực hiện
+1160 ['Heading3']: 4.2.1 Môi trường kiểm thử
+1167 ['Heading3']: 4.2.2 Cách chuẩn bị dữ liệu và thực hiện
+1175 ['Heading3']: 4.2.3 Tiêu chí ghi nhận kết quả
+1180 ['Heading2']: 4.3 Danh mục tình huống kiểm thử
+1187 ['Heading2']: 4.4 Kết quả kiểm thử theo nhóm chức năng
+1190 ['Heading3']: 4.4.1 Đăng ký tài khoản và phân quyền
+1197 ['Heading3']: 4.4.2 Quản lý và xét duyệt khóa học
+1204 ['Heading3']: 4.4.3 Tra cứu khóa học công khai
+1211 ['Heading3']: 4.4.4 Đăng ký học và theo dõi tiến độ
+1222 ['Heading3']: 4.4.5 Hỏi đáp và xử lý vi phạm
+1229 ['Heading3']: 4.4.6 Đánh giá khóa học
+1236 ['Heading3']: 4.4.7 Đơn hàng và thanh toán
+1243 ['Heading3']: 4.4.8 Nhận diện và xử lý tệp tải lên
+1250 ['Heading2']: 4.5 Tổng hợp kết quả và độ bao phủ
+1252 ['Heading3']: 4.5.1 Kết quả chạy kiểm thử và tạo bản dựng
+1259 ['Heading3']: 4.5.2 Độ bao phủ mã nguồn máy chủ
+1271 ['Heading2']: 4.6 Đánh giá kết quả và hướng bổ sung kiểm thử
+1273 ['Heading3']: 4.6.1 Những quy tắc đã có bằng chứng kiểm tra
+1278 ['Heading3']: 4.6.2 Giới hạn của kết quả hiện tại
+1283 ['Heading3']: 4.6.3 Các nội dung cần kiểm thử bổ sung
+1290 ['Heading2']: 4.7 Tổng kết chương

@@ -1,0 +1,443 @@
+[
+  [
+    "Mã kịch bản",
+    "Mô tả",
+    "Số lượng test case",
+    "Số test case thành công",
+    "Số test case thất bại"
+  ],
+  [
+    "TS_01",
+    "Kiểm thử đăng nhập với thông tin hợp lệ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_02",
+    "Kiểm thử đăng nhập bằng mật khẩu sai.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_03",
+    "Kiểm thử đăng nhập mới thay thế phiên trước.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_04",
+    "Kiểm thử khóa và mở khóa tài khoản.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_05",
+    "Kiểm thử lọc danh mục và khu vực dịch vụ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_06",
+    "Kiểm thử điều kiện xuất hiện công khai.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_07",
+    "Kiểm thử chỉ đường đến dịch vụ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_08",
+    "Kiểm thử tra cứu khi từ chối quyền vị trí.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_09",
+    "Kiểm thử đăng ký và duyệt dịch vụ mới.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_10",
+    "Kiểm thử thiếu trường bắt buộc khi đăng ký.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_11",
+    "Kiểm thử từ chối bản sửa thông tin giới thiệu.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_12",
+    "Kiểm thử thêm, sửa, xóa danh mục và kiểm tra phụ thuộc.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_13",
+    "Kiểm thử ghép nối từ yêu cầu công khai.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_14",
+    "Kiểm thử không chọn đề nghị đã hết hạn.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_15",
+    "Kiểm thử tranh chấp chỗ cuối của dịch vụ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_16",
+    "Kiểm thử hai bên xác nhận hoàn tất.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_17",
+    "Kiểm thử tạo phiếu đặt món trước.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_18",
+    "Kiểm thử chuẩn bị món và khách xác nhận lấy.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_19",
+    "Kiểm thử tạo giao hộ từ phiếu món sẵn sàng.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_20",
+    "Kiểm thử phiếu đặt món hết hạn phản hồi.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_21",
+    "Kiểm thử tạo và nhận yêu cầu giao hộ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_22",
+    "Kiểm thử bảo vệ tin nhắn và vị trí riêng.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_23",
+    "Kiểm thử bàn giao và xác nhận đã nhận hàng.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_24",
+    "Kiểm thử kết thúc kết nối và trạng thái tiếp nhận.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_25",
+    "Kiểm thử đăng đánh giá trực tiếp.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_26",
+    "Kiểm thử sửa đánh giá hiện có.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_27",
+    "Kiểm thử chặn chủ dịch vụ tự đánh giá.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_28",
+    "Kiểm thử đánh giá có nguồn từ kết nối.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_29",
+    "Kiểm thử gửi báo cáo đúng nguồn.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_30",
+    "Kiểm thử quyết định xử lý có lý do.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_31",
+    "Kiểm thử kháng cáo quyết định xử lý.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_32",
+    "Kiểm thử tranh chấp chặn tự động hoàn tất giao hàng.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_33",
+    "Kiểm thử cảnh báo khi mở ứng dụng và chạy nền.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_34",
+    "Kiểm thử màn hình khóa và dừng cảnh báo.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_35",
+    "Kiểm thử điều hướng từ thông báo và đổi tài khoản.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_36",
+    "Kiểm thử bỏ qua cảnh báo không từ chối yêu cầu.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_37",
+    "Kiểm thử GPS mới nhất dùng chung trong một phiên.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_38",
+    "Kiểm thử GPS quá hạn, sai số lớn và điểm mô phỏng.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_39",
+    "Kiểm thử gián đoạn mạng và gửi lại thao tác.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_40",
+    "Kiểm thử đo tải kết quả và phản hồi bộ lọc cũ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_41",
+    "Kiểm thử đăng ký và xác thực tài khoản mới.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_42",
+    "Kiểm thử đăng ký bằng email đã tồn tại.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_43",
+    "Kiểm thử mã xác thực sai hoặc đã sử dụng.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_44",
+    "Kiểm thử khôi phục mật khẩu.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_45",
+    "Kiểm thử cập nhật thông tin cá nhân.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_46",
+    "Kiểm thử đổi mật khẩu từ trang cá nhân.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_47",
+    "Kiểm thử đăng xuất và ngăn dùng lại phiên.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_48",
+    "Kiểm thử khám phá và xem địa điểm.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_49",
+    "Kiểm thử gửi yêu cầu đặt phương tiện trực tiếp.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_50",
+    "Kiểm thử rút đề nghị trước khi khách chọn.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_51",
+    "Kiểm thử chỉnh sửa nhu cầu đang công khai.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_52",
+    "Kiểm thử vận hành và cấu hình dịch vụ của chủ sở hữu.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_53",
+    "Kiểm thử quyền chức năng theo loại hình và dịch vụ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_54",
+    "Kiểm thử đình chỉ và gỡ đình chỉ dịch vụ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_55",
+    "Kiểm thử kiểm duyệt đánh giá và điểm tổng hợp.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_56",
+    "Kiểm thử quản lý phân loại địa điểm.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_57",
+    "Kiểm thử tạo, sửa, công khai và ẩn địa điểm.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_58",
+    "Kiểm thử nhập địa điểm từ tệp hợp lệ.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_59",
+    "Kiểm thử nhập tệp có dòng sai và tên tương tự.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_60",
+    "Kiểm thử phân quyền truy cập trang quản trị.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "TS_61",
+    "Kiểm thử giám sát và truy vết quyết định.",
+    "1",
+    "1",
+    "0"
+  ],
+  [
+    "Tổng cộng",
+    "-",
+    "61",
+    "61",
+    "0"
+  ]
+]

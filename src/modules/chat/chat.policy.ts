@@ -11,8 +11,10 @@ export interface Evidence {
   source: string;
   instructor?: { id: string; name: string };
   alternative?: { topic: string; reason: string; matchedTerms: string[] };
+  courseCount?: number;
   card?: ChatCard;
 }
+export type CourseView = 'summary' | 'detail' | 'count';
 export const REFUSAL =
   'Mình chỉ hỗ trợ tra cứu thông tin trong NextCode. Không thể thực hiện yêu cầu này.';
 export function normalize(text: string) {

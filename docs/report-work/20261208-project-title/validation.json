@@ -1,0 +1,42 @@
+{
+  "official_title": "XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN",
+  "changed_occurrences": 5,
+  "official_title_occurrences": 7,
+  "all_format_properties_preserved": true,
+  "changes": [
+    {
+      "part": "word/document.xml",
+      "paragraph": 37,
+      "before": "Em xin chân thành cảm ơn ThS. Phan Huy Cường, giảng viên hướng dẫn đề tài Xây dựng website đăng ký và học tập trực tuyến các khóa học lập trình cho trung tâm đào tạo. Em trân trọng sự hướng dẫn của thầy trong quá trình thực hiện luận văn.",
+      "after": "Em xin chân thành cảm ơn ThS. Phan Huy Cường, giảng viên hướng dẫn đề tài XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN. Em trân trọng sự hướng dẫn của thầy trong quá trình thực hiện luận văn."
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 327,
+      "before": "Tôi là Nguyễn Công Chức, mã số sinh viên B2303800, sinh viên khóa 49 ngành Kỹ thuật phần mềm, Khoa Công nghệ phần mềm. Tôi thực hiện đề tài Xây dựng website đăng ký và học tập trực tuyến các khóa học lập trình cho trung tâm đào tạo dưới sự hướng dẫn của ThS. Phan Huy Cường.",
+      "after": "Tôi là Nguyễn Công Chức, mã số sinh viên B2303800, sinh viên khóa 49 ngành Kỹ thuật phần mềm, Khoa Công nghệ phần mềm. Tôi thực hiện đề tài XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN dưới sự hướng dẫn của ThS. Phan Huy Cường."
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 351,
+      "before": "Từ yêu cầu trên, đề tài Xây dựng website đăng ký và học tập trực tuyến các khóa học lập trình cho trung tâm đào tạo được thực hiện với sản phẩm mang tên NextCode. Website hỗ trợ học viên tìm hiểu khóa học, đăng ký tham gia, thanh toán đối với khóa có thu phí và học theo nội dung đã biên soạn. Đồng thời, hệ thống cung cấp khu vực làm việc cho giảng viên và quản trị viên để tổ chức nội dung, quản lý việc cung cấp khóa học và theo dõi quá trình học tập. Qua đó, đề tài hướng đến việc xây dựng một quy trình thống nhất từ khi giới thiệu khóa học đến khi ghi nhận kết quả của học viên.",
+      "after": "Từ yêu cầu trên, đề tài XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN được thực hiện với sản phẩm mang tên NextCode. Website hỗ trợ học viên tìm hiểu khóa học, đăng ký tham gia, thanh toán đối với khóa có thu phí và học theo nội dung đã biên soạn. Đồng thời, hệ thống cung cấp khu vực làm việc cho giảng viên và quản trị viên để tổ chức nội dung, quản lý việc cung cấp khóa học và theo dõi quá trình học tập. Qua đó, đề tài hướng đến việc xây dựng một quy trình thống nhất từ khi giới thiệu khóa học đến khi ghi nhận kết quả của học viên."
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 2983,
+      "before": "Xây dựng hệ thống quản lý, đăng ký khóa học và thanh toán trực tuyến cho trung tâm đào tạo ngắn hạn (NextCode)",
+      "after": "XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 4216,
+      "before": "Đề tài “Xây dựng hệ thống quản lý, đăng ký khóa học và thanh toán trực tuyến cho trung tâm đào tạo ngắn hạn” đã xây dựng sản phẩm NextCode cho các khóa học lập trình có nội dung biên soạn sẵn. Quá trình thực hiện bao gồm phân tích yêu cầu, thiết kế, cài đặt và kiểm thử, làm cơ sở đánh giá kết quả đạt được và những nội dung cần hoàn thiện.",
+      "after": "Đề tài “XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN” đã xây dựng sản phẩm NextCode cho các khóa học lập trình có nội dung biên soạn sẵn. Quá trình thực hiện bao gồm phân tích yêu cầu, thiết kế, cài đặt và kiểm thử, làm cơ sở đánh giá kết quả đạt được và những nội dung cần hoàn thiện."
+    }
+  ],
+  "changed_parts": [
+    "word/document.xml"
+  ],
+  "output_sha256": "933723bcd00687f49c65dddc4a50333ca343760db5a22011a885689dcc4c7a1c"
+}

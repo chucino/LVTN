@@ -1,0 +1,629 @@
+{
+  "report_modified": false,
+  "source_md5": "da73fafe03c3f08372cd3f66072167e8",
+  "case_reviews": [
+    {
+      "case": "KT01",
+      "scenario": "TS_01",
+      "requirements": "UC01",
+      "title": "Kiểm thử đăng ký khi mật khẩu xác nhận không khớp.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT02",
+      "scenario": "TS_02",
+      "requirements": "UC01",
+      "title": "Kiểm thử đăng ký bằng email đã được sử dụng.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT03",
+      "scenario": "TS_03",
+      "requirements": "UC01",
+      "title": "Kiểm thử đăng ký hợp lệ và yêu cầu gửi mã xác thực.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Kết quả hiện chỉ kiểm tra các lời gọi mô phỏng; chưa xác nhận các trường tài khoản chờ xác thực và nội dung OTP được lưu/gửi."
+    },
+    {
+      "case": "KT04",
+      "scenario": "TS_04",
+      "requirements": "UC02",
+      "title": "Kiểm thử cấp lại mã phiên khi mã làm mới hợp lệ.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT05",
+      "scenario": "TS_05",
+      "requirements": "UC02",
+      "title": "Kiểm thử làm mới phiên bằng mã có phần bí mật sai.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT06",
+      "scenario": "TS_06",
+      "requirements": "UC02",
+      "title": "Kiểm thử sử dụng lại mã làm mới đã bị thu hồi.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT07",
+      "scenario": "TS_07",
+      "requirements": "UC02",
+      "title": "Kiểm thử làm mới phiên của tài khoản bị khóa và thu hồi phiên khi đăng xuất.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT08",
+      "scenario": "TS_08",
+      "requirements": "UC02",
+      "title": "Kiểm thử bảo vệ mã làm mới phiên khi lưu trữ.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT09",
+      "scenario": "TS_09",
+      "requirements": "UC02",
+      "title": "Kiểm thử làm mới phiên khi nhiều yêu cầu cùng hết hiệu lực.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT10",
+      "scenario": "TS_10",
+      "requirements": "UC02",
+      "title": "Kiểm thử khôi phục phiên thất bại khi khởi động giao diện.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Ánh xạ bằng chứng cũ trỏ ca khôi phục thành công/khử trùng yêu cầu; nội dung báo cáo là khôi phục thất bại. Ca phù hợp là kiểm thử thứ hai trong auth.store.test.ts, đã chạy đạt ngày 10/12."
+    },
+    {
+      "case": "KT11",
+      "scenario": "TS_11",
+      "requirements": "UC23",
+      "title": "Kiểm thử quản trị viên tự hạ quyền của mình.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Cần phân biệt kiểm thử AuthService.assignRole với đường quản lý người dùng mà giao diện hiện gọi."
+    },
+    {
+      "case": "KT12",
+      "scenario": "TS_12",
+      "requirements": "UC23",
+      "title": "Kiểm thử đổi vai trò tài khoản và thu hồi mã làm mới phiên cũ.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Mô tả kịch bản nói người dùng mới nhưng tình huống là tài khoản đã tồn tại đổi vai trò; bằng chứng chưa kiểm tra toàn luồng quản lý người dùng hiện dùng trên giao diện."
+    },
+    {
+      "case": "KT13",
+      "scenario": "TS_13",
+      "requirements": "UC06",
+      "title": "Kiểm thử lọc, sắp xếp và phân trang khóa học công khai.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT14",
+      "scenario": "TS_14",
+      "requirements": "UC06",
+      "title": "Kiểm thử bảo vệ nội dung học và thông tin riêng trong chi tiết khóa công khai.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT15",
+      "scenario": "TS_15",
+      "requirements": "UC06",
+      "title": "Kiểm thử xem chi tiết bằng mã khóa học không hợp lệ hoặc chưa công bố.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT16",
+      "scenario": "TS_16",
+      "requirements": "UC17",
+      "title": "Kiểm thử giảng viên truy cập khóa học không được phân công.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Bổ sung nghiệp vụ tạo khóa và phân công qua ca mới UC17; giữ kiểm tra từ chối truy cập hiện có."
+    },
+    {
+      "case": "KT17",
+      "scenario": "TS_17",
+      "requirements": "UC18",
+      "title": "Kiểm thử điều kiện nội dung trước khi gửi duyệt khóa học.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT18",
+      "scenario": "TS_18",
+      "requirements": "UC18",
+      "title": "Kiểm thử sắp xếp chương và chọn đáp án ngoài danh sách.",
+      "recommendation": "Tách mục tiêu độc lập",
+      "reason": "Tách sắp xếp chương và từ chối đáp án ngoài danh sách thành hai mục tiêu độc lập."
+    },
+    {
+      "case": "KT19",
+      "scenario": "TS_19",
+      "requirements": "UC19",
+      "title": "Kiểm thử gửi duyệt khóa nháp và giới hạn chỉnh sửa khi chờ duyệt.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT20",
+      "scenario": "TS_20",
+      "requirements": "UC19",
+      "title": "Kiểm thử các thao tác xét duyệt và chuyển trạng thái khóa học.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT21",
+      "scenario": "TS_21",
+      "requirements": "UC08",
+      "title": "Kiểm thử đăng ký khóa miễn phí và mở bài học đầu tiên.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT22",
+      "scenario": "TS_22",
+      "requirements": "UC08",
+      "title": "Kiểm thử đăng ký trực tiếp khóa Pro khi chưa thanh toán.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT23",
+      "scenario": "TS_23",
+      "requirements": "UC11, UC12, UC13",
+      "title": "Kiểm thử học tuần tự, hoàn thành trắc nghiệm và ghi nhận chứng chỉ.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Giữ luồng video/trắc nghiệm mô phỏng; cần ca riêng cho bài chỉ có văn bản và chứng chỉ lưu thật/PDF."
+    },
+    {
+      "case": "KT24",
+      "scenario": "TS_24",
+      "requirements": "UC20",
+      "title": "Kiểm thử quyền theo dõi học viên của khóa học.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT25",
+      "scenario": "TS_25",
+      "requirements": "UC11",
+      "title": "Kiểm thử xem thử bài học và làm thử trắc nghiệm mà không lưu tiến độ.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Kịch bản 4.3 nói giảng viên và quản trị viên; 4.4 và kiểm thử thực dùng hai giảng viên. Thu hẹp mô tả hoặc bổ sung kiểm thử quản trị viên."
+    },
+    {
+      "case": "KT26",
+      "scenario": "TS_26",
+      "requirements": "UC15",
+      "title": "Kiểm thử bình luận ở bài chưa mở hoặc khi đang bị cấm bình luận.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT27",
+      "scenario": "TS_27",
+      "requirements": "UC15",
+      "title": "Kiểm thử giữ mạch trao đổi khi bình luận gốc bị ẩn.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT28",
+      "scenario": "TS_28",
+      "requirements": "UC16",
+      "title": "Kiểm thử chuyển báo cáo vi phạm đến đúng cấp xử lý.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Có thể mở rộng bằng chứng sẵn có cho báo cáo về giảng viên phụ trách, ngoài ngưỡng ba vi phạm."
+    },
+    {
+      "case": "KT29",
+      "scenario": "TS_29",
+      "requirements": "UC21",
+      "title": "Kiểm thử xử lý bình luận vi phạm có nhiều báo cáo trùng.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Có thể bổ sung kiểm tra giảng viên không được xử lý tuyến quản trị hoặc tự áp dụng chế tài; mã kiểm thử hiện có đã chạy đạt."
+    },
+    {
+      "case": "KT30",
+      "scenario": "TS_30",
+      "requirements": "UC21",
+      "title": "Kiểm thử thời hạn cấm bình luận và khóa tài khoản do vi phạm nghiêm trọng.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT31",
+      "scenario": "TS_31",
+      "requirements": "UC14",
+      "title": "Kiểm thử quyền đánh giá và chỉnh sửa đánh giá khi khóa học thêm bài.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT32",
+      "scenario": "TS_32",
+      "requirements": "UC14, UC21",
+      "title": "Kiểm thử nhận xét khi bị cấm bình luận và điểm trung bình sau khi ẩn đánh giá.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT33",
+      "scenario": "TS_33",
+      "requirements": "UC09, UC10",
+      "title": "Kiểm thử chữ ký xác thực thông báo thanh toán.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Chữ ký tạo yêu cầu chỉ được kiểm tra độ dài; xác minh thông báo có mẫu HMAC thử hợp lệ/sai. Không suy rộng thành tương thích dịch vụ payOS thật."
+    },
+    {
+      "case": "KT34",
+      "scenario": "TS_34",
+      "requirements": "UC09",
+      "title": "Kiểm thử tính giá thanh toán và chặn mua khóa đã sở hữu.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT35",
+      "scenario": "TS_35",
+      "requirements": "UC10",
+      "title": "Kiểm thử hoàn tất đơn qua thông báo thanh toán và giới hạn thanh toán giả lập.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Giữ phép kiểm tra hiện có; bổ sung trường hợp tiền chưa đủ, giao dịch chưa thành công và đồng bộ trạng thái, không cấp quyền trước khi đủ điều kiện."
+    },
+    {
+      "case": "KT36",
+      "scenario": "TS_36",
+      "requirements": "UC10",
+      "title": "Kiểm thử phân trang lịch sử đơn và số liệu tổng hợp theo tài khoản.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT37",
+      "scenario": "TS_37",
+      "requirements": "UC10",
+      "title": "Kiểm thử giới hạn lịch sử giao dịch theo tài khoản đã đăng nhập.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT38",
+      "scenario": "TS_38",
+      "requirements": "UC22",
+      "title": "Kiểm thử nhóm đơn đã hủy trong danh sách quản trị.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Phép kiểm tra hiện xác nhận điều kiện lấy và đếm đơn hủy/hết hạn; mô tả cần tránh suy thành kiểm thử toàn bộ bảng thống kê giao diện."
+    },
+    {
+      "case": "KT39",
+      "scenario": "TS_39",
+      "requirements": "UC10",
+      "title": "Kiểm thử phản hồi đến muộn và điều kiện tiếp tục thanh toán đơn.",
+      "recommendation": "Tách mục tiêu độc lập",
+      "reason": "Tách ngăn phản hồi lịch sử cũ ghi đè và xác định thao tác theo trạng thái/quyền sở hữu khóa."
+    },
+    {
+      "case": "KT40",
+      "scenario": "TS_40",
+      "requirements": "UC09, UC25",
+      "title": "Kiểm thử nhiều người cùng giữ lượt cuối của mã giảm giá.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT41",
+      "scenario": "TS_41",
+      "requirements": "UC09, UC25",
+      "title": "Kiểm thử giới hạn mỗi người khi dùng nhiều mã cùng chương trình.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT42",
+      "scenario": "TS_42",
+      "requirements": "UC25",
+      "title": "Kiểm thử hạn mức riêng của từng mã giảm giá.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT43",
+      "scenario": "TS_43",
+      "requirements": "UC09",
+      "title": "Kiểm thử xem trước mã và gửi lại yêu cầu tạo cùng đơn chờ.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Số tiền giảm 50.000 thấp hơn trần 100.000 nên chưa kiểm chứng nhánh chạm trần, mức giảm cố định hoặc mức tiền tối thiểu."
+    },
+    {
+      "case": "KT44",
+      "scenario": "TS_44",
+      "requirements": "UC09",
+      "title": "Kiểm thử trả lượt mã khi tạo liên kết thanh toán thất bại.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT45",
+      "scenario": "TS_45",
+      "requirements": "UC09, UC10",
+      "title": "Kiểm thử trả lượt mã khi hủy đơn hoặc đơn hết hạn.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT46",
+      "scenario": "TS_46",
+      "requirements": "UC09",
+      "title": "Kiểm thử đổi mã giảm giá khi đơn chưa thanh toán.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Hiện xác nhận đơn cũ hủy, đơn mới có mã khác và còn một lượt. Cần đối chiếu thêm mã giảm giá, đơn gắn với lượt mới và trạng thái lượt cũ."
+    },
+    {
+      "case": "KT47",
+      "scenario": "TS_47",
+      "requirements": "UC10",
+      "title": "Kiểm thử thông báo thanh toán trùng không ghi nhận hai lần.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Không dùng một giao dịch/một lượt mã trong MongoDB để kết luận quyền học thật được tạo đúng một lần; chức năng cấp quyền vẫn mô phỏng."
+    },
+    {
+      "case": "KT48",
+      "scenario": "TS_48",
+      "requirements": "UC10, UC22",
+      "title": "Kiểm thử thanh toán đến muộn sau khi đơn đã hủy và trả lượt mã.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Hiện đã chứng minh đơn bị hủy; nếu mở rộng sang đơn hết hạn phải chạy thêm biến thể đó."
+    },
+    {
+      "case": "KT49",
+      "scenario": "TS_49",
+      "requirements": "UC25",
+      "title": "Kiểm thử tạm dừng chương trình sau khi đơn đã giữ lượt mã.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT50",
+      "scenario": "TS_50",
+      "requirements": "UC25",
+      "title": "Kiểm thử xóa và khôi phục mã giảm giá đã có lịch sử sử dụng.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT51",
+      "scenario": "TS_51",
+      "requirements": "UC25",
+      "title": "Kiểm thử xóa chương trình khi còn đơn chờ đã giữ lượt.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT52",
+      "scenario": "TS_52",
+      "requirements": "UC25",
+      "title": "Kiểm thử khôi phục chương trình có mã đã bị xóa riêng.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT53",
+      "scenario": "TS_53",
+      "requirements": "UC25",
+      "title": "Kiểm thử dữ liệu cũ chưa có thông tin xóa và trả lượt của mã đã xóa.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT54",
+      "scenario": "TS_54",
+      "requirements": "UC09, UC25",
+      "title": "Kiểm thử thời hạn, phạm vi áp dụng và người nhận mã giảm giá.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Giữ các tình huống được chứng minh; bổ sung các biên tính tiền trong KT43, không suy rằng mọi chính sách giảm giá đã được thử."
+    },
+    {
+      "case": "KT55",
+      "scenario": "TS_55",
+      "requirements": "UC24",
+      "title": "Kiểm thử xác thực và vai trò hiện hành khi truy vấn chatbot.",
+      "recommendation": "Chỉnh mô tả hoặc bằng chứng",
+      "reason": "Chỉ số ca nguồn đổi từ 22 sang 23 sau cập nhật tệp kiểm thử. Dùng đường dẫn và tên kiểm thử ổn định để truy xuất."
+    },
+    {
+      "case": "KT56",
+      "scenario": "TS_56",
+      "requirements": "UC24",
+      "title": "Kiểm thử giới hạn dữ liệu chatbot theo vai trò và chủ tài khoản.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Bổ sung biến thể ngữ cảnh theo chủ tài khoản, thời hạn và câu hỏi tiếp nối từ các kiểm thử chatbot hiện đã có."
+    },
+    {
+      "case": "KT57",
+      "scenario": "TS_57",
+      "requirements": "UC24",
+      "title": "Kiểm thử nguồn dẫn chứng và nhận diện đúng chủ đề khóa học của chatbot.",
+      "recommendation": "Tách mục tiêu độc lập",
+      "reason": "Tách tính hợp lệ của dẫn chứng, chặn yêu cầu vượt phạm vi và so khớp chủ đề khóa học thành ba mục tiêu."
+    },
+    {
+      "case": "KT58",
+      "scenario": "TS_58",
+      "requirements": "UC24",
+      "title": "Kiểm thử chuyển dịch vụ AI dự phòng và hủy yêu cầu.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT59",
+      "scenario": "TS_59",
+      "requirements": "UC24",
+      "title": "Kiểm thử tiếp nhận câu trả lời chatbot truyền theo luồng.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT60",
+      "scenario": "TS_60",
+      "requirements": "NFR",
+      "title": "Kiểm thử nhận dạng và xóa tệp tải lên an toàn.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Giữ kết luận nhận dạng đầu tệp và xóa tệp; tải HTTP đầy đủ, kích thước/quyền và mở ảnh/phát video cần kiểm tra thêm."
+    },
+    {
+      "case": "KT61",
+      "scenario": "TS_61",
+      "requirements": "NFR",
+      "title": "Kiểm thử phân trang danh sách phía giao diện.",
+      "recommendation": "Giữ",
+      "reason": "Mục tiêu tồn tại trong mã nguồn, bằng chứng phù hợp trong phạm vi tầng kiểm thử và điều kiện đã nêu."
+    },
+    {
+      "case": "KT62",
+      "scenario": "TS_62",
+      "requirements": "UC25",
+      "title": "Kiểm thử quyền truy cập chức năng quản lý mã giảm giá qua HTTP.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Bằng chứng HTTP hiện có thuộc 08/12; không gộp với kết quả tự động 10/12 hoặc suy rộng ra mọi API."
+    },
+    {
+      "case": "KT63",
+      "scenario": "TS_63",
+      "requirements": "UC09, UC25",
+      "title": "Kiểm thử dữ liệu chương trình, phát hành mã và xem trước thanh toán qua HTTP.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Giữ kết quả HTTP 08/12 và các dữ liệu thử; chưa chạy lại HTTP trong lần rà soát này."
+    },
+    {
+      "case": "KT64",
+      "scenario": "TS_64",
+      "requirements": "UC25",
+      "title": "Kiểm thử chọn người nhận mã và thao tác thùng rác trên trình duyệt.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Giữ bằng chứng trình duyệt 08/12; thao tác thùng rác và người nhận không thay thế kiểm thử mọi giao diện quản trị."
+    },
+    {
+      "case": "KT65",
+      "scenario": "TS_65",
+      "requirements": "UC25, NFR",
+      "title": "Kiểm thử giao diện quản trị mã giảm giá trên trình duyệt ở ba độ rộng màn hình.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Kết quả đạt có 13 ảnh/số đo trong bộ 08/12, với phạm vi kích thước cụ thể từng màn hình; giữ lịch sử lỗi cũ, chưa có lần chạy trình duyệt 10/12."
+    },
+    {
+      "case": "KT66",
+      "scenario": "TS_66",
+      "requirements": "UC09",
+      "title": "Kiểm thử áp dụng mã và bố cục trang thanh toán trên trình duyệt.",
+      "recommendation": "Giữ mục tiêu; bổ sung phạm vi kiểm chứng",
+      "reason": "Bằng chứng 08/12 chỉ là áp dụng mã/xem trước, không phải thanh toán và cấp quyền học toàn luồng."
+    }
+  ],
+  "missing_requirements": [
+    "UC03",
+    "UC04",
+    "UC05",
+    "UC07"
+  ],
+  "proposed_new_cases": [
+    {
+      "proposal_id": "M01",
+      "requirements": "UC01",
+      "purpose": "Xác minh email bằng OTP, mã sai/hết hạn/đã dùng, giới hạn thử và gửi lại.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M02",
+      "requirements": "UC02",
+      "purpose": "Đăng nhập với mật khẩu đúng/sai, tài khoản chưa xác minh hoặc bị khóa qua HTTP.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M03",
+      "requirements": "UC03",
+      "purpose": "Khôi phục mật khẩu đúng mục đích OTP và kiểm tra phiên cũ sau đặt lại.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M04",
+      "requirements": "UC04",
+      "purpose": "Cập nhật hồ sơ của mình, dữ liệu không hợp lệ và các trường không được tự sửa.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M05",
+      "requirements": "UC04",
+      "purpose": "Đổi mật khẩu trong hồ sơ; xác minh mật khẩu cũ và chốt yêu cầu thu hồi phiên trước khi kiểm thử.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M06",
+      "requirements": "UC05",
+      "purpose": "Danh sách thông báo, số chưa đọc và đánh dấu đã đọc cách ly theo tài khoản.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M07",
+      "requirements": "UC07",
+      "purpose": "Tra cứu chứng chỉ công khai bằng mã hợp lệ/không tồn tại và chuẩn hóa mã.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M08",
+      "requirements": "UC13",
+      "purpose": "Hoàn thành khóa, lưu chứng chỉ thật duy nhất, xem và tải PDF bằng trình duyệt; không dùng dịch vụ cấp chứng chỉ mô phỏng.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M09",
+      "requirements": "UC11, UC12",
+      "purpose": "Bài chỉ có văn bản và bài văn bản kết hợp trắc nghiệm; điều kiện hoàn thành và mở bài kế tiếp.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M10",
+      "requirements": "UC15",
+      "purpose": "Đặt câu hỏi, phản hồi và thích/bỏ thích trong bài được phép học.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M11",
+      "requirements": "UC17",
+      "purpose": "Quản trị viên tạo khóa, thiết lập học phí và phân công giảng viên; kiểm tra quyền và dữ liệu lưu.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M12",
+      "requirements": "UC22",
+      "purpose": "Xác nhận thanh toán thủ công theo trạng thái đơn, lưu người xác nhận và tránh cấp trùng quyền.",
+      "full_scope_status": "Chưa đánh giá"
+    },
+    {
+      "proposal_id": "M13",
+      "requirements": "UC23",
+      "purpose": "Tạo tài khoản quản trị, khóa/mở khóa, chặn tự khóa và kiểm tra phạm vi quyền qua đường quản lý hiện dùng.",
+      "full_scope_status": "Chưa đánh giá"
+    }
+  ],
+  "count_proposal": {
+    "existing": 66,
+    "removed": 0,
+    "merged": 0,
+    "increase_from_splitting": 4,
+    "new_cases": 13,
+    "proposed_total": 83
+  },
+  "note": "Số 83 là đề xuất phạm vi để người dùng duyệt, chưa phải số ca đã chạy hoặc số ca đạt. Mọi thay đổi báo cáo và mã nguồn chờ thống nhất."
+}

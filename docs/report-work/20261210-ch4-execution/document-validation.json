@@ -1,0 +1,18 @@
+{
+  "representative_cases": 83,
+  "passed": 81,
+  "failed": 2,
+  "failed_ids": [
+    "KT49",
+    "KT75"
+  ],
+  "source_code_modified": false,
+  "outside_chapter4_preserved": true,
+  "table_column_counts": [
+    3,
+    4,
+    7,
+    5
+  ],
+  "source_md5": "da73fafe03c3f08372cd3f66072167e8"
+}

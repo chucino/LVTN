@@ -1,0 +1,752 @@
+{
+  "KT01": [
+    {
+      "source": "src/modules/auth/auth.service.spec.ts",
+      "index": 1,
+      "title": "nên throw BadRequestException nếu password và confirmPassword không khớp khi đăng ký",
+      "status": "passed"
+    }
+  ],
+  "KT02": [
+    {
+      "source": "src/modules/auth/auth.service.spec.ts",
+      "index": 2,
+      "title": "nên throw ConflictException nếu email đã tồn tại và đã được kích hoạt (status ACTIVE)",
+      "status": "passed"
+    }
+  ],
+  "KT03": [
+    {
+      "source": "src/modules/auth/auth.service.spec.ts",
+      "index": 3,
+      "title": "nên tạo người dùng pending, tạo OTP và gửi email khi đăng ký hợp lệ",
+      "status": "passed"
+    }
+  ],
+  "KT11": [
+    {
+      "source": "src/modules/auth/auth.service.spec.ts",
+      "index": 4,
+      "title": "nên throw BadRequestException nếu Admin tự hạ quyền ADMIN của chính mình",
+      "status": "passed"
+    }
+  ],
+  "KT12": [
+    {
+      "source": "src/modules/auth/auth.service.spec.ts",
+      "index": 6,
+      "title": "nên phân quyền thành công và thu hồi refresh token của user được phân quyền",
+      "status": "passed"
+    }
+  ],
+  "KT04": [
+    {
+      "source": "src/modules/auth/auth.refresh.spec.ts",
+      "index": 1,
+      "title": "verifies one indexed record without scanning other sessions",
+      "status": "passed"
+    }
+  ],
+  "KT05": [
+    {
+      "source": "src/modules/auth/auth.refresh.spec.ts",
+      "index": 2,
+      "title": "does not revoke sessions for a wrong secret with a valid selector",
+      "status": "passed"
+    }
+  ],
+  "KT06": [
+    {
+      "source": "src/modules/auth/auth.refresh.spec.ts",
+      "index": 4,
+      "title": "keeps reuse detection and revokes the owner sessions for a verified revoked token",
+      "status": "passed"
+    }
+  ],
+  "KT07": [
+    {
+      "source": "src/modules/auth/auth.refresh.spec.ts",
+      "index": 7,
+      "title": "checks account status before granting access",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/auth/auth.refresh.spec.ts",
+      "index": 8,
+      "title": "logs out through the indexed lookup and revokes only the matching record",
+      "status": "passed"
+    }
+  ],
+  "KT08": [
+    {
+      "source": "src/modules/auth/auth.refresh.spec.ts",
+      "index": 9,
+      "title": "generates a random secret bound to its selector, storing only an Argon2 hash",
+      "status": "passed"
+    }
+  ],
+  "KT09": [
+    {
+      "source": "client/src/services/http.test.ts",
+      "index": 1,
+      "title": "refreshes once for concurrent 401s and never retries either request twice",
+      "status": "passed"
+    }
+  ],
+  "KT10": [
+    {
+      "source": "client/src/stores/auth.store.test.ts",
+      "index": 1,
+      "title": "deduplicates refresh and user restoration across concurrent route guards",
+      "status": "passed"
+    }
+  ],
+  "KT13": [
+    {
+      "source": "src/modules/courses/courses.service.spec.ts",
+      "index": 1,
+      "title": "filters approved courses and applies effective-price sort and database pagination",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/courses/courses.service.spec.ts",
+      "index": 2,
+      "title": "rejects an inverted price range",
+      "status": "passed"
+    }
+  ],
+  "KT14": [
+    {
+      "source": "src/modules/courses/courses.service.spec.ts",
+      "index": 5,
+      "title": "returns only approved public detail fields and excludes lesson secrets and private instructor data",
+      "status": "passed"
+    }
+  ],
+  "KT15": [
+    {
+      "source": "src/modules/courses/courses.service.spec.ts",
+      "index": 6,
+      "title": "returns 404 for malformed or non-approved course ids",
+      "status": "passed"
+    }
+  ],
+  "KT16": [
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 1,
+      "title": "blocks instructors from accessing another instructor course in the service",
+      "status": "passed"
+    }
+  ],
+  "KT17": [
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 5,
+      "title": "reports readiness blockers and non-blocking PRO lesson warnings (allowing lessons without video)",
+      "status": "passed"
+    }
+  ],
+  "KT18": [
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 12,
+      "title": "reorders chapters and assigns continuous order values",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 13,
+      "title": "rejects quiz answers outside the zero-based options range",
+      "status": "passed"
+    }
+  ],
+  "KT19": [
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 6,
+      "title": "allows valid DRAFT to PENDING transition with a conditional status update",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 9,
+      "title": "blocks instructor edits while the course is PENDING",
+      "status": "passed"
+    }
+  ],
+  "KT20": [
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 7,
+      "title": "supports withdraw, reject, approve, hide, and re-approve transitions",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/courses/course-manage.service.spec.ts",
+      "index": 8,
+      "title": "rejects invalid status transitions with 409",
+      "status": "passed"
+    }
+  ],
+  "KT21": [
+    {
+      "source": "src/modules/enrollments/enrollments.service.spec.ts",
+      "index": 1,
+      "title": "cho phép học viên đăng ký khóa học FREE ngay lập tức và chỉ mở bài đầu tiên",
+      "status": "passed"
+    }
+  ],
+  "KT22": [
+    {
+      "source": "src/modules/enrollments/enrollments.service.spec.ts",
+      "index": 2,
+      "title": "chặn đăng ký trực tiếp khóa học PRO khi chưa qua luồng thanh toán",
+      "status": "passed"
+    }
+  ],
+  "KT23": [
+    {
+      "source": "src/modules/enrollments/enrollments.service.spec.ts",
+      "index": 3,
+      "title": "kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+      "status": "passed"
+    }
+  ],
+  "KT24": [
+    {
+      "source": "src/modules/enrollments/enrollments.service.spec.ts",
+      "index": 4,
+      "title": "Quản lý học viên: Giảng viên chỉ xem được khóa của mình, Admin xem được tất cả",
+      "status": "passed"
+    }
+  ],
+  "KT25": [
+    {
+      "source": "src/modules/enrollments/enrollments.service.spec.ts",
+      "index": 5,
+      "title": "Chế độ Xem như học viên (Preview Mode): Giảng viên và Admin mở khóa toàn bộ bài giảng và làm thử trắc nghiệm không lưu DB",
+      "status": "passed"
+    }
+  ],
+  "KT26": [
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 5,
+      "title": "forbids commenting when lesson is still LOCKED for student",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 6,
+      "title": "blocks commenting while the account is banned from commenting",
+      "status": "passed"
+    }
+  ],
+  "KT27": [
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 2,
+      "title": "keeps a hidden root comment as a placeholder when it still has visible replies",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 3,
+      "title": "fully hides a hidden root comment that has no visible replies",
+      "status": "passed"
+    }
+  ],
+  "KT28": [
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 9,
+      "title": "creates a PENDING report when the target is a student",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 10,
+      "title": "auto-escalates a report to ESCALATED when the target student already has >= 3 violations",
+      "status": "passed"
+    }
+  ],
+  "KT29": [
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 11,
+      "title": "instructor deletes (soft hides) a student comment, adds +1 violation once and resolves all duplicate reports",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 12,
+      "title": "does not add another violation when the comment was already recorded",
+      "status": "passed"
+    }
+  ],
+  "KT30": [
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 17,
+      "title": "admin applies a 24h comment ban at the 4th violation, stacking on the existing ban",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/questions/questions.service.spec.ts",
+      "index": 18,
+      "title": "admin locks the account immediately for a severe violation",
+      "status": "passed"
+    }
+  ],
+  "KT31": [
+    {
+      "source": "src/modules/reviews/reviews.service.spec.ts",
+      "index": 1,
+      "title": "chặn học viên chưa hoàn thành 100% khóa học gửi đánh giá",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/reviews/reviews.service.spec.ts",
+      "index": 2,
+      "title": "cho phép học viên hoàn thành 100% gửi đánh giá, giữ quyền sửa kể cả khi khóa học thêm bài mới và ưu tiên đánh giá có chữ lên đầu",
+      "status": "passed"
+    }
+  ],
+  "KT32": [
+    {
+      "source": "src/modules/reviews/reviews.service.spec.ts",
+      "index": 3,
+      "title": "chặn viết nhận xét chữ khi đang bị cấm bình luận (#035), và khi xóa mềm đánh giá vi phạm thì tự động trừ khỏi điểm trung bình khóa học",
+      "status": "passed"
+    }
+  ],
+  "KT33": [
+    {
+      "source": "src/modules/orders/orders.service.spec.ts",
+      "index": 1,
+      "title": "tính chữ ký tạo link thanh toán và xác thực chữ ký Webhook payOS chuẩn HMAC-SHA256",
+      "status": "passed"
+    }
+  ],
+  "KT34": [
+    {
+      "source": "src/modules/orders/orders.service.spec.ts",
+      "index": 2,
+      "title": "tính toán đúng giá khóa học Pro từ DB và áp dụng mã giảm giá NEXTCODE10 / TEST2K",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/orders/orders.service.spec.ts",
+      "index": 3,
+      "title": "chặn tạo đơn hàng nếu học viên đã sở hữu khóa học",
+      "status": "passed"
+    }
+  ],
+  "KT35": [
+    {
+      "source": "src/modules/orders/orders.service.spec.ts",
+      "index": 4,
+      "title": "xử lý Webhook payOS thành công, cập nhật trạng thái COMPLETED và mở khóa học Pro",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/orders/orders.service.spec.ts",
+      "index": 5,
+      "title": "từ chối giả lập thanh toán khi PAYMENT_SIMULATION_ENABLED=false hoặc NODE_ENV=production",
+      "status": "passed"
+    }
+  ],
+  "KT36": [
+    {
+      "source": "src/modules/orders/orders.history.spec.ts",
+      "index": 3,
+      "title": "paginates past 50 and clamps the page while retaining unfiltered scoped totals",
+      "status": "passed"
+    }
+  ],
+  "KT37": [
+    {
+      "source": "src/modules/orders/orders.history.spec.ts",
+      "index": 5,
+      "title": "keeps successful transactions scoped to the authenticated student, even with a foreign order ID",
+      "status": "passed"
+    }
+  ],
+  "KT38": [
+    {
+      "source": "src/modules/orders/orders.history.spec.ts",
+      "index": 1,
+      "title": "matches the admin cancelled filter with the cancelled/expired summary group",
+      "status": "passed"
+    }
+  ],
+  "KT39": [
+    {
+      "source": "client/src/composables/useStudentOrders.test.ts",
+      "index": 1,
+      "title": "discards stale responses after a new page request",
+      "status": "passed"
+    },
+    {
+      "source": "client/src/lib/student-orders.test.ts",
+      "index": 1,
+      "title": "offers payment only for an active pending order",
+      "status": "passed"
+    },
+    {
+      "source": "client/src/lib/student-orders.test.ts",
+      "index": 2,
+      "title": "keeps access for a previously purchased course even on a cancelled duplicate order",
+      "status": "passed"
+    }
+  ],
+  "KT40": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 1,
+      "title": "only one of 12 concurrent shoppers can reserve the last coupon slot",
+      "status": "passed"
+    }
+  ],
+  "KT41": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 2,
+      "title": "enforces the user limit across two sibling codes under concurrency",
+      "status": "passed"
+    }
+  ],
+  "KT42": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 3,
+      "title": "reserves independently per code without an overall campaign quota",
+      "status": "passed"
+    }
+  ],
+  "KT43": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 4,
+      "title": "keeps preview read-only, honors price caps, then reuses one pending order and reservation",
+      "status": "passed"
+    }
+  ],
+  "KT44": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 5,
+      "title": "a failed QR request returns the coupon slot and closes the saved order",
+      "status": "passed"
+    }
+  ],
+  "KT45": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 6,
+      "title": "cancel and expiration return slots even without a student opening the order again",
+      "status": "passed"
+    }
+  ],
+  "KT46": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 7,
+      "title": "switching codes releases the old hold and reserves the new code",
+      "status": "passed"
+    }
+  ],
+  "KT47": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 8,
+      "title": "duplicate payments use the slot once and cannot be released afterwards",
+      "status": "passed"
+    }
+  ],
+  "KT48": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 9,
+      "title": "late payment after a returned hold is flagged for review without granting enrollment",
+      "status": "passed"
+    }
+  ],
+  "KT49": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 10,
+      "title": "pausing blocks new use; an already reserved order retains its saved policy",
+      "status": "passed"
+    }
+  ],
+  "KT50": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 11,
+      "title": "soft-deletes a used code without losing the order, recipient or redemption history",
+      "status": "passed"
+    }
+  ],
+  "KT51": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 12,
+      "title": "deleting a campaign blocks new use and generation but preserves an already reserved payment",
+      "status": "passed"
+    }
+  ],
+  "KT52": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 13,
+      "title": "keeps individually deleted children deleted when their parent is restored",
+      "status": "passed"
+    }
+  ],
+  "KT53": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 14,
+      "title": "includes legacy documents with no deletion metadata and returns holds after a deleted code is canceled",
+      "status": "passed"
+    }
+  ],
+  "KT54": [
+    {
+      "source": "src/modules/coupons/coupons.integration.spec.ts",
+      "index": 15,
+      "title": "validates dates, course scope, sale conditions, and recipient; hides private codes",
+      "status": "passed"
+    }
+  ],
+  "KT55": [
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 2,
+      "title": "rejects invalid bearer credentials instead of falling back to guest",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 22,
+      "title": "takes account role freshly from DB, not claimed JWT role",
+      "status": "passed"
+    }
+  ],
+  "KT56": [
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 4,
+      "title": "denies guest my_courses",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 5,
+      "title": "denies guest continue",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 6,
+      "title": "denies guest orders",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 7,
+      "title": "denies guest certificates",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 8,
+      "title": "denies guest my_teaching",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 9,
+      "title": "denies guest system_stats",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 17,
+      "title": "denies student and accountant administrative course data",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 18,
+      "title": "allows assigned teaching queries but no global financial data to instructors",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 20,
+      "title": "denies guest private DB reads before opening any collection",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.roles.spec.ts",
+      "index": 21,
+      "title": "ANDs requested course IDs with the current instructor ownership",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.read.service.spec.ts",
+      "index": 2,
+      "title": "scopes orders to actor and only reads",
+      "status": "passed"
+    }
+  ],
+  "KT57": [
+    {
+      "source": "src/modules/chat/chat.policy.spec.ts",
+      "index": 2,
+      "title": "rejects forged and duplicate evidence IDs",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.policy.spec.ts",
+      "index": 5,
+      "title": "blocks injection and other-user instructions",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.related.spec.ts",
+      "index": 1,
+      "title": "does not match Java against JavaScript",
+      "status": "passed"
+    }
+  ],
+  "KT58": [
+    {
+      "source": "src/modules/chat/chat.provider.spec.ts",
+      "index": 10,
+      "title": "times out, aborts the old request and switches",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.provider.spec.ts",
+      "index": 11,
+      "title": "never switches on user cancellation",
+      "status": "passed"
+    }
+  ],
+  "KT59": [
+    {
+      "source": "src/modules/chat/chat.stream.spec.ts",
+      "index": 1,
+      "title": "parses byte-fragmented UTF8 and multiple events",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/chat/chat.stream.spec.ts",
+      "index": 2,
+      "title": "does not mark a disconnected stream as success",
+      "status": "passed"
+    }
+  ],
+  "KT60": [
+    {
+      "source": "src/modules/uploads/uploads.service.spec.ts",
+      "index": 1,
+      "title": "detects JPEG, PNG and WEBP magic bytes accurately",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/uploads/uploads.service.spec.ts",
+      "index": 2,
+      "title": "detects MP4 and WEBM video magic bytes accurately",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/uploads/uploads.service.spec.ts",
+      "index": 3,
+      "title": "accepts a valid PNG image and returns its /public/images/courses URL, then deletes it safely",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/uploads/uploads.service.spec.ts",
+      "index": 4,
+      "title": "accepts a valid MP4 video in public/videos and deletes it safely",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/uploads/uploads.service.spec.ts",
+      "index": 5,
+      "title": "rejects and deletes a spoofed file whose magic bytes are not an image or video",
+      "status": "passed"
+    },
+    {
+      "source": "src/modules/uploads/uploads.service.spec.ts",
+      "index": 6,
+      "title": "ignores external URLs or path traversal attempts in deleteLocalFile",
+      "status": "passed"
+    }
+  ],
+  "KT61": [
+    {
+      "source": "client/src/composables/useClientPagination.test.ts",
+      "index": 1,
+      "title": "shows six student courses and the remaining five without overlap",
+      "status": "passed"
+    },
+    {
+      "source": "client/src/composables/useClientPagination.test.ts",
+      "index": 5,
+      "title": "resets to page one when a filter changes, even if its page count is unchanged",
+      "status": "passed"
+    },
+    {
+      "source": "client/src/composables/useClientPagination.test.ts",
+      "index": 6,
+      "title": "moves to the last valid page when refreshed data shrinks",
+      "status": "passed"
+    }
+  ],
+  "KT62": [
+    {
+      "browser_checkpoint": "HT01",
+      "source": "scripts/qa-coupons.mjs",
+      "result_file": "browser/results.json",
+      "status": "passed"
+    }
+  ],
+  "KT63": [
+    {
+      "browser_checkpoint": "HT02",
+      "source": "scripts/qa-coupons.mjs",
+      "result_file": "browser/results.json",
+      "status": "passed"
+    }
+  ],
+  "KT64": [
+    {
+      "browser_checkpoint": "HT03",
+      "source": "scripts/qa-coupons.mjs",
+      "result_file": "browser/results.json",
+      "status": "passed"
+    }
+  ],
+  "KT65": [
+    {
+      "browser_checkpoint": "HT04",
+      "source": "scripts/qa-coupons.mjs",
+      "result_file": "browser/results.json",
+      "status": "passed"
+    }
+  ],
+  "KT66": [
+    {
+      "browser_checkpoint": "HT05",
+      "source": "scripts/qa-coupons.mjs",
+      "result_file": "browser/results.json",
+      "status": "passed"
+    }
+  ]
+}

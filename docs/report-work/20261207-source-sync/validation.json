@@ -1,0 +1,64 @@
+{
+  "scope": "Phần I, Chương 1, Chương 2; navigation updated for pagination",
+  "changed_package_parts": [
+    "word/footnotes.xml",
+    "word/_rels/footnotes.xml.rels",
+    "word/document.xml",
+    "word/_rels/document.xml.rels"
+  ],
+  "chapters_3_4_preserved": true,
+  "source_parts": 41,
+  "final_parts": 42,
+  "verified_pageref_results": 282,
+  "footnotes": 27,
+  "source_sha256": "1e69e596a2ef0f7167423a2a47260b9a54ca1ff492945ab88156b01af1f4e101",
+  "final_sha256": "76144fbd5e404196adf66949cd0ffbbba3b1cffb475595983bc5d0ef49bfc823",
+  "rendered_pages": 139,
+  "visual_review": "All 139 pages reviewed; new tables, supplemental use-case figure, citations and navigation checked. Existing page breaks and unrelated chapter layout retained.",
+  "code_evidence": {
+    "auth": {
+      "src/modules/auth/auth.service.ts": "0f092e16714648bb095377ed2558f1747fd03d222decf9a6c951c24c5365722c",
+      "src/modules/auth/auth.controller.ts": "e9bf925165a670f4fa5284fc265f9dd0c2b5d409751efef440ecf1b8fc4e8899",
+      "client/src/services/http.ts": "81c39a91138bd07aeddec025d1c70cd253e1d9c36d87e727ac233312f345a61a",
+      "client/src/stores/auth.store.ts": "998d7cb32db4653d3f8ea00df44d10143941ed2c06113ca6e722653c81b67f48"
+    },
+    "courses_learning": {
+      "src/modules/courses/course-manage.service.ts": "74843539c34ee9d797e1341af88001e5a4f5b2ebbedcb3953d621b93e6eca697",
+      "src/modules/enrollments/enrollments.service.ts": "b96332092f94f46e9f512d3ecf12e4fba6235ab95ea27a440f92e1f7dc85938f",
+      "client/src/components/learning/LessonVideoPlayer.vue": "78ad52f76014b3e7ba00bf2f245b7ad3f96605bed7f3d03ab52f05110a5cf97f"
+    },
+    "orders_coupons": {
+      "src/modules/orders/orders.service.ts": "e36db667f189130d62b39e897eea6f24177d7478feffb6a0f155da3e298ce21e",
+      "src/modules/coupons/coupons.service.ts": "71dde4eba7b8c9f799ecd4e36b178f392042bebc81d33cbc2ddc8b586cfd0677",
+      "src/modules/coupons/coupons.controller.ts": "d369d7444838fcf7097bb96dc37badcdab291e99f8374825381bd8c6466a6e72",
+      "src/modules/coupons/schemas/coupon-redemption.schema.ts": "1cf145b8f21758e9d0f3880abff6f2da47a6b2deb686a9b0b95f565b04644748",
+      "client/src/pages/manage/ManageCouponsPage.vue": "a0e99f85fcd78eb2c5ecb460bfdac5842014795eee5e9e8bd0d9aa076f373067",
+      "client/src/composables/useStudentOrders.ts": "d189370868deb82a3b6c76c0996e2b81384750cd6d26f48e741ab350f01a9b91"
+    },
+    "chatbot": {
+      "src/modules/chat/chat.service.ts": "4264b1f5e757c886791ae1353e1421fc3da7a5682749d17bdfd886d3caca37f3",
+      "src/modules/chat/chat.read.service.ts": "ad29c10043afaf0147956d9be5c962da4627ec16ec3d4ced887e322d4fc05840",
+      "src/modules/chat/chat.staff.service.ts": "96ef3a7ebba854f3d808fc6c95259eef93d53d15e4831778b1861aa5ff4ee123",
+      "src/modules/chat/chat.access.ts": "45a0e5d60ce7711c184fae1362e9b6c00c220f9277ef66519606d508f4860481",
+      "src/modules/chat/chat.provider.ts": "762260cf9ab786410c3a0022d1c432f5ec7a6b125c71af475d67c5241953e0f3",
+      "src/modules/chat/chat.context.ts": "dbbe5eb7efd74b627db0942379fa2f64765c84ecba8a066c9aafcb698e4480cf",
+      "src/modules/chat/chat.controller.ts": "42ba06d258dacd0ea6af157af955c25d0f5745eccd6835e2631d7c208932fa8d",
+      "src/modules/chat/chat.identity.guard.ts": "55de0ae3c76fb4060a6dce8c2c0b7da16695d051da7041faf77e26147caf0079",
+      "client/src/services/chat.api.ts": "2a65c7c1b9928d23a08dd5c6201184fd9645a8e11f17203ef0654ba0d12a767b"
+    },
+    "reviews_certificates": {
+      "src/modules/questions/questions.service.ts": "8357836cc6a489540d28e2e842407067cf7c62d50ebdbf48db014fcebd738c4e",
+      "src/modules/reviews/reviews.service.ts": "36667e2e7dd676dcb29a5ccd7ce1903c2e272ca3f0dd0342e665427f1ded7f02",
+      "client/src/components/certificate/CertificateCardView.vue": "608ec86c1cd23b4e7af4df180f2dda09e5f59e364461070ee4557a667ac88680"
+    },
+    "configuration_tests": {
+      "package.json": "e343328bb566975f7173ef25116ebaad98f2ba99ce109c84999a74f1d77b6cd3",
+      "client/package.json": "80bde341696c289e2501369d17243d64f5022b7f8e2ba5332e7166458173ef80",
+      "vitest.config.ts": "e4b6f1282e831399a41c82dabdb60e0cd38a37eb6057a186c75163664e8c6231",
+      "client/vitest.config.ts": "17bd8861db299b3a16fe25f98f4c8a296a16e04de810d974b709e7b38058f2fc",
+      "src/modules/coupons/coupons.integration.spec.ts": "32cd5ce24a8f3bf10cd2a6b112166155c5fe0e63b8ef7454a56acb1eda720fda",
+      "src/modules/chat/chat.roles.spec.ts": "b0bfa4d8919c597f983bdb7f63118474573786955c9ce90dc321b9dcdfaaa4a8"
+    }
+  },
+  "application_tests": "Not rerun for this document-only update. No new test pass counts asserted."
+}

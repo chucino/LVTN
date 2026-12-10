@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "db": "nextcode_report_qa_1796913385297_23480",
+  "external": {
+    "email": "captured in memory; not sent",
+    "payos": "stub",
+    "ai": "disabled"
+  },
+  "results": [
+    {
+      "id": "KT49-preserve-progress",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "8 concurrent real enrollment grants",
+          "missing second progress created once",
+          "existing watch position and quiz result preserved",
+          "lesson lock states preserved"
+        ],
+        "progressRows": 2
+      }
+    }
+  ],
+  "trace": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    }
+  ]
+}

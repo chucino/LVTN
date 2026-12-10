@@ -1,0 +1,392 @@
+[
+  [
+    "Tên dự án",
+    "Tên dự án",
+    "Hệ thống hỗ trợ khám phá và cung cấp dịch vụ địa phương",
+    "Hệ thống hỗ trợ khám phá và cung cấp dịch vụ địa phương"
+  ],
+  [
+    "Người kiểm thử",
+    "Người kiểm thử",
+    "Võ Minh Hiếu (dự kiến)",
+    "Võ Minh Hiếu (dự kiến)"
+  ],
+  [
+    "Ngày kiểm thử",
+    "Ngày kiểm thử",
+    "Chưa xác định cho nghiệm thu toàn luồng",
+    "Chưa xác định cho nghiệm thu toàn luồng"
+  ],
+  [
+    "Mã yêu cầu",
+    "Mã kịch bản",
+    "Mô tả",
+    "Số lượng test case"
+  ],
+  [
+    "UC-02",
+    "TS_01",
+    "Kiểm thử đăng nhập với thông tin hợp lệ.",
+    "1"
+  ],
+  [
+    "UC-02",
+    "TS_02",
+    "Kiểm thử đăng nhập bằng mật khẩu sai.",
+    "1"
+  ],
+  [
+    "UC-06",
+    "TS_03",
+    "Kiểm thử đăng nhập mới thay thế phiên trước.",
+    "1"
+  ],
+  [
+    "UC-19",
+    "TS_04",
+    "Kiểm thử khóa và mở khóa tài khoản.",
+    "1"
+  ],
+  [
+    "UC-03",
+    "TS_05",
+    "Kiểm thử lọc danh mục và khu vực dịch vụ.",
+    "1"
+  ],
+  [
+    "UC-03",
+    "TS_06",
+    "Kiểm thử điều kiện xuất hiện công khai.",
+    "1"
+  ],
+  [
+    "UC-05",
+    "TS_07",
+    "Kiểm thử chỉ đường đến dịch vụ.",
+    "1"
+  ],
+  [
+    "UC-05",
+    "TS_08",
+    "Kiểm thử tra cứu khi từ chối quyền vị trí.",
+    "1"
+  ],
+  [
+    "UC-07\nUC-20",
+    "TS_09",
+    "Kiểm thử đăng ký và duyệt dịch vụ mới.",
+    "1"
+  ],
+  [
+    "UC-07",
+    "TS_10",
+    "Kiểm thử thiếu trường bắt buộc khi đăng ký.",
+    "1"
+  ],
+  [
+    "UC-17\nUC-20",
+    "TS_11",
+    "Kiểm thử từ chối bản sửa thông tin giới thiệu.",
+    "1"
+  ],
+  [
+    "UC-22",
+    "TS_12",
+    "Kiểm thử thêm, sửa, xóa danh mục và kiểm tra phụ thuộc.",
+    "1"
+  ],
+  [
+    "UC-09\nUC-10",
+    "TS_13",
+    "Kiểm thử ghép nối từ yêu cầu công khai.",
+    "1"
+  ],
+  [
+    "UC-10",
+    "TS_14",
+    "Kiểm thử không chọn đề nghị đã hết hạn.",
+    "1"
+  ],
+  [
+    "UC-08",
+    "TS_15",
+    "Kiểm thử tranh chấp chỗ cuối của dịch vụ.",
+    "1"
+  ],
+  [
+    "UC-12",
+    "TS_16",
+    "Kiểm thử hai bên xác nhận hoàn tất.",
+    "1"
+  ],
+  [
+    "UC-08",
+    "TS_17",
+    "Kiểm thử tạo phiếu đặt món trước.",
+    "1"
+  ],
+  [
+    "UC-12",
+    "TS_18",
+    "Kiểm thử chuẩn bị món và khách xác nhận lấy.",
+    "1"
+  ],
+  [
+    "UC-08",
+    "TS_19",
+    "Kiểm thử tạo giao hộ từ phiếu món sẵn sàng.",
+    "1"
+  ],
+  [
+    "UC-13",
+    "TS_20",
+    "Kiểm thử phiếu đặt món hết hạn phản hồi.",
+    "1"
+  ],
+  [
+    "UC-08",
+    "TS_21",
+    "Kiểm thử tạo và nhận yêu cầu giao hộ.",
+    "1"
+  ],
+  [
+    "UC-11",
+    "TS_22",
+    "Kiểm thử bảo vệ tin nhắn và vị trí riêng.",
+    "1"
+  ],
+  [
+    "UC-12",
+    "TS_23",
+    "Kiểm thử bàn giao và xác nhận đã nhận hàng.",
+    "1"
+  ],
+  [
+    "UC-13",
+    "TS_24",
+    "Kiểm thử kết thúc kết nối và trạng thái tiếp nhận.",
+    "1"
+  ],
+  [
+    "UC-15",
+    "TS_25",
+    "Kiểm thử đăng đánh giá trực tiếp.",
+    "1"
+  ],
+  [
+    "UC-15",
+    "TS_26",
+    "Kiểm thử sửa đánh giá hiện có.",
+    "1"
+  ],
+  [
+    "UC-15",
+    "TS_27",
+    "Kiểm thử chặn chủ dịch vụ tự đánh giá.",
+    "1"
+  ],
+  [
+    "UC-15",
+    "TS_28",
+    "Kiểm thử đánh giá có nguồn từ kết nối.",
+    "1"
+  ],
+  [
+    "UC-16",
+    "TS_29",
+    "Kiểm thử gửi báo cáo đúng nguồn.",
+    "1"
+  ],
+  [
+    "UC-27",
+    "TS_30",
+    "Kiểm thử quyết định xử lý có lý do.",
+    "1"
+  ],
+  [
+    "UC-16\nUC-27",
+    "TS_31",
+    "Kiểm thử kháng cáo quyết định xử lý.",
+    "1"
+  ],
+  [
+    "UC-12\nUC-16",
+    "TS_32",
+    "Kiểm thử tranh chấp chặn tự động hoàn tất giao hàng.",
+    "1"
+  ],
+  [
+    "UC-14",
+    "TS_33",
+    "Kiểm thử cảnh báo khi mở ứng dụng và chạy nền.",
+    "1"
+  ],
+  [
+    "UC-14",
+    "TS_34",
+    "Kiểm thử màn hình khóa và dừng cảnh báo.",
+    "1"
+  ],
+  [
+    "UC-14",
+    "TS_35",
+    "Kiểm thử điều hướng từ thông báo và đổi tài khoản.",
+    "1"
+  ],
+  [
+    "UC-14",
+    "TS_36",
+    "Kiểm thử bỏ qua cảnh báo không từ chối yêu cầu.",
+    "1"
+  ],
+  [
+    "UC-06",
+    "TS_37",
+    "Kiểm thử GPS mới nhất dùng chung trong một phiên.",
+    "1"
+  ],
+  [
+    "UC-06\nUC-12",
+    "TS_38",
+    "Kiểm thử GPS quá hạn, sai số lớn và điểm mô phỏng.",
+    "1"
+  ],
+  [
+    "UC-11",
+    "TS_39",
+    "Kiểm thử gián đoạn mạng và gửi lại thao tác.",
+    "1"
+  ],
+  [
+    "UC-03",
+    "TS_40",
+    "Kiểm thử đo tải kết quả và phản hồi bộ lọc cũ.",
+    "1"
+  ],
+  [
+    "UC-01",
+    "TS_41",
+    "Kiểm thử đăng ký và xác thực tài khoản mới.",
+    "1"
+  ],
+  [
+    "UC-01",
+    "TS_42",
+    "Kiểm thử đăng ký bằng email đã tồn tại.",
+    "1"
+  ],
+  [
+    "UC-01",
+    "TS_43",
+    "Kiểm thử mã xác thực sai hoặc đã sử dụng.",
+    "1"
+  ],
+  [
+    "UC-02",
+    "TS_44",
+    "Kiểm thử khôi phục mật khẩu.",
+    "1"
+  ],
+  [
+    "UC-06",
+    "TS_45",
+    "Kiểm thử cập nhật thông tin cá nhân.",
+    "1"
+  ],
+  [
+    "UC-06",
+    "TS_46",
+    "Kiểm thử đổi mật khẩu từ trang cá nhân.",
+    "1"
+  ],
+  [
+    "UC-06",
+    "TS_47",
+    "Kiểm thử đăng xuất và ngăn dùng lại phiên.",
+    "1"
+  ],
+  [
+    "UC-04",
+    "TS_48",
+    "Kiểm thử khám phá và xem địa điểm.",
+    "1"
+  ],
+  [
+    "UC-08",
+    "TS_49",
+    "Kiểm thử gửi yêu cầu đặt phương tiện trực tiếp.",
+    "1"
+  ],
+  [
+    "UC-10",
+    "TS_50",
+    "Kiểm thử rút đề nghị trước khi khách chọn.",
+    "1"
+  ],
+  [
+    "UC-09",
+    "TS_51",
+    "Kiểm thử chỉnh sửa nhu cầu đang công khai.",
+    "1"
+  ],
+  [
+    "UC-18",
+    "TS_52",
+    "Kiểm thử vận hành và cấu hình dịch vụ của chủ sở hữu.",
+    "1"
+  ],
+  [
+    "UC-23",
+    "TS_53",
+    "Kiểm thử quyền chức năng theo loại hình và dịch vụ.",
+    "1"
+  ],
+  [
+    "UC-21",
+    "TS_54",
+    "Kiểm thử đình chỉ và gỡ đình chỉ dịch vụ.",
+    "1"
+  ],
+  [
+    "UC-28",
+    "TS_55",
+    "Kiểm thử kiểm duyệt đánh giá và điểm tổng hợp.",
+    "1"
+  ],
+  [
+    "UC-24",
+    "TS_56",
+    "Kiểm thử quản lý phân loại địa điểm.",
+    "1"
+  ],
+  [
+    "UC-25",
+    "TS_57",
+    "Kiểm thử tạo, sửa, công khai và ẩn địa điểm.",
+    "1"
+  ],
+  [
+    "UC-26",
+    "TS_58",
+    "Kiểm thử nhập địa điểm từ tệp hợp lệ.",
+    "1"
+  ],
+  [
+    "UC-26",
+    "TS_59",
+    "Kiểm thử nhập tệp có dòng sai và tên tương tự.",
+    "1"
+  ],
+  [
+    "UC-19",
+    "TS_60",
+    "Kiểm thử phân quyền truy cập trang quản trị.",
+    "1"
+  ],
+  [
+    "UC-29",
+    "TS_61",
+    "Kiểm thử giám sát và truy vết quyết định.",
+    "1"
+  ]
+]

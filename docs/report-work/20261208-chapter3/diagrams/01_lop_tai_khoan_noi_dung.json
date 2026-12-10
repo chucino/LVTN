@@ -1,0 +1,1755 @@
+{
+  "name": "G",
+  "directed": true,
+  "strict": false,
+  "_draw_": 
+  [
+    {
+      "op": "c",
+      "grad": "none",
+      "color": "#fffffe00"
+    },
+    {
+      "op": "C",
+      "grad": "none",
+      "color": "#ffffff"
+    },
+    {
+      "op": "P",
+      "points": [[-8.640,-8.640],[-8.640,629.390],[393.140,629.390],[393.140,-8.640]]
+    }
+  ],
+  "bb": "0,0,384.5,620.75",
+  "bgcolor": "white",
+  "dpi": "220",
+  "nodesep": "0.40",
+  "outputorder": "edgesfirst",
+  "pad": "0.12",
+  "ranksep": "0.55",
+  "splines": "spline",
+  "xdotversion": "1.7",
+  "_subgraph_cnt": 4,
+  "objects": [
+    {
+      "name": "%1",
+      "bgcolor": "white",
+      "dpi": "220",
+      "nodesep": "0.40",
+      "outputorder": "edgesfirst",
+      "pad": "0.12",
+      "rank": "same",
+      "ranksep": "0.55",
+      "splines": "spline",
+      "_gvid": 0,
+      "nodes": [
+        4,5
+      ]
+    },
+    {
+      "name": "%7",
+      "bgcolor": "white",
+      "dpi": "220",
+      "nodesep": "0.40",
+      "outputorder": "edgesfirst",
+      "pad": "0.12",
+      "rank": "same",
+      "ranksep": "0.55",
+      "splines": "spline",
+      "_gvid": 1,
+      "nodes": [
+        6,7
+      ]
+    },
+    {
+      "name": "%13",
+      "bgcolor": "white",
+      "dpi": "220",
+      "nodesep": "0.40",
+      "outputorder": "edgesfirst",
+      "pad": "0.12",
+      "rank": "same",
+      "ranksep": "0.55",
+      "splines": "spline",
+      "_gvid": 2,
+      "nodes": [
+        8,9
+      ]
+    },
+    {
+      "name": "%19",
+      "bgcolor": "white",
+      "dpi": "220",
+      "nodesep": "0.40",
+      "outputorder": "edgesfirst",
+      "pad": "0.12",
+      "rank": "same",
+      "ranksep": "0.55",
+      "splines": "spline",
+      "_gvid": 3,
+      "nodes": [
+        10,11
+      ]
+    },
+    {
+      "_gvid": 4,
+      "name": "User",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [73.380,603.350],
+          "align": "l",
+          "width": 27.750,
+          "text": "User"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [40.000,574.600],
+          "align": "l",
+          "width": 66.000,
+          "text": "email: string"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [40.000,558.850],
+          "align": "l",
+          "width": 51.750,
+          "text": "role: Role"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [40.000,543.100],
+          "align": "l",
+          "width": 94.500,
+          "text": "status: UserStatus"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[33.000,592.000],[33.000,592.000],[141.500,592.000],[141.500,592.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[33.000,531.750],[33.000,620.750],[141.500,620.750],[141.500,531.750]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>User<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">email: string<BR ALIGN=\"LEFT\"\/>role: Role<BR ALIGN=\"LEFT\"\/>status: UserStatus<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "87.25,576.25",
+      "shape": "plain",
+      "width": "1.5069"
+    },
+    {
+      "_gvid": 5,
+      "name": "Otp",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [310.380,603.350],
+          "align": "l",
+          "width": 21.750,
+          "text": "Otp"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [265.000,574.600],
+          "align": "l",
+          "width": 66.000,
+          "text": "email: string"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [265.000,558.850],
+          "align": "l",
+          "width": 112.500,
+          "text": "purpose: OtpPurpose"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [265.000,543.100],
+          "align": "l",
+          "width": 81.000,
+          "text": "expiresAt: Date"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[258.000,592.000],[258.000,592.000],[384.500,592.000],[384.500,592.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[258.000,531.750],[258.000,620.750],[384.500,620.750],[384.500,531.750]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>Otp<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">email: string<BR ALIGN=\"LEFT\"\/>purpose: OtpPurpose<BR ALIGN=\"LEFT\"\/>expiresAt: Date<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "321.25,576.25",
+      "shape": "plain",
+      "width": "1.7569"
+    },
+    {
+      "_gvid": 6,
+      "name": "RefreshToken",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [44.880,431.350],
+          "align": "l",
+          "width": 84.750,
+          "text": "RefreshToken"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [35.500,402.600],
+          "align": "l",
+          "width": 87.000,
+          "text": "userId: ObjectId"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [35.500,386.850],
+          "align": "l",
+          "width": 93.750,
+          "text": "tokenHash: string"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [35.500,371.100],
+          "align": "l",
+          "width": 103.500,
+          "text": "isRevoked: boolean"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[28.500,420.000],[28.500,420.000],[146.000,420.000],[146.000,420.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[28.500,359.750],[28.500,448.750],[146.000,448.750],[146.000,359.750]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>RefreshToken<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">userId: ObjectId<BR ALIGN=\"LEFT\"\/>tokenHash: string<BR ALIGN=\"LEFT\"\/>isRevoked: boolean<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "87.25,404.25",
+      "shape": "plain",
+      "width": "1.6319"
+    },
+    {
+      "_gvid": 7,
+      "name": "Category",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [216.500,415.600],
+          "align": "l",
+          "width": 55.500,
+          "text": "Category"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [210.880,386.850],
+          "align": "l",
+          "width": 66.750,
+          "text": "name: string"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[203.880,404.250],[203.880,404.250],[284.620,404.250],[284.620,404.250]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[203.880,375.500],[203.880,433.000],[284.620,433.000],[284.620,375.500]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "0.79861",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>Category<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">name: string<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "244.25,404.25",
+      "shape": "plain",
+      "width": "1.1215"
+    },
+    {
+      "_gvid": 8,
+      "name": "Course",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [66.250,259.350],
+          "align": "l",
+          "width": 42.000,
+          "text": "Course"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [29.500,230.600],
+          "align": "l",
+          "width": 114.750,
+          "text": "instructorId: ObjectId"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [29.500,214.850],
+          "align": "l",
+          "width": 115.500,
+          "text": "categoryId: ObjectId?"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [29.500,199.100],
+          "align": "l",
+          "width": 108.000,
+          "text": "status: CourseStatus"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [29.500,183.350],
+          "align": "l",
+          "width": 102.750,
+          "text": "chapters: Chapter[]"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[22.500,248.000],[22.500,248.000],[152.000,248.000],[152.000,248.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[22.500,172.000],[22.500,276.750],[152.000,276.750],[152.000,172.000]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.4549",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>Course<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">instructorId: ObjectId<BR ALIGN=\"LEFT\"\/>categoryId: ObjectId?<BR ALIGN=\"LEFT\"\/>status: CourseStatus<BR ALIGN=\"LEFT\"\/>chapters: Chapter[]<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "87.25,224.38",
+      "shape": "plain",
+      "width": "1.7986"
+    },
+    {
+      "_gvid": 9,
+      "name": "Chapter",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [237.880,251.470],
+          "align": "l",
+          "width": 48.750,
+          "text": "Chapter"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [216.500,222.720],
+          "align": "l",
+          "width": 57.750,
+          "text": "title: string"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [216.500,206.970],
+          "align": "l",
+          "width": 77.250,
+          "text": "order: number"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [216.500,191.220],
+          "align": "l",
+          "width": 91.500,
+          "text": "lessons: Lesson[]"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[209.500,240.120],[209.500,240.120],[315.000,240.120],[315.000,240.120]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[209.500,179.880],[209.500,268.880],[315.000,268.880],[315.000,179.880]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>Chapter<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">title: string<BR ALIGN=\"LEFT\"\/>order: number<BR ALIGN=\"LEFT\"\/>lessons: Lesson[]<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "262.25,224.38",
+      "shape": "plain",
+      "width": "1.4653"
+    },
+    {
+      "_gvid": 10,
+      "name": "Lesson",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [66.620,71.600],
+          "align": "l",
+          "width": 41.250,
+          "text": "Lesson"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [7.000,42.850],
+          "align": "l",
+          "width": 81.750,
+          "text": "videoUrl: string"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [7.000,27.100],
+          "align": "l",
+          "width": 93.000,
+          "text": "duration: number"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [7.000,11.350],
+          "align": "l",
+          "width": 160.500,
+          "text": "quizQuestions: QuizQuestion[]"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[0.000,60.250],[0.000,60.250],[174.500,60.250],[174.500,60.250]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[0.000,0.000],[0.000,89.000],[174.500,89.000],[174.500,0.000]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>Lesson<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">videoUrl: string<BR ALIGN=\"LEFT\"\/>duration: number<BR ALIGN=\"LEFT\"\/>quizQuestions: QuizQuestion[]<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "87.25,44.5",
+      "shape": "plain",
+      "width": "2.4236"
+    },
+    {
+      "_gvid": 11,
+      "name": "QuizQuestion",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [259.120,71.600],
+          "align": "l",
+          "width": 80.250,
+          "text": "QuizQuestion"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [239.250,42.850],
+          "align": "l",
+          "width": 77.250,
+          "text": "content: string"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [239.250,27.100],
+          "align": "l",
+          "width": 86.250,
+          "text": "options: string[]"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [239.250,11.350],
+          "align": "l",
+          "width": 120.000,
+          "text": "correctOption: number"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[232.250,60.250],[232.250,60.250],[366.250,60.250],[366.250,60.250]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[232.250,0.000],[232.250,89.000],[366.250,89.000],[366.250,0.000]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>QuizQuestion<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">content: string<BR ALIGN=\"LEFT\"\/>options: string[]<BR ALIGN=\"LEFT\"\/>correctOption: number<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "299.25,44.5",
+      "shape": "plain",
+      "width": "1.8611"
+    }
+  ],
+  "edges": [
+    {
+      "_gvid": 0,
+      "tail": 4,
+      "head": 5,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "pos": "e,258.12,573.9 141.39,574.21 154.16,573.81 167.72,573.45 180.33,573.25 203.1,572.88 227.92,573.18 250.31,573.7",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 2,
+      "tail": 4,
+      "head": 6,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "minlen": "2",
+      "pos": "e,77.636,448.51 77.631,531.91 76.125,508.93 75.973,480.56 77.176,456.49",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 5,
+      "tail": 6,
+      "head": 7,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "pos": "e,203.88,404.25 145.82,404.25 162.6,404.25 179.38,404.25 196.17,404.25",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 6,
+      "tail": 6,
+      "head": 8,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "minlen": "2",
+      "pos": "e,87.25,276.57 87.25,360.19 87.25,337.46 87.25,309.23 87.25,284.48",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 8,
+      "tail": 8,
+      "head": 9,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "pos": "e,209.64,191.34 151.85,187.78 168.7,183.82 185.56,184.24 202.41,189.02",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 10,
+      "tail": 8,
+      "head": 10,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "minlen": "2",
+      "pos": "e,87.25,88.946 87.25,172.4 87.25,148.7 87.25,120.57 87.25,96.819",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 12,
+      "tail": 10,
+      "head": 11,
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "11",
+      "label": "",
+      "pos": "e,232.33,15.662 174.2,12.203 191.01,10.301 207.81,10.916 224.61,14.046",
+      "style": "invis",
+      "weight": "100"
+    },
+    {
+      "_gvid": 3,
+      "tail": 4,
+      "head": 6,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[96.870,531.910],[98.550,506.340],[98.540,474.070],[96.860,448.510]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [93.270,452.530],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [101.260,522.100],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "constraint": "false",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "93.27,455.66",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "96.869,531.91 98.545,506.34 98.544,474.07 96.864,448.51",
+      "tail_lp": "101.26,525.23",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 1,
+      "tail": 4,
+      "head": 5,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "dashed"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[141.230,576.250],[173.740,576.250],[215.500,576.250],[250.620,576.250]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[256.790,576.250],[250.290,579.180],[254.750,576.250],[250.290,576.250],[250.290,576.250],[250.290,576.250],[254.750,576.250],[250.290,573.330]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [199.750,582.500],
+          "align": "c",
+          "width": 87.750,
+          "text": "email (liên kết logic)"
+        }
+      ],
+      "arrowhead": "open",
+      "arrowsize": "0.65",
+      "color": "black",
+      "constraint": "false",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "label": "email (liên kết logic)",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "lp": "199.75,585.62",
+      "pos": "e,258,576.25 141.23,576.25 173.74,576.25 215.5,576.25 250.62,576.25",
+      "style": "dashed"
+    },
+    {
+      "_gvid": 4,
+      "tail": 4,
+      "head": 8,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[141.480,559.890],[192.430,542.240],[265.710,507.820],[299.250,448.750],[318.780,414.350],[321.080,392.740],[299.250,359.750],[260.340,300.960],[210.770,338.510],[153.250,297.750],[144.650,291.650],[136.340,284.270],[128.690,276.570]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [130.790,281.160],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [335.020,401.120],
+          "align": "c",
+          "width": 40.500,
+          "text": "phụ trách"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [149.360,558.140],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "constraint": "false",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "130.79,284.29",
+      "headlabel": "0..*",
+      "label": "phụ trách",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "lp": "335.02,404.25",
+      "pos": "141.48,559.89 192.43,542.24 265.71,507.82 299.25,448.75 318.78,414.35 321.08,392.74 299.25,359.75 260.34,300.96 210.77,338.51 153.25,297.75 144.65,291.65 136.34,284.27 128.69,276.57",
+      "tail_lp": "149.36,561.27",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 7,
+      "tail": 7,
+      "head": 8,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[222.400,375.620],[204.930,353.820],[179.590,322.860],[156.250,296.750],[150.280,290.070],[143.880,283.160],[137.490,276.380]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [139.330,281.040],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [221.170,364.590],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "constraint": "false",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "139.33,284.17",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "222.4,375.62 204.93,353.82 179.59,322.86 156.25,296.75 150.28,290.07 143.88,283.16 137.49,276.38",
+      "tail_lp": "221.17,367.71",
+      "taillabel": "0..1"
+    },
+    {
+      "_gvid": 9,
+      "tail": 8,
+      "head": 9,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[160.430,262.600],[176.830,265.010],[193.230,263.280],[209.640,257.410]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [201.800,252.680],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[160.400,262.600],[156.080,264.420],[152.730,261.130],[157.050,259.310]]
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [157.900,263.070],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "arrowtail": "diamond",
+      "color": "black",
+      "constraint": "false",
+      "dir": "both",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "201.8,255.8",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "s,151.85,260.97 160.43,262.6 176.83,265.01 193.23,263.28 209.64,257.41",
+      "tail_lp": "157.9,266.19",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 11,
+      "tail": 9,
+      "head": 10,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[213.680,174.010],[187.370,147.260],[155.150,114.520],[129.830,88.780]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [131.840,93.400],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[213.780,174.110],[218.370,175.070],[219.260,179.670],[214.670,178.720]]
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [217.880,169.450],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "arrowtail": "diamond",
+      "color": "black",
+      "constraint": "false",
+      "dir": "both",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "131.84,96.523",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "s,219.89,180.32 213.68,174.01 187.37,147.26 155.15,114.52 129.83,88.779",
+      "tail_lp": "217.88,172.57",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 13,
+      "tail": 10,
+      "head": 11,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[182.830,77.550],[199.330,78.570],[215.830,77.170],[232.330,73.340]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [224.710,67.780],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[182.870,77.560],[178.760,79.810],[175.100,76.880],[179.210,74.630]]
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [180.760,78.260],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "arrowtail": "diamond",
+      "color": "black",
+      "constraint": "false",
+      "dir": "both",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "224.71,70.902",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "s,174.2,76.797 182.83,77.553 199.33,78.574 215.83,77.169 232.33,73.338",
+      "tail_lp": "180.76,81.386",
+      "taillabel": "1"
+    }
+  ]
+}

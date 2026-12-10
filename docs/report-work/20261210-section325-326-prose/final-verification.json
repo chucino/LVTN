@@ -1,0 +1,14 @@
+{
+  "changed_parts": [
+    "word/document.xml"
+  ],
+  "all_outside_elements_identical": true,
+  "removed_paragraphs": 37,
+  "new_paragraphs": 9,
+  "equations_in_revised_sections": 0,
+  "navigation_page_caches_updated": 120,
+  "all_pages_rendered_and_reviewed": 172,
+  "out_of_page_bounds": 0,
+  "sha256": "8a3e76d15f0360364757c53dcc9645151e8ad99718b9658ce04761d5fdea1b00",
+  "md5": "4278eef748ab08a32d88b5c1f20be0c1"
+}

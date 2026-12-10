@@ -1,0 +1,258 @@
+{
+  "conclusion": [
+    [
+      "part",
+      "PHẦN III. KẾT LUẬN"
+    ],
+    [
+      "body",
+      "Đề tài “Xây dựng hệ thống quản lý, đăng ký khóa học và thanh toán trực tuyến cho trung tâm đào tạo ngắn hạn” đã xây dựng sản phẩm NextCode cho các khóa học lập trình có nội dung biên soạn sẵn. Quá trình thực hiện bao gồm phân tích yêu cầu, thiết kế, cài đặt và kiểm thử, làm cơ sở đánh giá kết quả đạt được và những nội dung cần hoàn thiện."
+    ],
+    [
+      "h2",
+      "1. Kết quả đạt được"
+    ],
+    [
+      "h3",
+      "1.1. Về nghiên cứu, phân tích và thiết kế"
+    ],
+    [
+      "body",
+      "Việc phân tích đã làm rõ trách nhiệm của học viên, giảng viên và quản trị viên cùng các điều kiện chuyển tiếp giữa những công việc liên quan. Đặc tả yêu cầu, sơ đồ trường hợp sử dụng, sơ đồ lớp và các luồng xử lý tạo cơ sở để cài đặt thống nhất quy tắc công bố khóa học, quyền tham gia, hoàn thành bài và xử lý thanh toán."
+    ],
+    [
+      "body",
+      "Kiến trúc giao diện web và máy chủ nghiệp vụ phân định nơi tiếp nhận thao tác, kiểm tra quyền và lưu kết quả. Thiết kế dữ liệu liên kết tài khoản, nội dung học, tiến độ và giao dịch. Mã giảm giá và chatbot được tích hợp vào cấu trúc này, có yêu cầu giữ lịch sử giao dịch và giới hạn phạm vi tra cứu."
+    ],
+    [
+      "h3",
+      "1.2. Về hệ thống và mức độ đáp ứng yêu cầu"
+    ],
+    [
+      "body",
+      "NextCode đã liên kết việc chuẩn bị, xét duyệt khóa học với đăng ký, thanh toán, học tập và ghi nhận hoàn thành. Dữ liệu được quản lý tập trung; thao tác được kiểm tra theo vai trò và đối tượng phụ trách. Cách tổ chức này hỗ trợ trung tâm theo dõi việc cung cấp khóa học và học viên tiếp tục học trên cùng một hệ thống."
+    ],
+    [
+      "body",
+      "Số tiền thanh toán được xác định từ dữ liệu khóa học và chính sách giảm giá khi lập đơn. Cơ chế giữ, sử dụng và trả lượt mã hỗ trợ kiểm soát hạn mức và lưu lịch sử đối chiếu. Chatbot cung cấp thêm cách tra cứu theo quyền, có dẫn nguồn và kiểm tra lại dữ liệu; phạm vi chỉ đọc giúp tách việc hỗ trợ thông tin khỏi thao tác thay đổi nghiệp vụ."
+    ],
+    [
+      "body",
+      "Kết quả Chương 4 xác nhận các trường hợp đã thực hiện phù hợp kết quả mong đợi trong môi trường thử nghiệm đã công bố. Bộ kiểm thử và bằng chứng lưu kèm hỗ trợ kiểm tra lại khi chương trình thay đổi. Đề tài đã hiện thực hóa các mục tiêu chức năng chính; mức độ đáp ứng trong vận hành thực tế vẫn cần được đánh giá với dịch vụ thật và người sử dụng."
+    ],
+    [
+      "h2",
+      "2. Hạn chế"
+    ],
+    [
+      "body",
+      "Phạm vi kiểm thử còn tập trung vào những thành phần và luồng đã lựa chọn. Hoạt động gửi thư, thanh toán qua ngân hàng và chất lượng trả lời của mô hình AI thật chưa được kiểm chứng trong đợt thử. Một số chức năng và quy trình đầy đủ trên trình duyệt cũng chưa được đánh giá; chưa có kiểm thử chịu tải nhiều người dùng hoặc thử nghiệm trên thiết bị di động thật. Vì vậy, kết quả hiện có chưa đủ để kết luận hệ thống sẵn sàng vận hành rộng rãi."
+    ],
+    [
+      "body",
+      "Việc phân phối học liệu và phục hồi giao dịch còn cần hoàn thiện. API học tập có kiểm tra quyền, nhưng tệp tải lên vẫn được phục vụ bằng đường dẫn tĩnh, chưa có liên kết hết hạn để kiểm soát việc truy cập trực tiếp. Các bước ghi nhận thanh toán và cấp quyền học được lưu nối tiếp; trường hợp đã nhận tiền sau khi lượt mã được trả cần được đối soát. Cách tổ chức này đòi hỏi tiếp tục kiểm tra tình huống gián đoạn giữa các bước xử lý."
+    ],
+    [
+      "body",
+      "Điều kiện hoàn thành bài và chứng chỉ hiện phản ánh tiến độ theo quy tắc của chương trình, chưa chứng minh mức độ thành thạo hay hiệu quả học tập. Chatbot chỉ hỗ trợ tra cứu trong phạm vi NextCode; ngữ cảnh có thời hạn và khả năng hiểu câu hỏi còn phụ thuộc dịch vụ mô hình. Luận văn chưa có kết quả đánh giá với người học và giảng viên trong quá trình sử dụng thực tế để xác định mức độ thuận tiện và giá trị hỗ trợ của các chức năng này."
+    ],
+    [
+      "h2",
+      "3. Hướng phát triển"
+    ],
+    [
+      "body",
+      "Cần ưu tiên kiểm thử với email, payOS và dịch vụ AI thật trong điều kiện được kiểm soát; kiểm thử các chức năng chưa được đánh giá và toàn bộ quy trình từ đăng ký đến nhận chứng chỉ. Sau đó, có thể cho một nhóm người học và giảng viên sử dụng thử, kết hợp phản hồi với kiểm tra trên thiết bị thật và nhiều mức tải để xác định các điểm cần chỉnh sửa."
+    ],
+    [
+      "body",
+      "Về vận hành, cần bổ sung cơ chế cấp quyền truy cập học liệu bằng liên kết có thời hạn và kiểm tra lại quyền khi phân phối tệp. Phần thanh toán cần tăng khả năng phát hiện, khôi phục các bước xử lý dở dang và hỗ trợ đối soát giao dịch đến muộn. Việc triển khai cũng cần có phương án sao lưu, phục hồi và theo dõi lỗi phù hợp với dữ liệu khóa học và giao dịch được lưu giữ."
+    ],
+    [
+      "body",
+      "Về học tập, cần hoàn thiện hình thức đánh giá phù hợp với từng khóa để bổ sung cho kết quả theo dõi tiến độ. Chatbot cần được đánh giá bằng bộ câu hỏi theo từng vai trò, có đáp án đối chiếu từ dữ liệu và tình huống thiếu nguồn hoặc hiểu sai yêu cầu. Đây là cơ sở tiếp tục cải thiện độ tin cậy và giá trị sử dụng của NextCode."
+    ]
+  ],
+  "appendix": [
+    [
+      "part",
+      "PHỤ LỤC"
+    ],
+    [
+      "subtitle",
+      "HƯỚNG DẪN SỬ DỤNG VÀ TRA CỨU TÀI LIỆU BỔ TRỢ"
+    ],
+    [
+      "body",
+      "Phụ lục cung cấp trình tự sử dụng cơ bản và chỉ dẫn tra cứu tài liệu của NextCode. Các bước cấu hình, cài đặt và chạy chương trình đã được trình bày ở mục 3.5; các hình giao diện và luồng xử lý tương ứng nằm ở mục 3.4. Hướng dẫn dưới đây mô tả chức năng hiện có, không được dùng thay cho bằng chứng xác nhận chức năng đã được kiểm thử."
+    ],
+    [
+      "h2",
+      "1. Hướng dẫn sử dụng cơ bản"
+    ],
+    [
+      "h3",
+      "1.1. Đối với học viên"
+    ],
+    [
+      "steps",
+      [
+        "Mở website, tra cứu khóa học và xem thông tin chi tiết. Nếu chưa có tài khoản, chọn đăng ký, cung cấp thông tin theo biểu mẫu và xác minh bằng mã gửi đến email; sau đó đăng nhập bằng tài khoản đã được kích hoạt.",
+        "Chọn khóa học phù hợp. Với khóa miễn phí đã công bố, thực hiện đăng ký học. Với khóa Pro, mở trang thanh toán, xem số tiền, chọn hoặc nhập mã giảm giá nếu có và kiểm tra kết quả áp dụng trước khi tạo đơn.",
+        "Thực hiện thanh toán theo hướng dẫn của đơn hàng. Chỉ bắt đầu học khi hệ thống đã ghi nhận quyền tham gia; việc quay về từ trang thanh toán chưa tự xác nhận giao dịch thành công. Khi trạng thái chưa rõ, xem lại đơn hàng thay vì chuyển khoản lặp.",
+        "Mở khóa trong mục “Khóa học của tôi” và học theo thứ tự bài được mở. Xem nội dung hoặc xác nhận đọc bài, làm trắc nghiệm nếu có và kiểm tra tiến độ sau khi hoàn thành. Có thể sử dụng phần hỏi đáp tại bài học trong phạm vi được phép.",
+        "Sau khi hoàn thành khóa theo điều kiện của hệ thống, xem chứng chỉ tại mục “Chứng chỉ của tôi” trong hồ sơ và sử dụng chức năng tải PDF khi cần. Mã chứng chỉ dùng để tra cứu tại trang công khai; chứng chỉ xác nhận hoàn thành khóa theo quy tắc của NextCode."
+      ]
+    ],
+    [
+      "h3",
+      "1.2. Đối với giảng viên"
+    ],
+    [
+      "steps",
+      [
+        "Đăng nhập bằng tài khoản giảng viên và mở khu vực quản lý khóa học. Chọn một khóa được phân công để xem thông tin, biên soạn nội dung hoặc theo dõi học viên.",
+        "Bổ sung chương, bài học, học liệu và câu hỏi trắc nghiệm. Kiểm tra thứ tự nội dung, thời lượng video và đáp án trước khi gửi duyệt. Chế độ xem thử dùng để xem nội dung, không tạo tiến độ hay chứng chỉ cho học viên.",
+        "Gửi khóa đủ điều kiện để quản trị viên xét duyệt. Nếu bị từ chối, xem lý do, chỉnh sửa và gửi lại. Cần lưu ý rằng sửa nội dung khóa đã công bố sẽ đưa khóa về nháp để duyệt lại theo quy tắc hiện tại.",
+        "Theo dõi danh sách học viên, tiến độ và hỏi đáp trong khóa phụ trách. Xem, xử lý báo cáo vi phạm thuộc thẩm quyền; các trường hợp phải chuyển cấp được giải quyết ở tuyến quản trị viên."
+      ]
+    ],
+    [
+      "h3",
+      "1.3. Đối với quản trị viên"
+    ],
+    [
+      "steps",
+      [
+        "Đăng nhập bằng tài khoản quản trị viên, tạo khóa nền và phân công giảng viên. Kiểm tra nội dung khóa chờ duyệt để phê duyệt hoặc từ chối kèm lý do; sử dụng thao tác ẩn, hiện khóa theo trạng thái được phép.",
+        "Quản lý tài khoản và xử lý các báo cáo vi phạm thuộc tuyến quản trị. Trước khi áp dụng biện pháp xử lý, kiểm tra nội dung, lịch sử liên quan và phạm vi ảnh hưởng của quyết định.",
+        "Mở quản lý mã giảm giá, tạo chương trình, thiết lập chính sách rồi phát hành mã. Kiểm tra thời gian, khóa áp dụng, hạn mức và đối tượng nhận trước khi kích hoạt. Chương trình hoặc mã được khôi phục từ thùng rác cần được xem xét và bật lại khi phù hợp.",
+        "Theo dõi đơn hàng, trạng thái thanh toán và giao dịch. Với đơn cần đối soát, kiểm tra thông tin đã nhận và lịch sử lượt mã trước khi xử lý theo chức năng, điều kiện hiện có; không suy ra quyền học chỉ từ ảnh chuyển khoản hoặc trạng thái hiển thị ở trình duyệt."
+      ]
+    ],
+    [
+      "h3",
+      "1.4. Sử dụng chatbot tra cứu"
+    ],
+    [
+      "body",
+      "Mở nút “NextCode AI”, nhập câu hỏi liên quan đến thông tin hoặc cách sử dụng hệ thống và theo dõi trạng thái xử lý. Với câu hỏi về khóa học, tiến độ hoặc đơn hàng, nên nêu rõ đối tượng cần tra cứu, xem nguồn đi kèm và mở thẻ điều hướng để kiểm tra thông tin khi cần. Dữ liệu riêng chỉ được trả theo tài khoản và quyền hiện tại."
+    ],
+    [
+      "body",
+      "Có thể dừng yêu cầu hoặc bắt đầu cuộc trò chuyện mới. Nếu tra cứu thất bại, dùng các trang chức năng để kiểm tra trực tiếp. Chatbot không thực hiện đăng ký, thanh toán hay cập nhật dữ liệu; hội thoại không thay thế hồ sơ nghiệp vụ."
+    ],
+    [
+      "h2",
+      "2. Lưu ý khi chuẩn bị và sử dụng bản chạy"
+    ],
+    [
+      "body",
+      "Người chuẩn bị bản chạy thực hiện theo mục 3.5 và kiểm tra các điều kiện ở Bảng PL.1. Các cổng mặc định có thể thay đổi theo cấu hình nơi chạy; hướng dẫn không cung cấp tài khoản mặc định hoặc giá trị khóa bí mật. Thông tin xác thực dịch vụ được thiết lập riêng ở môi trường máy chủ."
+    ],
+    [
+      "caption",
+      "Bảng PL.1 Các điều kiện cần kiểm tra khi sử dụng bản chạy"
+    ],
+    [
+      "table",
+      {
+        "headers": [
+          "Nội dung",
+          "Điểm cần kiểm tra"
+        ],
+        "widths": [
+          2350,
+          6439
+        ],
+        "rows": [
+          [
+            "Địa chỉ truy cập",
+            "Ở cấu hình phát triển mặc định, giao diện chạy tại http://localhost:5173 và tài liệu API tại http://localhost:3000/api/docs. Dùng địa chỉ thực tế của nơi triển khai nếu đã thay đổi cấu hình."
+          ],
+          [
+            "Dữ liệu và học liệu",
+            "MongoDB phải kết nối được; cơ sở dữ liệu và thư mục học liệu cần được lưu giữ khi thay bản chạy. Dữ liệu mẫu dùng cho phát triển không được coi là dữ liệu giao dịch thực tế."
+          ],
+          [
+            "Xác minh email",
+            "Cần cấu hình SMTP hợp lệ để gửi mã xác minh. Việc khởi động được website chưa đủ xác nhận thư đã đến hộp thư người nhận."
+          ],
+          [
+            "Thanh toán",
+            "Khi dùng payOS thật, cổng thanh toán phải truy cập được địa chỉ nhận thông báo trên máy chủ. Phân biệt rõ chế độ giả lập và giao dịch thật trước khi hướng dẫn người dùng thanh toán."
+          ],
+          [
+            "Tra cứu bằng AI",
+            "Những câu hỏi cần mô hình yêu cầu cấu hình nhà cung cấp hợp lệ. Phản hồi chào hỏi cố định không đủ để xác nhận dịch vụ AI đã kết nối hoặc tra cứu dữ liệu thành công."
+          ]
+        ]
+      }
+    ],
+    [
+      "body",
+      "Nếu gặp lỗi kết nối hoặc kết quả xử lý chưa rõ, kiểm tra trạng thái máy chủ, cơ sở dữ liệu và dịch vụ liên quan trước khi thử lại. Không xóa dữ liệu để xử lý lỗi thanh toán hoặc đăng ký học; cần đối chiếu bản ghi hiện có để tránh tạo thao tác lặp. Các giá trị cấu hình bí mật và thông tin đăng nhập được quản lý riêng, không đưa vào ảnh minh họa hoặc tài liệu bàn giao công khai."
+    ],
+    [
+      "h2",
+      "3. Chỉ dẫn tài liệu và bằng chứng kiểm thử"
+    ],
+    [
+      "body",
+      "Các sơ đồ, mô tả dữ liệu và giao diện được trình bày tại Chương 3; kịch bản, trường hợp kiểm thử và đánh giá kết quả nằm ở Chương 4. Các gói bằng chứng dưới đây phục vụ đối chiếu những kết quả đã công bố. Khi tra cứu, cần đọc phần hướng dẫn trong gói để phân biệt dữ liệu thử với dữ liệu thực và kiểm thử mô phỏng với kết nối dịch vụ thật."
+    ],
+    [
+      "link",
+      [
+        "Bộ bằng chứng kiểm thử ban đầu ngày 08/12/2026",
+        "https://drive.google.com/file/d/1bWKaXV7o1B8LolPFbN7EB4fo_73NFRvM/view"
+      ]
+    ],
+    [
+      "link",
+      [
+        "Bộ bằng chứng rà soát và kiểm thử lại ngày 08/12/2026",
+        "https://drive.google.com/file/d/1dkj1YqCWKamaRqoz77QL8l1ucMfLE4EK/view"
+      ]
+    ],
+    [
+      "caption",
+      "Bảng PL.2 Chỉ dẫn tra cứu bằng chứng kiểm thử"
+    ],
+    [
+      "table",
+      {
+        "headers": [
+          "Nội dung đối chiếu",
+          "Nơi tra cứu và cách sử dụng"
+        ],
+        "widths": [
+          2350,
+          6439
+        ],
+        "rows": [
+          [
+            "Phạm vi từng trường hợp",
+            "Bảng 4.3 ghi điều kiện và kết quả. Trong gói rà soát, case-evidence-map.json liên kết mã KT01–KT66 với các kiểm tra tương ứng; DOC_TOI_TRUOC.txt giải thích phạm vi của gói."
+          ],
+          [
+            "Kết quả lần chạy lại",
+            "rerun-summary.json và browser/results.json trong gói rà soát lưu tổng hợp kiểm thử tự động, tạo bản dựng và các mốc kiểm tra trình duyệt. Đối chiếu theo đúng nhóm kiểm tra, không cộng lặp các đơn vị đếm."
+          ],
+          [
+            "Thay đổi kết quả KT65",
+            "Gói ban đầu lưu sai lệch tràn ngang; gói rà soát lưu lần kiểm tra lại đạt. Ảnh browser/list-390.png và số đo browser/metrics-3.json thể hiện bố cục danh sách ở khung nhìn 390 px sau chỉnh sửa."
+          ],
+          [
+            "Độ bao phủ và giới hạn kết luận",
+            "Chỉ số độ bao phủ trong mục 4.5 lấy từ đợt đo ban đầu, chưa được đo lại trong lần rà soát. Các kết quả về email, thanh toán và AI sử dụng thành phần mô phỏng không xác nhận hoạt động với dịch vụ thật."
+          ]
+        ]
+      }
+    ],
+    [
+      "body",
+      "Các tệp chi tiết được giữ trong gói bằng chứng để tra cứu khi cần, thay vì chép mã nguồn, nhật ký và dữ liệu thử thô vào luận văn. Hình 4.1 minh họa kết quả kiểm tra lại KT65; việc đạt ở màn hình này chỉ áp dụng cho thao tác và kích thước đã kiểm tra, không đại diện cho toàn bộ giao diện hay thiết bị di động thật."
+    ]
+  ]
+}

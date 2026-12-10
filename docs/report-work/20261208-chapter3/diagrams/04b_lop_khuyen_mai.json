@@ -1,0 +1,1046 @@
+{
+  "name": "G",
+  "directed": true,
+  "strict": false,
+  "_draw_": 
+  [
+    {
+      "op": "c",
+      "grad": "none",
+      "color": "#fffffe00"
+    },
+    {
+      "op": "C",
+      "grad": "none",
+      "color": "#ffffff"
+    },
+    {
+      "op": "P",
+      "points": [[-8.640,-8.640],[-8.640,369.390],[441.470,369.390],[441.470,-8.640]]
+    }
+  ],
+  "bb": "0,0,432.83,360.75",
+  "bgcolor": "white",
+  "dpi": "220",
+  "nodesep": "0.40",
+  "outputorder": "edgesfirst",
+  "pad": "0.12",
+  "ranksep": "0.55",
+  "splines": "spline",
+  "xdotversion": "1.7",
+  "_subgraph_cnt": 0,
+  "objects": [
+    {
+      "_gvid": 0,
+      "name": "CouponCampaign",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [12.620,343.350],
+          "align": "l",
+          "width": 106.500,
+          "text": "CouponCampaign"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [7.000,314.600],
+          "align": "l",
+          "width": 114.750,
+          "text": "perUserLimit: number"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [7.000,298.850],
+          "align": "l",
+          "width": 117.750,
+          "text": "policyLocked: boolean"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[0.000,332.000],[0.000,332.000],[131.750,332.000],[131.750,332.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[0.000,287.500],[0.000,360.750],[131.750,360.750],[131.750,287.500]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.0174",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>CouponCampaign<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">perUserLimit: number<BR ALIGN=\"LEFT\"\/>policyLocked: boolean<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "65.875,324.12",
+      "shape": "plain",
+      "width": "1.8299"
+    },
+    {
+      "_gvid": 1,
+      "name": "User",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [312.000,335.480],
+          "align": "l",
+          "width": 27.750,
+          "text": "User"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [291.000,306.730],
+          "align": "l",
+          "width": 69.750,
+          "text": "_id: ObjectId"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[284.000,324.120],[284.000,324.120],[367.750,324.120],[367.750,324.120]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[284.000,295.380],[284.000,352.880],[367.750,352.880],[367.750,295.380]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "0.79861",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>User<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">_id: ObjectId<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "325.88,324.12",
+      "shape": "plain",
+      "width": "1.1632"
+    },
+    {
+      "_gvid": 2,
+      "name": "Order",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [313.620,209.470],
+          "align": "l",
+          "width": 34.500,
+          "text": "Order"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [263.750,180.720],
+          "align": "l",
+          "width": 119.250,
+          "text": "campaignId, couponId"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [263.750,164.970],
+          "align": "l",
+          "width": 134.250,
+          "text": "couponSnapshot: object?"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[256.750,198.120],[256.750,198.120],[405.000,198.120],[405.000,198.120]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[256.750,153.620],[256.750,226.880],[405.000,226.880],[405.000,153.620]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.0174",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>Order<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">campaignId, couponId<BR ALIGN=\"LEFT\"\/>couponSnapshot: object?<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "330.88,190.25",
+      "shape": "plain",
+      "width": "2.059"
+    },
+    {
+      "_gvid": 3,
+      "name": "CouponCode",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [112.620,217.350],
+          "align": "l",
+          "width": 76.500,
+          "text": "CouponCode"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [81.120,188.600],
+          "align": "l",
+          "width": 114.750,
+          "text": "campaignId: ObjectId"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [81.120,172.850],
+          "align": "l",
+          "width": 139.500,
+          "text": "assignedUserId: ObjectId?"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [81.120,157.100],
+          "align": "l",
+          "width": 105.000,
+          "text": "usageLimit: number"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[74.120,206.000],[74.120,206.000],[227.620,206.000],[227.620,206.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[74.120,145.750],[74.120,234.750],[227.620,234.750],[227.620,145.750]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.2361",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>CouponCode<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">campaignId: ObjectId<BR ALIGN=\"LEFT\"\/>assignedUserId: ObjectId?<BR ALIGN=\"LEFT\"\/>usageLimit: number<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "150.88,190.25",
+      "shape": "plain",
+      "width": "2.1319"
+    },
+    {
+      "_gvid": 4,
+      "name": "CouponRedemption",
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 1
+        },
+        {
+          "op": "T",
+          "pt": [225.880,87.350],
+          "align": "l",
+          "width": 120.000,
+          "text": "CouponRedemption"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "t",
+          "fontchar": 0
+        },
+        {
+          "op": "T",
+          "pt": [218.750,58.600],
+          "align": "l",
+          "width": 119.250,
+          "text": "campaignId, couponId"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [218.750,42.850],
+          "align": "l",
+          "width": 81.000,
+          "text": "userId, orderId"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [218.750,27.100],
+          "align": "l",
+          "width": 109.500,
+          "text": "couponSlot, userSlot"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [218.750,11.350],
+          "align": "l",
+          "width": 134.250,
+          "text": "status: RedemptionStatus"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "P",
+          "points": [[211.750,76.000],[211.750,76.000],[360.000,76.000],[360.000,76.000]]
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "p",
+          "points": [[211.750,0.000],[211.750,104.750],[360.000,104.750],[360.000,0.000]]
+        }
+      ],
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "12",
+      "height": "1.4549",
+      "label": "<TABLE BORDER=\"1\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"6\"><TR><TD><B>CouponRedemption<\/B><\/TD><\/TR><HR\/><TR><TD ALIGN=\"LEFT\">campaignId, couponId<BR ALIGN=\"LEFT\"\/>userId, orderId<BR ALIGN=\"LEFT\"\/>couponSlot, userSlot<BR ALIGN=\"LEFT\"\/>status: RedemptionStatus<BR ALIGN=\"LEFT\"\/><\/TD><\/TR><\/TABLE>",
+      "margin": "0.10,0.07",
+      "penwidth": "1.0",
+      "pos": "285.88,52.375",
+      "shape": "plain",
+      "width": "2.059"
+    }
+  ],
+  "edges": [
+    {
+      "_gvid": 0,
+      "tail": 0,
+      "head": 3,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[88.650,287.780],[99.180,271.460],[111.770,251.910],[122.870,234.700]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [115.760,235.230],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [95.770,281.000],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "115.76,238.35",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "88.653,287.78 99.177,271.46 111.77,251.91 122.87,234.7",
+      "tail_lp": "95.769,284.13",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 1,
+      "tail": 0,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[53.400,287.820],[42.220,249.440],[31.530,187.960],[59.880,145.750],[93.550,95.610],[159.760,72.660],[211.850,62.180]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [204.220,56.640],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [55.440,276.960],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "204.22,59.766",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "53.395,287.82 42.217,249.44 31.531,187.96 59.875,145.75 93.55,95.607 159.76,72.665 211.85,62.178",
+      "tail_lp": "55.442,280.09",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 5,
+      "tail": 3,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[193.960,145.880],[207.080,132.680],[221.620,118.050],[235.190,104.390]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [227.470,103.360],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [201.680,140.660],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "227.47,106.48",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "193.96,145.88 207.08,132.68 221.62,118.05 235.19,104.39",
+      "tail_lp": "201.68,143.79",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 4,
+      "tail": 2,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[319.170,153.910],[314.200,138.890],[308.300,121.080],[302.860,104.660]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [301.240,109.370],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..1"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [320.790,142.950],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "301.24,112.5",
+      "headlabel": "0..1",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "319.17,153.91 314.2,138.89 308.3,121.08 302.86,104.66",
+      "tail_lp": "320.79,146.07",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 3,
+      "tail": 1,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[367.260,296.450],[387.170,281.080],[409.030,259.830],[419.880,234.750],[435.570,198.440],[438.270,180.770],[419.880,145.750],[406.740,120.730],[383.420,101.170],[359.870,86.610]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [363.550,90.590],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [375.170,292.140],
+          "align": "c",
+          "width": 5.250,
+          "text": "1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "363.55,93.715",
+      "headlabel": "0..*",
+      "label": "",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "pos": "367.26,296.45 387.17,281.08 409.03,259.83 419.88,234.75 435.57,198.44 438.27,180.77 419.88,145.75 406.74,120.73 383.42,101.17 359.87,86.608",
+      "tail_lp": "375.17,295.27",
+      "taillabel": "1"
+    },
+    {
+      "_gvid": 2,
+      "tail": 1,
+      "head": 3,
+      "_draw_": 
+      [
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "b",
+          "points": [[289.190,295.480],[265.840,277.880],[235.090,254.720],[208.520,234.690]]
+        }
+      ],
+      "_hldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [211.650,238.930],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..*"
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [265.730,258.000],
+          "align": "c",
+          "width": 33.750,
+          "text": "chỉ định"
+        }
+      ],
+      "_tldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Times New Roman"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#000000"
+        },
+        {
+          "op": "T",
+          "pt": [286.060,284.990],
+          "align": "c",
+          "width": 16.500,
+          "text": "0..1"
+        }
+      ],
+      "arrowhead": "none",
+      "arrowsize": "0.65",
+      "color": "black",
+      "fontname": "Times New Roman",
+      "fontsize": "10",
+      "head_lp": "211.65,242.06",
+      "headlabel": "0..*",
+      "label": "chỉ định",
+      "labelangle": "30",
+      "labeldistance": "0.8",
+      "lp": "265.73,261.12",
+      "pos": "289.19,295.48 265.84,277.88 235.09,254.72 208.52,234.69",
+      "tail_lp": "286.06,288.12",
+      "taillabel": "0..1"
+    }
+  ]
+}

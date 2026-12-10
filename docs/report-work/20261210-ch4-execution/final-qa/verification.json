@@ -1,0 +1,18 @@
+{
+  "pages": 170,
+  "only_cached_navigation_render_changed": [
+    10,
+    13
+  ],
+  "navigation_page_numbers_verified": 277,
+  "application_sources": {
+    "verified": true,
+    "files_checked": 239,
+    "changes": []
+  },
+  "final_docx_sha256": "2fbe51badd08438e1002b3877bcff778912ceaa89390614e1e747df28a9192bc",
+  "final_docx_md5": "a678c95a049b130b7dbc4863101db5e4",
+  "certificate_pdf_pages": 1,
+  "certificate_pdf": "extended\\downloads-nextcode_report_qa_1796909998128_27880\\Chung-chi-NC-2026-GFH7YSW5.pdf",
+  "visual_review": "All 170 pages inspected via contact sheets, plus readable Chapter 4 pages and certificate evidence."
+}

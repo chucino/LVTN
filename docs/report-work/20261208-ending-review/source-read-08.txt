@@ -1,0 +1,225 @@
+[976 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | orderCode | Chuỗi | Duy nhất; Bắt buộc | Mã đơn hiển thị, bắt buộc và không trùng.
+2 | payosOrderCode | Số | Duy nhất; Bắt buộc | Mã đơn gửi payOS, bắt buộc và không trùng.
+3 | studentId | Mã tham chiếu | — | Học viên đặt mua.
+4 | courseId | Mã tham chiếu | — | Khóa học được mua.
+5 | originalPrice | Số | — | Giá gốc tại thời điểm lập đơn.
+6 | discountPrice | Số hoặc trống | Có thể trống | Giá ưu đãi của khóa tại thời điểm lập đơn.
+7 | couponCode | Chuỗi hoặc trống | Có thể trống | Mã giảm giá đã áp dụng.
+8 | discountAmount | Số | — | Số tiền được giảm theo mã.
+9 | finalAmount | Số | — | Số tiền phải thanh toán.
+10 | status | Chuỗi | — | PENDING, COMPLETED, CANCELLED hoặc EXPIRED.
+11 | paymentMethod | Chuỗi | — | PAYOS_VIETQR, SIMULATION hoặc MANUAL.
+12 | paymentLinkId | Chuỗi | — | Mã liên kết thanh toán từ payOS.
+13 | checkoutUrl | Chuỗi | — | Địa chỉ trang thanh toán của payOS.
+14 | qrCode | Chuỗi | — | Dữ liệu mã QR do dịch vụ trả về.
+15 | qrImageUrl | Chuỗi | — | Địa chỉ hình mã QR để hiển thị.
+16 | bankBin, bankName | Chuỗi | — | Mã ngân hàng và tên ngân hàng nhận.
+17 | accountNumber, accountName | Chuỗi | — | Số và tên tài khoản nhận tiền.
+18 | transferDescription | Chuỗi | — | Nội dung chuyển khoản.
+19 | transactionReference | Chuỗi | — | Mã tham chiếu giao dịch đã hoàn tất đơn.
+20 | expiresAt | Thời gian | — | Thời điểm hết hạn thanh toán của đơn.
+21 | paidAt | Thời gian | — | Thời điểm ghi nhận thanh toán.
+22 | cancelledAt | Thời gian | — | Thời điểm hủy đơn.
+23 | cancelReason | Chuỗi | — | Lý do hủy đơn nếu có.
+24 | campaignId, couponId | Mã tham chiếu hoặc trống | Có thể trống | Chương trình và mã con được áp dụng.
+25 | couponSnapshot | Đối tượng hoặc trống | Có thể trống; Nhúng | Bản chụp chính sách giảm giá khi tạo đơn.
+26 | paymentReviewReason | Chuỗi hoặc trống | Có thể trống | Lý do cần đối soát, chẳng hạn tiền đến sau khi lượt mã đã được trả.
+[978] 3.3.15 Giao dịch thanh toán
+[979] Lưu lần ghi nhận giao dịch gắn với đơn hàng. Mã reference có chỉ mục duy nhất để hạn chế ghi trùng cùng một mã tham chiếu.
+[980] Tập hợp lưu trữ: payment_transactions. Model trong chương trình: PaymentTransaction.
+[982] Bảng 3.15 Các thuộc tính của PaymentTransaction
+[983 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | orderId | Mã tham chiếu | — | Đơn hàng liên quan.
+2 | orderCode | Chuỗi | — | Mã đơn hàng hiển thị.
+3 | payosOrderCode | Số | — | Mã đơn sử dụng với payOS.
+4 | studentId, courseId | Mã tham chiếu | — | Học viên và khóa học liên quan.
+5 | amount | Số | — | Số tiền của giao dịch, không âm.
+6 | reference | Chuỗi | Duy nhất; Bắt buộc | Mã tham chiếu, bắt buộc và không trùng.
+7 | provider | Chuỗi | — | PAYOS, SIMULATION hoặc MANUAL.
+8 | status | Chuỗi | — | SUCCESS, IGNORED hoặc FAILED theo schema.
+9 | counterAccountBankId | Chuỗi | — | Thông tin ngân hàng đối ứng nếu nhận được.
+10 | counterAccountName | Chuỗi | — | Tên chủ tài khoản đối ứng nếu nhận được.
+11 | counterAccountNumber | Chuỗi | — | Số tài khoản đối ứng nếu nhận được.
+12 | transactionDateTime | Chuỗi | — | Thời gian giao dịch từ nguồn thông tin thanh toán.
+13 | rawPayload | Đối tượng | — | Dữ liệu nguồn; với xác nhận thủ công có thông tin người và thời điểm xác nhận.
+[985] 3.3.16 Hỏi đáp tại bài học
+[986] Câu hỏi và câu trả lời dùng chung một tập hợp. parentId liên kết câu trả lời với nội dung cấp trên; để trống với câu hỏi ban đầu.
+[987] Tập hợp lưu trữ: lesson_comments. Model trong chương trình: LessonComment.
+[989] Bảng 3.16 Các thuộc tính của LessonComment
+[990 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | courseId | Mã tham chiếu | — | Khóa học của cuộc thảo luận.
+2 | lessonId | Mã bài học | — | Bài học liên quan.
+3 | parentId | Mã tham chiếu hoặc trống | Có thể trống | Nội dung cấp trên trong cùng cuộc thảo luận.
+4 | replyToUser | Tài liệu con | Nhúng | Mã và họ tên người đang được trả lời.
+5 | authorId | Mã tham chiếu | — | Người viết nội dung.
+6 | content | Chuỗi | — | Nội dung thảo luận, tối đa 2.000 ký tự.
+7 | visibilityStatus | Chuỗi | — | VISIBLE hoặc HIDDEN.
+8 | moderationNote | Chuỗi | — | Ghi chú xử lý nội dung nếu có.
+9 | violationRecorded | Đúng hoặc sai | — | Đã cộng vi phạm cho nội dung này hay chưa.
+10 | reactions | Danh sách | Nhúng | Mỗi phần tử gồm userId và loại cảm xúc type.
+11 | reports | Danh sách | Nhúng | Thông tin người phản ánh, lý do và thời điểm gửi.
+[992] 3.3.17 Đánh giá khóa học
+[993] Lưu một đánh giá cho mỗi cặp học viên và khóa học. Điểm sao và phần nhận xét được lưu cùng bản ghi.
+[994] Tập hợp lưu trữ: course_reviews. Model trong chương trình: CourseReview.
+[996] Bảng 3.17 Các thuộc tính của CourseReview
+[997 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | courseId, studentId | Mã tham chiếu | Cặp duy nhất | Khóa học được đánh giá và học viên đánh giá; cặp mã không trùng.
+2 | rating | Số | — | Điểm từ 1 đến 5.
+3 | comment | Chuỗi | — | Nhận xét, tối đa 2.000 ký tự.
+4 | hasComment | Đúng hoặc sai | — | Cho biết có nội dung nhận xét.
+5 | visibilityStatus | Chuỗi | — | VISIBLE hoặc HIDDEN.
+6 | moderationNote | Chuỗi | — | Ghi chú xử lý nếu có.
+7 | violationRecorded | Đúng hoặc sai | — | Đã cộng vi phạm cho đánh giá này hay chưa.
+8 | reports | Danh sách | Nhúng | Thông tin người phản ánh, lý do và thời điểm gửi.
+[999] 3.3.18 Báo cáo vi phạm
+[1000] Lưu yêu cầu xem xét một câu hỏi, câu trả lời hoặc nhận xét khóa học, cùng trạng thái và kết quả giải quyết.
+[1001] Tập hợp lưu trữ: reports. Model trong chương trình: Report.
+[1003] Bảng 3.18 Các thuộc tính của Report
+[1004 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | reporterId | Mã tham chiếu | — | Người gửi phản ánh.
+2 | targetType | Chuỗi | — | QUESTION, ANSWER hoặc REVIEW.
+3 | targetId | Mã nội dung | — | Mã bình luận hoặc đánh giá, được hiểu theo targetType.
+4 | targetAuthorId | Mã tham chiếu | — | Tác giả nội dung bị phản ánh.
+5 | courseId | Mã tham chiếu | — | Khóa học liên quan.
+6 | lessonId | Mã bài học hoặc trống | Có thể trống | Bài học liên quan nếu phản ánh nội dung hỏi đáp.
+7 | reason | Chuỗi | — | Lý do phản ánh, tối đa 500 ký tự.
+8 | status | Chuỗi | — | PENDING, ESCALATED, RESOLVED hoặc DISMISSED.
+9 | escalatedToAdmin | Đúng hoặc sai | — | Cho biết báo cáo đã chuyển lên quản trị viên.
+10 | resolvedBy | Mã tham chiếu | — | Người xử lý kết thúc báo cáo.
+11 | resolvedAt | Thời gian | — | Thời điểm xử lý kết thúc.
+12 | actionTaken | Chuỗi | — | DISMISS, DELETE_AND_REMIND, ESCALATE hoặc APPLY_PENALTY.
+13 | moderationNote | Chuỗi | — | Ghi chú xử lý.
+[1006] 3.3.19 Thông báo trong hệ thống
+[1007] Lưu thông báo liên quan việc nhắc nhở, xử lý vi phạm, khôi phục và kết quả báo cáo. Đây là dữ liệu thông báo trên ứng dụng.
+[1008] Tập hợp lưu trữ: notifications. Model trong chương trình: Notification.
+[1010] Bảng 3.19 Các thuộc tính của Notification
+[1011 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | recipientId | Mã tham chiếu | — | Người nhận thông báo.
+2 | type | Chuỗi | — | MODERATION_REMINDER, MODERATION_WARNING, MODERATION_RESTORED hoặc REPORT_RESULT.
+3 | title | Chuỗi | — | Tiêu đề thông báo.
+4 | message | Chuỗi | — | Nội dung thông báo.
+5 | courseId | Mã tham chiếu hoặc trống | Có thể trống | Khóa học liên quan.
+6 | lessonId | Mã bài học hoặc trống | Có thể trống | Bài học liên quan.
+7 | isRead | Đúng hoặc sai | — | Trạng thái đã đọc, mặc định là chưa đọc.
+[1013] 3.3.20 Chương trình giảm giá
+[1014] CouponCampaign lưu chính sách dùng chung cho các mã phát hành. Tập hợp lưu trữ là coupon_campaigns. Các trường thời gian tạo, cập nhật được Mongoose ghi tự động. Chương trình có giới hạn lượt theo từng người, còn hạn mức tổng được đặt ở từng mã con, không có trường tổng lượt chung cho toàn chương trình.
+[1016] Bảng 3.20 Các thuộc tính của CouponCampaign
+[1017 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | name, description | Chuỗi | — | Tên và mô tả chương trình.
+2 | discountType, discountValue | Chuỗi, số | — | PERCENT hoặc FIXED và mức giảm tương ứng.
+3 | maxDiscountAmount | Số hoặc trống | Có thể trống | Giới hạn số tiền giảm khi áp dụng chính sách.
+4 | minOrderAmount | Số | — | Giá trị đơn tối thiểu để áp dụng.
+5 | applicableCourseIds | Danh sách ObjectId | — | Các khóa được áp dụng; danh sách trống không giới hạn theo danh sách khóa.
+6 | allowOnSaleCourses | Đúng hoặc sai | — | Cho phép áp dụng trên khóa đang có giá ưu đãi.
+7 | startsAt, endsAt | Thời gian | — | Khoảng hiệu lực của chương trình.
+8 | perUserLimit | Số | — | Số lượt mỗi người trong toàn chương trình, không tách theo từng mã con.
+9 | status | Chuỗi | — | DRAFT, ACTIVE, PAUSED hoặc ENDED.
+10 | policyLocked | Đúng hoặc sai | — | Khóa chính sách sau khi bắt đầu phát hành mã con.
+11 | deletedAt, deletedBy | Thời gian, ObjectId hoặc trống | Có thể trống | Thời điểm và người xóa mềm.
+12 | createdBy, updatedBy | ObjectId | — | Người tạo và cập nhật chương trình.
+[1019] 3.3.21 Mã giảm giá được phát hành
+[1020] CouponCode thuộc một chương trình và được lưu trong coupon_codes. Mã có thể công khai, riêng tư hoặc chỉ định cho một tài khoản; trạng thái, thời gian và xóa mềm đều được kiểm tra cùng chính sách cha. createdAt và updatedAt được ghi tự động.
+[1022] Bảng 3.21 Các thuộc tính của CouponCode
+[1023 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | campaignId | ObjectId | — | Chương trình chứa chính sách áp dụng.
+2 | code | Chuỗi | Duy nhất | Mã được chuẩn hóa chữ hoa, không trùng toàn tập hợp.
+3 | usageLimit | Số | — | Tổng số lượt tối đa của mã con.
+4 | assignedUserId | ObjectId hoặc trống | Có thể trống | Tài khoản được chỉ định, nếu có.
+5 | isPublic | Đúng hoặc sai | — | Cho phép mã xuất hiện trong danh sách gợi ý phù hợp.
+6 | startsAt, endsAt | Thời gian hoặc trống | Có thể trống | Giới hạn hiệu lực riêng của mã, cùng chịu điều kiện chương trình cha.
+7 | status | Chuỗi | — | ACTIVE hoặc DISABLED.
+8 | deletedAt, deletedBy | Thời gian, ObjectId hoặc trống | Có thể trống | Thông tin xóa mềm mã.
+9 | createdBy, updatedBy | ObjectId | — | Người tạo và cập nhật mã.
+[1025] 3.3.22 Lượt giữ và sử dụng mã
+[1026] CouponRedemption nằm trong coupon_redemptions, lưu lịch sử giữ, dùng hoặc trả lượt theo đơn hàng. Hai chỉ mục duy nhất có điều kiện active = true trên (couponId, couponSlot) và (campaignId, userId, userSlot) ràng buộc đồng thời hạn mức mã và hạn mức người dùng. Một lần chèn bản ghi nhận cả hai vị trí; bản ghi đã trả lượt được giữ lại nhưng không chiếm vị trí. Các thời gian createdAt, updatedAt được ghi tự động.
+[1028] Bảng 3.22 Các thuộc tính của CouponRedemption
+[1029 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | campaignId, couponId | ObjectId | — | Chương trình và mã được áp dụng.
+2 | userId, orderId | ObjectId | Xem mô tả | Người sử dụng và đơn; orderId có chỉ mục duy nhất.
+3 | discountAmount | Số | — | Số tiền giảm đã ghi nhận cho lượt này.
+4 | status | Chuỗi | — | RESERVED, USED hoặc RELEASED.
+5 | active | Đúng hoặc sai | — | Giữ vị trí hạn mức khi RESERVED hoặc USED; trả vị trí khi RELEASED.
+6 | couponSlot | Số | — | Vị trí lượt trong hạn mức của mã.
+7 | userSlot | Số | — | Vị trí lượt của người dùng trong chương trình.
+8 | reservedAt, reservationExpiresAt | Thời gian | — | Thời điểm giữ và hạn giữ lượt.
+9 | usedAt, releasedAt | Thời gian hoặc trống | Có thể trống | Thời điểm sử dụng hoặc giải phóng.
+10 | releaseReason | Chuỗi hoặc trống | Có thể trống | Lý do trả lượt; bản ghi vẫn được giữ làm lịch sử.
+[1031] 3.3.23 Ngữ cảnh tra cứu của chatbot
+[1032] ChatContext là cấu trúc TypeScript được ChatContextService đọc và ghi trực tiếp trong chat_contexts, không đăng ký thành model Mongoose riêng. Ngữ cảnh chỉ giữ tham chiếu phục vụ câu hỏi tiếp nối, không lưu toàn bộ lịch sử câu hỏi và trả lời. Đối với khách, chủ thể ngữ cảnh được tạo từ cookie có chữ ký; ngữ cảnh tài khoản được phân biệt theo userId và vai trò.
+[1034] Bảng 3.23 Các trường của ChatContext
+[1035 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | _id | Chuỗi | — | Ghép chủ thể ngữ cảnh với conversationId; tài khoản được tách thêm theo vai trò.
+2 | kind, query | Chuỗi | — | Loại tra cứu và truy vấn đã được xác định.
+3 | refs | Danh sách đối tượng | Nhúng | Mã, tiêu đề và tên giảng viên tùy trường hợp của kết quả tham chiếu.
+4 | seenIds | Danh sách chuỗi | — | Các mã đã hiển thị để hỗ trợ câu hỏi tiếp nối.
+5 | listing | Đối tượng tùy chọn | Nhúng | Loại danh sách, truy vấn, mã đã xem, loại khóa, mã khóa và tên giảng viên khi có.
+6 | expiresAt | Thời gian | — | Hết hạn sau 24 giờ từ lần lưu; có chỉ mục TTL và điều kiện thời hạn khi đọc.
+[1036] Bản ghi hết hạn bị loại ngay ở điều kiện truy vấn; tác vụ TTL của MongoDB xóa bản ghi sau đó theo cơ chế nền. Đổi tài khoản hoặc vai trò không làm ngữ cảnh cũ trở thành dữ liệu được phép cho chủ thể mới. Việc có ngữ cảnh cũng không thay thế kiểm tra quyền và đọc lại dữ liệu nghiệp vụ ở từng lượt hỏi.
+[1038] 3.4 Các luồng xử lý chính
+[1039] Mục này trình bày các luồng tiêu biểu theo trình tự: mục đích và điều kiện, sơ đồ hoạt động, quy tắc xử lý và giao diện minh họa. Tên chủ thể được ghi trong từng hành động để phân biệt người dùng, máy chủ và dịch vụ ngoài. Những thao tác quản trị chỉ được thực hiện sau khi kiểm tra vai trò và quyền trên dữ liệu cụ thể.
+[1041] Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động
+[1042 TABLE]
+Ký hiệu | Tên thành phần | Ý nghĩa
+Tròn tô đen | Bắt đầu | Điểm bắt đầu của luồng được mô tả.
+Chữ nhật bo góc | Hành động | Công việc của chủ thể được ghi trong hình.
+Hình thoi | Quyết định | Rẽ nhánh theo điều kiện; nhãn trên mũi tên nêu kết quả.
+Đường có mũi tên | Luồng điều khiển | Thứ tự chuyển từ hành động hoặc quyết định sang bước kế.
+Tròn kép có tâm đen | Kết thúc | Kết thúc luồng trong phạm vi sơ đồ.
+[1043] Các ảnh giao diện được giữ từ bản dựng minh họa của dự án. Tài khoản, khóa học, học phí và số liệu trên ảnh là dữ liệu thử, không đại diện giao dịch hay kết quả học tập thực tế. Giao diện gồm khu vực công khai, tài khoản, phòng học và quản lý; dưới đây các màn hình được đặt cùng chức năng mà chúng phục vụ.
+[1045] 3.4.1 Đăng ký tài khoản và xác minh email
+[1046] Luồng bắt đầu khi khách nhập thông tin đăng ký và kết thúc khi email được xác minh hoặc yêu cầu bị từ chối. Tài khoản chưa xác minh ở trạng thái PENDING; OTP đăng ký phải được kiểm tra đúng mục đích, thời hạn, tình trạng sử dụng và giới hạn nhập sai.
+[1049] Hình 3.9 Luồng đăng ký tài khoản và xác minh OTP
+[1050] Khi đăng ký, máy chủ kiểm tra dữ liệu, chuẩn hóa email và kiểm tra tài khoản đã tồn tại. Mật khẩu được băm bằng Argon2. Tài khoản được tạo ở trạng thái chờ xác minh hoặc được cập nhật theo điều kiện của tài khoản đang chờ. Máy chủ tạo OTP, lưu bản băm cùng thời hạn và gửi mã qua email. Khi người dùng nhập mã hợp lệ cho mục đích đăng ký, tài khoản được chuyển sang trạng thái hoạt động.
+[1051] Trang đăng ký thu thập thông tin tài khoản và gửi yêu cầu tạo tài khoản chờ xác minh. Sau bước này, người dùng nhập OTP nhận qua email. Quy trình đặt lại mật khẩu cũng có màn hình nhập email và xác minh, nhưng sử dụng mục đích OTP khác với đăng ký. Việc chia thành từng bước giúp người dùng biết mình đang cung cấp thông tin hay đang xác nhận địa chỉ email.
+[1054] Hình 3.10 Giao diện đăng ký tài khoản
+[1055] Chức năng đặt lại mật khẩu dùng OTP với mục đích RESET_PASSWORD và kiểm tra riêng; mã đăng ký không được dùng thay cho mã đặt lại mật khẩu. Thời hạn, số lần thử và khoảng gửi lại được lấy từ cấu hình máy chủ.
+[1057] 3.4.2 Đăng nhập, làm mới phiên và kiểm soát truy cập
+[1058] Luồng đăng nhập xác minh thông tin tài khoản trước khi cấp phiên. Khi mã truy cập cần làm mới, trình duyệt sử dụng cookie HttpOnly; mọi yêu cầu nghiệp vụ vẫn đi qua kiểm tra quyền tại máy chủ.
+[1061] Hình 3.11 Luồng đăng nhập và làm mới phiên
+[1062] Đăng nhập kiểm tra tài khoản và mật khẩu rồi cấp JWT truy cập cùng mã làm mới ngẫu nhiên. Giao diện giữ mã truy cập trong bộ nhớ; cookie HttpOnly giữ mã làm mới. Dạng mã làm mới hiện tại gồm mã bản ghi và phần bí mật, giúp tìm bản ghi theo _id rồi đối chiếu bản băm Argon2; chương trình vẫn hỗ trợ dạng cũ. Làm mới hợp lệ thu hồi mã cũ, cấp mã mới; phát hiện sử dụng lại mã đã thu hồi dẫn đến thu hồi các mã làm mới của tài khoản. Axios phối hợp một yêu cầu làm mới khi nhiều API cùng gặp lỗi hết phiên và chỉ thử lại yêu cầu ban đầu một lần.
+[1063] Ở máy chủ, guard xác thực kiểm tra mã truy cập, còn guard vai trò kiểm tra nhóm quyền đã khai báo tại API. Service tiếp tục kiểm tra quyền đối với dữ liệu cụ thể. Ví dụ, giảng viên phải phụ trách khóa học cần sửa; học viên phải có đăng ký khi truy cập bài học. Giao diện kiểm tra tuyến đường để hỗ trợ điều hướng theo tài khoản, nhưng yêu cầu vẫn phải được máy chủ chấp nhận.
+[1064] Trang đăng nhập tập trung vào hai thông tin là email và mật khẩu. Nút gửi có trạng thái đang xác thực để người dùng biết yêu cầu đang được xử lý. Đường dẫn quên mật khẩu và đăng ký tài khoản được đặt gần biểu mẫu để người dùng chuyển sang công việc cần thiết. Khi có lỗi, thông báo được đặt ngay trong vùng đăng nhập.
+[1067] Hình 3.12 Giao diện đăng nhập tài khoản
+[1069] 3.4.3 Tra cứu khóa học và đăng ký học miễn phí
+[1070] Khách và học viên có thể tìm kiếm, lọc, xem thông tin khóa đã công bố. Quyền học chỉ được tạo khi người dùng đăng nhập đúng vai trò và đáp ứng điều kiện của loại khóa. Sơ đồ dưới mô tả nhánh khóa miễn phí; khóa Pro chuyển sang quy trình đơn hàng ở mục 3.4.5.
+[1073] Hình 3.13 Luồng tra cứu và đăng ký khóa miễn phí
+[1074] Đối với khóa miễn phí đã duyệt, service kiểm tra học viên chưa đăng ký rồi tạo bản Enrollment và các bản tiến độ bài. Bài đầu tiên được mở, các bài còn lại chờ điều kiện học tiếp. Khóa Pro không được đăng ký trực tiếp bằng API đăng ký miễn phí; quyền học được tạo thông qua xử lý đơn hàng đã hoàn tất.
+[1075] Trang khóa học đặt ô tìm kiếm ở phần đầu và các lựa chọn lọc cạnh kết quả. Người dùng lọc theo loại khóa, danh mục, trình độ, khoảng giá và mức đánh giá, đồng thời chọn cách sắp xếp. Mỗi thẻ thể hiện tên, giảng viên, số bài, thời lượng và học phí. Hình dưới minh họa bố cục danh sách với dữ liệu thử.
+[1078] Hình 3.14 Giao diện danh sách và bộ lọc khóa học
+[1079] Trang chi tiết đặt tên, mô tả, cấu trúc nội dung và thông tin đăng ký trong cùng màn hình. Nội dung chương và tiêu đề bài giúp người dùng biết phạm vi khóa học trước khi đăng ký. Phần đánh giá cho biết kết quả phản hồi của học viên đã có quyền đánh giá. Nút đăng ký hoặc mua khóa được xử lý theo loại khóa và trạng thái tài khoản.
+[1082] Hình 3.15 Giao diện chi tiết khóa học
+[1084] 3.4.4 Biên soạn, xét duyệt và công bố khóa học
+[1085] Quản trị viên tạo khóa nền và phân công; giảng viên biên soạn trong phạm vi được giao. Chỉ khóa vượt qua kiểm tra nội dung và được phê duyệt mới được công bố cho người học.
+[1088] Hình 3.16 Luồng biên soạn và xét duyệt khóa học
+[1089] Quản trị viên tạo khóa nền và xác định loại khóa, giá, mô tả cùng giảng viên phụ trách. Giảng viên biên soạn chương, bài, tài liệu và câu hỏi trong khóa được giao. Những thao tác đổi thứ tự được kiểm tra để danh sách mã gửi lên khớp với đối tượng đang có. Các tổng số chương, bài và thời lượng được tính lại từ nội dung thay vì yêu cầu người biên soạn nhập riêng.
+[1090] Trước khi gửi duyệt hoặc phê duyệt, hàm kiểm tra điều kiện sẵn sàng xem xét thông tin khóa và cấu trúc nội dung. Ví dụ, khóa phải có chương, mỗi chương phải có bài, giá phải phù hợp loại khóa và bài có video cần thời lượng hợp lệ. Các thiếu sót làm khóa chưa đủ điều kiện được phân biệt với nhắc nhở bổ sung nội dung như ghi chép và tóm tắt của bài Pro.
+[1092] Bảng 3.25 Chuyển trạng thái công bố khóa học
+[1093 TABLE]
+Thao tác | Trạng thái | Người thực hiện
+Gửi duyệt | DRAFT → PENDING | Giảng viên phụ trách hoặc quản trị viên.
+Thu hồi | PENDING → DRAFT | Giảng viên phụ trách hoặc quản trị viên.
+Phê duyệt | PENDING → APPROVED | Quản trị viên, sau khi kiểm tra điều kiện sẵn sàng.
+Từ chối | PENDING → DRAFT | Quản trị viên, kèm lý do.
+Ẩn khóa | APPROVED → HIDDEN | Quản trị viên.
+Hiện lại | HIDDEN → APPROVED | Quản trị viên, sau khi kiểm tra điều kiện sẵn sàng.
+Sửa nội dung khóa đã duyệt | APPROVED → DRAFT | Giảng viên phụ trách, theo điều kiện biên soạn.
+[1095] Service kiểm tra người thực hiện và trạng thái hiện tại trước khi chuyển trạng thái. Lệnh cập nhật có điều kiện khớp trạng thái đã đọc; nếu có thay đổi đồng thời, giao diện cần tải lại. Khóa APPROVED mới được truy vấn công khai. Giảng viên có thể sửa khóa được giao ở trạng thái DRAFT hoặc APPROVED theo điều kiện trong service; sửa nội dung của khóa APPROVED đưa khóa trở lại DRAFT để duyệt lại, thay vì giữ nguyên việc công bố nội dung vừa sửa.
+[1096] Khu vực quản lý sử dụng thanh điều hướng bên trái và vùng làm việc chính. Giảng viên xem các khóa được phân công, tìm theo tên, lọc trạng thái và mở màn hình biên soạn hoặc theo dõi học viên. Quản trị viên sử dụng thêm quản lý người dùng, xét duyệt khóa, đơn hàng và mã giảm giá theo quyền được cấp.
+[1099] Hình 3.17 Giao diện danh sách khóa học được phân công
+[1100] Màn hình biên soạn chia nội dung thành các thẻ như thông tin, nội dung và trạng thái duyệt. Trong phần nội dung, chương và bài được đặt theo thứ tự. Các nút thêm, sửa, xóa và đổi vị trí nằm cạnh đối tượng cần thao tác. Câu hỏi trắc nghiệm được gắn với từng bài để người biên soạn kiểm tra được mối liên hệ giữa bài học và phần đánh giá cuối bài.
+[1103] Hình 3.18 Giao diện biên soạn nội dung khóa học
+[1104] Trang theo dõi học viên trình bày danh sách đăng ký và kết quả theo khóa. Việc giới hạn dữ liệu theo giảng viên được thực hiện ở máy chủ, nên người dùng chỉ nhận dữ liệu thuộc phạm vi được phép. Các màn hình quản lý phản ánh và đơn hàng cũng sử dụng danh sách, bộ lọc và thao tác trên từng bản ghi; cách kiểm tra quyền và trạng thái được trình bày ở các mục tiếp theo.
+[1106] 3.4.5 Mua khóa Pro và thanh toán có áp dụng mã
+[1107] Học viên mua một khóa Pro đã được duyệt. Máy chủ quyết định giá, giữ lượt mã khi có mã và xác minh dữ liệu thanh toán; việc giao diện chuyển sang trang thành công chưa đủ để cấp quyền học.
+[1110] Hình 3.19 Luồng thanh toán Pro, sử dụng mã và cấp quyền học

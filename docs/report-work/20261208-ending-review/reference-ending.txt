@@ -1,0 +1,153 @@
+[685] PHẦN III: KẾT LUẬN
+[686] Phần này tổng hợp kết quả thực hiện đề tài, các hạn chế và hướng phát triển tiếp theo.
+[687] 1. Kết quả đạt được
+[688] 1.1. Về lý thuyết và đối với bản thân
+[689] Quá trình thực hiện đề tài giúp người thực hiện vận dụng quy trình khảo sát, đặc tả yêu cầu, thiết kế, cài đặt và kiểm thử phần mềm vào một bài toán dịch vụ địa phương có nhiều nhóm người dùng.
+[690] Về kỹ thuật, đề tài giúp tích lũy kinh nghiệm xử lý dữ liệu không gian, cập nhật theo sự kiện, thông báo di động và phân quyền trên hệ thống dùng chung máy chủ. Việc tích hợp trợ lý AI và chuyến tham quan cũng đặt ra yêu cầu kiểm soát nguồn dữ liệu, quyền truy cập và tính hợp lệ của kết quả do mô hình tạo ra.
+[691] 1.2. Về chương trình và khả năng ứng dụng trong thực tiễn
+[692] Đề tài đã xây dựng hệ thống gồm máy chủ nghiệp vụ, giao diện web, trang quản trị và ứng dụng Android. Hệ thống hỗ trợ khám phá bản đồ, đăng ký và vận hành dịch vụ, nối kết trực tiếp hoặc qua yêu cầu công khai, đặt trước, lấy–giao hộ, đánh giá và xử lý phản ánh. Trên giao diện web, trợ lý AI hỗ trợ tra cứu, thực hiện thao tác có xác nhận và quản lý chuyến tham quan cá nhân.
+[693] Hệ thống hỗ trợ tìm kiếm và nối kết, không quản lý thanh toán hay bảo đảm việc thực hiện giao dịch giữa hai bên. Lịch sử kết nối, đánh giá và phản ánh cung cấp căn cứ cho người dùng lựa chọn dịch vụ và quản trị viên xử lý vi phạm.
+[694] Giải pháp tạo đầu mối chung để người dùng tìm dịch vụ theo vị trí và nhu cầu, người cung cấp cập nhật thông tin và tiếp nhận yêu cầu, quản trị viên theo dõi và xử lý nội dung. Khả năng ứng dụng tại địa phương cần được đánh giá thêm với dữ liệu và điều kiện sử dụng thực tế.
+[695] 2. Hạn chế
+[696] Hệ thống còn một số hạn chế cần tiếp tục hoàn thiện:
+[697] Phạm vi đánh giá còn giới hạn ở dữ liệu mẫu và thiết bị thử nghiệm, chưa đại diện cho vận hành thực tế với lượng người dùng lớn.
+[698] Độ phủ dịch vụ và địa điểm còn hạn chế. Dữ liệu địa điểm do quản trị viên nhập hoặc nhập khẩu, chưa có cơ chế để cộng đồng trực tiếp đóng góp và xác minh.
+[699] Thông báo Android đã được kiểm chứng trên thiết bị thử; kết quả chưa đại diện cho nhiều dòng máy và chính sách tiết kiệm pin khác nhau. Bản đồ, chỉ đường, thông báo và AI còn phụ thuộc vào dịch vụ bên ngoài. Câu trả lời AI cần được đối chiếu với nguồn; tuyến nối dự phòng của chuyến tham quan có giá trị tham khảo.
+[700] 3. Hướng phát triển
+[701] Các hướng phát triển tiếp theo gồm:
+[702] Cải thiện khả năng tiếp cận giao diện, bổ sung ngôn ngữ và đánh giá chất lượng câu trả lời AI bằng dữ liệu kiểm thử có đối chiếu. Hoàn thiện trải nghiệm lập chuyến tham quan và làm rõ trường hợp thiếu dữ liệu hoặc không có tuyến đường phù hợp.
+[703] Mở rộng dữ liệu dịch vụ và địa điểm theo nhu cầu thực tế, ưu tiên chất lượng và mức độ cập nhật trước khi bổ sung loại hình mới.
+[704] Xây dựng cơ chế cộng đồng đóng góp thông tin địa điểm, kết hợp xác minh và xét duyệt trước khi công bố.
+[705] Mở rộng kiểm thử thực địa trên nhiều thiết bị, kiểm thử đồng thời và gián đoạn mạng; đo hiệu năng truy vấn không gian, độ tin cậy của thông báo và khả năng bảo vệ dữ liệu cá nhân. Kết quả này là căn cứ để tối ưu và xem xét triển khai rộng hơn.
+[706] TÀI LIỆU THAM KHẢO
+[707] [1] Huỳnh Xuân Hiệp và Phan Phương Lan, Giáo trình Nhập môn Công nghệ phần mềm. Nhà xuất bản Đại học Cần Thơ, 2011.
+[708] [2] Trần Cao Đệ và Nguyễn Công Danh, Giáo trình Đảm bảo chất lượng phần mềm. Nhà xuất bản Đại học Cần Thơ, 2014.
+[709] [3] Phạm Thị Xuân Lộc và Phạm Thị Ngọc Diễm, Giáo trình Ngôn ngữ UML (Unified Modeling Language), 2014.
+[710] [4] Phan Tấn Tài, Giáo trình Phân tích thiết kế hệ thống thông tin. Trường Đại học Cần Thơ, 2010.
+[711] [5] National Oceanic and Atmospheric Administration, “What is a geographic information system?” National Ocean Service. Accessed: Dec. 4, 2026. [Online]. Available: https://oceanservice.noaa.gov/facts/gis.html
+[712] [6] H. Butler, M. Daly, A. Doyle, S. Gillies, S. Hagen, and T. Schaub, “The GeoJSON Format,” RFC 7946, Aug. 2016, doi: 10.17487/RFC7946. [Online]. Available: https://www.rfc-editor.org/rfc/rfc7946.html
+[713] [7] R. Fielding, M. Nottingham, and J. Reschke, Eds., “HTTP Semantics,” RFC 9110, Jun. 2022, doi: 10.17487/RFC9110. [Online]. Available: https://www.rfc-editor.org/rfc/rfc9110.html
+[714] [8] WHATWG, “Server-sent events,” HTML Living Standard, sec. 9.2. Accessed: Dec. 4, 2026. [Online]. Available: https://html.spec.whatwg.org/multipage/server-sent-events.html
+[715] [9] P. Lewis et al., “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” in Advances in Neural Information Processing Systems, vol. 33, 2020, pp. 9459–9474. [Online]. Available: https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+[716] [10] Object Management Group, “OMG Unified Modeling Language (OMG UML), Version 2.5.1,” formal/17-12-05, Dec. 2017. [Online]. Available: https://www.omg.org/spec/UML/2.5.1/PDF
+[718] PHỤ LỤC
+[719] HƯỚNG DẪN CÀI ĐẶT VÀ SỬ DỤNG HỆ THỐNG
+[720] Phụ lục trình bày cách cài mới và vận hành LOCA trong môi trường phát triển dùng cho bàn giao luận văn. Các lệnh được thực hiện trên Linux hoặc WSL có Docker; mã nguồn gồm API, giao diện web, trang quản trị và ứng dụng Android.
+[721] 1. Yêu cầu môi trường
+[722] Bảng PL.1. Môi trường cài đặt và công cụ cần chuẩn bị.
+[724 TABLE]
+Thành phần | Phiên bản hoặc yêu cầu
+Node.js và npm | Node.js 24.19.0; npm 11.17.0 đã dùng trên máy phát triển.
+Docker Compose | Có Docker Engine và lệnh docker compose.
+PostgreSQL | PostgreSQL 16, PostGIS 3.4 và pgvector 0.8.0; gói khởi tạo cung cấp Dockerfile.
+Redis | Redis 7; dùng image redis:7-alpine trong gói khởi tạo.
+Flutter và Dart | Flutter 3.47.0, Dart 3.13.0 khi biên dịch ứng dụng.
+Android và ADB | Điện thoại phù hợp APK; Android SDK/ADB nếu cài qua USB.
+Trình duyệt | Trình duyệt hỗ trợ WebGL và truy cập được API.
+[726] Phiên bản Node.js, npm và Flutter trong bảng là các phiên bản đã dùng trên máy phát triển. Người cài đặt chuẩn bị thêm kết nối Internet để tải thư viện, ảnh bản đồ và sử dụng các dịch vụ tích hợp.
+[727] Bộ bàn giao gồm mã nguồn LOCA, gói khởi tạo dữ liệu và APK phù hợp với thiết bị. Gói khởi tạo chỉ chứa cấu trúc dữ liệu, danh mục dùng chung và mẫu cấu hình; tài khoản, mật khẩu, khóa API và dữ liệu giao dịch được quản lý riêng.
+[728] Các màn hình sử dụng chức năng đã được minh họa tại mục 3.4. Phần hướng dẫn dưới đây tập trung vào trình tự cài đặt, điểm truy cập và kết quả cần kiểm tra.
+[729] 2. Hướng dẫn cài đặt và khởi chạy
+[730] 2.1. Chuẩn bị mã nguồn và cấu hình
+[731] Giải nén mã nguồn vào một thư mục làm việc. Trong đó, apps/api chứa máy chủ, apps/web chứa giao diện người dùng, apps/admin chứa trang quản trị và apps/mobile chứa ứng dụng Flutter. Mỗi ứng dụng được khởi chạy từ đúng thư mục của nó.
+[732] Giải nén gói khởi tạo được bàn giao cùng mã nguồn. Trong thư mục LOCA-installation, sao chép installation-settings.example thành installation-settings.local. Đặt POSTGRES_PASSWORD bằng mật khẩu do người cài đặt tự chọn; POSTGRES_PORT và REDIS_PORT mặc định lần lượt là 5432 và 6379. Nếu cổng đang được dùng, chọn cổng trống và cập nhật cùng giá trị ở cấu hình API.
+[733] Dựa vào api-settings.example, tạo tệp apps/api/.env trong mã nguồn. Thiết lập các nhóm cấu hình sau:
+[734] Cơ sở dữ liệu: DATABASE_HOST=127.0.0.1, DATABASE_PORT theo cổng đã chọn, DATABASE_USER=loca_app, DATABASE_NAME=loca_db và DATABASE_PASSWORD trùng mật khẩu của bộ khởi tạo.
+[735] Redis và API: REDIS_HOST=127.0.0.1, REDIS_PORT theo cổng đã chọn, PORT=3000 và NODE_ENV=development.
+[736] Xác thực: đặt JWT_ACCESS_SECRET bằng chuỗi bí mật riêng đủ dài. Không sử dụng lại mật khẩu cơ sở dữ liệu cho khóa ký phiên.
+[737] Các giá trị SMTP, Goong, AI và Firebase được thiết lập theo mục 2.5. Cấu hình mẫu để AI_ENABLED=false; chỉ bật trợ lý khi đã có thông tin nhà cung cấp phù hợp.
+[738] Giữ các tệp cấu hình và thông tin xác thực ở máy cài đặt. Khi chụp màn hình hoặc bàn giao báo cáo, chỉ thể hiện tên biến và giá trị mẫu.
+[739] 2.2. Khởi tạo cơ sở dữ liệu và Redis
+[740] Mở terminal trong LOCA-installation. Chạy lệnh sau để tạo PostgreSQL có PostGIS, pgvector và Redis:
+[741] docker compose --env-file installation-settings.local \
+[742]   up -d --build
+[743] Ở lần khởi động đầu tiên trên volume trống, hệ thống nạp schema-loca.sql, sau đó nạp catalog-loca.sql. Hai tệp này đã được kiểm tra trên PostgreSQL mới. Bộ dữ liệu danh mục không chứa người dùng, hồ sơ dịch vụ hay lịch sử giao dịch từ hệ thống nguồn.
+[744] Kiểm tra trạng thái hai dịch vụ:
+[745] docker compose --env-file installation-settings.local ps
+[746] PostgreSQL phải ở trạng thái healthy; Redis ở trạng thái đang chạy. Có thể kiểm tra trực tiếp kết nối bằng các lệnh:
+[747] docker compose --env-file installation-settings.local \
+[748]   exec postgres pg_isready -U loca_app -d loca_db
+[749] docker compose --env-file installation-settings.local \
+[750]   exec redis redis-cli ping
+[751] Kết quả mong đợi tương ứng là accepting connections và PONG. Nếu PostgreSQL chưa sẵn sàng, xem tiến trình khởi tạo bằng lệnh:
+[752] docker compose --env-file installation-settings.local logs postgres
+[753] Schema trong gói khởi tạo đã bao gồm các cập nhật hiện hành. Không chạy nối tiếp toàn bộ migration lịch sử sau khi đã nạp schema này. Bộ khởi tạo dành cho cài mới; việc chuyển dữ liệu từ một hệ thống đang vận hành là quy trình riêng.
+[754] 2.3. Khởi chạy API, giao diện web và trang quản trị
+[755] Tại thư mục mã nguồn, mở terminal thứ nhất và khởi chạy máy chủ:
+[756] cd apps/api
+[757] npm ci
+[758] npm run start:dev
+[759] Giữ terminal này mở. Truy cập http://localhost:3000/ping; phản hồi có status là ok và message là pong cho biết API đã khởi động. Nếu API báo lỗi kết nối dữ liệu, kiểm tra lại dịch vụ PostgreSQL và các biến DATABASE_*.
+[760] Mở terminal thứ hai từ thư mục mã nguồn để chạy giao diện người dùng:
+[761] cd apps/web
+[762] npm ci
+[763] npm run dev
+[764] Mở http://localhost:5173. Trang bản đồ hoặc trang đăng nhập phải hiển thị bình thường. Nếu dùng địa chỉ API khác mặc định, đặt VITE_API_BASE_URL theo máy chủ tương ứng trước khi chạy.
+[765] Mở terminal thứ ba từ thư mục mã nguồn để chạy trang quản trị:
+[766] cd apps/admin
+[767] npm ci
+[768] npm run dev
+[769] Mở http://localhost:5174. Trang quản trị yêu cầu tài khoản có quyền ADMIN; tài khoản người dùng thông thường không được sử dụng các chức năng quản trị.
+[770] Trên bản cài mới, người vận hành chuẩn bị tài khoản đầu tiên bằng quy trình đăng ký và xác thực email. Tài khoản quản trị được cấp quyền riêng sau khi phê duyệt; bộ khởi tạo không cung cấp tài khoản hoặc mật khẩu mặc định. Sau khi được cấp quyền, đăng nhập lại tại trang quản trị.
+[771] Trong bản cài mới, sau khi tài khoản đầu tiên đã đăng ký, xác thực email và được phê duyệt làm quản trị, người phụ trách vận hành dùng công cụ quản trị cơ sở dữ liệu để cấp quyền cho đúng UUID:
+[772] UPDATE public.users SET role = 'ADMIN'
+[773] WHERE id = '<UUID_TAI_KHOAN_DA_PHE_DUYET>'::uuid;
+[774] Đăng xuất rồi đăng nhập lại trên trang quản trị để nhận quyền mới. Bước cấp quyền đầu tiên do người phụ trách vận hành thực hiện; người dùng không tự chọn vai trò ADMIN trên giao diện đăng ký.
+[775] 2.4. Cài đặt ứng dụng Android
+[776] Nếu đã nhận APK đúng phiên bản, chuyển tệp sang điện thoại, mở tệp và chọn Cài đặt. Chỉ cho phép cài từ nguồn chứa tệp khi Android yêu cầu. Với điện thoại dùng APK phát triển và API trên máy tính, có thể kết nối USB để chuyển tiếp cổng như dưới đây.
+[777] Nếu cần biên dịch từ mã nguồn cho thiết bị ARM64 đã dùng trong quá trình phát triển, mở terminal tại apps/mobile:
+[778] flutter pub get
+[779] flutter build apk --debug --no-pub \
+[780]   --target-platform android-arm64 --split-per-abi \
+[781]   --dart-define=API_BASE_URL=http://127.0.0.1:3000 \
+[782]   --dart-define=GOONG_API_KEY="THAY_KHOA_GOONG_API" \
+[783]   --dart-define=GOONG_MAPTILES_KEY="THAY_KHOA_BAN_DO"
+[784] Thay hai giá trị mẫu bằng khóa Goong được cấp cho môi trường cài đặt trước khi chạy lệnh biên dịch.
+[785] APK được tạo tại build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk. Kết nối điện thoại đã cho phép USB debugging với máy tính và kiểm tra:
+[786] adb devices
+[787] adb -s <SERIAL> reverse tcp:3000 tcp:3000
+[788] adb -s <SERIAL> install -r \
+[789]   build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+[790] Thay <SERIAL> bằng mã thiết bị hiển thị trong danh sách ADB. Cơ chế chuyển tiếp giúp địa chỉ 127.0.0.1:3000 trong bản APK phát triển truy cập API trên máy tính. Khi mất kết nối USB, cần nối lại và thiết lập chuyển tiếp cổng.
+[791] Mở ứng dụng LOCA, cho phép quyền vị trí và quyền thông báo khi được yêu cầu; bật dịch vụ vị trí trên điện thoại. Kiểm tra bản đồ, đăng nhập và tải danh sách dữ liệu. Thông báo hệ thống Android cần thêm cấu hình Firebase ở mục 2.5.
+[792] Nếu chạy độc lập qua mạng, biên dịch với API_BASE_URL là địa chỉ API điện thoại truy cập được. localhost trên điện thoại không phải địa chỉ máy tính; cấu hình HTTPS và truy cập mạng phải phù hợp với môi trường triển khai.
+[793] 2.5. Cấu hình các dịch vụ tích hợp
+[794] Bản đồ Goong.
+[795] Cấu hình khóa Goong hợp lệ và quyền sử dụng bản đồ cho môi trường triển khai. Web dùng VITE_GOONG_API_KEY theo cấu hình ứng dụng. Khi biên dịch Flutter cho môi trường bàn giao, cung cấp GOONG_API_KEY và GOONG_MAPTILES_KEY qua dart-define. Kiểm tra ảnh bản đồ và một lượt chỉ đường sau khi cấu hình.
+[796] Email xác thực và khôi phục mật khẩu.
+[797] Điền SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASSWORD và SMTP_FROM trong cấu hình API bằng thông tin hộp thư gửi được cấp. Đăng ký tài khoản bằng email do người vận hành kiểm soát, mở thư xác thực và hoàn tất theo giao diện. Khi gửi thư thất bại, kiểm tra lại máy chủ, cổng và phương thức bảo mật SMTP.
+[798] Trợ lý AI.
+[799] Thiết lập AI_GEMINI_API_KEY và các tùy chọn mô hình tương ứng trong cấu hình API, sau đó đặt AI_ENABLED=true và khởi động lại máy chủ. Nguồn dự phòng chỉ cần cấu hình khi sử dụng. Tại trang quản trị, mở Quản lý AI → Đồng bộ chỉ mục RAG sau khi đã nhập hoặc cập nhật dữ liệu công khai. Chỉ mục trống khi chưa có dữ liệu dịch vụ, địa điểm phù hợp không phải là lỗi cài đặt.
+[800] Thông báo Android.
+[801] Ứng dụng Android và máy chủ phải dùng cùng dự án Firebase. Chuẩn bị cấu hình Firebase Android đúng package ứng dụng; đặt LOCA_FCM_PROJECT_ID và thông tin xác thực gửi FCM cho API, có thể chỉ định tệp được cấp bằng GOOGLE_APPLICATION_CREDENTIALS. Giữ tệp này ngoài mã nguồn công khai.
+[802] Khởi động lại API với mã dự án Firebase của môi trường cài đặt để lệnh khởi chạy nhận đúng cấu hình:
+[803] LOCA_FCM_PROJECT_ID="MA_DU_AN_FIREBASE" npm run start:dev
+[804] Sau khi khởi động lại API và cài đúng APK, đăng nhập trên điện thoại, cho phép thông báo và kiểm tra một sự kiện phù hợp. Ảnh mobile web ở Hình 3.21 chỉ minh họa giao diện trong ứng dụng; việc nhận thông báo trên màn hình khóa được kiểm tra trên Android thật.
+[805] 3. Hướng dẫn sử dụng cơ bản
+[806] Khách truy cập.
+[807] Mở trang web hoặc ứng dụng, chọn lớp Dịch vụ, Du lịch hoặc Cả hai. Dùng tìm kiếm, danh mục và phạm vi bản đồ để thu hẹp kết quả; mở một đối tượng để xem thông tin. Chọn Chỉ đường khi cần xem tuyến đến địa điểm đã chọn.
+[808] Người dùng có tài khoản.
+[809] Chọn Đăng nhập và nhập thông tin tài khoản. Nếu chưa có tài khoản, chọn Đăng ký rồi hoàn tất xác thực email theo hướng dẫn. Sau đăng nhập, mở ảnh đại diện → Hồ sơ cá nhân để cập nhật thông tin.
+[810] Từ chi tiết dịch vụ, chọn chức năng kết nối đang được cung cấp và điền nội dung yêu cầu. Với nhu cầu công khai, mở Yêu cầu dịch vụ → Tạo yêu cầu mới; theo dõi phản hồi ở các mục Của tôi, Đang xử lý và Lịch sử. Trong một kết nối đã đủ điều kiện, chọn Đánh giá hoặc Báo cáo để gửi phản hồi.
+[811] Người cung cấp dịch vụ.
+[812] Mở Hồ sơ cá nhân → Dịch vụ của tôi → Đăng ký dịch vụ mới, chọn loại hình, nhập thông tin và gửi xét duyệt. Khi được duyệt, mở công cụ vận hành của dịch vụ để quản lý trạng thái, tiếp nhận yêu cầu và cập nhật tiến độ. Các thao tác khả dụng phụ thuộc loại hình và module được cấp.
+[813] Quản trị viên.
+[814] Đăng nhập trang quản trị bằng tài khoản ADMIN. Dùng Hàng đợi xét duyệt để kiểm tra thông tin dịch vụ; dùng Báo cáo & đánh giá hoặc Báo cáo kết nối để xem nội dung và ghi quyết định; dùng Danh mục & chức năng để quản lý cấu hình dùng chung.
+[815] Sử dụng trợ lý AI.
+[816] Mở Trợ lý LOCA, nêu nhu cầu và khu vực muốn tìm. Xem thẻ kết quả để mở chi tiết hoặc chỉ đường. Với nội dung trợ lý soạn nháp, kiểm tra và chỉnh sửa trước khi xác nhận gửi hoặc lưu; hội thoại không tự tạo kết nối phục vụ.
+[817] Có thể đối chiếu các hình giao diện ở mục 3.4 khi thực hiện từng thao tác. Trên bản cài mới, dữ liệu dịch vụ và địa điểm cần được nhập, đăng ký và xét duyệt trước khi xuất hiện cho người dùng.
+[818] 4. Một số lỗi thường gặp và cách khắc phục
+[819] Bảng PL.2. Các tình huống cần kiểm tra khi cài đặt.
+[821 TABLE]
+Hiện tượng | Cách kiểm tra và xử lý
+Dịch vụ Docker không khởi động | Kiểm tra Docker đã chạy; xem logs của dịch vụ. Nếu cổng bị chiếm, đổi cổng trong installation-settings.local và cấu hình API tương ứng.
+API không kết nối PostgreSQL hoặc Redis | Kiểm tra trạng thái container, địa chỉ, cổng và DATABASE_PASSWORD. Chạy API từ apps/api để nạp đúng tệp cấu hình.
+Web hoặc quản trị không tải dữ liệu | Kiểm tra /ping, VITE_API_BASE_URL và console trình duyệt. Khởi động lại Vite sau khi thay đổi cấu hình.
+Bản đồ hoặc chỉ đường không hiển thị | Kiểm tra kết nối Internet, khóa Goong, quyền sử dụng của khóa và tọa độ đang được tra cứu.
+Không nhận được email xác thực | Kiểm tra SMTP, hộp thư rác và địa chỉ người nhận. Thực hiện lại thao tác gửi theo giao diện khi cấu hình đã đúng.
+Điện thoại không truy cập API | Kiểm tra API đang chạy; kiểm tra adb devices và thiết lập lại adb reverse nếu dùng bản phát triển qua USB.
+Android chưa nhận thông báo | Kiểm tra quyền thông báo, cùng dự án Firebase, cấu hình gửi FCM của API và phiên đăng nhập trên thiết bị.
+AI chưa phản hồi hoặc chưa có kết quả | Kiểm tra AI_ENABLED, thông tin nhà cung cấp, dữ liệu công khai và trạng thái chỉ mục. Đọc thông báo lỗi để phân biệt thiếu cấu hình và chưa có dữ liệu phù hợp.
+[823] Kết thúc sử dụng, dừng API, web và quản trị bằng Ctrl+C trong từng terminal. Tại thư mục LOCA-installation, dừng PostgreSQL và Redis bằng:
+[824] docker compose --env-file installation-settings.local stop
+[825] Dùng lại lệnh up -d để khởi động các dịch vụ với dữ liệu đã lưu. Giữ các volume của bộ cài đặt khi cần tiếp tục sử dụng dữ liệu ở lần khởi động sau.

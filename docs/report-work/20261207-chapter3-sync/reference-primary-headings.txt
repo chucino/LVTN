@@ -1,0 +1,170 @@
+0142 ['Heading1']: PHẦN I: GIỚI THIỆU
+0143 ['Heading2']: 1. Đặt vấn đề
+0150 ['Heading2']: 2. Lịch sử giải quyết vấn đề
+0152 ['Heading3']: 2.1. Google Maps và Google Business Profile
+0155 ['Heading3']: 2.2. Ứng dụng Du lịch Việt Nam – Vietnam Travel
+0158 ['Heading3']: 2.3. Cổng thông tin du lịch Đồng Tháp
+0161 ['Heading3']: 2.4. Danang Fantasticity
+0164 ['Heading3']: 2.5. iVIVU.com
+0167 ['Heading3']: 2.6. Nhận xét về các giải pháp hiện có và hướng giải quyết của đề tài
+0171 ['Heading2']: 3. Mục tiêu đề tài
+0172 ['Heading3']: 3.1. Mục tiêu tổng quát
+0175 ['Heading3']: 3.2. Mục tiêu cụ thể
+0180 ['Heading2']: 4. Đối tượng và phạm vi nghiên cứu
+0181 ['Heading3']: 4.1. Đối tượng nghiên cứu
+0185 ['Heading3']: 4.2. Phạm vi nghiên cứu
+0195 ['Heading2']: 5. Nội dung nghiên cứu
+0201 ['Heading2']: 6. Những đóng góp chính của đề tài
+0207 ['Heading2']: 7. Bố cục của quyển luận văn
+0216 ['Heading1']: PHẦN II: NỘI DUNG
+0217 ['Heading2']: CHƯƠNG 1: MÔ TẢ BÀI TOÁN
+0219 ['Heading3']: 1.1. Bối cảnh và nhu cầu sử dụng
+0223 ['Heading3']: 1.2. Các nhóm người sử dụng
+0229 ['Heading4']: 1.2.1. Sơ đồ Use Case tổng thể
+0233 ['Heading3']: 1.3. Các yêu cầu chức năng của hệ thống
+0235 ['Heading4']: 1.3.1. Sơ đồ Use Case theo tác nhân
+0236 ['Heading5']: 1.3.1.1. Sơ đồ Use Case của GUEST
+0239 ['Heading5']: 1.3.1.2. Sơ đồ Use Case của VISITOR
+0242 ['Heading5']: 1.3.1.3. Sơ đồ Use Case của USER
+0245 ['Heading5']: 1.3.1.4. Sơ đồ Use Case của PROVIDER
+0248 ['Heading5']: 1.3.1.5. Sơ đồ Use Case của ADMIN
+0252 ['Heading4']: 1.3.2. Bảng đặc tả các Use Case
+0254 ['Heading5']: 1.3.2.1. Đăng ký và xác minh tài khoản
+0257 ['Heading5']: 1.3.2.2. Truy cập tài khoản
+0260 ['Heading5']: 1.3.2.3. Khám phá dịch vụ
+0263 ['Heading5']: 1.3.2.4. Khám phá địa điểm du lịch
+0266 ['Heading5']: 1.3.2.5. Xem chỉ đường
+0269 ['Heading5']: 1.3.2.6. Quản lý hồ sơ cá nhân và phiên đăng nhập
+0272 ['Heading5']: 1.3.2.7. Đăng ký dịch vụ
+0275 ['Heading5']: 1.3.2.8. Gửi yêu cầu trực tiếp
+0278 ['Heading5']: 1.3.2.9. Tạo yêu cầu công khai
+0281 ['Heading5']: 1.3.2.10. Gửi và rút đề nghị phục vụ
+0284 ['Heading5']: 1.3.2.11. Theo dõi kết nối và trao đổi
+0287 ['Heading5']: 1.3.2.12. Xác nhận và cập nhật tiến độ phục vụ
+0290 ['Heading5']: 1.3.2.13. Hủy hoặc kết thúc kết nối
+0293 ['Heading5']: 1.3.2.14. Xem thông báo và lịch sử
+0296 ['Heading5']: 1.3.2.15. Đánh giá dịch vụ
+0299 ['Heading5']: 1.3.2.16. Gửi, theo dõi và giải trình báo cáo
+0302 ['Heading5']: 1.3.2.17. Quản lý thông tin giới thiệu dịch vụ
+0305 ['Heading5']: 1.3.2.18. Vận hành dịch vụ
+0308 ['Heading5']: 1.3.2.19. Quản lý tài khoản
+0311 ['Heading5']: 1.3.2.20. Duyệt thông tin giới thiệu dịch vụ
+0314 ['Heading5']: 1.3.2.21. Đình chỉ, gỡ đình chỉ hoặc xóa dịch vụ
+0317 ['Heading5']: 1.3.2.22. Quản lý danh mục và loại hình dịch vụ
+0320 ['Heading5']: 1.3.2.23. Cấu hình chức năng dịch vụ
+0323 ['Heading5']: 1.3.2.24. Quản lý phân loại du lịch
+0326 ['Heading5']: 1.3.2.25. Quản lý và công bố địa điểm du lịch
+0329 ['Heading5']: 1.3.2.26. Nhập dữ liệu địa điểm
+0332 ['Heading5']: 1.3.2.27. Xử lý báo cáo địa điểm, dịch vụ và người dùng
+0335 ['Heading5']: 1.3.2.28. Kiểm duyệt đánh giá
+0338 ['Heading5']: 1.3.2.29. Giám sát hệ thống
+0343 ['Heading3']: 1.4. Các yêu cầu phi chức năng của hệ thống
+0345 ['Heading4']: 1.4.1. Bảo mật và quyền riêng tư
+0350 ['Heading4']: 1.4.2. Tính nhất quán và độ tin cậy của dữ liệu
+0355 ['Heading4']: 1.4.3. Khả năng sử dụng và sự rõ ràng của giao diện
+0359 ['Heading4']: 1.4.4. Điều kiện sử dụng và xử lý gián đoạn
+0364 ['Heading4']: 1.4.5. Hiệu năng và khả năng mở rộng
+0368 ['Heading3']: 1.5. Các quy tắc nghiệp vụ chính
+0370 ['Heading4']: 1.5.1. Quyền sở hữu và công khai thông tin giới thiệu dịch vụ
+0373 ['Heading4']: 1.5.2. Trạng thái hoạt động và khả năng tiếp nhận
+0376 ['Heading4']: 1.5.3. Xác lập kết nối từ yêu cầu trực tiếp và công khai
+0379 ['Heading4']: 1.5.4. Thời hạn, hủy yêu cầu và xử lý phản ánh
+0383 ['Heading4']: 1.5.5. Ý nghĩa của xác nhận và giới hạn phiên kết nối
+0386 ['Heading4']: 1.5.6. Chia sẻ vị trí và sử dụng dữ liệu lịch sử
+0389 ['Heading3']: 1.6. Phân tích và lựa chọn giải pháp
+0391 ['Heading4']: 1.6.1. Cơ sở xem xét các phương án
+0393 ['Heading4']: 1.6.2. So sánh các cách tổ chức việc tìm kiếm và kết nối
+0398 ['Heading4']: 1.6.3. Lựa chọn bản đồ làm giao diện khám phá chính
+0401 ['Heading4']: 1.6.4. Lựa chọn hình thức kết nối
+0405 ['Heading4']: 1.6.5. Tổ chức quản lý thông tin và giới hạn giải pháp
+0408 ['Heading3']: 1.7. Tổng kết chương
+0412 ['Heading2']: CHƯƠNG 2: CƠ SỞ LÝ THUYẾT
+0414 ['Heading3']: 2.1. Hệ thống thông tin địa lý và dữ liệu không gian
+0415 ['Heading4']: 2.1.1. Thông tin địa lý và các lớp dữ liệu bản đồ
+0418 ['Heading4']: 2.1.2. Tọa độ và định dạng GeoJSON
+0421 ['Heading4']: 2.1.3. Tìm kiếm theo bán kính và khoảng cách di chuyển
+0424 ['Heading3']: 2.2. Mô hình máy khách–máy chủ và cập nhật dữ liệu
+0425 ['Heading4']: 2.2.1. Phân chia vai trò và giao tiếp HTTP
+0428 ['Heading4']: 2.2.2. Truy vấn định kỳ và trao đổi theo sự kiện
+0432 ['Heading3']: 2.3. Mô hình hóa hệ thống bằng UML
+0434 ['Heading4']: 2.3.1. Sơ đồ lớp và mô hình dữ liệu
+0437 ['Heading4']: 2.3.2. Sơ đồ hoạt động và sơ đồ tuần tự
+0439 ['Heading3']: 2.4. Lưu trữ và tính nhất quán dữ liệu
+0440 ['Heading4']: 2.4.1. Cơ sở dữ liệu quan hệ và các ràng buộc
+0443 ['Heading4']: 2.4.2. Giao dịch và xử lý các thao tác đồng thời
+0446 ['Heading4']: 2.4.3. Dữ liệu vị trí thường xuyên thay đổi
+0449 ['Heading3']: 2.5. Các công nghệ liên quan đến giải pháp
+0450 ['Heading4']: 2.5.1. Vue và phát triển giao diện web
+0452 ['Heading4']: 2.5.2. Flutter và giao diện trên thiết bị di động
+0454 ['Heading4']: 2.5.3. NestJS và tổ chức phần xử lý máy chủ
+0456 ['Heading4']: 2.5.4. Dịch vụ bản đồ Goong
+0458 ['Heading3']: 2.6. Tổng kết chương
+0461 ['Heading2']: CHƯƠNG 3: THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP
+0463 ['Heading3']: 3.1. Kiến trúc tổng thể của hệ thống
+0468 ['Heading4']: 3.1.1. Cách tổ chức kiến trúc
+0472 ['Heading4']: 3.1.2. Vai trò của các thành phần
+0477 ['Heading4']: 3.1.3. Trao đổi dữ liệu giữa các thành phần
+0481 ['Heading4']: 3.1.4. Phân chia trách nhiệm và giới hạn kiến trúc
+0484 ['Heading3']: 3.2. Cài đặt các thành phần hệ thống
+0486 ['Heading4']: 3.2.1. Giao diện web và quản trị
+0489 ['Heading4']: 3.2.2. Ứng dụng di động
+0492 ['Heading4']: 3.2.3. Máy chủ và truy cập dữ liệu
+0495 ['Heading4']: 3.2.4. Lưu trữ và xử lý dữ liệu vị trí
+0498 ['Heading4']: 3.2.5. Giao tiếp và cập nhật trạng thái
+0501 ['Heading4']: 3.2.6. Bản đồ và dịch vụ địa lý
+0506 ['Heading3']: 3.3. Thiết kế lớp và cơ sở dữ liệu
+0508 ['Heading4']: 3.3.1. Sơ đồ lớp tổng thể
+0513 ['Heading4']: 3.3.2. Bảng users
+0516 ['Heading4']: 3.3.3. Bảng user_profiles
+0519 ['Heading4']: 3.3.4. Bảng service_categories
+0522 ['Heading4']: 3.3.5. Bảng service_types
+0525 ['Heading4']: 3.3.6. Bảng config_modules
+0528 ['Heading4']: 3.3.7. Bảng service_type_modules
+0531 ['Heading4']: 3.3.8. Bảng services
+0534 ['Heading4']: 3.3.9. Bảng service_profiles
+0537 ['Heading4']: 3.3.10. Bảng service_presence
+0540 ['Heading4']: 3.3.11. Bảng service_module_configs
+0543 ['Heading4']: 3.3.12. Bảng tourism_categories
+0546 ['Heading4']: 3.3.13. Bảng tourism_places
+0549 ['Heading4']: 3.3.14. Bảng tourism_place_profiles
+0552 ['Heading4']: 3.3.15. Bảng tourism_place_categories
+0555 ['Heading4']: 3.3.16. Bảng tourism_media
+0558 ['Heading4']: 3.3.17. Bảng tourism_place_reports
+0561 ['Heading4']: 3.3.18. Bảng booking.requests
+0564 ['Heading4']: 3.3.19. Bảng booking.offers
+0567 ['Heading4']: 3.3.20. Bảng booking.bookings
+0570 ['Heading4']: 3.3.21. Bảng connection_workflows.sessions
+0573 ['Heading4']: 3.3.22. Bảng feedback.reviews
+0576 ['Heading4']: 3.3.23. Bảng feedback.reports
+0580 ['Heading4']: 3.3.24. Bảng refresh_tokens
+0587 ['Heading4']: 3.3.25. Bảng account_locations
+0594 ['Heading4']: 3.3.26. Bảng booking.push_devices
+0601 ['Heading4']: 3.3.27. Bảng booking.push_events
+0608 ['Heading3']: 3.4. Các luồng xử lý chính
+0615 ['Heading4']: 3.4.1. Khám phá bản đồ và chỉ đường
+0622 ['Heading4']: 3.4.2. Đăng ký và duyệt thông tin giới thiệu dịch vụ
+0629 ['Heading4']: 3.4.3. Ghép nối từ nhu cầu đặt xe công khai
+0636 ['Heading4']: 3.4.4. Đặt món trước và tạo yêu cầu giao hộ
+0645 ['Heading4']: 3.4.5. Tiếp nhận, trao đổi và kết thúc lấy–giao hộ
+0652 ['Heading4']: 3.4.6. Đánh giá trực tiếp và đánh giá từ kết nối
+0659 ['Heading4']: 3.4.7. Báo cáo, quyết định xử lý và kháng cáo
+0663 ['Heading4']: 3.4.8. Phiên đăng nhập duy nhất và vị trí dùng chung
+0670 ['Heading4']: 3.4.9. Thông báo Android và mở đúng nội dung
+0674 ['Heading2']: CHƯƠNG 4: KIỂM THỬ VÀ ĐÁNH GIÁ
+0675 ['Heading3']: 4.1. Giới thiệu
+0676 ['Heading4']: 4.1.1. Mục tiêu kiểm thử
+0682 ['Heading4']: 4.1.2. Phạm vi kiểm thử
+0684 ['Heading3']: 4.2. Chi tiết kế hoạch kiểm thử
+0685 ['Heading4']: 4.2.1. Các chức năng được kiểm thử
+0715 ['Heading4']: 4.2.2. Cách tiếp cận
+0726 ['Heading4']: 4.2.3. Tiêu chí kiểm thử thành công / thất bại
+0732 ['Heading4']: 4.2.4. Tiêu chí đình chỉ, yêu cầu đánh giá lại
+0735 ['Heading4']: 4.2.5. Sản phẩm bàn giao của kiểm thử
+0740 ['Heading4']: 4.2.6. Môi trường kiểm thử
+0750 ['Heading4']: 4.2.7. Tài nguyên
+0760 ['Heading4']: 4.2.8. Các rủi ro
+0765 ['Heading3']: 4.3. Kịch bản kiểm thử
+0771 ['Heading3']: 4.4. Các trường hợp kiểm thử
+0777 ['Heading3']: 4.5. Đánh giá kết quả kiểm thử
+0785 ['Heading1']: PHẦN III: KẾT LUẬN
+0789 ['Heading1']: TÀI LIỆU THAM KHẢO

@@ -1,0 +1,111 @@
+{
+  "observations": 13,
+  "failed_width_checks": 1,
+  "note": "Additional measurements, not new Vitest cases. HT04 is not fully passed.",
+  "detail": [
+    {
+      "image": "list-1440.png",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "list-768.png",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "list-390.png",
+      "clientWidth": 390,
+      "scrollWidth": 548,
+      "innerWidth": 548,
+      "original_assertion_passed": true,
+      "width_check_passed": false
+    },
+    {
+      "image": "form-1440.png",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "form-390.png",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "detail-1440.png",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "detail-768.png",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "detail-390.png",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "recipient-1440.png",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "recipient-768.png",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "recipient-390.png",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "checkout-1440.png",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    },
+    {
+      "image": "checkout-390.png",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "original_assertion_passed": true,
+      "width_check_passed": true
+    }
+  ]
+}

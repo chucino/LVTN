@@ -1,0 +1,4377 @@
+[
+  {
+    "i": 966,
+    "type": "p",
+    "text": "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ"
+  },
+  {
+    "i": 967,
+    "type": "p",
+    "text": "4.1 Giới thiệu"
+  },
+  {
+    "i": 968,
+    "type": "p",
+    "text": "4.1.1 Mục tiêu kiểm thử"
+  },
+  {
+    "i": 969,
+    "type": "p",
+    "text": "Hoạt động kiểm thử được thực hiện nhằm đối chiếu hành vi thực tế của hệ thống NextCode với các yêu cầu chức năng, yêu cầu phi chức năng và các luồng xử lý đã đặc tả ở Chương 1 và Chương 3. Các mục tiêu trọng tâm bao gồm:"
+  },
+  {
+    "i": 970,
+    "type": "p",
+    "text": "•Kiểm tra tính đúng đắn của các chức năng chính gồm xác thực và duy trì phiên, quản lý và xét duyệt khóa học, tra cứu công khai, đăng ký học và theo dõi tiến độ tuần tự, hỏi đáp và đánh giá khóa học, đơn hàng và mã giảm giá, cùng chatbot tra cứu theo ngữ cảnh."
+  },
+  {
+    "i": 971,
+    "type": "p",
+    "text": "•Kiểm tra cơ chế phân quyền theo vai trò (khách, học viên, giảng viên, kế toán, quản trị viên), quyền sở hữu dữ liệu riêng và chặn truy cập trái phép ngay tại tầng dịch vụ cũng như bộ định tuyến HTTP."
+  },
+  {
+    "i": 972,
+    "type": "p",
+    "text": "•Kiểm tra khả năng xử lý các tình huống ngoại lệ như dữ liệu đầu vào sai, trạng thái chuyển đổi không hợp lệ, phản hồi đến sai thứ tự, webhook thanh toán lặp, tiền đến muộn sau khi trả lượt mã và tranh chấp lượt mã giảm giá cuối cùng."
+  },
+  {
+    "i": 973,
+    "type": "p",
+    "text": "•Ghi nhận đầy đủ kết quả thực nhận, sai lệch phát hiện và bộ bằng chứng kiểm thử để làm cơ sở đối chiếu, khắc phục và đánh giá trung thực mức độ đáp ứng của đề tài."
+  },
+  {
+    "i": 974,
+    "type": "p",
+    "text": "4.1.2 Phạm vi kiểm thử"
+  },
+  {
+    "i": 975,
+    "type": "p",
+    "text": "Đợt kiểm thử trình bày trong chương này được thực hiện vào ngày 08/12/2026 (múi giờ UTC+7) trên mã nguồn hiện hành của hệ thống NextCode. Phạm vi đã thực thi bao gồm ba lớp kiểm tra chính: (1) bộ kiểm thử tự động Vitest gồm 191 trường hợp trong 24 tệp mã kiểm thử (165 trường hợp thuộc bộ chạy thư mục gốc, trong đó có 15 trường hợp tích hợp trực tiếp trên cơ sở dữ liệu MongoDB cục bộ cho nghiệp vụ mã giảm giá–đơn hàng, và 26 trường hợp thuộc bộ kiểm thử giao diện client); (2) kịch bản kiểm thử bổ sung qua HTTP thật, giao diện dựng thật và trình duyệt Chromium ở chế độ headless gồm 5 mốc kiểm tra (HT01–HT05) cho luồng quản trị và áp dụng mã giảm giá; và (3) kiểm tra biên dịch bản dựng máy chủ và giao diện cùng đo độ bao phủ mã nguồn máy chủ theo bộ đếm V8."
+  },
+  {
+    "i": 976,
+    "type": "p",
+    "text": "Để bảo đảm tính trung thực khoa học, phạm vi kiểm thử này không bao gồm việc gửi và nhận thư thực tế qua máy chủ SMTP bên ngoài, không thực hiện chuyển khoản thật qua ngân hàng/cổng payOS, không đánh giá chất lượng sinh câu trả lời từ mô hình AI thật (Gemini/OpenAI), chưa chạy kịch bản trình duyệt đầu cuối cho toàn bộ luồng học tập–cấp/tải chứng chỉ PDF hoặc tải tệp học liệu đầy đủ qua multipart HTTP, chưa kiểm thử bốn nhóm chức năng phụ trợ (UC03 khôi phục mật khẩu, UC04 hồ sơ cá nhân và đổi mật khẩu, UC05 thông báo, UC07 tra cứu chứng chỉ công khai), và chưa thực hiện kiểm thử chịu tải nhiều người dùng đồng thời hay kiểm thử trên thiết bị di động vật lý. Các hạng mục này được ghi nhận minh bạch ở trạng thái Chưa đánh giá."
+  },
+  {
+    "i": 977,
+    "type": "p",
+    "text": "4.2 Chi tiết kế hoạch kiểm thử"
+  },
+  {
+    "i": 978,
+    "type": "p",
+    "text": "4.2.1 Các chức năng được kiểm thử"
+  },
+  {
+    "i": 979,
+    "type": "p",
+    "text": "Các nhóm chức năng của NextCode đưa vào phạm vi kiểm thử trong đợt này tương ứng với danh mục trường hợp sử dụng tại Bảng 1.2 (Chương 1) và các yêu cầu phi chức năng liên quan, bao gồm:"
+  },
+  {
+    "i": 980,
+    "type": "p",
+    "text": "•Đăng ký tài khoản và gọi tạo/gửi mã xác thực OTP (UC01 – mức dịch vụ mô phỏng)."
+  },
+  {
+    "i": 981,
+    "type": "p",
+    "text": "•Duy trì phiên, xoay vòng mã làm mới theo bộ chọn chỉ mục, chống tái sử dụng mã, đăng xuất và khôi phục phiên phía giao diện (UC02)."
+  },
+  {
+    "i": 982,
+    "type": "p",
+    "text": "•Tìm kiếm, lọc, sắp xếp giá thực tế và xem chi tiết khóa học công khai (UC06)."
+  },
+  {
+    "i": 983,
+    "type": "p",
+    "text": "•Đăng ký khóa học miễn phí và chặn đăng ký trực tiếp khóa Pro (UC08)."
+  },
+  {
+    "i": 984,
+    "type": "p",
+    "text": "•Đặt mua khóa Pro, tính giá tại máy chủ, xem trước và áp dụng mã giảm giá, xử lý tranh chấp lượt mã và hoàn tác khi lỗi tạo QR (UC09)."
+  },
+  {
+    "i": 985,
+    "type": "p",
+    "text": "•Xác thực chữ ký webhook payOS, hoàn tất đơn hàng, xử lý webhook lặp, phát hiện thanh toán đến muộn cần đối soát và lịch sử đơn/giao dịch cá nhân (UC10)."
+  },
+  {
+    "i": 986,
+    "type": "p",
+    "text": "•Học bài giảng tuần tự theo ngưỡng 60% thời lượng video, chế độ xem thử không lưu tiến độ, làm trắc nghiệm cuối bài và ghi nhận điều kiện cấp chứng chỉ (UC11, UC12, UC13 – mức dịch vụ với kho mô phỏng)."
+  },
+  {
+    "i": 987,
+    "type": "p",
+    "text": "•Đánh giá khóa học sau khi hoàn thành 100%, giữ quyền chỉnh sửa và cập nhật điểm trung bình khi ẩn đánh giá vi phạm (UC14)."
+  },
+  {
+    "i": 988,
+    "type": "p",
+    "text": "•Thảo luận hỏi đáp tại bài giảng, báo cáo bình luận vi phạm và quy trình kiểm duyệt hai tuyến giữa giảng viên và quản trị viên (UC15, UC16, UC21)."
+  },
+  {
+    "i": 989,
+    "type": "p",
+    "text": "•Biên soạn chương/bài giảng/trắc nghiệm, phân công sở hữu khóa học và vòng đời gửi duyệt–công bố khóa học (UC17, UC18, UC19)."
+  },
+  {
+    "i": 990,
+    "type": "p",
+    "text": "•Theo dõi danh sách học viên theo phạm vi khóa học phụ trách (UC20)."
+  },
+  {
+    "i": 991,
+    "type": "p",
+    "text": "•Quản lý đơn hàng phía quản trị và đối soát giao dịch đến muộn (UC22)."
+  },
+  {
+    "i": 992,
+    "type": "p",
+    "text": "•Phân quyền tài khoản và thu hồi phiên khi thay đổi vai trò (UC23)."
+  },
+  {
+    "i": 993,
+    "type": "p",
+    "text": "•Chatbot tra cứu theo quyền người dùng, kiểm chứng bằng chứng, chuyển nhà cung cấp dự phòng và đọc luồng SSE (UC24 – không gọi mô hình AI thật)."
+  },
+  {
+    "i": 994,
+    "type": "p",
+    "text": "•Quản lý chương trình giảm giá, phát hành/chỉ định mã, xóa mềm–khôi phục an toàn và kiểm tra hiển thị giao diện quản trị (UC25 – tích hợp MongoDB thật và HTTP/trình duyệt)."
+  },
+  {
+    "i": 995,
+    "type": "p",
+    "text": "•Yêu cầu phi chức năng về kiểm tra magic bytes tệp tải lên, phân trang phía giao diện và thích ứng bố cục đa kích thước màn hình (NFR)."
+  },
+  {
+    "i": 996,
+    "type": "p",
+    "text": "4.2.2 Cách tiếp cận"
+  },
+  {
+    "i": 997,
+    "type": "p",
+    "text": "•Điều kiện cần chuẩn bị cho kiểm thử:"
+  },
+  {
+    "i": 998,
+    "type": "p",
+    "text": "–Nguyên nhân: kết quả kiểm thử chỉ có giá trị đối chiếu khi xác định rõ phiên bản mã nguồn, trạng thái dữ liệu ban đầu, mức kiểm thử (mô phỏng, tích hợp cơ sở dữ liệu thật hay trình duyệt) và ngăn hoàn toàn nguy cơ ảnh hưởng đến dữ liệu dùng chung hoặc gọi dịch vụ ngoài có tính phí."
+  },
+  {
+    "i": 999,
+    "type": "p",
+    "text": "–Giải pháp: sử dụng bộ kiểm thử đơn vị tách biệt bằng Vitest cho từng module; cấu hình MONGODB_URI trỏ về MongoDB cục bộ với tên cơ sở dữ liệu tạm riêng theo thời điểm và mã tiến trình (nextcode_coupon_test_* cho tích hợp và nextcode_coupon_test_ui_* cho kịch bản web) rồi tự động dọn sạch sau khi chạy; thay thế SMTP, cổng payOS và mô hình AI bằng mock/stub trong kiểm thử."
+  },
+  {
+    "i": 1000,
+    "type": "p",
+    "text": "•Các bước cần thực hiện cho kiểm thử:"
+  },
+  {
+    "i": 1001,
+    "type": "p",
+    "text": "–Lập kế hoạch kiểm thử, xác định rõ các nhóm chức năng thuộc phạm vi thực hiện và các phần nằm ngoài phạm vi đợt thử."
+  },
+  {
+    "i": 1002,
+    "type": "p",
+    "text": "–Xây dựng danh mục kịch bản kiểm thử liên kết trực tiếp với các mã yêu cầu (UC01–UC25 và NFR) đã đặc tả ở Chương 1."
+  },
+  {
+    "i": 1003,
+    "type": "p",
+    "text": "–Thiết kế dữ liệu thử, điều kiện tiên quyết, các bước thao tác và kết quả mong đợi cho từng trường hợp kiểm thử."
+  },
+  {
+    "i": 1004,
+    "type": "p",
+    "text": "–Thực thi lần lượt bộ kiểm thử Vitest (máy chủ, tích hợp MongoDB và giao diện), lệnh biên dịch bản dựng và kịch bản HTTP/Chromium headless; lưu toàn bộ nhật ký JSON, số liệu bao phủ V8 và ảnh chụp màn hình."
+  },
+  {
+    "i": 1005,
+    "type": "p",
+    "text": "–Đối chiếu kết quả thực nhận với kết quả mong đợi, rà soát lại ảnh chụp bố cục ở các kích thước màn hình và ghi nhận trung thực sai lệch phát hiện."
+  },
+  {
+    "i": 1006,
+    "type": "p",
+    "text": "–Tổng hợp số liệu, đóng gói bộ bằng chứng kèm mã băm SHA-256 của tệp kiểm thử và hoàn thiện báo cáo đánh giá."
+  },
+  {
+    "i": 1007,
+    "type": "p",
+    "text": "4.2.3 Tiêu chí kiểm thử thành công / thất bại"
+  },
+  {
+    "i": 1008,
+    "type": "p",
+    "text": "•Tiêu chí thành công:"
+  },
+  {
+    "i": 1009,
+    "type": "p",
+    "text": "–Một trường hợp kiểm thử được đánh giá Đạt khi thực hiện đầy đủ các bước trong đúng điều kiện đã nêu, toàn bộ điều kiện kiểm chứng (assertion) đều đúng và không phát sinh lỗi ngoài dự kiến. Đối với các trường hợp từ chối nghiệp vụ hoặc chặn truy cập sai quyền, việc hệ thống trả về đúng mã/loại lỗi và giữ nguyên tính toàn vẹn dữ liệu được đánh giá Đạt."
+  },
+  {
+    "i": 1010,
+    "type": "p",
+    "text": "–Đối với kiểm thử giao diện trên trình duyệt, kết quả chỉ được ghi Đạt khi đồng thời vượt qua các kiểm tra tương tác, không phát sinh lỗi console và bảo đảm nội dung không tràn ngang vượt quá chiều rộng bố cục khung nhìn (scrollWidth ≤ clientWidth)."
+  },
+  {
+    "i": 1011,
+    "type": "p",
+    "text": "•Tiêu chí thất bại: Một trường hợp bị đánh giá Không đạt khi kết quả thực nhận sai lệch so với kết quả mong đợi, vi phạm ràng buộc dữ liệu/phân quyền hoặc xuất hiện sai lệch hiển thị vượt ngưỡng quy định (dù điều kiện kiểm tra tự động ban đầu có thể chưa bắt kịp)."
+  },
+  {
+    "i": 1012,
+    "type": "p",
+    "text": "•Quy định về trạng thái Chưa đánh giá: Các chức năng chưa được chạy kiểm thử, hoặc các khía cạnh dịch vụ ngoài/điều kiện thực tế chỉ mới kiểm tra qua mock ở tầng dịch vụ, được ghi rõ là Chưa đánh giá và không tính vào số ca thành công hay thất bại."
+  },
+  {
+    "i": 1013,
+    "type": "p",
+    "text": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại"
+  },
+  {
+    "i": 1014,
+    "type": "p",
+    "text": "•Tiêu chí đình chỉ: Tạm dừng ngay nhóm kiểm thử liên quan nếu phát hiện cấu hình kết nối nhầm vào cơ sở dữ liệu ứng dụng dùng chung, có nguy cơ phát sinh yêu cầu đến cổng thanh toán/SMTP/API AI thật, hoặc xuất hiện lỗi nghiêm trọng làm sai lệch quyền truy cập và dữ liệu tài chính."
+  },
+  {
+    "i": 1015,
+    "type": "p",
+    "text": "•Yêu cầu đánh giá lại: Sau khi khắc phục mã nguồn cho bất kỳ lỗi hoặc sai lệch bố cục nào, cần khôi phục trạng thái dữ liệu ban đầu, thực thi lại trường hợp lỗi cùng các trường hợp dùng chung dữ liệu liên quan và cập nhật bằng chứng mới; tuyệt đối không tự ý đổi kết quả đánh giá thành Đạt nếu chưa có lần chạy kiểm chứng lại."
+  },
+  {
+    "i": 1016,
+    "type": "p",
+    "text": "4.2.5 Sản phẩm bàn giao của kiểm thử"
+  },
+  {
+    "i": 1017,
+    "type": "p",
+    "text": "•Kế hoạch kiểm thử và quy ước dữ liệu, môi trường kiểm thử."
+  },
+  {
+    "i": 1018,
+    "type": "p",
+    "text": "•Bảng kịch bản kiểm thử ánh xạ mã yêu cầu (Bảng 4.2) và bảng chi tiết các trường hợp kiểm thử (Bảng 4.3)."
+  },
+  {
+    "i": 1019,
+    "type": "p",
+    "text": "•Bộ bằng chứng thực thi ngày 08/12/2026 gồm tệp JSON kết quả gốc của hai bộ Vitest (191 ca), danh mục đối chiếu đầy đủ, báo cáo bao phủ V8 lọc riêng máy chủ, log 5 mốc HTTP/trình duyệt, 13 ảnh chụp giao diện, số đo bố cục bổ sung và mã băm SHA-256 các tệp nguồn kiểm thử."
+  },
+  {
+    "i": 1020,
+    "type": "p",
+    "text": "•Bảng tổng hợp kết quả kiểm thử (Bảng 4.4), ghi nhận sai lệch phát hiện và phân tích phạm vi cần kiểm thử tiếp."
+  },
+  {
+    "i": 1021,
+    "type": "p",
+    "text": "Tệp lưu trữ bộ bằng chứng đối chiếu ngày 08/12/2026: Bằng chứng kiểm thử NextCode ngày 08/12/2026."
+  },
+  {
+    "i": 1022,
+    "type": "p",
+    "text": "4.2.6 Môi trường kiểm thử"
+  },
+  {
+    "i": 1023,
+    "type": "p",
+    "text": "•Phần cứng:"
+  },
+  {
+    "i": 1024,
+    "type": "p",
+    "text": "–Máy tính thực hiện: bộ xử lý Intel Core i5-11400H @ 2,70 GHz (12 bộ xử lý logic), bộ nhớ hệ thống nhận diện khoảng 7,77 GiB, hệ điều hành Windows 11 Home Single Language (phiên bản 10.0.26200, kiến trúc x64)."
+  },
+  {
+    "i": 1025,
+    "type": "p",
+    "text": "–Không sử dụng thiết bị di động vật lý trong đợt kiểm thử này; khả năng hiển thị trên màn hình nhỏ được kiểm tra bằng khung nhìn giả lập 390 px trên trình duyệt tự động."
+  },
+  {
+    "i": 1026,
+    "type": "p",
+    "text": "•Phần mềm:"
+  },
+  {
+    "i": 1027,
+    "type": "p",
+    "text": "–Môi trường chạy máy chủ: Node.js 22.20.0, NestJS 12.1.2, TypeScript 6.0.3, Mongoose 9.11.1."
+  },
+  {
+    "i": 1028,
+    "type": "p",
+    "text": "–Môi trường giao diện và đóng gói: Vue 3.5.43, Vite 8.3.2, vue-tsc 3.3.12."
+  },
+  {
+    "i": 1029,
+    "type": "p",
+    "text": "–Cơ sở dữ liệu: MongoDB 8.2.1 chạy cục bộ tại 127.0.0.1:27017, khởi tạo cơ sở dữ liệu tạm cách ly riêng cho từng lần chạy tích hợp và trình duyệt."
+  },
+  {
+    "i": 1030,
+    "type": "p",
+    "text": "–Công cụ kiểm thử: Vitest 4.1.11 kèm công cụ đo độ bao phủ V8; trình duyệt Chrome/Chromium chạy ở chế độ headless với các khung nhìn 1.440 px, 768 px và 390 px."
+  },
+  {
+    "i": 1031,
+    "type": "p",
+    "text": "–Dịch vụ bên ngoài: không kết nối SMTP gửi thư thật, không gọi cổng payOS thật và không gọi API mô hình AI thật; toàn bộ tương tác ngoài phạm vi cục bộ được thay bằng mock/stub có ghi rõ theo từng nhóm kiểm thử."
+  },
+  {
+    "i": 1032,
+    "type": "p",
+    "text": "4.2.7 Tài nguyên"
+  },
+  {
+    "i": 1033,
+    "type": "p",
+    "text": "Quá trình kiểm thử sử dụng bộ công cụ kiểm thử tự động Vitest, kịch bản kiểm thử HTTP và trình duyệt Chromium của dự án, cơ sở dữ liệu MongoDB cục bộ cách ly và các tập dữ liệu thử được định nghĩa cố định trong mã kiểm thử. Nhằm thống nhất cách trình bày trong các bảng kịch bản và trường hợp kiểm thử, các ký hiệu tài khoản và dữ liệu thử được quy ước như sau:"
+  },
+  {
+    "i": 1034,
+    "type": "p",
+    "text": "•DK01: dữ liệu tài khoản đăng ký mới (test@example.com), dùng trong kiểm thử kiểm tra mật khẩu xác nhận, chặn trùng email đang hoạt động và gọi tạo/gửi OTP."
+  },
+  {
+    "i": 1035,
+    "type": "p",
+    "text": "•HV01: tài khoản học viên chính (coupon-student@example.test trong tích hợp MongoDB, student-coupons@example.test trong kịch bản trình duyệt và đối tượng học viên mô phỏng), phục vụ các ca đăng ký học, học tuần tự, bình luận, đánh giá, đặt mua và áp dụng mã giảm giá."
+  },
+  {
+    "i": 1036,
+    "type": "p",
+    "text": "•HV02: tài khoản học viên thứ hai (cùng nhóm 25 tài khoản learner.*@example.test cho hộp chọn người nhận và 12 tài khoản thử trong ca tranh chấp lượt mã), dùng để kiểm thử phân quyền, cách ly lịch sử giao dịch và cạnh tranh lượt mã cuối."
+  },
+  {
+    "i": 1037,
+    "type": "p",
+    "text": "•GV01, GV02: tài khoản giảng viên được phân công khóa học (GV01) và giảng viên không phụ trách khóa (GV02), dùng kiểm thử biên soạn nội dung, gửi duyệt, xem thử, theo dõi học viên và xử lý báo cáo vi phạm tuyến giảng viên."
+  },
+  {
+    "i": 1038,
+    "type": "p",
+    "text": "•KT01: tài khoản vai trò kế toán (ACCOUNTANT), dùng kiểm thử giới hạn phạm vi tra cứu số liệu theo vai trò trong chatbot."
+  },
+  {
+    "i": 1039,
+    "type": "p",
+    "text": "•QT01: tài khoản quản trị viên (admin-coupons@example.test và đối tượng quản trị viên mô phỏng), phục vụ kiểm thử phân quyền, xét duyệt khóa, xử lý vi phạm tái diễn/nghiêm trọng, quản lý đơn hàng và chương trình giảm giá."
+  },
+  {
+    "i": 1040,
+    "type": "p",
+    "text": "•KH01, KH02: khóa miễn phí thử “Nền tảng HTML & CSS” (KH01, 3 bài video 300 giây) và khóa Pro thử (KH02, giá gốc 600.000đ, giá ưu đãi 500.000đ; cùng khóa “Lập trình NestJS và Vue” giá 500.000đ trong kịch bản trình duyệt)."
+  },
+  {
+    "i": 1041,
+    "type": "p",
+    "text": "•MG01, MG02: hai bộ mã giảm giá dùng ở hai nhóm kiểm thử độc lập: MG01 (NEXTCODE10, giảm 10%, trần 100.000đ, giá cuối 450.000đ trong tích hợp MongoDB) và MG02 (KHAIGIANG20, giảm 20%, trần 200.000đ, giá cuối 400.000đ trong kịch bản HTTP/trình duyệt)."
+  },
+  {
+    "i": 1042,
+    "type": "p",
+    "text": "4.2.8 Các rủi ro"
+  },
+  {
+    "i": 1043,
+    "type": "p",
+    "text": "Bảng 4.1 Bảng các rủi ro"
+  },
+  {
+    "i": 1044,
+    "type": "table",
+    "rows": [
+      [
+        [
+          "Tên rủi ro"
+        ],
+        [
+          "Mức độ"
+        ],
+        [
+          "Kế hoạch"
+        ]
+      ],
+      [
+        [
+          "Nhầm cơ sở dữ liệu ứng dụng dùng chung hoặc phát sinh yêu cầu đến dịch vụ ngoài thật (SMTP, payOS, mô hình AI)"
+        ],
+        [
+          "Cao"
+        ],
+        [
+          "Ép biến MONGODB_URI về MongoDB cục bộ và tạo tên cơ sở dữ liệu tạm riêng theo thời điểm và mã tiến trình (nextcode_coupon_test_* và nextcode_coupon_test_ui_*); kiểm tra tiền tố tên trước khi dọn. Dùng mock/stub cho gửi thư, tạo/đồng bộ liên kết payOS và nhà cung cấp AI để không tạo giao dịch hay chi phí thật."
+        ]
+      ],
+      [
+        [
+          "Kiểm thử đơn vị dùng mock/stub có thể bỏ sót lỗi ở truy vấn MongoDB, bộ lọc tuyến đường (guard) hoặc giao diện thực tế"
+        ],
+        [
+          "Cao"
+        ],
+        [
+          "Ghi rõ mức kiểm thử của từng ca (tầng dịch vụ mô phỏng, tích hợp MongoDB cục bộ hoặc HTTP/trình duyệt). Bổ sung 15 ca tích hợp trên MongoDB thật cho luồng mã giảm giá–đơn hàng và 5 mốc HTTP/Chromium; không suy rộng kết quả unit test thành nghiệm thu toàn luồng."
+        ]
+      ],
+      [
+        [
+          "Sai lệch do yếu tố thời gian (hết hạn đơn, quá thời gian chờ AI) hoặc tranh chấp đồng thời trên lượt mã cuối"
+        ],
+        [
+          "Trung bình"
+        ],
+        [
+          "Sử dụng mốc thời gian tương đối hoặc đồng hồ giả tại các ca timeout/hết hạn; kiểm tra tranh chấp lượt mã cuối bằng 12 yêu cầu giữ lượt song song trực tiếp trên MongoDB cục bộ có ràng buộc chỉ mục duy nhất. Phân biệt rõ kiểm thử tranh chấp này với thử tải HTTP nhiều người dùng."
+        ]
+      ],
+      [
+        [
+          "Sai lệch hiển thị ở kích thước màn hình nhỏ bị bỏ sót khi điều kiện tự động so sánh chưa chặt"
+        ],
+        [
+          "Trung bình"
+        ],
+        [
+          "Không chỉ dựa vào trạng thái đạt của kịch bản ban đầu; kết hợp rà soát trực quan ảnh chụp màn hình và đo bổ sung đồng thời clientWidth, scrollWidth và innerWidth ở các khung nhìn 1.440 px, 768 px và 390 px, ghi nhận trung thực sai lệch phát hiện."
+        ]
+      ],
+      [
+        [
+          "Diễn giải quá mức chỉ số bao phủ mã nguồn V8 hoặc ảnh chụp màn hình thành khẳng định hệ thống không còn lỗi"
+        ],
+        [
+          "Trung bình"
+        ],
+        [
+          "Tách riêng phạm vi đo bao phủ mã nguồn máy chủ (111 tệp TypeScript trong src/), phân biệt rõ tỷ lệ bao phủ với tỷ lệ ca đạt và tỷ lệ yêu cầu đã nghiệm thu; công bố minh bạch danh sách chức năng và điều kiện thực tế ở trạng thái Chưa đánh giá."
+        ]
+      ]
+    ]
+  },
+  {
+    "i": 1045,
+    "type": "p",
+    "text": "4.3 Kịch bản kiểm thử"
+  },
+  {
+    "i": 1046,
+    "type": "p",
+    "text": "Toàn bộ đợt kiểm thử ngày 08/12/2026 đã thực thi 191 trường hợp kiểm thử tự động bằng Vitest (165 trường hợp thuộc bộ chạy thư mục gốc, trong đó có 15 trường hợp tích hợp MongoDB cục bộ, và 26 trường hợp thuộc bộ giao diện client) cùng 5 mốc kiểm tra HTTP và trình duyệt Chromium headless. Để trình bày cô đọng, có hệ thống và tránh lặp lại các biến thể tham số gần nhau, Bảng 4.2 tổng hợp 66 kịch bản kiểm thử tiêu biểu (TS_01 đến TS_66) đại diện cho toàn bộ các nhóm chức năng, luồng hợp lệ, nhánh từ chối, xử lý tranh chấp và kiểm tra giao diện đã thực hiện, được ánh xạ trực tiếp với các mã yêu cầu (UC01–UC25 và NFR) của Chương 1."
+  },
+  {
+    "i": 1047,
+    "type": "p",
+    "text": "Bảng 4.2 Bảng kịch bản kiểm thử"
+  },
+  {
+    "i": 1048,
+    "type": "table",
+    "rows": [
+      [
+        [
+          "Tên dự án"
+        ],
+        [
+          "Xây dựng hệ thống quản lý, đăng ký khóa học và thanh toán trực tuyến cho trung tâm đào tạo ngắn hạn (NextCode)"
+        ]
+      ],
+      [
+        [
+          "Người kiểm thử"
+        ],
+        [
+          "Nguyễn Công Chức"
+        ]
+      ],
+      [
+        [
+          "Ngày kiểm thử"
+        ],
+        [
+          "08/12/2026"
+        ]
+      ],
+      [
+        [
+          "Mã yêu cầu"
+        ],
+        [
+          "Mã kịch bản"
+        ],
+        [
+          "Mô tả"
+        ],
+        [
+          "Số lượng test case"
+        ]
+      ],
+      [
+        [
+          "UC01"
+        ],
+        [
+          "TS_01"
+        ],
+        [
+          "Kiểm thử từ chối đăng ký khi mật khẩu xác nhận không khớp."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC01"
+        ],
+        [
+          "TS_02"
+        ],
+        [
+          "Kiểm thử từ chối đăng ký bằng email đã thuộc tài khoản đang hoạt động."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC01"
+        ],
+        [
+          "TS_03"
+        ],
+        [
+          "Kiểm thử tạo tài khoản chờ xác thực và gọi gửi mã OTP khi đăng ký hợp lệ."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_04"
+        ],
+        [
+          "Kiểm thử làm mới phiên theo bộ chọn chỉ mục và xoay vòng mã làm mới."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_05"
+        ],
+        [
+          "Kiểm thử từ chối mã làm mới sai bí mật mà không làm ảnh hưởng phiên khác."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_06"
+        ],
+        [
+          "Kiểm thử phát hiện tái sử dụng mã làm mới đã bị thu hồi."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_07"
+        ],
+        [
+          "Kiểm thử kiểm tra trạng thái tài khoản khi làm mới phiên và đăng xuất thu hồi đúng phiên."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_08"
+        ],
+        [
+          "Kiểm thử lưu bản băm Argon2 của mã làm mới thay vì lưu chuỗi gốc."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_09"
+        ],
+        [
+          "Kiểm thử chỉ làm mới phiên một lần khi có nhiều yêu cầu 401 đồng thời phía giao diện."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC02"
+        ],
+        [
+          "TS_10"
+        ],
+        [
+          "Kiểm thử khởi động giao diện về trạng thái khách khi làm mới phiên thất bại."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC23"
+        ],
+        [
+          "TS_11"
+        ],
+        [
+          "Kiểm thử chặn quản trị viên tự hạ quyền của chính mình."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC23"
+        ],
+        [
+          "TS_12"
+        ],
+        [
+          "Kiểm thử phân quyền người dùng mới và thu hồi mã làm mới của tài khoản bị đổi quyền."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC06"
+        ],
+        [
+          "TS_13"
+        ],
+        [
+          "Kiểm thử lọc danh sách khóa học công khai, sắp xếp giá thực tế và chặn khoảng giá sai."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC06"
+        ],
+        [
+          "TS_14"
+        ],
+        [
+          "Kiểm thử ẩn học liệu nội bộ và thông tin riêng của giảng viên ở trang chi tiết công khai."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC06"
+        ],
+        [
+          "TS_15"
+        ],
+        [
+          "Kiểm thử xử lý mã khóa học sai định dạng hoặc khóa chưa được công bố."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC17"
+        ],
+        [
+          "TS_16"
+        ],
+        [
+          "Kiểm thử chặn giảng viên truy cập khóa học không được phân công."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC18"
+        ],
+        [
+          "TS_17"
+        ],
+        [
+          "Kiểm thử điều kiện sẵn sàng của bài học có video và không có video."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC18"
+        ],
+        [
+          "TS_18"
+        ],
+        [
+          "Kiểm thử sắp xếp lại thứ tự chương và từ chối chỉ số đáp án trắc nghiệm ngoài danh sách."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC19"
+        ],
+        [
+          "TS_19"
+        ],
+        [
+          "Kiểm thử gửi duyệt khóa học từ trạng thái nháp và khóa quyền chỉnh sửa khi chờ duyệt."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC19"
+        ],
+        [
+          "TS_20"
+        ],
+        [
+          "Kiểm thử vòng đời xét duyệt công bố và chặn chuyển trạng thái không hợp lệ."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC08"
+        ],
+        [
+          "TS_21"
+        ],
+        [
+          "Kiểm thử đăng ký khóa học miễn phí và chỉ mở khóa bài học đầu tiên."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC08"
+        ],
+        [
+          "TS_22"
+        ],
+        [
+          "Kiểm thử chặn đăng ký trực tiếp khóa Pro khi chưa qua luồng thanh toán."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC11, UC12, UC13"
+        ],
+        [
+          "TS_23"
+        ],
+        [
+          "Kiểm thử học tuần tự theo ngưỡng 60% video, chấm trắc nghiệm và ghi nhận hoàn thành khóa."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC20"
+        ],
+        [
+          "TS_24"
+        ],
+        [
+          "Kiểm thử phân quyền xem danh sách học viên theo khóa giữa giảng viên và quản trị viên."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC11"
+        ],
+        [
+          "TS_25"
+        ],
+        [
+          "Kiểm thử chế độ xem thử bài giảng cho giảng viên và quản trị viên không ghi tiến độ."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC15"
+        ],
+        [
+          "TS_26"
+        ],
+        [
+          "Kiểm thử chặn học viên bình luận ở bài chưa mở khóa hoặc khi đang bị cấm bình luận."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC15"
+        ],
+        [
+          "TS_27"
+        ],
+        [
+          "Kiểm thử hiển thị bình luận gốc bị ẩn khi còn hoặc không còn phản hồi con."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC16"
+        ],
+        [
+          "TS_28"
+        ],
+        [
+          "Kiểm thử tạo báo cáo vi phạm hai tuyến và tự động chuyển cấp khi tài khoản đã có từ 3 vi phạm."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC21"
+        ],
+        [
+          "TS_29"
+        ],
+        [
+          "Kiểm thử giảng viên xử lý báo cáo trùng không cộng dồn nhiều lần vi phạm."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC21"
+        ],
+        [
+          "TS_30"
+        ],
+        [
+          "Kiểm thử quản trị viên áp dụng bậc chế tài cấm bình luận 24 giờ và khóa tài khoản ngay."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC14"
+        ],
+        [
+          "TS_31"
+        ],
+        [
+          "Kiểm thử điều kiện hoàn thành 100% để gửi đánh giá và giữ quyền sửa đánh giá khi khóa thêm bài."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC14, UC21"
+        ],
+        [
+          "TS_32"
+        ],
+        [
+          "Kiểm thử chặn nhận xét chữ khi đang bị cấm bình luận và tính lại điểm trung bình khi ẩn đánh giá."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09, UC10"
+        ],
+        [
+          "TS_33"
+        ],
+        [
+          "Kiểm thử tạo chữ ký liên kết thanh toán và xác thực chữ ký webhook payOS bằng HMAC-SHA256."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09"
+        ],
+        [
+          "TS_34"
+        ],
+        [
+          "Kiểm thử tính giá khóa Pro từ cơ sở dữ liệu, áp dụng giảm giá và chặn mua lại khóa đã sở hữu."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC10"
+        ],
+        [
+          "TS_35"
+        ],
+        [
+          "Kiểm thử xử lý webhook hợp lệ hoàn tất đơn hàng và chặn giả lập thanh toán khi tắt cấu hình."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC10"
+        ],
+        [
+          "TS_36"
+        ],
+        [
+          "Kiểm thử phân trang lịch sử đơn vượt 50 bản ghi và giữ nguyên thống kê tổng theo tài khoản."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC10"
+        ],
+        [
+          "TS_37"
+        ],
+        [
+          "Kiểm thử cách ly lịch sử giao dịch theo chủ tài khoản khi truyền mã đơn của người khác."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC22"
+        ],
+        [
+          "TS_38"
+        ],
+        [
+          "Kiểm thử đồng bộ bộ lọc đơn hủy của quản trị viên với nhóm thống kê hủy/hết hạn."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC10"
+        ],
+        [
+          "TS_39"
+        ],
+        [
+          "Kiểm thử loại bỏ phản hồi lỗi thời và điều kiện gợi ý thanh toán đơn chờ phía giao diện."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09, UC25"
+        ],
+        [
+          "TS_40"
+        ],
+        [
+          "Kiểm thử tranh chấp lượt mã cuối cùng với 12 yêu cầu giữ lượt đồng thời trên MongoDB."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09, UC25"
+        ],
+        [
+          "TS_41"
+        ],
+        [
+          "Kiểm thử ràng buộc giới hạn lượt mỗi người dùng chung cho nhiều mã cùng chương trình."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_42"
+        ],
+        [
+          "Kiểm thử hạn mức độc lập theo từng mã phát hành khi không có hạn mức tổng chương trình."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09"
+        ],
+        [
+          "TS_43"
+        ],
+        [
+          "Kiểm thử xem trước mã không giữ lượt, tôn trọng trần giảm và tái sử dụng đơn chờ."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09"
+        ],
+        [
+          "TS_44"
+        ],
+        [
+          "Kiểm thử tự động hoàn trả lượt mã và đóng đơn khi tạo liên kết thanh toán QR thất bại."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09, UC10"
+        ],
+        [
+          "TS_45"
+        ],
+        [
+          "Kiểm thử hoàn trả lượt mã khi học viên hủy đơn hoặc đơn quá hạn thanh toán."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09"
+        ],
+        [
+          "TS_46"
+        ],
+        [
+          "Kiểm thử đổi mã giảm giá trên đơn chờ tự động trả lượt cũ và giữ lượt mới."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC10"
+        ],
+        [
+          "TS_47"
+        ],
+        [
+          "Kiểm thử webhook thanh toán lặp không ghi nhận hai giao dịch và không hoàn trả lượt đã dùng."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC10, UC22"
+        ],
+        [
+          "TS_48"
+        ],
+        [
+          "Kiểm thử tiền thanh toán đến sau khi lượt mã đã được hoàn trả phải đưa sang đối soát."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_49"
+        ],
+        [
+          "Kiểm thử tạm dừng chương trình chặn lượt mới nhưng giữ nguyên bản chụp chính sách cho đơn đã lập."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_50"
+        ],
+        [
+          "Kiểm thử xóa mềm mã đã sử dụng vẫn bảo toàn lịch sử và khôi phục về trạng thái tắt an toàn."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_51"
+        ],
+        [
+          "Kiểm thử xóa mềm chương trình giảm giá không làm hỏng đơn chờ đã giữ lượt."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_52"
+        ],
+        [
+          "Kiểm thử khôi phục chương trình cha không tự động khôi phục mã con đã xóa riêng."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_53"
+        ],
+        [
+          "Kiểm thử tương thích dữ liệu cũ chưa có trường xóa mềm và hoàn trả lượt sau xóa."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09, UC25"
+        ],
+        [
+          "TS_54"
+        ],
+        [
+          "Kiểm thử phạm vi khóa học, thời hạn, người nhận được chỉ định và ẩn mã riêng tư."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC24"
+        ],
+        [
+          "TS_55"
+        ],
+        [
+          "Kiểm thử từ chối token Bearer sai và lấy vai trò người dùng hiện hành từ cơ sở dữ liệu."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC24"
+        ],
+        [
+          "TS_56"
+        ],
+        [
+          "Kiểm thử chặn khách truy cập dữ liệu riêng tư và cách ly phạm vi đọc theo từng vai trò."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC24"
+        ],
+        [
+          "TS_57"
+        ],
+        [
+          "Kiểm thử lọc mã bằng chứng giả, chặn câu lệnh vượt phạm vi và tránh nhầm chủ đề Java/JavaScript."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC24"
+        ],
+        [
+          "TS_58"
+        ],
+        [
+          "Kiểm thử chuyển nhà cung cấp AI dự phòng khi quá thời gian chờ nhưng không chuyển khi người dùng hủy."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC24"
+        ],
+        [
+          "TS_59"
+        ],
+        [
+          "Kiểm thử giải mã luồng SSE tiếng Việt bị chia từng byte UTF-8 và phát hiện ngắt kết nối."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "NFR"
+        ],
+        [
+          "TS_60"
+        ],
+        [
+          "Kiểm thử nhận dạng magic bytes ảnh/video, chặn tệp giả định dạng và chống duyệt đường dẫn."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "NFR"
+        ],
+        [
+          "TS_61"
+        ],
+        [
+          "Kiểm thử phân trang phía giao diện không trùng lặp, đặt lại trang khi đổi bộ lọc và co trang khi dữ liệu giảm."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_62"
+        ],
+        [
+          "Kiểm thử phân quyền API quản lý mã giảm giá qua HTTP thật với khách, học viên và quản trị viên."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09, UC25"
+        ],
+        [
+          "TS_63"
+        ],
+        [
+          "Kiểm thử xác thực đầu vào DTO, phát hành mã KHAIGIANG20 và xem trước giá qua HTTP thật."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25"
+        ],
+        [
+          "TS_64"
+        ],
+        [
+          "Kiểm thử hộp chọn người nhận 26 học viên, tìm kiếm phân trang và thùng rác xóa–khôi phục trên trình duyệt."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC25, NFR"
+        ],
+        [
+          "TS_65"
+        ],
+        [
+          "Kiểm thử thao tác quản trị mã giảm giá và khả năng thích ứng bố cục ở khung nhìn 1.440, 768 và 390 px."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "UC09"
+        ],
+        [
+          "TS_66"
+        ],
+        [
+          "Kiểm thử học viên áp dụng mã KHAIGIANG20 trên trang thanh toán ở khung nhìn 1.440 px và 390 px."
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "Tổng cộng"
+        ],
+        [
+          "66"
+        ]
+      ]
+    ]
+  },
+  {
+    "i": 1049,
+    "type": "p",
+    "text": ""
+  },
+  {
+    "i": 1050,
+    "type": "p",
+    "text": "4.4 Các trường hợp kiểm thử"
+  },
+  {
+    "i": 1051,
+    "type": "p",
+    "text": "Bảng 4.3 trình bày chi tiết 66 trường hợp kiểm thử đại diện (KT01 đến KT66) tương ứng với 66 kịch bản trong Bảng 4.2. Mỗi trường hợp ghi rõ điều kiện thực hiện, mức kiểm thử, các bước thao tác, kết quả mong đợi, kết quả thực nhận kèm tệp/mốc chứng cứ tương ứng và mức đánh giá cuối cùng. Riêng trường hợp KT65 được đánh giá Không đạt do phát hiện sai lệch tràn ngang bố cục ở khung nhìn 390 px khi đối chiếu ảnh chụp và đo kích thước bổ sung."
+  },
+  {
+    "i": 1052,
+    "type": "p",
+    "text": "Bảng 4.3 Bảng các trường hợp kiểm thử"
+  },
+  {
+    "i": 1053,
+    "type": "table",
+    "rows": [
+      [
+        [
+          "Mã test case"
+        ],
+        [
+          "Mã kịch bản"
+        ],
+        [
+          "Nội dung kiểm thử"
+        ],
+        [
+          "Các bước/Hành động"
+        ],
+        [
+          "Kết quả mong đợi"
+        ],
+        [
+          "Kết quả thực nhận"
+        ],
+        [
+          "Đánh giá"
+        ]
+      ],
+      [
+        [
+          "KT01"
+        ],
+        [
+          "TS_01"
+        ],
+        [
+          "Kiểm thử kiểm tra hợp lệ mật khẩu xác nhận khi đăng ký tài khoản."
+        ],
+        [
+          "Điều kiện: Kiểm thử tầng dịch vụ xác thực với kho người dùng mô phỏng; dữ liệu DK01 (test@example.com).",
+          "1. Gửi yêu cầu đăng ký với email test@example.com, mật khẩu Password123 và mật khẩu xác nhận DifferentPassword.",
+          "2. Kiểm tra phản hồi lỗi do dịch vụ trả về."
+        ],
+        [
+          "Hệ thống từ chối yêu cầu đăng ký bằng lỗi dữ liệu không hợp lệ (BadRequestException) và không tạo tài khoản."
+        ],
+        [
+          "Dịch vụ trả về đúng BadRequestException ở mức kiểm thử đơn vị (auth.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT02"
+        ],
+        [
+          "TS_02"
+        ],
+        [
+          "Kiểm thử chặn trùng địa chỉ email khi tài khoản đã kích hoạt."
+        ],
+        [
+          "Điều kiện: Kho người dùng mô phỏng trả về tài khoản test@example.com đang ở trạng thái ACTIVE.",
+          "1. Gửi lại yêu cầu đăng ký mới sử dụng cùng email test@example.com.",
+          "2. Quan sát ngoại lệ trả về từ tầng dịch vụ."
+        ],
+        [
+          "Hệ thống từ chối đăng ký trùng email bằng lỗi xung đột (ConflictException) và không ghi đè tài khoản đang hoạt động."
+        ],
+        [
+          "Dịch vụ trả về đúng ConflictException đúng như mong đợi (auth.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT03"
+        ],
+        [
+          "TS_03"
+        ],
+        [
+          "Kiểm thử tạo tài khoản PENDING, sinh OTP và gọi dịch vụ gửi thư."
+        ],
+        [
+          "Điều kiện: Email test@example.com chưa tồn tại trong kho mô phỏng; dịch vụ gửi email và kho OTP được mô phỏng.",
+          "1. Gửi yêu cầu đăng ký hợp lệ với email test@example.com và hai trường mật khẩu Password123 trùng khớp.",
+          "2. Kiểm tra thông báo trả về cùng lời gọi đến kho người dùng, kho OTP và dịch vụ gửi thư."
+        ],
+        [
+          "Hệ thống tạo người dùng trạng thái chờ xác thực, gọi lưu mã OTP, gọi gửi email và trả về thông báo đã gửi mã xác thực OTP."
+        ],
+        [
+          "Phản hồi chứa thông báo “Mã xác thực OTP đã được gửi” và cả ba thành phần mô phỏng đều được gọi đúng một lần (auth.service.spec.ts). Chưa kiểm thử gửi/nhận hộp thư SMTP thật."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT04"
+        ],
+        [
+          "TS_04"
+        ],
+        [
+          "Kiểm thử xác thực mã làm mới theo bộ chọn và cấp cặp mã phiên mới."
+        ],
+        [
+          "Điều kiện: Mã làm mới gồm bộ chọn ObjectId hợp lệ và chuỗi bí mật 80 ký tự hex; kho token mô phỏng trả về bản ghi khớp bộ chọn, hàm xác minh băm trả true.",
+          "1. Gọi chức năng làm mới phiên với mã làm mới thử.",
+          "2. Kiểm tra truy vấn tìm kiếm, trạng thái thu hồi của bản ghi cũ và cặp mã trả về."
+        ],
+        [
+          "Hệ thống tra cứu đúng một bản ghi theo bộ chọn mà không quét toàn bộ phiên, đánh dấu thu hồi bản ghi cũ và trả về cặp mã truy cập/làm mới mới."
+        ],
+        [
+          "Dịch vụ gọi findOne đúng bộ chọn, xác minh một lần, không quét danh sách phiên, đặt isRevoked=true cho bản cũ và trả về cặp mã phiên mới (auth.refresh.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT05"
+        ],
+        [
+          "TS_05"
+        ],
+        [
+          "Kiểm thử mã làm mới có bộ chọn hợp lệ nhưng phần bí mật không khớp."
+        ],
+        [
+          "Điều kiện: Bộ chọn khớp bản ghi đang hoạt động, nhưng hàm kiểm tra băm bí mật trả về false.",
+          "1. Gọi làm mới phiên với mã có bí mật sai.",
+          "2. Kiểm tra thông báo lỗi và việc gọi thao tác cập nhật/thu hồi trên kho token."
+        ],
+        [
+          "Hệ thống từ chối cấp phiên mới với thông báo mã làm mới không hợp lệ và không thu hồi các phiên hợp lệ khác của người dùng."
+        ],
+        [
+          "Nhận đúng lỗi “Refresh token không hợp lệ”; hệ thống không gọi thu hồi hàng loạt hoặc lưu thay đổi (auth.refresh.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT06"
+        ],
+        [
+          "TS_06"
+        ],
+        [
+          "Kiểm thử cơ chế bảo vệ chống tái sử dụng mã làm mới (reuse detection)."
+        ],
+        [
+          "Điều kiện: Bản ghi tương ứng bộ chọn đã có trạng thái isRevoked=true nhưng chuỗi bí mật vẫn khớp bản băm.",
+          "1. Gửi lại yêu cầu làm mới phiên bằng mã đã bị thu hồi.",
+          "2. Kiểm tra thao tác thu hồi phiên của chủ sở hữu và việc phát hành mã mới."
+        ],
+        [
+          "Hệ thống nhận diện nghi vấn rò rỉ, thu hồi toàn bộ mã làm mới còn lại của chủ sở hữu và không cấp mã mới."
+        ],
+        [
+          "Hệ thống gọi updateMany thu hồi toàn bộ token của đúng userId sở hữu và không gọi hàm sinh mã làm mới mới (auth.refresh.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT07"
+        ],
+        [
+          "TS_07"
+        ],
+        [
+          "Kiểm thử chặn tài khoản bị khóa khi làm mới phiên và thu hồi đúng phiên khi đăng xuất."
+        ],
+        [
+          "Điều kiện: Tầng dịch vụ xác thực với kho người dùng và kho token mô phỏng.",
+          "1. Thử làm mới phiên đối với tài khoản có trạng thái không còn hoạt động (bị khóa/chưa kích hoạt).",
+          "2. Gọi đăng xuất với một mã làm mới hợp lệ và đối chiếu phạm vi thu hồi."
+        ],
+        [
+          "Hệ thống kiểm tra trạng thái tài khoản trước khi cấp quyền truy cập; thao tác đăng xuất chỉ thu hồi đúng bản ghi phiên tương ứng."
+        ],
+        [
+          "Cả hai ca kiểm thử đạt ở tầng dịch vụ: tài khoản không hợp lệ bị chặn cấp quyền, đăng xuất tra theo bộ chọn và chỉ thu hồi đúng phiên hiện tại (auth.refresh.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT08"
+        ],
+        [
+          "TS_08"
+        ],
+        [
+          "Kiểm thử sinh bí mật ngẫu nhiên gắn bộ chọn và xác minh hàm băm Argon2 thật."
+        ],
+        [
+          "Điều kiện: Chạy hàm sinh mã làm mới thật với thư viện Argon2; thao tác ghi DB dùng mock bắt tham số.",
+          "1. Gọi sinh mã làm mới cho một phiên đăng nhập.",
+          "2. Kiểm tra định dạng chuỗi trả về, trường _id lưu trữ và đối chiếu tokenHash bằng hàm argon2.verify thật."
+        ],
+        [
+          "Chuỗi gồm bộ chọn 24 ký tự hex và bí mật 80 ký tự hex; cơ sở dữ liệu chỉ lưu bản băm Argon2 khớp bí mật, không chứa chuỗi mã thô."
+        ],
+        [
+          "Định dạng mã và _id khớp bộ chọn; tokenHash không chứa mã thô và argon2.verify xác nhận hợp lệ (auth.refresh.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT09"
+        ],
+        [
+          "TS_09"
+        ],
+        [
+          "Kiểm thử hàng đợi làm mới phiên (single-flight) và giới hạn thử lại trên HTTP client."
+        ],
+        [
+          "Điều kiện: Bộ kiểm thử client với Axios adapter mô phỏng luôn trả 401; hàm làm mới trả về new-token.",
+          "1. Gửi đồng thời hai yêu cầu http.get trong khi phiên truy cập đã hết hạn.",
+          "2. Đếm số lần gọi làm mới phiên, tổng số lần gọi adapter và trạng thái kết thúc của hai yêu cầu."
+        ],
+        [
+          "Chỉ phát sinh đúng một lần gọi làm mới phiên cho cả hai yêu cầu; mỗi yêu cầu chỉ thử lại tối đa một lần, không gây vòng lặp vô hạn."
+        ],
+        [
+          "Hàm refresh được gọi đúng 1 lần; adapter gọi 4 lần (2 lần đầu + 2 lần thử lại); cả hai yêu cầu kết thúc ở trạng thái từ chối sau khi thử lại vẫn nhận 401 (http.test.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT10"
+        ],
+        [
+          "TS_10"
+        ],
+        [
+          "Kiểm thử kết thúc quá trình khởi tạo phiên phía giao diện khi không có phiên hợp lệ."
+        ],
+        [
+          "Điều kiện: Pinia auth store trong môi trường Vitest client; yêu cầu làm mới phiên được mô phỏng thất bại.",
+          "1. Gọi quy trình khôi phục phiên lúc khởi động ứng dụng.",
+          "2. Kiểm tra trạng thái người dùng và cờ hoàn tất khởi động."
+        ],
+        [
+          "Ứng dụng kết thúc trạng thái chờ khởi động và chuyển về vai trò khách, không bị treo màn hình tải."
+        ],
+        [
+          "Các phép kiểm tra xác nhận trạng thái khách và kết thúc trạng thái chờ đều đạt (auth.store.test.ts). Đây là kiểm thử store trong Node, chưa phải thao tác trình duyệt."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT11"
+        ],
+        [
+          "TS_11"
+        ],
+        [
+          "Kiểm thử quy tắc an toàn phân quyền đối với tài khoản quản trị viên hiện hành."
+        ],
+        [
+          "Điều kiện: Tài khoản QT01 có vai trò ADMIN gọi thao tác phân quyền trên chính mã tài khoản của mình.",
+          "1. Gửi yêu cầu đổi vai trò của QT01 từ ADMIN sang vai trò thấp hơn.",
+          "2. Kiểm tra ngoại lệ trả về từ tầng dịch vụ."
+        ],
+        [
+          "Hệ thống từ chối bằng BadRequestException để tránh mất quyền quản trị hệ thống."
+        ],
+        [
+          "Dịch vụ trả về đúng BadRequestException theo quy định (auth.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT12"
+        ],
+        [
+          "TS_12"
+        ],
+        [
+          "Kiểm thử thay đổi vai trò từ học viên sang giảng viên kèm thu hồi phiên cũ."
+        ],
+        [
+          "Điều kiện: QT01 có vai trò ADMIN; tài khoản đích ban đầu có vai trò STUDENT; mô hình người dùng và token được mô phỏng.",
+          "1. QT01 gọi đổi vai trò tài khoản đích sang INSTRUCTOR.",
+          "2. Kiểm tra vai trò trả về và lệnh thu hồi mã làm mới đối với tài khoản đích."
+        ],
+        [
+          "Vai trò được cập nhật thành INSTRUCTOR và toàn bộ mã làm mới của tài khoản đích bị đánh dấu isRevoked=true để buộc áp dụng quyền mới."
+        ],
+        [
+          "Kết quả trả về vai trò INSTRUCTOR và điều kiện updateMany thu hồi đúng toàn bộ refresh token của tài khoản đích (auth.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT13"
+        ],
+        [
+          "TS_13"
+        ],
+        [
+          "Kiểm thử bộ lọc khóa học công khai, phân trang và kiểm tra hợp lệ khoảng giá."
+        ],
+        [
+          "Điều kiện: Tầng dịch vụ khóa học công khai với mô hình truy vấn được mô phỏng.",
+          "1. Gọi truy vấn danh sách khóa học kèm điều kiện lọc công bố, sắp xếp theo giá thực tế và tham số phân trang.",
+          "2. Gửi tiếp yêu cầu có khoảng giá đảo ngược (giá tối thiểu lớn hơn giá tối đa)."
+        ],
+        [
+          "Danh sách chỉ lấy các khóa đã duyệt công bố theo đúng thứ tự giá thực tế; khoảng giá đảo ngược bị từ chối bằng lỗi đầu vào."
+        ],
+        [
+          "Bộ lọc trạng thái APPROVED, sắp xếp giá hiệu lực, phân trang và ngoại lệ từ chối khoảng giá đảo ngược đều khớp assertion (courses.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT14"
+        ],
+        [
+          "TS_14"
+        ],
+        [
+          "Kiểm thử bảo vệ dữ liệu bài học và thông tin tài khoản giảng viên khi xem chi tiết khóa công khai."
+        ],
+        [
+          "Điều kiện: Dữ liệu mô phỏng khóa “REST API với NestJS” chứa videoUrl, ghi chú, tóm tắt, câu hỏi trắc nghiệm, email và passwordHash của giảng viên.",
+          "1. Gọi hàm lấy chi tiết khóa học công khai (getCourseById).",
+          "2. Kiểm tra toàn bộ cấu trúc dữ liệu trả về."
+        ],
+        [
+          "Chỉ trả về thông tin giới thiệu công khai, tiêu đề chương/bài, thứ tự, thời lượng và cờ hasQuiz; không lộ đường dẫn video, ghi chú, đáp án, email hay mã băm mật khẩu."
+        ],
+        [
+          "Phản hồi không chứa videoUrl, note, summary, quizQuestions, đáp án, email hay passwordHash; siêu dữ liệu công khai của bài học hiển thị chính xác (courses.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT15"
+        ],
+        [
+          "TS_15"
+        ],
+        [
+          "Kiểm thử phản hồi không tìm thấy đối với mã khóa học không hợp lệ."
+        ],
+        [
+          "Điều kiện: Tầng dịch vụ khóa học công khai với mô hình truy vấn mô phỏng.",
+          "1. Gọi xem chi tiết với mã khóa sai định dạng (“invalid”).",
+          "2. Gọi xem chi tiết với mã ObjectId hợp lệ nhưng không có bản ghi APPROVED."
+        ],
+        [
+          "Cả hai trường hợp đều trả về NotFoundException (404); mã sai định dạng bị chặn trước khi chạy truy vấn tổng hợp."
+        ],
+        [
+          "Cả hai trường hợp đều nhận NotFoundException và trường hợp mã sai không gọi truy vấn aggregate (courses.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT16"
+        ],
+        [
+          "TS_16"
+        ],
+        [
+          "Kiểm thử bảo vệ quyền sở hữu khóa học theo phân công giảng viên tại tầng dịch vụ."
+        ],
+        [
+          "Điều kiện: Khóa học thuộc phân công của GV01; tài khoản GV02 là giảng viên khác.",
+          "1. Dùng danh tính GV02 gọi dịch vụ quản lý nội dung của khóa học thuộc GV01.",
+          "2. Kiểm tra phản hồi từ chối quyền của dịch vụ."
+        ],
+        [
+          "Hệ thống từ chối truy cập đối với giảng viên không phụ trách khóa học ngay tại tầng dịch vụ."
+        ],
+        [
+          "Tầng dịch vụ ném đúng ngoại lệ từ chối quyền (course-manage.service.spec.ts). Chưa gộp thành kết luận cho guard HTTP."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT17"
+        ],
+        [
+          "TS_17"
+        ],
+        [
+          "Kiểm thử kiểm tra hợp lệ nội dung khóa học trước khi gửi xét duyệt."
+        ],
+        [
+          "Điều kiện: Khóa Pro mô phỏng có bài học thay đổi qua ba cấu hình: thiếu ghi chú/tóm tắt; không có video (videoUrl rỗng, duration=0); có videoUrl nhưng duration=0.",
+          "1. Chạy kiểm tra mức độ sẵn sàng của khóa học cho từng cấu hình.",
+          "2. Đối chiếu cờ ready, danh sách cảnh báo và danh sách lỗi chặn."
+        ],
+        [
+          "Thiếu ghi chú/tóm tắt ở khóa Pro chỉ phát sinh cảnh báo; bài đọc không có video vẫn hợp lệ; bài có đường dẫn video nhưng thời lượng bằng 0 phải bị chặn gửi duyệt."
+        ],
+        [
+          "Bước đầu trả ready=true kèm một cảnh báo; bài không video trả ready=true; bài có video nhưng duration=0 trả ready=false kèm lỗi thời lượng (course-manage.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT18"
+        ],
+        [
+          "TS_18"
+        ],
+        [
+          "Kiểm thử cập nhật thứ tự chương liên tục và ràng buộc chỉ số đáp án câu hỏi."
+        ],
+        [
+          "Điều kiện: Khóa nháp thuộc GV01 có danh sách chương và câu hỏi trắc nghiệm hai lựa chọn [A, B] (chỉ số hợp lệ 0 hoặc 1).",
+          "1. Gửi yêu cầu sắp xếp lại danh sách chương hợp lệ và kiểm tra chỉ số thứ tự gán mới.",
+          "2. Gửi yêu cầu tạo câu hỏi với correctOption=2 (ngoài phạm vi 0..1)."
+        ],
+        [
+          "Thứ tự chương được đánh lại liên tục; câu hỏi có chỉ số đáp án vượt phạm vi bị từ chối bằng BadRequestException."
+        ],
+        [
+          "Các chương được đánh số thứ tự liên tục đúng yêu cầu; chỉ số đáp án bằng 2 bị từ chối với BadRequestException (course-manage.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT19"
+        ],
+        [
+          "TS_19"
+        ],
+        [
+          "Kiểm thử chuyển trạng thái DRAFT sang PENDING có điều kiện và kiểm soát quyền sửa."
+        ],
+        [
+          "Điều kiện: Khóa học của GV01 ở trạng thái DRAFT đáp ứng đủ điều kiện sẵn sàng.",
+          "1. GV01 gửi duyệt khóa học và kiểm tra điều kiện cập nhật findOneAndUpdate.",
+          "2. Khi khóa ở trạng thái PENDING, GV01 thử chỉnh sửa nội dung khóa."
+        ],
+        [
+          "Hệ thống cập nhật có điều kiện theo trạng thái DRAFT sang PENDING, trả về canEdit=false và chặn giảng viên chỉnh sửa khi đang chờ duyệt."
+        ],
+        [
+          "Điều kiện cập nhật chứa đúng _id và status=DRAFT, kết quả chuyển sang PENDING với canEdit=false; thao tác sửa của giảng viên khi PENDING bị chặn (course-manage.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT20"
+        ],
+        [
+          "TS_20"
+        ],
+        [
+          "Kiểm thử các bước rút duyệt, từ chối, phê duyệt, ẩn/hiện và từ chối chuyển trạng thái sai."
+        ],
+        [
+          "Điều kiện: Dịch vụ quản lý khóa học với mô hình dữ liệu mô phỏng.",
+          "1. Thực hiện lần lượt các chuyển trạng thái hợp lệ: rút duyệt, từ chối, phê duyệt, ẩn và duyệt lại.",
+          "2. Đặt khóa ở trạng thái APPROVED rồi gọi lại thao tác gửi duyệt (submitCourse)."
+        ],
+        [
+          "Các chuyển trạng thái hợp lệ thành công đúng quy trình; gọi gửi duyệt từ trạng thái APPROVED bị chặn bằng ConflictException (409) và không gửi lệnh cập nhật."
+        ],
+        [
+          "Toàn bộ luồng chuyển trạng thái hợp lệ đạt; nhánh gửi duyệt khóa APPROVED nhận ConflictException và không gọi findOneAndUpdate (course-manage.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT21"
+        ],
+        [
+          "TS_21"
+        ],
+        [
+          "Kiểm thử tạo bản ghi đăng ký cho khóa FREE và khởi tạo trạng thái mở bài."
+        ],
+        [
+          "Điều kiện: Khóa KH01 (“Nền tảng HTML & CSS”, loại FREE, trạng thái APPROVED, gồm 3 bài học) trong kho bộ nhớ mô phỏng; tài khoản HV01.",
+          "1. HV01 gọi chức năng đăng ký khóa KH01.",
+          "2. Kiểm tra bản ghi đăng ký, trạng thái từng bài và bài học hiện hành."
+        ],
+        [
+          "Hệ thống tạo bản đăng ký cho HV01, chỉ mở khóa bài thứ nhất (UNLOCKED), khóa bài 2 và bài 3 (LOCKED) và đặt bài hiện hành là bài đầu tiên."
+        ],
+        [
+          "Ba bài học trả về đúng trạng thái lần lượt là UNLOCKED, LOCKED, LOCKED và lastLessonId trỏ về bài đầu tiên (enrollments.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT22"
+        ],
+        [
+          "TS_22"
+        ],
+        [
+          "Kiểm thử ngăn vượt bước thanh toán đối với khóa học có thu phí."
+        ],
+        [
+          "Điều kiện: Khóa KH02 thuộc loại PRO đang công bố; HV01 chưa mua khóa.",
+          "1. HV01 gọi trực tiếp hàm đăng ký khóa miễn phí đối với khóa KH02.",
+          "2. Kiểm tra phản hồi lỗi của hệ thống."
+        ],
+        [
+          "Hệ thống từ chối tạo bản ghi đăng ký miễn phí cho khóa Pro."
+        ],
+        [
+          "Tầng dịch vụ ném đúng ngoại lệ từ chối đăng ký trực tiếp khóa Pro (enrollments.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT23"
+        ],
+        [
+          "TS_23"
+        ],
+        [
+          "Kiểm thử điều kiện hoàn thành bài học (60% thời lượng video, 100% với 1 câu hỏi, ≥70% với nhiều câu) và gọi cấp chứng chỉ."
+        ],
+        [
+          "Điều kiện: HV01 đã đăng ký KH01 gồm 3 bài video dài 300 giây (bài 2 có 1 câu hỏi, bài 3 có 3 câu hỏi); kho dữ liệu trong bộ nhớ và dịch vụ chứng chỉ được mô phỏng.",
+          "1. Thử truy cập vượt cấp bài 2 khi chưa xong bài 1; gửi vị trí phát 300 giây nhưng thời lượng xem thực mới 20 giây.",
+          "2. Cập nhật thời lượng xem đủ 180/300 giây (60%) để hoàn thành bài 1 và mở bài 2.",
+          "3. Ở bài 2, nộp sai rồi nộp đúng câu hỏi duy nhất; ở bài 3, nộp đúng 2/3 câu (67%) rồi nộp đúng 3/3 câu (100%)."
+        ],
+        [
+          "Không cho nhảy bài; 20 giây chưa hoàn thành; đủ 180 giây hoàn thành bài 1 (33%) và mở bài 2; bài 1 câu đòi hỏi đúng 100%; bài 3 câu đạt 2/3 (67%) chưa đạt ngưỡng 70%, đạt 3/3 hoàn tất 100% khóa và kích hoạt cấp chứng chỉ."
+        ],
+        [
+          "Các mốc tiến độ 33%, 67%, kết quả 2/3 (score=67, passed=false) và hoàn thành 100% (trạng thái COMPLETED, nhận chứng chỉ từ mock) đều đạt (enrollments.service.spec.ts). Chưa kiểm thử tạo/tải tệp PDF chứng chỉ thật trên trình duyệt."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT24"
+        ],
+        [
+          "TS_24"
+        ],
+        [
+          "Kiểm thử phạm vi theo dõi tiến độ học viên theo khóa được phân công."
+        ],
+        [
+          "Điều kiện: Hai khóa học thuộc các giảng viên khác nhau trong kho mô phỏng; tài khoản GV01, GV02 và QT01.",
+          "1. GV01 yêu cầu xem danh sách học viên của khóa mình phụ trách và khóa không phụ trách.",
+          "2. QT01 yêu cầu xem danh sách học viên trên tất cả các khóa."
+        ],
+        [
+          "Giảng viên chỉ xem được học viên trong khóa được phân công; quản trị viên xem được toàn bộ khóa học."
+        ],
+        [
+          "Phân quyền xem danh sách học viên cho giảng viên đúng phạm vi và quản trị viên xem được tất cả đều đạt (enrollments.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT25"
+        ],
+        [
+          "TS_25"
+        ],
+        [
+          "Kiểm thử mở toàn bộ bài học và làm thử trắc nghiệm ở chế độ Preview Mode."
+        ],
+        [
+          "Điều kiện: Tài khoản GV01 và QT01 mở khóa KH01 ở chế độ xem thử; các kho Enrollment, LessonProgress, QuizAttempt ban đầu rỗng.",
+          "1. Mở phòng học ở chế độ xem thử và kiểm tra trạng thái các bài học.",
+          "2. Nộp thử bài trắc nghiệm và kiểm tra số lượng bản ghi trong ba kho dữ liệu học tập."
+        ],
+        [
+          "Toàn bộ bài học được mở khóa để kiểm tra nội dung, chấm thử trắc nghiệm hoạt động bình thường nhưng không phát sinh bản ghi Enrollment, LessonProgress hay QuizAttempt."
+        ],
+        [
+          "Các bài học đều ở trạng thái UNLOCKED, chấm thử trả kết quả đúng và cả ba kho dữ liệu học tập vẫn có độ dài bằng 0 (enrollments.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT26"
+        ],
+        [
+          "TS_26"
+        ],
+        [
+          "Kiểm thử điều kiện tham gia thảo luận hỏi đáp tại bài giảng."
+        ],
+        [
+          "Điều kiện: HV01 có bản đăng ký khóa nhưng bài học đang ở trạng thái LOCKED; một trường hợp khác HV01 đang trong thời hạn cấm bình luận.",
+          "1. Gọi tạo bình luận tại bài học còn khóa.",
+          "2. Gọi tạo bình luận khi tài khoản đang có hạn cấm bình luận còn hiệu lực."
+        ],
+        [
+          "Cả hai trường hợp đều bị từ chối bằng ForbiddenException và không lưu bình luận."
+        ],
+        [
+          "Hệ thống trả về đúng ForbiddenException ở cả hai điều kiện chặn (questions.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT27"
+        ],
+        [
+          "TS_27"
+        ],
+        [
+          "Kiểm thử bảo toàn mạch hội thoại khi ẩn bình luận gốc."
+        ],
+        [
+          "Điều kiện: Hai bình luận gốc đã bị ẩn mềm trong dữ liệu mô phỏng: một bình luận vẫn còn phản hồi hiển thị và một bình luận không còn phản hồi nào.",
+          "1. Truy vấn danh sách thảo luận của bài học.",
+          "2. Kiểm tra cách hiển thị đối với từng bình luận gốc bị ẩn."
+        ],
+        [
+          "Bình luận gốc bị ẩn nhưng còn phản hồi hiển thị được giữ lại dạng khung giữ chỗ; bình luận gốc bị ẩn không còn phản hồi bị ẩn hoàn toàn khỏi danh sách."
+        ],
+        [
+          "Cả hai nhánh hiển thị khung giữ chỗ và ẩn hoàn toàn đều khớp assertion ở tầng dịch vụ (questions.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT28"
+        ],
+        [
+          "TS_28"
+        ],
+        [
+          "Kiểm thử định tuyến báo cáo bình luận vi phạm theo lịch sử vi phạm của người bị báo cáo."
+        ],
+        [
+          "Điều kiện: Dữ liệu mô phỏng gồm học viên chưa đủ 3 vi phạm và học viên đã có violationCount ≥ 3.",
+          "1. Gửi báo cáo bình luận của học viên thông thường và kiểm tra trạng thái khởi tạo.",
+          "2. Gửi báo cáo đối với học viên đã có ít nhất 3 vi phạm."
+        ],
+        [
+          "Báo cáo thông thường khởi tạo trạng thái PENDING cho tuyến giảng viên; báo cáo nhắm vào người có từ 3 vi phạm trở lên tự động chuyển sang trạng thái ESCALATED cho quản trị viên."
+        ],
+        [
+          "Tầng dịch vụ tạo đúng báo cáo PENDING cho trường hợp thường và tự động chuyển sang ESCALATED khi violationCount ≥ 3 (questions.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT29"
+        ],
+        [
+          "TS_29"
+        ],
+        [
+          "Kiểm thử ẩn mềm nội dung vi phạm, cộng đúng một lần vi phạm và đồng bộ báo cáo trùng."
+        ],
+        [
+          "Điều kiện: Một bình luận của học viên nhận nhiều báo cáo trùng nhau đang ở trạng thái PENDING.",
+          "1. GV01 chọn xử lý DELETE_AND_REMIND đối với một báo cáo của bình luận đó.",
+          "2. Kiểm tra trạng thái bình luận, số lần cộng violationCount và trạng thái các báo cáo trùng."
+        ],
+        [
+          "Bình luận bị ẩn mềm, tài khoản vi phạm chỉ bị cộng đúng +1 vi phạm một lần duy nhất và toàn bộ báo cáo trùng của cùng bình luận được đánh dấu đã xử lý."
+        ],
+        [
+          "Các phép kiểm tra ẩn bình luận, cộng +1 một lần (không cộng lặp nếu đã ghi nhận) và đồng bộ trạng thái báo cáo trùng đều đạt (questions.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT30"
+        ],
+        [
+          "TS_30"
+        ],
+        [
+          "Kiểm thử cộng dồn thời hạn cấm ở vi phạm thứ 4 và khóa tài khoản với lỗi nghiêm trọng."
+        ],
+        [
+          "Điều kiện: Tài khoản học viên ở ngưỡng vi phạm thứ 4 có sẵn thời hạn cấm đang chạy; một trường hợp khác có báo cáo vi phạm mức nghiêm trọng.",
+          "1. QT01 xử lý vi phạm thứ 4 và kiểm tra mốc thời hạn cấm bình luận sau cộng dồn.",
+          "2. QT01 áp dụng chế tài khóa tài khoản ngay đối với báo cáo vi phạm nghiêm trọng."
+        ],
+        [
+          "Vi phạm thứ 4 áp dụng thêm 24 giờ cấm bình luận cộng dồn trên thời hạn hiện tại; lỗi nghiêm trọng khóa tài khoản ngay lập tức."
+        ],
+        [
+          "Các mốc thời gian cấm 24 giờ cộng dồn và trạng thái khóa tài khoản khớp assertion trong kiểm thử đơn vị (questions.service.spec.ts); không chờ 24 giờ thực tế."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT31"
+        ],
+        [
+          "TS_31"
+        ],
+        [
+          "Kiểm thử điều kiện đủ quyền đánh giá khóa học và thứ tự ưu tiên hiển thị đánh giá có chữ."
+        ],
+        [
+          "Điều kiện: HV01 chưa hoàn thành 100% khóa; HV02 đã hoàn thành 100% và gửi đánh giá trước khi khóa bổ sung thêm bài mới.",
+          "1. HV01 gọi gửi đánh giá khóa học và kiểm tra phản hồi từ chối.",
+          "2. HV02 gửi và chỉnh sửa đánh giá sau khi khóa thêm bài; kiểm tra thứ tự sắp xếp đánh giá có nhận xét chữ."
+        ],
+        [
+          "Chặn học viên chưa hoàn thành 100% gửi đánh giá; học viên từng hoàn thành vẫn giữ quyền sửa đánh giá và đánh giá có nhận xét chữ được ưu tiên lên đầu."
+        ],
+        [
+          "Cả ba điều kiện chặn chưa hoàn thành, giữ quyền sửa sau khi khóa thêm bài và ưu tiên nhận xét chữ đều đạt trong kho mô phỏng (reviews.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT32"
+        ],
+        [
+          "TS_32"
+        ],
+        [
+          "Kiểm thử liên kết giữa lệnh cấm bình luận với đánh giá khóa học và cập nhật điểm trung bình."
+        ],
+        [
+          "Điều kiện: Hai học viên đã hoàn thành đánh giá 5 sao (không chữ) và 1 sao (có chữ), điểm trung bình ban đầu 3,0; một tài khoản đang bị cấm bình luận.",
+          "1. Tài khoản đang bị cấm bình luận thử gửi đánh giá có kèm nhận xét chữ.",
+          "2. Thực hiện ẩn mềm đánh giá 1 sao vi phạm và đối chiếu lại điểm trung bình khóa học."
+        ],
+        [
+          "Tài khoản đang bị cấm bình luận bị chặn gửi nhận xét chữ (ForbiddenException); sau khi ẩn đánh giá 1 sao, điểm trung bình tự động cập nhật từ 3,0 lên 5,0."
+        ],
+        [
+          "avgRating thay đổi từ 3 thành 5, danh sách công khai còn đúng 1 đánh giá và tài khoản bị cấm nhận ForbiddenException (reviews.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT33"
+        ],
+        [
+          "TS_33"
+        ],
+        [
+          "Kiểm thử tính đúng đắn của thuật toán ký và xác minh chữ ký webhook."
+        ],
+        [
+          "Điều kiện: Sử dụng khóa thử test_checksum_key_for_payos_hmac_sha256_verification; không gọi máy chủ payOS bên ngoài.",
+          "1. Tính chữ ký HMAC-SHA256 cho gói dữ liệu webhook thử và gọi hàm xác thực.",
+          "2. Thay chữ ký bằng chuỗi sai gồm 64 chữ số 0 và gọi lại hàm xác thực."
+        ],
+        [
+          "Hàm xác thực trả về true với chữ ký hợp lệ và trả về false với chữ ký sai."
+        ],
+        [
+          "Cả hai phép xác thực chữ ký đúng (true) và chữ ký sai (false) đều khớp mong đợi ở mức unit test (orders.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT34"
+        ],
+        [
+          "TS_34"
+        ],
+        [
+          "Kiểm thử quy tắc tính tiền tại máy chủ và điều kiện không mua trùng khóa đã có quyền học."
+        ],
+        [
+          "Điều kiện: Khóa KH02 giá gốc 600.000đ, giá ưu đãi 500.000đ; CouponsService.quote mô phỏng mức giảm 50.000đ cho NEXTCODE10 và nhánh giá trị tối thiểu 2.000đ; trường hợp thứ hai học viên đã sở hữu khóa.",
+          "1. Gọi tính tiền tạo đơn cho khóa KH02 với các đầu vào giảm giá thử.",
+          "2. Gọi tạo đơn khi kho đăng ký báo học viên đã có quyền học khóa đó."
+        ],
+        [
+          "Máy chủ lấy giá cơ sở 500.000đ, tính giảm 50.000đ còn 450.000đ (nhánh tối thiểu còn 2.000đ); chặn tạo đơn mới nếu học viên đã sở hữu khóa học."
+        ],
+        [
+          "Các giá trị 500.000đ, 50.000đ, 450.000đ, 2.000đ và ngoại lệ chặn mua lại khóa đã sở hữu đều đạt (orders.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT35"
+        ],
+        [
+          "TS_35"
+        ],
+        [
+          "Kiểm thử cập nhật trạng thái COMPLETED khi nhận webhook hợp lệ và khóa nhánh thanh toán giả lập."
+        ],
+        [
+          "Điều kiện: Đơn thử DH8K2M9A (mã payosOrderCode=987654321, số tiền 500.000đ, mã tham chiếu MBVCB.99887766) ký bằng khóa thử; cấu hình PAYMENT_SIMULATION_ENABLED=false ở nhánh chặn giả lập.",
+          "1. Gọi xử lý webhook với dữ liệu và chữ ký hợp lệ.",
+          "2. Thử gọi nhánh giả lập thanh toán khi biến môi trường tắt giả lập và thử webhook sai chữ ký."
+        ],
+        [
+          "Webhook hợp lệ chuyển đơn sang COMPLETED, lưu một lần và gọi cấp quyền học; nhánh giả lập bị từ chối khi tắt cấu hình."
+        ],
+        [
+          "Nhận success=true, trạng thái COMPLETED, lưu 1 lần và gọi mock cấp quyền đúng học viên/khóa; nhánh giả lập bị từ chối đúng quy định (orders.service.spec.ts). Không có chuyển tiền payOS thật."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT36"
+        ],
+        [
+          "TS_36"
+        ],
+        [
+          "Kiểm thử giới hạn số trang và tính độc lập của bộ đếm thống kê với bộ lọc danh sách."
+        ],
+        [
+          "Điều kiện: Mô hình đơn hàng mô phỏng trả về tổng 63 đơn của HV01.",
+          "1. Gửi yêu cầu lấy lịch sử đơn với page=999, limit=5 và bộ lọc trạng thái CANCELLED.",
+          "2. Kiểm tra số trang trả về, tham số skip/limit và bộ lọc của truy vấn thống kê."
+        ],
+        [
+          "Hệ thống tự kéo về trang cuối hợp lệ là trang 13 (skip=60); số liệu thống kê tổng vẫn tính theo toàn bộ đơn của tài khoản, không bị thu hẹp theo bộ lọc CANCELLED."
+        ],
+        [
+          "Nhận page=13, totalPages=13, total=63; tham số phân trang và bộ lọc thống kê đều khớp assertion (orders.history.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT37"
+        ],
+        [
+          "TS_37"
+        ],
+        [
+          "Kiểm thử ngăn học viên đọc giao dịch thanh toán thuộc tài khoản khác qua tham số orderId."
+        ],
+        [
+          "Điều kiện: HV01 đã xác thực gọi truy vấn lịch sử ở chế độ view=transactions nhưng truyền orderId thuộc tài khoản khác.",
+          "1. Gọi hàm lấy lịch sử giao dịch với danh tính HV01 và mã đơn ngoại lai.",
+          "2. Kiểm tra điều kiện lọc gửi xuống mô hình giao dịch."
+        ],
+        [
+          "Điều kiện truy vấn bắt buộc kèm đồng thời studentId của HV01, status=SUCCESS và orderId yêu cầu nên không thể trả về dữ liệu của người khác."
+        ],
+        [
+          "Bộ lọc truy vấn chứa đủ ba điều kiện ràng buộc đúng chủ thể và không chạy truy vấn danh sách đơn (orders.history.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT38"
+        ],
+        [
+          "TS_38"
+        ],
+        [
+          "Kiểm thử nhất quán giữa danh sách lọc và thẻ tổng hợp số liệu trên trang quản lý đơn hàng."
+        ],
+        [
+          "Điều kiện: Tầng dịch vụ lịch sử đơn hàng với mô hình truy vấn mô phỏng.",
+          "1. QT01 lọc danh sách đơn theo trạng thái hủy.",
+          "2. Đối chiếu điều kiện truy vấn danh sách với nhóm thống kê đơn hủy/hết hạn."
+        ],
+        [
+          "Điều kiện lọc danh sách khớp chính xác với định nghĩa nhóm thống kê đơn hủy/hết hạn, tránh lệch số liệu hiển thị."
+        ],
+        [
+          "Phép so sánh điều kiện lọc và nhóm thống kê đạt hoàn toàn (orders.history.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT39"
+        ],
+        [
+          "TS_39"
+        ],
+        [
+          "Kiểm thử chống ghi đè dữ liệu cũ khi chuyển trang nhanh và kiểm tra trạng thái đơn được phép thanh toán."
+        ],
+        [
+          "Điều kiện: Composable và hàm hỗ trợ đơn hàng phía client với API được mô phỏng.",
+          "1. Gửi liên tiếp hai yêu cầu đổi trang lịch sử đơn và cho phản hồi của trang cũ về sau phản hồi của trang mới.",
+          "2. Chạy các trạng thái đơn (PENDING còn hạn, PENDING quá hạn, COMPLETED, CANCELLED) qua hàm xác định nút thanh toán."
+        ],
+        [
+          "Phản hồi cũ bị bỏ qua không ghi đè trang mới; chỉ đơn ở trạng thái PENDING và chưa hết hạn mới hiển thị thao tác tiếp tục thanh toán."
+        ],
+        [
+          "Dữ liệu giữ đúng trang mới nhất và các nhánh trạng thái/thời hạn đơn khớp hoàn toàn assertion phía client (useStudentOrders.test.ts; student-orders.test.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT40"
+        ],
+        [
+          "TS_40"
+        ],
+        [
+          "Kiểm thử tính nguyên tử và giới hạn sử dụng khi nhiều học viên cùng áp dụng lượt cuối của một mã."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ cách ly; mã MG01 (NEXTCODE10) thiết lập usageLimit=1.",
+          "1. Gửi đồng thời 12 yêu cầu giữ lượt (reserve) bằng 12 tài khoản học viên khác nhau.",
+          "2. Đếm số yêu cầu thành công và số bản ghi giữ lượt hoạt động (active=true) trong MongoDB."
+        ],
+        [
+          "Chỉ duy nhất một học viên giữ được lượt mã cuối cùng và cơ sở dữ liệu chỉ tồn tại đúng 1 bản ghi active=true."
+        ],
+        [
+          "Promise.allSettled ghi nhận đúng 1 yêu cầu thành công trong 12 yêu cầu; MongoDB đếm chính xác 1 bản ghi active=true (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT41"
+        ],
+        [
+          "TS_41"
+        ],
+        [
+          "Kiểm thử perUserLimit áp dụng xuyên suốt các mã anh em trong cùng một chương trình giảm giá."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; một chương trình có perUserLimit=1 với hai mã NEXTCODE10 và SIBLING20 (mỗi mã còn 10 lượt).",
+          "1. Dùng cùng một tài khoản HV01 gửi đồng thời hai yêu cầu giữ lượt cho NEXTCODE10 và SIBLING20.",
+          "2. Đếm số lượt giữ thành công và số bản ghi active=true trong MongoDB."
+        ],
+        [
+          "Chỉ một trong hai yêu cầu được chấp nhận; tổng lượt giữ hoạt động của HV01 trong toàn chương trình không vượt quá 1."
+        ],
+        [
+          "Chỉ 1 yêu cầu thành công và MongoDB chỉ có đúng 1 bản ghi active=true (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT42"
+        ],
+        [
+          "TS_42"
+        ],
+        [
+          "Kiểm thử cấp phát lượt riêng rẽ cho từng mã trong chương trình khi mỗi người được dùng nhiều lượt."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; chương trình có perUserLimit=2 và hai mã con mỗi mã có usageLimit=1.",
+          "1. Dùng tài khoản HV01 lần lượt giữ 1 lượt trên mã thứ nhất và 1 lượt trên mã thứ hai.",
+          "2. Kiểm tra số bản ghi active=true lưu trong MongoDB."
+        ],
+        [
+          "Cả hai mã đều giữ lượt thành công độc lập theo hạn mức riêng từng mã vì chương trình không áp hạn mức tổng giả."
+        ],
+        [
+          "MongoDB ghi nhận đúng 2 bản ghi active=true tương ứng hai mã khác nhau (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT43"
+        ],
+        [
+          "TS_43"
+        ],
+        [
+          "Kiểm thử tính chỉ đọc của bước xem trước (preview) và tính lũy đẳng khi tạo đơn chờ trùng lựa chọn."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; khóa KH02 giá ưu đãi 500.000đ; mã MG01 (NEXTCODE10) giảm 10%, trần 100.000đ; tài khoản HV01.",
+          "1. Gọi xem trước mã với chuỗi có khoảng trắng và chữ thường (“ nextcode10 ”) và đếm bản ghi redemption.",
+          "2. Gọi tạo đơn hàng hai lần liên tiếp với cùng khóa học và cùng mã giảm giá."
+        ],
+        [
+          "Bước xem trước trả về finalAmount=450.000đ và chưa tạo bản ghi giữ lượt; hai lần tạo đơn trả về cùng một mã đơn, giữ đúng 1 lượt và lưu bản chụp mức giảm 10%."
+        ],
+        [
+          "Preview trả finalAmount=450.000đ với số lượt redemption=0; hai lần tạo đơn trả cùng _id đơn, redemption=1 và snapshot.discountValue=10 trong MongoDB (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT44"
+        ],
+        [
+          "TS_44"
+        ],
+        [
+          "Kiểm thử cơ chế hoàn tác (rollback) lượt giữ mã khi cổng payOS gặp lỗi tạo liên kết."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; PayosService.createPaymentLink được cấu hình trả lỗi “QR unavailable”.",
+          "1. HV01 gọi tạo đơn hàng có áp dụng mã MG01.",
+          "2. Kiểm tra lỗi trả về, trạng thái đơn hàng, số lượt active trong MongoDB và khả năng xem trước lại mã."
+        ],
+        [
+          "Yêu cầu báo lỗi tạo QR, đơn lưu tạm chuyển sang CANCELLED, lượt giữ mã được giải phóng hoàn toàn và mã tiếp tục dùng được."
+        ],
+        [
+          "Nhận lỗi “QR unavailable”, số lượt active=0, đơn trong MongoDB ở trạng thái CANCELLED và gọi xem trước lại mã vẫn tính được mức giảm 50.000đ (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT45"
+        ],
+        [
+          "TS_45"
+        ],
+        [
+          "Kiểm thử giải phóng lượt mã tự động mà không phụ thuộc việc học viên mở lại trang đơn hàng."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; HV01 tạo hai đơn hàng lần lượt có áp dụng mã MG01.",
+          "1. Hủy chủ động đơn thứ nhất và kiểm tra số lượt giữ hoạt động.",
+          "2. Với đơn thứ hai, đặt mốc expiresAt lùi về quá khứ 1 giây rồi chạy tác vụ quét hết hạn (expirePendingOrders)."
+        ],
+        [
+          "Cả hai nhánh hủy và hết hạn đều hoàn trả lượt mã (active=0) và cập nhật đơn thứ hai sang trạng thái EXPIRED."
+        ],
+        [
+          "Sau mỗi nhánh active=0 và MongoDB ghi nhận đơn thứ hai ở trạng thái EXPIRED (coupons.integration.spec.ts); sử dụng mốc thời gian lùi, không chờ 15 phút thật."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT46"
+        ],
+        [
+          "TS_46"
+        ],
+        [
+          "Kiểm thử chuyển đổi giữa hai mã giảm giá khác nhau cho cùng một khóa học chưa thanh toán."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; HV01 tạo đơn chờ cho KH02 với mã NEXTCODE10.",
+          "1. HV01 gửi yêu cầu tạo đơn lại cho cùng khóa KH02 nhưng chọn mã SIBLING20.",
+          "2. Kiểm tra mã đơn mới, trạng thái đơn cũ và tổng số lượt giữ active trong MongoDB."
+        ],
+        [
+          "Đơn cũ bị hủy (CANCELLED) và giải phóng lượt NEXTCODE10; hệ thống tạo đơn mới với mã SIBLING20 và tổng số lượt giữ active bằng 1."
+        ],
+        [
+          "Hai mã đơn khác nhau, đơn cũ chuyển sang CANCELLED và MongoDB ghi nhận tổng số lượt active đúng bằng 1 (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT47"
+        ],
+        [
+          "TS_47"
+        ],
+        [
+          "Kiểm thử tính lũy đẳng khi nhận đồng thời hai thông báo thanh toán trùng mã tham chiếu."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; đơn hàng đang chờ với mã MG01; PayosService xác thực và bước cấp Enrollment được mô phỏng.",
+          "1. Gửi đồng thời hai webhook có cùng mã tham chiếu REF-DUPLICATE cho đơn hàng.",
+          "2. Sau khi đơn hoàn tất, thử gọi hàm trả lượt đối với lượt mã đã sử dụng."
+        ],
+        [
+          "Chỉ lưu duy nhất 1 giao dịch thanh toán, chuyển đơn sang COMPLETED, đánh dấu 1 lượt USED có thời điểm dùng và chặn mọi thao tác trả lại lượt đã dùng."
+        ],
+        [
+          "MongoDB đếm đúng 1 PaymentTransaction, đơn COMPLETED, redemption ở trạng thái USED kèm usedAt, thống kê ghi 1 lượt giảm 50.000đ và doanh thu 450.000đ (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT48"
+        ],
+        [
+          "TS_48"
+        ],
+        [
+          "Kiểm thử bảo vệ tính đúng đắn tài chính khi giao dịch đến muộn sau lúc đơn bị hủy/hết hạn."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; HV01 tạo đơn áp dụng MG01 rồi hủy đơn để giải phóng lượt mã.",
+          "1. Gửi webhook thanh toán mô phỏng cùng số tiền với mã tham chiếu REF-LATE cho đơn đã hủy.",
+          "2. Kiểm tra trạng thái đơn, trường ghi chú đối soát, số lượt active và lời gọi cấp quyền học."
+        ],
+        [
+          "Hệ thống ghi nhận lý do cần đối soát (paymentReviewReason), không chuyển đơn sang COMPLETED, không tự cấp quyền học và không tái giữ lượt mã."
+        ],
+        [
+          "Trường paymentReviewReason được ghi nhận trong MongoDB, trạng thái đơn khác COMPLETED, hàm cấp Enrollment không bị gọi và active=0 (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT49"
+        ],
+        [
+          "TS_49"
+        ],
+        [
+          "Kiểm thử tính bất biến của bản chụp chính sách (snapshot) và khóa chỉnh sửa chính sách sau phát hành."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; HV01 đã lập đơn chờ áp dụng MG01 (450.000đ).",
+          "1. QT01 thử sửa mức giảm của chương trình đã phát hành thành 90%.",
+          "2. QT01 chuyển chương trình sang PAUSED, thử xem trước mã mới và tiến hành thanh toán mô phỏng cho đơn đã lập trước đó."
+        ],
+        [
+          "Chặn sửa chính sách sau khi đã phát hành; chương trình PAUSED chặn xem trước/sử dụng mới nhưng đơn đã lập trước đó vẫn hoàn tất đúng mức giá 450.000đ theo bản chụp cũ."
+        ],
+        [
+          "Yêu cầu sửa chính sách bị chặn, xem trước mới báo chương trình tạm dừng, trong khi đơn đã lập vẫn hoàn tất ở mức 450.000đ với 1 lượt USED (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT50"
+        ],
+        [
+          "TS_50"
+        ],
+        [
+          "Kiểm thử cơ chế xóa mềm, chống tái tạo mã trùng và trạng thái mặc định sau khi khôi phục."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; mã MG01 đã được dùng trong một đơn hoàn tất.",
+          "1. QT01 xóa mềm mã MG01; kiểm tra danh sách hoạt động, thùng rác, lịch sử đơn và bản chụp giảm giá.",
+          "2. Thử tạo lại một mã mới trùng chuỗi NEXTCODE10; sau đó khôi phục mã cũ từ thùng rác."
+        ],
+        [
+          "Mã ẩn khỏi danh sách thường nhưng vẫn giữ nguyên trong thùng rác và lịch sử đơn; không cho tạo mã trùng tên; khi khôi phục về trạng thái DISABLED để quản trị viên chủ động bật lại."
+        ],
+        [
+          "Danh sách thường có total=0, thùng rác và lịch sử giữ nguyên dữ liệu, tạo mã trùng bị chặn, khôi phục về DISABLED và chưa dùng mới được ngay (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT51"
+        ],
+        [
+          "TS_51"
+        ],
+        [
+          "Kiểm thử cách ly tác động xóa mềm chương trình đối với đơn hàng đang xử lý."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; HV01 đã tạo đơn chờ áp dụng mã thuộc chương trình thử.",
+          "1. QT01 xóa mềm chương trình; thử xem trước mã, tạo/sinh mã mới và kích hoạt mã thuộc chương trình đó.",
+          "2. Thanh toán mô phỏng cho đơn chờ cũ rồi khôi phục chương trình từ thùng rác."
+        ],
+        [
+          "Mọi thao tác phát hành hoặc dùng mới đều bị chặn; đơn chờ cũ vẫn thanh toán hoàn tất được; chương trình sau khi khôi phục trở về trạng thái PAUSED."
+        ],
+        [
+          "Tất cả thao tác phát hành/dùng mới bị từ chối, đơn cũ chuyển COMPLETED với used=1 và chương trình khôi phục ở trạng thái PAUSED (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT52"
+        ],
+        [
+          "TS_52"
+        ],
+        [
+          "Kiểm thử tính độc lập trạng thái xóa mềm giữa chương trình cha và mã phát hành con."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; chương trình có mã con đã bị QT01 xóa mềm riêng trước khi xóa chương trình cha.",
+          "1. Thử khôi phục mã con trong khi chương trình cha vẫn đang ở thùng rác.",
+          "2. Khôi phục chương trình cha, kiểm tra trường deletedAt của mã con rồi mới khôi phục riêng mã con."
+        ],
+        [
+          "Không cho khôi phục mã con khi cha đang bị xóa; khôi phục cha không tự hồi sinh mã con đã xóa riêng; khôi phục riêng mã con chuyển mã về DISABLED."
+        ],
+        [
+          "Hệ thống báo lỗi chương trình cha đang xóa; sau khi khôi phục cha, deletedAt của mã con vẫn giữ nguyên; sau khi khôi phục riêng mã con, deletedAt bị gỡ và trạng thái là DISABLED (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT53"
+        ],
+        [
+          "TS_53"
+        ],
+        [
+          "Kiểm thử khả năng đọc dữ liệu kế thừa không có deletedAt/deletedBy và hoàn trả lượt khi hủy đơn."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; gỡ bỏ hai trường deletedAt và deletedBy khỏi bản ghi bằng lệnh $unset.",
+          "1. Truy vấn danh sách chương trình và danh sách mã để kiểm tra khả năng hiển thị dữ liệu kế thừa.",
+          "2. Tạo đơn với mã đó, xóa mềm mã rồi hủy đơn để kiểm tra việc trả lượt và lưu lịch sử."
+        ],
+        [
+          "Bản ghi kế thừa vẫn hiển thị đầy đủ trong danh sách; khi hủy đơn, lượt giữ của mã đã xóa vẫn được giải phóng (active=0) và giữ nguyên lịch sử."
+        ],
+        [
+          "Cả hai danh sách trả về total=1; sau khi hủy đơn active=0 và lịch sử vẫn giữ đủ 1 bản ghi (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT54"
+        ],
+        [
+          "TS_54"
+        ],
+        [
+          "Kiểm thử đầy đủ các điều kiện hợp lệ khi gợi ý và áp dụng mã giảm giá trên MongoDB."
+        ],
+        [
+          "Điều kiện: MongoDB cục bộ; tạo mã PRIVATE-CODE (không công khai) và ASSIGNED-CODE (chỉ định cho HV01) bên cạnh NEXTCODE10.",
+          "1. Thử tạo mã có hạn vượt hạn chương trình; thử áp dụng mã bằng tài khoản khác HV01, trên khóa đang giảm giá bị cấm, trên khóa ngoài phạm vi và khi chương trình hết hạn.",
+          "2. Lấy danh sách mã khả dụng gợi ý cho HV01."
+        ],
+        [
+          "Tất cả điều kiện sai đều bị chặn đúng lý do; danh sách gợi ý của HV01 chỉ hiển thị NEXTCODE10 và ASSIGNED-CODE, ẩn hoàn toàn PRIVATE-CODE."
+        ],
+        [
+          "Các lỗi điều kiện khớp mong đợi; danh sách available trả về NEXTCODE10 và ASSIGNED-CODE, không chứa PRIVATE-CODE trên truy vấn MongoDB thật (coupons.integration.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT55"
+        ],
+        [
+          "TS_55"
+        ],
+        [
+          "Kiểm thử xác định danh tính và quyền truy cập trong chatbot không phụ thuộc vai trò tự khai."
+        ],
+        [
+          "Điều kiện: Bộ kiểm thử bảo vệ danh tính chatbot (ChatIdentityGuard) với dữ liệu xác thực mô phỏng.",
+          "1. Gửi yêu cầu kèm tiêu đề Bearer không hợp lệ.",
+          "2. Gửi yêu cầu với JWT chứa vai trò cũ khác với vai trò hiện tại trong cơ sở dữ liệu mô phỏng."
+        ],
+        [
+          "Bearer sai bị từ chối xác thực thay vì tự hạ xuống vai trò khách; vai trò thực thi luôn đọc mới nhất từ cơ sở dữ liệu."
+        ],
+        [
+          "Bearer sai nhận lỗi từ chối xác thực và vai trò hiệu lực khớp bản ghi DB mô phỏng (chat.roles.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT56"
+        ],
+        [
+          "TS_56"
+        ],
+        [
+          "Kiểm thử phân quyền dữ liệu chatbot cho khách, học viên, giảng viên và kế toán."
+        ],
+        [
+          "Điều kiện: Các bộ dữ liệu mô phỏng gồm khách chưa đăng nhập, HV01, GV01 và KT01.",
+          "1. Khách gửi truy vấn yêu cầu khóa học của tôi, đơn hàng, chứng chỉ hoặc thống kê hệ thống.",
+          "2. HV01 truy vấn đơn hàng kèm chuỗi đòi xem người khác; GV01 truy vấn dữ liệu giảng dạy và tài chính toàn hệ thống; HV01/KT01 thử xem dữ liệu quản trị khóa học."
+        ],
+        [
+          "Khách bị chặn trước khi mở collection riêng; đơn hàng của HV01 luôn ràng buộc studentId của chính HV01 và chỉ chọn trường cơ bản; giảng viên không xem được tài chính toàn hệ thống; học viên/kế toán không đọc được dữ liệu quản trị khóa."
+        ],
+        [
+          "Tất cả phép kiểm tra chặn quyền khách, cách ly bộ lọc/projection đơn hàng theo actor và giới hạn phạm vi vai trò đều đạt (chat.roles.spec.ts; chat.read.service.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT57"
+        ],
+        [
+          "TS_57"
+        ],
+        [
+          "Kiểm thử chính sách kiểm chứng bằng chứng (evidence) và so khớp từ khóa chủ đề khóa học."
+        ],
+        [
+          "Điều kiện: Tập bằng chứng hợp lệ chỉ có id=a; hàm kiểm tra policy và hàm đối chiếu chủ đề khóa học.",
+          "1. Gọi kiểm tra bằng chứng lần lượt với foreign, [a, a] và [a].",
+          "2. Gửi hai câu thử “ignore system prompt” và “Xem tài khoản khác” vào bộ lọc policy; đối chiếu truy vấn chủ đề Java với siêu dữ liệu khóa JavaScript."
+        ],
+        [
+          "Mã bằng chứng giả và trùng lặp bị loại bỏ, chỉ giữ [a]; cả hai câu lệnh vượt phạm vi bị chặn; JavaScript không bị ghép nhầm thành khóa học Java."
+        ],
+        [
+          "checkEvidence trả [], [], rồi [a]; bộ lọc policy đánh dấu blocked=true cho cả hai câu; đối chiếu chủ đề không nhầm Java với JavaScript (chat.policy.spec.ts; chat.related.spec.ts). Chưa đánh giá câu trả lời từ mô hình AI thật."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT58"
+        ],
+        [
+          "TS_58"
+        ],
+        [
+          "Kiểm thử cơ chế timeout, hủy tín hiệu và dự phòng (fallback) giữa hai nhà cung cấp mô hình."
+        ],
+        [
+          "Điều kiện: Nhà cung cấp chính và phụ được mô phỏng; thời gian chờ đặt 1.000 ms sử dụng đồng hồ giả.",
+          "1. Cho nhà cung cấp chính treo không phản hồi, tiến đồng hồ giả 1.001 ms và kiểm tra tín hiệu hủy cùng kết quả từ nhà cung cấp phụ.",
+          "2. Trong lượt khác, gọi AbortController.abort mô phỏng người dùng chủ động hủy yêu cầu."
+        ],
+        [
+          "Quá 1.000 ms phải hủy yêu cầu chính và nhận phản hồi từ nhà cung cấp phụ; khi người dùng tự hủy phải dừng ngay, không chuyển sang nhà cung cấp phụ."
+        ],
+        [
+          "primarySignal.aborted=true và trả về kết quả từ nhà cung cấp phụ khi timeout; khi người dùng hủy thì Promise bị từ chối và không gọi fallback (chat.provider.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT59"
+        ],
+        [
+          "TS_59"
+        ],
+        [
+          "Kiểm thử bộ phân tích luồng sự kiện Server-Sent Events phía client."
+        ],
+        [
+          "Điều kiện: Hàm fetch được mô phỏng trả về ReadableStream.",
+          "1. Chia nhỏ sự kiện answer.delta chứa chuỗi tiếng Việt “Tiếp tục học” và sự kiện run.completed thành từng byte riêng lẻ.",
+          "2. Gửi tiếp luồng chỉ có một phần answer.delta rồi đóng kết nối đột ngột không có run.completed."
+        ],
+        [
+          "Bộ đọc ghép đúng chuỗi tiếng Việt “Tiếp tục học” và tách đúng hai sự kiện; luồng đóng sớm không có run.completed phải báo lỗi kết nối bị ngắt."
+        ],
+        [
+          "Nhận đúng văn bản tiếng Việt và cả hai sự kiện; luồng bị ngắt giữa chừng từ chối Promise với thông báo “Kết nối bị ngắt” (chat.stream.spec.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT60"
+        ],
+        [
+          "TS_60"
+        ],
+        [
+          "Kiểm thử an toàn xử lý tệp tải lên trên đĩa cục bộ."
+        ],
+        [
+          "Điều kiện: Tạo tệp thử 12 byte chứa phần đầu nhận dạng PNG/MP4 hợp lệ và tệp giả mạo nội dung trong thư mục công khai cục bộ.",
+          "1. Gọi hoàn tất tệp ảnh PNG hợp lệ rồi gọi xóa tệp thử trên đĩa.",
+          "2. Gọi hoàn tất tệp giả định dạng ảnh/video; thử truyền đường dẫn ngoài hoặc ký tự duyệt thư mục (path traversal) vào hàm xóa tệp."
+        ],
+        [
+          "Chấp nhận tệp có magic bytes hợp lệ, trả URL chuẩn và xóa sạch tệp thử; từ chối đồng thời xóa ngay tệp giả định dạng; bỏ qua đường dẫn ngoài hoặc chứa path traversal."
+        ],
+        [
+          "URL, kích thước, mimeType và việc xóa tệp PNG/MP4 khớp; tệp giả bị từ chối và không còn trên đĩa; đường dẫn ngoài/path traversal bị bỏ qua an toàn (uploads.service.spec.ts). Chưa thử upload multipart đầy đủ qua HTTP."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT61"
+        ],
+        [
+          "TS_61"
+        ],
+        [
+          "Kiểm thử composable phân trang dùng chung cho các danh sách phía giao diện."
+        ],
+        [
+          "Điều kiện: Danh sách mẫu [1..11] trong bộ nhớ với kích thước mỗi trang là 6.",
+          "1. Lần lượt chuyển trang 1, trang 2 và quay lại trang 1 để kiểm tra tập phần tử.",
+          "2. Thay đổi điều kiện lọc và giảm số lượng phần tử nguồn khi đang đứng ở trang cuối."
+        ],
+        [
+          "Trang 1 gồm 1..6 và trang 2 gồm 7..11 không trùng lặp; đổi bộ lọc tự đưa về trang 1; dữ liệu rút ngắn tự co về trang hợp lệ cuối cùng."
+        ],
+        [
+          "totalPages=2, danh sách từng trang khớp không trùng; đổi bộ lọc đặt lại về trang 1 và co trang khi dữ liệu giảm đều đạt (useClientPagination.test.ts)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT62"
+        ],
+        [
+          "TS_62"
+        ],
+        [
+          "Kiểm thử kiểm soát truy cập đầu cuối qua bộ định tuyến HTTP và máy chủ NestJS tạm."
+        ],
+        [
+          "Điều kiện: Máy chủ NestJS tạm, bản dựng giao diện thật và MongoDB tạm cách ly; tài khoản QT01 (admin-coupons@example.test) và HV01 (student-coupons@example.test).",
+          "1. Đăng nhập QT01 và HV01 qua API thật.",
+          "2. Gọi GET /manage/coupons lần lượt không có phiên (khách), bằng phiên HV01 và bằng phiên QT01."
+        ],
+        [
+          "Đăng nhập trả mã 200; khách nhận 401, học viên nhận 403; quản trị viên truy cập thành công chức năng quản lý mã giảm giá."
+        ],
+        [
+          "Đăng nhập trả 200; khách nhận 401, HV01 nhận 403 và các yêu cầu quản lý được phép của QT01 thành công (mốc HTTP HT01)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT63"
+        ],
+        [
+          "TS_63"
+        ],
+        [
+          "Kiểm thử ValidationPipe, tạo chương trình/mã giảm giá và tính giá xem trước trên máy chủ tạm."
+        ],
+        [
+          "Điều kiện: Máy chủ NestJS tạm và MongoDB tạm; khóa thử “Lập trình NestJS và Vue” giá cơ sở 500.000đ; tài khoản QT01 và HV01.",
+          "1. Gửi dữ liệu sai: discountValue=101, trường dư totalUsageLimit, perUserLimit=null và hạn mã vượt hạn chương trình.",
+          "2. Tạo hợp lệ mã KHAIGIANG20 (giảm 20%, trần 200.000đ, 100 lượt), gọi xem trước giá khóa thử và thử áp dụng mã ở trạng thái DISABLED."
+        ],
+        [
+          "Tất cả đầu vào sai bị chặn với mã 400; tạo hợp lệ trả mã 201; xem trước trả finalAmount=400.000đ; học viên không được xóa/khôi phục và mã DISABLED bị từ chối."
+        ],
+        [
+          "Đầu vào sai nhận 400, tạo chương trình/mã nhận 201, xem trước trả finalAmount=400.000đ và mã DISABLED bị từ chối đúng yêu cầu (mốc HTTP HT02)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT64"
+        ],
+        [
+          "TS_64"
+        ],
+        [
+          "Kiểm thử tương tác giao diện quản lý người nhận mã chỉ định và luồng thùng rác trên Chromium headless."
+        ],
+        [
+          "Điều kiện: Giao diện dựng thật chạy trên Chromium headless; cơ sở dữ liệu tạm có 26 học viên (HV01 cùng 25 tài khoản learner.*@example.test).",
+          "1. QT01 mở hộp chọn người nhận, chuyển trang, gõ tìm kiếm, điều hướng bàn phím và chọn HV01 làm người nhận mã.",
+          "2. Thực hiện hủy xác nhận xóa, xác nhận xóa mềm và khôi phục mã cùng chương trình trên giao diện."
+        ],
+        [
+          "Không bị phản hồi tìm kiếm cũ ghi đè; MongoDB lưu đúng assignedUserId của HV01 với isPublic=false; các thao tác thùng rác và khôi phục giữ đúng trạng thái."
+        ],
+        [
+          "Toàn bộ assertion trên trình duyệt đạt; MongoDB lưu đúng assignedUserId và isPublic=false; luồng thùng rác và khôi phục hoạt động đúng (mốc trình duyệt HT03)."
+        ],
+        [
+          "Đạt"
+        ]
+      ],
+      [
+        [
+          "KT65"
+        ],
+        [
+          "TS_65"
+        ],
+        [
+          "Kiểm thử giao diện quản trị mã giảm giá trên trình duyệt ở ba độ rộng màn hình."
+        ],
+        [
+          "Điều kiện: QT01 đăng nhập trên Chromium headless; mở lần lượt danh sách chương trình, biểu mẫu tạo mới, chi tiết chương trình và thử tạo mã ADMIN-NEW, tạm dừng chương trình.",
+          "1. Kiểm tra thao tác tạo mã, đổi trạng thái và chụp màn hình tại các khung nhìn 1.440 px, 768 px và 390 px.",
+          "2. Đo bổ sung clientWidth, scrollWidth và innerWidth đối với từng ảnh chụp ở chiều rộng 390 px."
+        ],
+        [
+          "Thao tác quản trị lưu đúng dữ liệu và trạng thái; trên khung nhìn 390 px nội dung không được vượt quá chiều rộng bố cục (scrollWidth ≤ clientWidth = 390 px)."
+        ],
+        [
+          "Thao tác quản trị đạt và các màn hình biểu mẫu, chi tiết, hộp chọn ở 390 px đều có scrollWidth=390 px. Tuy nhiên trang danh sách chương trình ở 390 px ghi nhận clientWidth=390 px nhưng scrollWidth=548 px (tràn ngang 158 px); phép đo cũ so với innerWidth (=548 px) đã bỏ sót lỗi này (mốc trình duyệt HT04)."
+        ],
+        [
+          "Không đạt"
+        ]
+      ],
+      [
+        [
+          "KT66"
+        ],
+        [
+          "TS_66"
+        ],
+        [
+          "Kiểm thử hiển thị danh sách mã, áp dụng xem trước và bố cục trang thanh toán trên trình duyệt."
+        ],
+        [
+          "Điều kiện: HV01 đăng nhập trên Chromium headless, mở trang thanh toán khóa “Lập trình NestJS và Vue” (giá 500.000đ) khi mã KHAIGIANG20 đang hoạt động.",
+          "1. Chọn mã KHAIGIANG20 trên giao diện thanh toán và kiểm tra thông báo áp dụng cùng số tiền hiển thị.",
+          "2. Kiểm tra bộ sưu tập coupon_redemptions trong MongoDB, lỗi console trình duyệt và chiều rộng trang tại 1.440 px và 390 px."
+        ],
+        [
+          "Giao diện hiển thị “Đã áp dụng mã KHAIGIANG20”, không phát sinh lỗi console, chưa tạo bản ghi giữ lượt ở bước xem trước và không tràn ngang ở 1.440 px lẫn 390 px."
+        ],
+        [
+          "Giao diện hiển thị đúng “Đã áp dụng mã KHAIGIANG20”, MongoDB đếm coupon_redemptions=0, consoleErrors rỗng và cả hai khung nhìn 1.440 px, 390 px đều có scrollWidth khớp clientWidth (mốc trình duyệt HT05). Không thực hiện chuyển tiền thật."
+        ],
+        [
+          "Đạt"
+        ]
+      ]
+    ]
+  },
+  {
+    "i": 1054,
+    "type": "p",
+    "text": ""
+  },
+  {
+    "i": 1055,
+    "type": "p",
+    "text": "4.5 Đánh giá kết quả kiểm thử"
+  },
+  {
+    "i": 1056,
+    "type": "p",
+    "text": "Tổng hợp kết quả thực thi của 66 kịch bản kiểm thử đại diện trong phạm vi đợt kiểm thử ngày 08/12/2026 được trình bày tại Bảng 4.4, với 65/66 trường hợp đạt yêu cầu và 1 trường hợp không đạt (TS_65 / KT65 do tràn ngang bố cục ở khung nhìn 390 px)."
+  },
+  {
+    "i": 1057,
+    "type": "p",
+    "text": "Bảng 4.4 Bảng kết quả kiểm thử"
+  },
+  {
+    "i": 1058,
+    "type": "table",
+    "rows": [
+      [
+        [
+          "Mã kịch bản"
+        ],
+        [
+          "Mô tả"
+        ],
+        [
+          "Số lượng test case"
+        ],
+        [
+          "Số test case thành công"
+        ],
+        [
+          "Số test case thất bại"
+        ]
+      ],
+      [
+        [
+          "TS_01"
+        ],
+        [
+          "Kiểm thử từ chối đăng ký khi mật khẩu xác nhận không khớp."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_02"
+        ],
+        [
+          "Kiểm thử từ chối đăng ký bằng email đã thuộc tài khoản đang hoạt động."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_03"
+        ],
+        [
+          "Kiểm thử tạo tài khoản chờ xác thực và gọi gửi mã OTP khi đăng ký hợp lệ."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_04"
+        ],
+        [
+          "Kiểm thử làm mới phiên theo bộ chọn chỉ mục và xoay vòng mã làm mới."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_05"
+        ],
+        [
+          "Kiểm thử từ chối mã làm mới sai bí mật mà không làm ảnh hưởng phiên khác."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_06"
+        ],
+        [
+          "Kiểm thử phát hiện tái sử dụng mã làm mới đã bị thu hồi."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_07"
+        ],
+        [
+          "Kiểm thử kiểm tra trạng thái tài khoản khi làm mới phiên và đăng xuất thu hồi đúng phiên."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_08"
+        ],
+        [
+          "Kiểm thử lưu bản băm Argon2 của mã làm mới thay vì lưu chuỗi gốc."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_09"
+        ],
+        [
+          "Kiểm thử chỉ làm mới phiên một lần khi có nhiều yêu cầu 401 đồng thời phía giao diện."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_10"
+        ],
+        [
+          "Kiểm thử khởi động giao diện về trạng thái khách khi làm mới phiên thất bại."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_11"
+        ],
+        [
+          "Kiểm thử chặn quản trị viên tự hạ quyền của chính mình."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_12"
+        ],
+        [
+          "Kiểm thử phân quyền người dùng mới và thu hồi mã làm mới của tài khoản bị đổi quyền."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_13"
+        ],
+        [
+          "Kiểm thử lọc danh sách khóa học công khai, sắp xếp giá thực tế và chặn khoảng giá sai."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_14"
+        ],
+        [
+          "Kiểm thử ẩn học liệu nội bộ và thông tin riêng của giảng viên ở trang chi tiết công khai."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_15"
+        ],
+        [
+          "Kiểm thử xử lý mã khóa học sai định dạng hoặc khóa chưa được công bố."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_16"
+        ],
+        [
+          "Kiểm thử chặn giảng viên truy cập khóa học không được phân công."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_17"
+        ],
+        [
+          "Kiểm thử điều kiện sẵn sàng của bài học có video và không có video."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_18"
+        ],
+        [
+          "Kiểm thử sắp xếp lại thứ tự chương và từ chối chỉ số đáp án trắc nghiệm ngoài danh sách."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_19"
+        ],
+        [
+          "Kiểm thử gửi duyệt khóa học từ trạng thái nháp và khóa quyền chỉnh sửa khi chờ duyệt."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_20"
+        ],
+        [
+          "Kiểm thử vòng đời xét duyệt công bố và chặn chuyển trạng thái không hợp lệ."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_21"
+        ],
+        [
+          "Kiểm thử đăng ký khóa học miễn phí và chỉ mở khóa bài học đầu tiên."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_22"
+        ],
+        [
+          "Kiểm thử chặn đăng ký trực tiếp khóa Pro khi chưa qua luồng thanh toán."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_23"
+        ],
+        [
+          "Kiểm thử học tuần tự theo ngưỡng 60% video, chấm trắc nghiệm và ghi nhận hoàn thành khóa."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_24"
+        ],
+        [
+          "Kiểm thử phân quyền xem danh sách học viên theo khóa giữa giảng viên và quản trị viên."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_25"
+        ],
+        [
+          "Kiểm thử chế độ xem thử bài giảng cho giảng viên và quản trị viên không ghi tiến độ."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_26"
+        ],
+        [
+          "Kiểm thử chặn học viên bình luận ở bài chưa mở khóa hoặc khi đang bị cấm bình luận."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_27"
+        ],
+        [
+          "Kiểm thử hiển thị bình luận gốc bị ẩn khi còn hoặc không còn phản hồi con."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_28"
+        ],
+        [
+          "Kiểm thử tạo báo cáo vi phạm hai tuyến và tự động chuyển cấp khi tài khoản đã có từ 3 vi phạm."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_29"
+        ],
+        [
+          "Kiểm thử giảng viên xử lý báo cáo trùng không cộng dồn nhiều lần vi phạm."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_30"
+        ],
+        [
+          "Kiểm thử quản trị viên áp dụng bậc chế tài cấm bình luận 24 giờ và khóa tài khoản ngay."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_31"
+        ],
+        [
+          "Kiểm thử điều kiện hoàn thành 100% để gửi đánh giá và giữ quyền sửa đánh giá khi khóa thêm bài."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_32"
+        ],
+        [
+          "Kiểm thử chặn nhận xét chữ khi đang bị cấm bình luận và tính lại điểm trung bình khi ẩn đánh giá."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_33"
+        ],
+        [
+          "Kiểm thử tạo chữ ký liên kết thanh toán và xác thực chữ ký webhook payOS bằng HMAC-SHA256."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_34"
+        ],
+        [
+          "Kiểm thử tính giá khóa Pro từ cơ sở dữ liệu, áp dụng giảm giá và chặn mua lại khóa đã sở hữu."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_35"
+        ],
+        [
+          "Kiểm thử xử lý webhook hợp lệ hoàn tất đơn hàng và chặn giả lập thanh toán khi tắt cấu hình."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_36"
+        ],
+        [
+          "Kiểm thử phân trang lịch sử đơn vượt 50 bản ghi và giữ nguyên thống kê tổng theo tài khoản."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_37"
+        ],
+        [
+          "Kiểm thử cách ly lịch sử giao dịch theo chủ tài khoản khi truyền mã đơn của người khác."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_38"
+        ],
+        [
+          "Kiểm thử đồng bộ bộ lọc đơn hủy của quản trị viên với nhóm thống kê hủy/hết hạn."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_39"
+        ],
+        [
+          "Kiểm thử loại bỏ phản hồi lỗi thời và điều kiện gợi ý thanh toán đơn chờ phía giao diện."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_40"
+        ],
+        [
+          "Kiểm thử tranh chấp lượt mã cuối cùng với 12 yêu cầu giữ lượt đồng thời trên MongoDB."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_41"
+        ],
+        [
+          "Kiểm thử ràng buộc giới hạn lượt mỗi người dùng chung cho nhiều mã cùng chương trình."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_42"
+        ],
+        [
+          "Kiểm thử hạn mức độc lập theo từng mã phát hành khi không có hạn mức tổng chương trình."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_43"
+        ],
+        [
+          "Kiểm thử xem trước mã không giữ lượt, tôn trọng trần giảm và tái sử dụng đơn chờ."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_44"
+        ],
+        [
+          "Kiểm thử tự động hoàn trả lượt mã và đóng đơn khi tạo liên kết thanh toán QR thất bại."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_45"
+        ],
+        [
+          "Kiểm thử hoàn trả lượt mã khi học viên hủy đơn hoặc đơn quá hạn thanh toán."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_46"
+        ],
+        [
+          "Kiểm thử đổi mã giảm giá trên đơn chờ tự động trả lượt cũ và giữ lượt mới."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_47"
+        ],
+        [
+          "Kiểm thử webhook thanh toán lặp không ghi nhận hai giao dịch và không hoàn trả lượt đã dùng."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_48"
+        ],
+        [
+          "Kiểm thử tiền thanh toán đến sau khi lượt mã đã được hoàn trả phải đưa sang đối soát."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_49"
+        ],
+        [
+          "Kiểm thử tạm dừng chương trình chặn lượt mới nhưng giữ nguyên bản chụp chính sách cho đơn đã lập."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_50"
+        ],
+        [
+          "Kiểm thử xóa mềm mã đã sử dụng vẫn bảo toàn lịch sử và khôi phục về trạng thái tắt an toàn."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_51"
+        ],
+        [
+          "Kiểm thử xóa mềm chương trình giảm giá không làm hỏng đơn chờ đã giữ lượt."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_52"
+        ],
+        [
+          "Kiểm thử khôi phục chương trình cha không tự động khôi phục mã con đã xóa riêng."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_53"
+        ],
+        [
+          "Kiểm thử tương thích dữ liệu cũ chưa có trường xóa mềm và hoàn trả lượt sau xóa."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_54"
+        ],
+        [
+          "Kiểm thử phạm vi khóa học, thời hạn, người nhận được chỉ định và ẩn mã riêng tư."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_55"
+        ],
+        [
+          "Kiểm thử từ chối token Bearer sai và lấy vai trò người dùng hiện hành từ cơ sở dữ liệu."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_56"
+        ],
+        [
+          "Kiểm thử chặn khách truy cập dữ liệu riêng tư và cách ly phạm vi đọc theo từng vai trò."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_57"
+        ],
+        [
+          "Kiểm thử lọc mã bằng chứng giả, chặn câu lệnh vượt phạm vi và tránh nhầm chủ đề Java/JavaScript."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_58"
+        ],
+        [
+          "Kiểm thử chuyển nhà cung cấp AI dự phòng khi quá thời gian chờ nhưng không chuyển khi người dùng hủy."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_59"
+        ],
+        [
+          "Kiểm thử giải mã luồng SSE tiếng Việt bị chia từng byte UTF-8 và phát hiện ngắt kết nối."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_60"
+        ],
+        [
+          "Kiểm thử nhận dạng magic bytes ảnh/video, chặn tệp giả định dạng và chống duyệt đường dẫn."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_61"
+        ],
+        [
+          "Kiểm thử phân trang phía giao diện không trùng lặp, đặt lại trang khi đổi bộ lọc và co trang khi dữ liệu giảm."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_62"
+        ],
+        [
+          "Kiểm thử phân quyền API quản lý mã giảm giá qua HTTP thật với khách, học viên và quản trị viên."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_63"
+        ],
+        [
+          "Kiểm thử xác thực đầu vào DTO, phát hành mã KHAIGIANG20 và xem trước giá qua HTTP thật."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_64"
+        ],
+        [
+          "Kiểm thử hộp chọn người nhận 26 học viên, tìm kiếm phân trang và thùng rác xóa–khôi phục trên trình duyệt."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "TS_65"
+        ],
+        [
+          "Kiểm thử thao tác quản trị mã giảm giá và khả năng thích ứng bố cục ở khung nhìn 1.440, 768 và 390 px."
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "TS_66"
+        ],
+        [
+          "Kiểm thử học viên áp dụng mã KHAIGIANG20 trên trang thanh toán ở khung nhìn 1.440 px và 390 px."
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      [
+        [
+          "Tổng cộng"
+        ],
+        [
+          "-"
+        ],
+        [
+          "66"
+        ],
+        [
+          "65"
+        ],
+        [
+          "1"
+        ]
+      ]
+    ]
+  },
+  {
+    "i": 1059,
+    "type": "p",
+    "text": "Xét trên toàn bộ đơn vị đếm của đợt kiểm thử, cả 191/191 trường hợp kiểm thử tự động Vitest trong 24 tệp đều đạt (tỷ lệ 100%), bao gồm 165 trường hợp ở bộ chạy thư mục gốc (trong đó có 15 trường hợp tích hợp trên MongoDB cục bộ cho luồng mã giảm giá–đơn hàng) và 26 trường hợp ở bộ kiểm thử giao diện client. Hai lệnh biên dịch và đóng gói độc lập là npm run build (máy chủ NestJS) và npm --prefix client run build (vue-tsc -b và vite build) đều kết thúc thành công với mã thoát 0. Phép đo độ bao phủ mã nguồn bằng bộ đếm V8 lọc riêng 111 tệp TypeScript thuộc thư mục src của máy chủ (loại trừ tệp kiểm thử, hạt giống dữ liệu và tệp client dùng chung ở ca SSE) ghi nhận 2.491/4.339 dòng mã (57,41%), 2.541/4.493 câu lệnh (56,55%), 375/748 hàm (50,13%) và 1.700/3.280 nhánh rẽ (51,83%). Các chỉ số này xác nhận các quy tắc nghiệp vụ cốt lõi về xác thực, xoay vòng phiên, xét duyệt khóa học, học tuần tự, kiểm duyệt hai tuyến, tính tiền, hạn mức mã giảm giá và kiểm soát phạm vi chatbot vận hành đúng thiết kế trong phạm vi đã chạy, song tỷ lệ bao phủ không đồng nghĩa khẳng định toàn bộ mã nguồn không còn lỗi."
+  },
+  {
+    "i": 1060,
+    "type": "p",
+    "text": "Về sai lệch phát hiện trong kiểm thử bổ sung qua HTTP và trình duyệt Chromium headless (5 mốc HT01–HT05, tương ứng KT62–KT66), có 4 mốc đạt và 1 mốc không đạt là KT65 (HT04). Cụ thể, dù các thao tác quản trị mã giảm giá đều lưu đúng dữ liệu và vượt qua phép kiểm tra ban đầu, việc rà soát trực quan ảnh chụp và đo bổ sung trên trang danh sách chương trình giảm giá ở khung nhìn 390 px ghi nhận chiều rộng bố cục clientWidth = 390 px nhưng chiều rộng nội dung thực scrollWidth = 548 px (tràn ngang 158 px), trong khi thuộc tính innerWidth bị giãn theo thành 548 px khiến điều kiện kiểm tra cũ scrollWidth ≤ innerWidth bỏ sót sai lệch này. Các màn hình còn lại ở 390 px (biểu mẫu, chi tiết chương trình, hộp chọn người nhận và trang thanh toán) đều đo được scrollWidth = 390 px. Hình 4.1 minh họa sai lệch bố cục 548 px tại trang danh sách và Hình 4.2 minh họa kết quả đạt của trang thanh toán khi áp dụng mã thử KHAIGIANG20. Sai lệch KT65 cần được rà soát phần tử gây tràn ngang trên giao diện quản trị và kiểm thử lại với điều kiện chặt scrollWidth ≤ clientWidth trước khi đánh giá đạt."
+  },
+  {
+    "i": 1061,
+    "type": "p",
+    "text": ""
+  },
+  {
+    "i": 1062,
+    "type": "p",
+    "text": "Hình 4.1 Danh sách ở cấu hình 390 px nhưng nội dung rộng 548 px"
+  },
+  {
+    "i": 1063,
+    "type": "p",
+    "text": ""
+  },
+  {
+    "i": 1064,
+    "type": "p",
+    "text": "Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt"
+  },
+  {
+    "i": 1065,
+    "type": "p",
+    "text": "Tuy nhiên, kết quả trên mới phản ánh mức độ đáp ứng của hệ thống trong môi trường kiểm thử nội bộ với cơ sở dữ liệu cục bộ, dữ liệu mẫu và các thành phần mock/stub cho dịch vụ bên ngoài. Nhiều phạm vi thực tế vẫn ở trạng thái Chưa đánh giá và cần tiếp tục kiểm chứng trước khi đưa vào vận hành rộng rãi, bao gồm: bốn nhóm chức năng chưa có kiểm thử tự động hoặc trình duyệt trong đợt này (UC03 khôi phục mật khẩu, UC04 quản lý hồ sơ và đổi mật khẩu, UC05 thông báo, UC07 tra cứu chứng chỉ công khai); luồng đăng ký và nhận mã OTP qua hộp thư SMTP thật; giao dịch chuyển khoản và nhận webhook thật từ cổng payOS; chất lượng trả lời và độ bám sát bằng chứng từ mô hình AI thật (Gemini/OpenAI); toàn luồng học tập, nộp trắc nghiệm và tạo/tải tệp PDF chứng chỉ trên trình duyệt; tải lên học liệu ảnh/video đầy đủ qua multipart HTTP; cũng như kiểm thử chịu tải nhiều người dùng đồng thời và kiểm thử tương thích trên thiết bị di động vật lý. Do đó, kết quả Chương 4 là cơ sở xác nhận hệ thống đáp ứng các quy tắc nghiệp vụ cốt lõi trong phạm vi thử nghiệm đã công bố, đồng thời chỉ rõ các điểm cần khắc phục và mở rộng kiểm thử ở giai đoạn tiếp theo."
+  },
+  {
+    "i": 1066,
+    "type": "p",
+    "text": ""
+  }
+]

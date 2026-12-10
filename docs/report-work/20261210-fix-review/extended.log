@@ -1,0 +1,41 @@
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+M01 passed
+M02 passed
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 23412  - 10/12/2026, 21.35.18    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8a512baf6554a85a561. Đã thu hồi toàn bộ token của người dùng.
+M03 passed
+M04 passed
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 23412  - 10/12/2026, 21.35.19    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8a612baf6554a85a568. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 23412  - 10/12/2026, 21.35.19    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8a612baf6554a85a568. Đã thu hồi toàn bộ token của người dùng.
+M05 passed
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 23412  - 10/12/2026, 21.35.20    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8a712baf6554a85a56d. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 23412  - 10/12/2026, 21.35.20    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8a712baf6554a85a56d. Đã thu hồi toàn bộ token của người dùng.
+KT75-stale-after-new-login failed
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+KT75-refresh-in-flight failed
+M06 passed
+M09 passed
+M07 passed
+M08 passed
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 23412  - 10/12/2026, 21.35.34    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8b112baf6554a85a58a. Đã thu hồi toàn bộ token của người dùng.
+KT75-browser passed
+M10 passed
+M11 passed
+M12 passed
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 23412  - 10/12/2026, 21.35.37    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8b912baf6554a85a5b5. Đã thu hồi toàn bộ token của người dùng.
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:23412) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 23412  - 10/12/2026, 21.35.37    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab8b912baf6554a85a5b5. Đã thu hồi toàn bộ token của người dùng.
+M13 passed
+EX-price passed
+[Nest] 23412  - 10/12/2026, 21.35.38    WARN [OrdersService] Đơn DHLCQPLQ nhận số tiền 499999đ thấp hơn số tiền cần thanh toán 500000đ
+EX-underpay passed
+EX-switch passed
+EX-duplicate-race passed
+EX-video passed
+EX-upload passed

@@ -1,0 +1,2517 @@
+[
+  {
+    "i": 414,
+    "type": "p",
+    "text": "Bảng 1.1 Các tác nhân và phạm vi sử dụng",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 420,
+    "type": "p",
+    "text": "Hình 1.1 trình bày các nhóm chức năng cốt lõi của NextCode. Khách truy cập tìm hiểu thông tin công khai và tạo tài khoản. Học viên đăng ký, thanh toán và học tập. Giảng viên biên soạn, theo dõi và hỗ trợ khóa được phân công; quản trị viên quản lý việc cung cấp khóa học và vận hành. Email và payOS phối hợp với xác thực và thanh toán. Các trường hợp sử dụng bổ sung về chatbot, quản lý mã giảm giá và quan hệ với việc mua khóa được thể hiện riêng tại Hình 1.5.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 423,
+    "type": "p",
+    "text": "Hình 1.1 Sơ đồ use case các chức năng cốt lõi của NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 426,
+    "type": "p",
+    "text": "Hình 1.2 minh họa quy trình học tập của khách truy cập và học viên trên hệ thống, từ giai đoạn tìm hiểu khóa học, đăng ký tham gia đến hoàn thành khóa học. Trong quy trình này, người dùng cần tạo tài khoản để truy cập hệ thống và thực hiện đăng ký khóa học. Sau khi đăng ký, hệ thống ghi nhận thông tin tham gia, đồng thời theo dõi quyền truy cập và tiến độ học tập của học viên đối với từng khóa học.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"240\" w:before=\"240\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 430,
+    "type": "p",
+    "text": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 433,
+    "type": "p",
+    "text": "Hình 1.3 thể hiện công việc của giảng viên trong những khóa được phân công. Giảng viên tổ chức nội dung, xem thử bài học, gửi yêu cầu duyệt, theo dõi tiến độ học viên và giải đáp thắc mắc. Với báo cáo vi phạm, giảng viên là người xem xét trong phạm vi phụ trách; những trường hợp vượt thẩm quyền được chuyển lên quản trị viên.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 436,
+    "type": "p",
+    "text": "Hình 1.3 Sơ đồ use case của giảng viên",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 439,
+    "type": "p",
+    "text": "Hình 1.4 thể hiện các công việc quản lý cốt lõi của trung tâm. Quản trị viên tạo khóa, quy định học phí, phân công giảng viên và quyết định công bố; quản lý người dùng, đơn hàng và xử lý hạn chế tài khoản. Quản trị viên cũng có thể xem thử, biên soạn và theo dõi học viên. Chức năng quản lý chương trình, mã giảm giá và tra cứu tổng hợp qua chatbot được bổ sung tại Hình 1.5 và các đặc tả UC24, UC25.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 442,
+    "type": "p",
+    "text": "Hình 1.4 Sơ đồ use case của quản trị viên",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 447,
+    "type": "p",
+    "text": "Bảng 1.2 Danh mục chức năng của NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 451,
+    "type": "p",
+    "text": "Hình 1.5 bổ sung hai trường hợp sử dụng mới vào nhóm chức năng cốt lõi ở các hình trước. UC24 phục vụ thông tin công khai cho khách và dữ liệu được phép theo tài khoản. UC25 thuộc quản trị viên. Học viên lựa chọn hoặc nhập mã trong UC09; hệ thống chỉ giữ lượt khi tạo đơn và đối chiếu khi xử lý thanh toán. Dịch vụ mô hình AI hỗ trợ UC24, còn kiểm tra quyền và dữ liệu vẫn do NextCode quyết định.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:ind w:firstLine=\"720\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 454,
+    "type": "p",
+    "text": "Hình 1.5 Use case bổ sung về chatbot và quản lý mã giảm giá",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 461,
+    "type": "p",
+    "text": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 466,
+    "type": "p",
+    "text": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 471,
+    "type": "p",
+    "text": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 476,
+    "type": "p",
+    "text": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân và đổi mật khẩu",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 481,
+    "type": "p",
+    "text": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 486,
+    "type": "p",
+    "text": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 491,
+    "type": "p",
+    "text": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 496,
+    "type": "p",
+    "text": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 501,
+    "type": "p",
+    "text": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 506,
+    "type": "p",
+    "text": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 511,
+    "type": "p",
+    "text": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 516,
+    "type": "p",
+    "text": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 521,
+    "type": "p",
+    "text": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 526,
+    "type": "p",
+    "text": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 531,
+    "type": "p",
+    "text": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 536,
+    "type": "p",
+    "text": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 541,
+    "type": "p",
+    "text": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 546,
+    "type": "p",
+    "text": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 551,
+    "type": "p",
+    "text": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 556,
+    "type": "p",
+    "text": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 561,
+    "type": "p",
+    "text": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 566,
+    "type": "p",
+    "text": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 571,
+    "type": "p",
+    "text": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 576,
+    "type": "p",
+    "text": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 581,
+    "type": "p",
+    "text": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 610,
+    "type": "p",
+    "text": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"100\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 676,
+    "type": "p",
+    "text": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 835,
+    "type": "p",
+    "text": "Bảng 2.1 tóm tắt vai trò của các nhóm công nghệ trong NextCode. Các nhóm này phối hợp để thực hiện những yêu cầu đã phân tích ở Chương 1.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 837,
+    "type": "p",
+    "text": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 850,
+    "type": "p",
+    "text": "Hình 3.1 Kiến trúc tổng quan của NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 858,
+    "type": "p",
+    "text": "Bảng 3.1 Tổ chức mã nguồn của NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 866,
+    "type": "p",
+    "text": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 894,
+    "type": "p",
+    "text": "Bảng 3.2 Các thuộc tính của User",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 901,
+    "type": "p",
+    "text": "Bảng 3.3 Các thuộc tính của Otp",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 908,
+    "type": "p",
+    "text": "Bảng 3.4 Các thuộc tính của RefreshToken",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 915,
+    "type": "p",
+    "text": "Bảng 3.5 Các thuộc tính của Category",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 922,
+    "type": "p",
+    "text": "Bảng 3.6 Các thuộc tính của Course",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 928,
+    "type": "p",
+    "text": "Bảng 3.7 Các thuộc tính của Chapter",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 934,
+    "type": "p",
+    "text": "Bảng 3.8 Các thuộc tính của Lesson",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 940,
+    "type": "p",
+    "text": "Bảng 3.9 Các thuộc tính của QuizQuestion",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 947,
+    "type": "p",
+    "text": "Bảng 3.10 Các thuộc tính của Enrollment",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 954,
+    "type": "p",
+    "text": "Bảng 3.11 Các thuộc tính của LessonProgress",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 961,
+    "type": "p",
+    "text": "Bảng 3.12 Các thuộc tính của QuizAttempt",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 968,
+    "type": "p",
+    "text": "Bảng 3.13 Các thuộc tính của Certificate",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 975,
+    "type": "p",
+    "text": "Bảng 3.14 Các thuộc tính của Order",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 982,
+    "type": "p",
+    "text": "Bảng 3.15 Các thuộc tính của PaymentTransaction",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 989,
+    "type": "p",
+    "text": "Bảng 3.16 Các thuộc tính của LessonComment",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 996,
+    "type": "p",
+    "text": "Bảng 3.17 Các thuộc tính của CourseReview",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1003,
+    "type": "p",
+    "text": "Bảng 3.18 Các thuộc tính của Report",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1010,
+    "type": "p",
+    "text": "Bảng 3.19 Các thuộc tính của Notification",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1016,
+    "type": "p",
+    "text": "Bảng 3.20 Các thuộc tính của CouponCampaign",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1022,
+    "type": "p",
+    "text": "Bảng 3.21 Các thuộc tính của CouponCode",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1028,
+    "type": "p",
+    "text": "Bảng 3.22 Các thuộc tính của CouponRedemption",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1034,
+    "type": "p",
+    "text": "Bảng 3.23 Các trường của ChatContext",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1041,
+    "type": "p",
+    "text": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1049,
+    "type": "p",
+    "text": "Hình 3.9 Luồng đăng ký tài khoản và xác minh OTP",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1054,
+    "type": "p",
+    "text": "Hình 3.10 Giao diện đăng ký tài khoản",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1061,
+    "type": "p",
+    "text": "Hình 3.11 Luồng đăng nhập và làm mới phiên",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1067,
+    "type": "p",
+    "text": "Hình 3.12 Giao diện đăng nhập tài khoản",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1073,
+    "type": "p",
+    "text": "Hình 3.13 Luồng tra cứu và đăng ký khóa miễn phí",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1078,
+    "type": "p",
+    "text": "Hình 3.14 Giao diện danh sách và bộ lọc khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1082,
+    "type": "p",
+    "text": "Hình 3.15 Giao diện chi tiết khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1088,
+    "type": "p",
+    "text": "Hình 3.16 Luồng biên soạn và xét duyệt khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1092,
+    "type": "p",
+    "text": "Bảng 3.25 Chuyển trạng thái công bố khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1099,
+    "type": "p",
+    "text": "Hình 3.17 Giao diện danh sách khóa học được phân công",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1103,
+    "type": "p",
+    "text": "Hình 3.18 Giao diện biên soạn nội dung khóa học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1110,
+    "type": "p",
+    "text": "Hình 3.19 Luồng thanh toán Pro, sử dụng mã và cấp quyền học",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1119,
+    "type": "p",
+    "text": "Hình 3.20 Giao diện lựa chọn mã khi thanh toán khóa Pro",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1125,
+    "type": "p",
+    "text": "Hình 3.21 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1140,
+    "type": "p",
+    "text": "Hình 3.22 Giao diện tra cứu chứng chỉ",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1146,
+    "type": "p",
+    "text": "Hình 3.23 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1157,
+    "type": "p",
+    "text": "Hình 3.24 Luồng phát hành, giữ, sử dụng và trả lượt mã",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1165,
+    "type": "p",
+    "text": "Hình 3.25 Giao diện quản lý chương trình giảm giá",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1171,
+    "type": "p",
+    "text": "Hình 3.26 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1181,
+    "type": "p",
+    "text": "Hình 3.27 Giao diện chatbot với khách truy cập",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1189,
+    "type": "p",
+    "text": "Bảng 3.26 Một số API đại diện của hệ thống",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1198,
+    "type": "p",
+    "text": "Bảng 3.27 Các nhóm cấu hình đang sử dụng",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1303,
+    "type": "p",
+    "text": "Bảng 4.1 Bảng các rủi ro",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1309,
+    "type": "p",
+    "text": "Bảng 4.2 Bảng kịch bản kiểm thử",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1313,
+    "type": "p",
+    "text": "Bảng 4.3 trình bày chi tiết 66 trường hợp kiểm thử đại diện (KT01 đến KT66) tương ứng với 66 kịch bản trong Bảng 4.2. Mỗi trường hợp ghi rõ điều kiện thực hiện, mức kiểm thử, các bước thao tác, kết quả mong đợi, kết quả thực nhận và mức đánh giá cuối cùng. KT65 được kiểm thử lại trên bản dựng mới và chuyển sang Đạt theo số đo cùng ảnh chụp mới; kết quả Không đạt của lần chạy trước vẫn được lưu để đối chiếu.",
+    "drawings": [],
+    "pPr": [
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"both\"/",
+      "<w:rPr/",
+      "<w:sectPr",
+      "<w:pgSz w:h=\"16838\" w:w=\"11906\" w:orient=\"portrait\"/",
+      "<w:pgMar w:bottom=\"1700\" w:top=\"1700\" w:left=\"1984\" w:right=\"1133\" w:header=\"720\" w:footer=\"720\"/",
+      "<w:pgNumType w:start=\"1\"/",
+      "</w:sectPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1316,
+    "type": "p",
+    "text": "Bảng 4.3 Bảng các trường hợp kiểm thử",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1323,
+    "type": "p",
+    "text": "Bảng 4.4 Bảng kết quả kiểm thử",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1329,
+    "type": "p",
+    "text": "Hình 4.1 Danh sách chương trình ở khung nhìn 390 px sau khi kiểm thử lại",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1332,
+    "type": "p",
+    "text": "Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt",
+    "drawings": [],
+    "pPr": [
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:before=\"100\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr/",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:i w:val=\"1\"/",
+      "<w:iCs w:val=\"1\"/",
+      "<w:color w:val=\"000000\"/",
+      "<w:sz w:val=\"24\"/",
+      "<w:szCs w:val=\"24\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1406,
+    "type": "p",
+    "text": "Bảng PL.1 Các điều kiện cần kiểm tra khi sử dụng bản chạy",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  },
+  {
+    "i": 1413,
+    "type": "p",
+    "text": "Bảng PL.2 Chỉ dẫn tra cứu bằng chứng kiểm thử",
+    "drawings": [],
+    "pPr": [
+      "<w:keepNext w:val=\"1\"/",
+      "<w:keepLines w:val=\"1\"/",
+      "<w:spacing w:after=\"120\" w:line=\"288\" w:lineRule=\"auto\"/",
+      "<w:jc w:val=\"center\"/",
+      "<w:rPr",
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "</w:rPr",
+      "</w:pPr",
+      ""
+    ],
+    "rPr": [
+      "<w:rFonts w:ascii=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/",
+      "<w:sz w:val=\"26\"/",
+      "<w:szCs w:val=\"26\"/",
+      "<w:rtl w:val=\"0\"/",
+      "</w:rPr",
+      ""
+    ]
+  }
+]

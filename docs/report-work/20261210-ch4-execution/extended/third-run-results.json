@@ -1,0 +1,669 @@
+{
+  "date": "2026-12-10",
+  "db": "nextcode_report_qa_1796909629867_16448",
+  "external": {
+    "email": "captured in memory; not sent",
+    "payos": "stub",
+    "ai": "disabled"
+  },
+  "results": [
+    {
+      "id": "M01",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "pending account and password hash",
+          "OTP hash",
+          "wrong/expired/exhausted/reused rejected",
+          "resend cooldown",
+          "activation"
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "valid login",
+          "wrong password",
+          "pending account",
+          "locked account"
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "wrong OTP and wrong-purpose OTP rejected",
+          "new password works",
+          "old password and refresh rejected"
+        ]
+      }
+    },
+    {
+      "id": "M04",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "own profile updated",
+          "role injection and bad date rejected",
+          "other account unchanged"
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "status": "failed",
+      "error": "Phiên hiện tại vẫn làm mới được sau đổi mật khẩu\n\n200 !== 401\n",
+      "observed": {
+        "activeOldRefreshRecords": 2,
+        "currentSessionRefreshStatus": 200,
+        "otherSessionRefreshStatus": 200,
+        "oldAccessStatus": 200
+      }
+    },
+    {
+      "id": "M06",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "one own notification",
+          "read count",
+          "read-all does not affect other account"
+        ]
+      }
+    },
+    {
+      "id": "M09",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "sequential lock",
+          "text completion",
+          "wrong answer then correct answer",
+          "100 percent and real certificate"
+        ]
+      }
+    },
+    {
+      "id": "M07",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "public lookup",
+          "case normalization",
+          "unknown code 404",
+          "correct course and learner"
+        ]
+      }
+    },
+    {
+      "id": "M08",
+      "status": "passed",
+      "observed": {
+        "pdfBytes": 342332,
+        "verified": [
+          "real persisted certificate",
+          "repeat does not duplicate",
+          "own list isolation",
+          "browser PDF download"
+        ]
+      }
+    },
+    {
+      "id": "M10",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "create question",
+          "reply",
+          "like and unlike",
+          "non-enrolled blocked"
+        ],
+        "commentId": true,
+        "replyId": true,
+        "reactions": [
+          {
+            "id": "6b1aaa4ca9709d496d750bd5",
+            "courseId": "6b1aaa47a9709d496d750bc5",
+            "lessonId": "6b1aaa47a9709d496d750bc2",
+            "parentId": null,
+            "replyToUser": null,
+            "author": {
+              "id": "6b1aaa42a9709d496d750b9e",
+              "fullName": "Hồ sơ đã cập nhật",
+              "avatar": null,
+              "role": "STUDENT",
+              "isCourseAuthor": false
+            },
+            "content": "Cho em hỏi nội dung bài đọc?",
+            "visibilityStatus": "VISIBLE",
+            "totalReactions": 1,
+            "reactionSummary": [
+              {
+                "type": "LIKE",
+                "count": 1
+              }
+            ],
+            "myReaction": "LIKE",
+            "isReportedByMe": false,
+            "reportsCount": 0,
+            "canDelete": true,
+            "createdAt": "2026-12-10T13:34:04.337Z",
+            "replies": []
+          },
+          {
+            "id": "6b1aaa4ca9709d496d750bd5",
+            "courseId": "6b1aaa47a9709d496d750bc5",
+            "lessonId": "6b1aaa47a9709d496d750bc2",
+            "parentId": null,
+            "replyToUser": null,
+            "author": {
+              "id": "6b1aaa42a9709d496d750b9e",
+              "fullName": "Hồ sơ đã cập nhật",
+              "avatar": null,
+              "role": "STUDENT",
+              "isCourseAuthor": false
+            },
+            "content": "Cho em hỏi nội dung bài đọc?",
+            "visibilityStatus": "VISIBLE",
+            "totalReactions": 0,
+            "reactionSummary": [],
+            "myReaction": null,
+            "isReportedByMe": false,
+            "reportsCount": 0,
+            "canDelete": true,
+            "createdAt": "2026-12-10T13:34:04.337Z",
+            "replies": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "M11",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "student denied",
+          "admin creates draft",
+          "correct instructor and price"
+        ]
+      }
+    },
+    {
+      "id": "M12",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "student denied",
+          "pending and expired manual completion",
+          "cancelled rejected",
+          "repeat does not duplicate enrollment",
+          "confirmer recorded"
+        ]
+      }
+    },
+    {
+      "id": "M13",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "role guards",
+          "create account",
+          "lock revokes refresh",
+          "unlock",
+          "self-lock and self-demotion denied",
+          "role change"
+        ]
+      }
+    },
+    {
+      "id": "EX-price",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "percentage reaches 100000 cap",
+          "fixed amount leaves minimum 2000"
+        ]
+      }
+    },
+    {
+      "id": "EX-underpay",
+      "status": "failed",
+      "error": "E11000 duplicate key error collection: nextcode_report_qa_1796909629867_16448.enrollments index: studentId_1_courseId_1 dup key: { studentId: ObjectId('6b1aaa42a9709d496d750b9e'), courseId: ObjectId('6b1aaa4da9709d496d750bfe') }",
+      "observed": {
+        "verified": [
+          "underpayment not complete",
+          "no enrollment",
+          "signature stub explicitly used"
+        ]
+      }
+    },
+    {
+      "id": "EX-switch",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "old hold released",
+          "new hold belongs to new code and new order"
+        ]
+      }
+    },
+    {
+      "id": "EX-video",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "HTTP with real MongoDB",
+          "179 seconds not complete",
+          "180 of 300 completes",
+          "certificate persisted"
+        ],
+        "limit": "Playback itself was not exercised; progress submitted through HTTP."
+      }
+    },
+    {
+      "id": "EX-upload",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "complete PNG multipart HTTP",
+          "served bytes match",
+          "student denied course images",
+          "spoof rejected",
+          "temporary image deleted"
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/register",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/auth/resend-otp",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/verify-register-otp",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/verify-register-otp",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/verify-register-otp",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/resend-otp",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/verify-register-otp",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/verify-register-otp",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/forgot-password",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/reset-password",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/reset-password",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/auth/reset-password",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/refresh",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/users/profile",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/users/profile",
+      "method": "PATCH",
+      "status": 400
+    },
+    {
+      "path": "/users/profile",
+      "method": "PATCH",
+      "status": 400
+    },
+    {
+      "path": "/users/profile",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/users/profile/password",
+      "method": "PATCH",
+      "status": 400
+    },
+    {
+      "path": "/users/profile/password",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/refresh",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/refresh",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/notifications",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/notifications/read-all",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1aaa47a9709d496d750bc5/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc3",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc2/progress",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc3/progress",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc3/quiz-submit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc3/quiz-submit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/certificates/verify/nc-2026-5fbxy6pa",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/certificates/verify/NC-NOT-EXIST",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc3/quiz-submit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/certificates/my",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/certificates/my",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc2/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc2/comments",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc2/comments/6b1aaa4ca9709d496d750bd5/reactions",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc2/comments/6b1aaa4ca9709d496d750bd5/reactions",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1aaa47a9709d496d750bc5/lessons/6b1aaa47a9709d496d750bc2/comments",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/manage/courses",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/manage/courses",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/orders",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/manage/orders/6b1aaa4ca9709d496d750beb/confirm",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/manage/orders/6b1aaa4ca9709d496d750beb/confirm",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/orders/6b1aaa4ca9709d496d750beb/confirm",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/orders",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/orders/6b1aaa4ca9709d496d750bef/cancel",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/orders/6b1aaa4ca9709d496d750bef/confirm",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/manage/orders/6b1aaa4ca9709d496d750bf1/confirm",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/users",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/manage/users",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/users/6b1aaa4da9709d496d750bf5/status",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/refresh",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/manage/users/6b1aaa42a9709d496d750b9d/status",
+      "method": "PATCH",
+      "status": 400
+    },
+    {
+      "path": "/manage/users/6b1aaa4da9709d496d750bf5/status",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/manage/users/6b1aaa42a9709d496d750b9d/role",
+      "method": "PATCH",
+      "status": 400
+    },
+    {
+      "path": "/manage/users/6b1aaa4da9709d496d750bf5/role",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/orders",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/courses/6b1aaa4ea9709d496d750c11/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa4ea9709d496d750c11/lessons/6b1aaa4ea9709d496d750c10/progress",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/enrollments/courses/6b1aaa4ea9709d496d750c11/lessons/6b1aaa4ea9709d496d750c10/progress",
+      "method": "PATCH",
+      "status": 200
+    }
+  ]
+}

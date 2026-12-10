@@ -1,0 +1,272 @@
+[
+  {
+    "id": "0",
+    "text": "Moodle, Activity completion, MoodleDocs, truy cập ngày 21 tháng 11 năm 2026.",
+    "urls": [
+      "https://docs.moodle.org/501/en/Activity_completion"
+    ],
+    "contexts": [
+      "Moodle cung cấp chức năng theo dõi hoàn thành hoạt động học tập. Giảng viên có thể thiết lập điều kiện như người học đã xem nội dung, đạt mức điểm quy định hoặc tự đánh dấu hoàn thành. Người học được hiển thị những việc cần thực hiện để hoàn tất hoạt động. Chức năng này cho thấy tiến độ học cần gắn với các điều kiện cụ thể, giúp người học biết việc cần làm và giúp người phụ trách có căn cứ theo dõi."
+    ]
+  },
+  {
+    "id": "1",
+    "text": "F8, F8 Học lập trình để đi làm, truy cập ngày 21 tháng 11 năm 2026.",
+    "urls": [
+      "https://f8.edu.vn/"
+    ],
+    "contexts": [
+      "F8 là nền tảng cung cấp các khóa học lập trình bằng tiếng Việt. Website giới thiệu các khóa miễn phí và khóa Pro có thu phí, kèm thông tin như tên khóa, giảng viên, số bài và thời lượng. Cách trình bày này giúp người học xem xét nội dung và hình thức tham gia trước khi lựa chọn khóa học. Đối với đề tài, F8 là nguồn tham khảo về cách giới thiệu khóa học lập trình và tổ chức thông tin phục vụ người tự học."
+    ]
+  },
+  {
+    "id": "2",
+    "text": "MDN Web Docs, Overview of HTTP, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    ],
+    "contexts": [
+      "HTTP là giao thức quy định cách máy khách gửi yêu cầu và máy chủ trả phản hồi trên web. Một yêu cầu thể hiện địa chỉ cần truy cập, loại thao tác, thông tin đi kèm và dữ liệu gửi lên nếu có. Phản hồi chứa mã trạng thái cùng nội dung kết quả. Chẳng hạn, máy chủ có thể trả dữ liệu khi xử lý thành công hoặc trả thông báo khi người dùng chưa đăng nhập."
+    ]
+  },
+  {
+    "id": "3",
+    "text": "Microsoft, TypeScript for the New Programmer, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+    ],
+    "contexts": [
+      "TypeScript là ngôn ngữ phát triển từ JavaScript, bổ sung khả năng khai báo và kiểm tra kiểu dữ liệu. Kiểu dữ liệu cho biết một giá trị được sử dụng dưới dạng nào, chẳng hạn số, chuỗi hoặc một đối tượng có các thuộc tính xác định. Công cụ kiểm tra kiểu giúp phát hiện một số cách sử dụng không phù hợp trong lúc phát triển, trước khi chương trình được thực thi."
+    ]
+  },
+  {
+    "id": "4",
+    "text": "Vue.js, Introduction, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://vuejs.org/guide/introduction.html"
+    ],
+    "contexts": [
+      "Vue là công nghệ xây dựng giao diện dựa trên HTML, CSS và JavaScript. Vue cho phép chia giao diện thành các thành phần, mỗi thành phần phụ trách một phần hiển thị và tương tác. Cơ chế phản ứng của Vue theo dõi dữ liệu được sử dụng trên giao diện và cập nhật phần hiển thị liên quan khi dữ liệu thay đổi."
+    ]
+  },
+  {
+    "id": "5",
+    "text": "Vue Router, Introduction, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://router.vuejs.org/introduction.html"
+    ],
+    "contexts": [
+      "Vue Router quản lý việc điều hướng giữa các màn hình của ứng dụng Vue. Thư viện liên kết địa chỉ trên trình duyệt với thành phần cần hiển thị và hỗ trợ truyền tham số qua đường dẫn. Nhờ đó, một ứng dụng có thể cung cấp nhiều màn hình trong cùng một hệ thống giao diện."
+    ]
+  },
+  {
+    "id": "6",
+    "text": "Pinia, Introduction, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://pinia.vuejs.org/introduction.html"
+    ],
+    "contexts": [
+      "Trạng thái giao diện là dữ liệu mà ứng dụng đang sử dụng tại một thời điểm, chẳng hạn người dùng đã đăng nhập hay đang chờ phản hồi. Khi nhiều thành phần cùng cần một dữ liệu, việc lưu riêng ở từng nơi dễ dẫn đến hiển thị không thống nhất. Pinia cung cấp nơi quản lý trạng thái dùng chung cho ứng dụng Vue để các thành phần có thể cùng đọc và cập nhật."
+    ]
+  },
+  {
+    "id": "7",
+    "text": "Vuetify, Why Vuetify, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://vuetifyjs.com/en/introduction/why-vuetify/"
+    ],
+    "contexts": [
+      "Vuetify cung cấp các thành phần giao diện dành cho Vue, chẳng hạn nút bấm, trường nhập liệu, hộp thoại, bảng và khu vực bố trí nội dung. Việc sử dụng thành phần có sẵn giúp các màn hình có hình thức và cách tương tác thống nhất, đồng thời giảm công việc xây dựng lại những thành phần thông dụng."
+    ]
+  },
+  {
+    "id": "8",
+    "text": "Tailwind CSS, Styling with utility classes, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://tailwindcss.com/docs/styling-with-utility-classes"
+    ],
+    "contexts": [
+      "Tailwind CSS là công cụ định dạng giao diện bằng các lớp CSS có mục đích cụ thể, như đặt khoảng cách, kích thước chữ, màu sắc và cách bố trí. Các lớp được kết hợp trực tiếp trên phần tử cần trình bày. Tailwind cũng hỗ trợ áp dụng định dạng theo kích thước màn hình để bố cục có thể thay đổi khi vùng hiển thị thay đổi."
+    ]
+  },
+  {
+    "id": "9",
+    "text": "Vite, Getting Started, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://vite.dev/guide/"
+    ],
+    "contexts": [
+      "Vite là công cụ hỗ trợ phát triển và đóng gói ứng dụng giao diện. Trong quá trình lập trình, máy chủ phát triển của Vite cung cấp ứng dụng cho trình duyệt và cập nhật phần mã vừa thay đổi. Khi tạo bản để triển khai, lệnh dựng ứng dụng tập hợp mã nguồn và các tài nguyên cần thiết thành các tệp sử dụng cho môi trường chạy thực tế."
+    ]
+  },
+  {
+    "id": "10",
+    "text": "Axios, Getting Started, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://axios-http.com/docs/intro"
+    ],
+    "contexts": [
+      "Axios là thư viện gửi yêu cầu HTTP. Thư viện hỗ trợ thiết lập cấu hình dùng chung và các hàm chặn yêu cầu hoặc phản hồi để xử lý trước khi dữ liệu được chuyển đến bước tiếp theo. Nhờ vậy, những công việc lặp lại khi gọi API có thể được tập trung tại một nơi."
+    ]
+  },
+  {
+    "id": "11",
+    "text": "Node.js, Introduction to Node.js, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+    ],
+    "contexts": [
+      "Node.js là môi trường thực thi JavaScript bên ngoài trình duyệt. Node.js cung cấp các chức năng để xây dựng máy chủ, làm việc với tệp và giao tiếp qua mạng. Cơ chế xử lý vào ra bất đồng bộ cho phép chương trình tiếp tục xử lý công việc khác trong khi chờ một thao tác như đọc dữ liệu hoặc nhận phản hồi mạng hoàn thành."
+    ]
+  },
+  {
+    "id": "12",
+    "text": "NestJS, Providers, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://docs.nestjs.com/providers"
+    ],
+    "contexts": [
+      "NestJS là khung phát triển ứng dụng máy chủ trong hệ sinh thái Node.js. Chương trình được chia thành các module theo chức năng. Bên trong module, controller tiếp nhận yêu cầu còn service thực hiện công việc xử lý. NestJS hỗ trợ cơ chế cung cấp phụ thuộc, nghĩa là khung chương trình tạo và truyền các đối tượng cần thiết cho thành phần sử dụng chúng."
+    ]
+  },
+  {
+    "id": "13",
+    "text": "NestJS, Validation, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://docs.nestjs.com/techniques/validation"
+    ],
+    "contexts": [
+      "Dữ liệu đầu vào cần được kiểm tra trước khi tham gia xử lý nghiệp vụ. NestJS hỗ trợ mô tả dữ liệu nhận vào bằng các lớp DTO và kiểm tra chúng thông qua ValidationPipe. Các thư viện class-validator và class-transformer hỗ trợ khai báo điều kiện hợp lệ và chuyển dữ liệu nhận được sang dạng đối tượng cần dùng."
+    ]
+  },
+  {
+    "id": "14",
+    "text": "MongoDB, Data Modeling in MongoDB, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://www.mongodb.com/docs/manual/data-modeling/"
+    ],
+    "contexts": [
+      "MongoDB là hệ quản trị cơ sở dữ liệu tổ chức dữ liệu dưới dạng tài liệu. Mỗi tài liệu chứa các trường dữ liệu và được lưu trong một tập hợp. Trường có thể chứa giá trị đơn, một tài liệu con hoặc một danh sách. Các đối tượng liên quan có thể được lưu lồng trong một tài liệu hoặc liên kết bằng mã tham chiếu, tùy cách ứng dụng truy cập và cập nhật dữ liệu."
+    ]
+  },
+  {
+    "id": "15",
+    "text": "Mongoose, Schemas, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://mongoosejs.com/docs/guide.html"
+    ],
+    "contexts": [
+      "Mongoose là thư viện làm việc với MongoDB trong ứng dụng Node.js. Schema mô tả cấu trúc dữ liệu, kiểu của từng trường và các quy định liên quan. Model được tạo từ schema cung cấp các thao tác để tạo, đọc, sửa và xóa dữ liệu. Những khai báo này giúp ứng dụng làm việc với các tài liệu theo cấu trúc đã xác định."
+    ]
+  },
+  {
+    "id": "16",
+    "text": "IETF, RFC 7519: JSON Web Token, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://www.rfc-editor.org/rfc/rfc7519.html"
+    ],
+    "contexts": [
+      "Xác thực là bước xác định người đang sử dụng tài khoản. Sau khi thông tin đăng nhập được kiểm tra, máy chủ có thể cấp một mã để người dùng gửi kèm các yêu cầu tiếp theo. JWT là định dạng biểu diễn các thông tin xác nhận trong một mã có thể trao đổi giữa các bên. Với JWT được ký, bên nhận có thể kiểm tra chữ ký để phát hiện dữ liệu bị thay đổi."
+    ]
+  },
+  {
+    "id": "17",
+    "text": "node-argon2, Tài liệu thư viện băm Argon2 cho Node.js, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://github.com/ranisalt/node-argon2"
+    ],
+    "contexts": [
+      "Băm là cách chuyển một giá trị thành kết quả dùng để kiểm tra đối chiếu, thay vì lưu giá trị gốc. Khi người dùng đăng nhập, hệ thống kiểm tra mật khẩu nhập vào với bản băm đã lưu. Argon2 là thuật toán được thư viện node-argon2 cung cấp để băm và xác minh mật khẩu trong ứng dụng Node.js."
+    ]
+  },
+  {
+    "id": "18",
+    "text": "Nodemailer, SMTP transport, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://nodemailer.com/smtp"
+    ],
+    "contexts": [
+      "SMTP là giao thức dùng để chuyển thư điện tử. Nodemailer là thư viện giúp ứng dụng Node.js tạo và gửi email thông qua máy chủ thư. Chương trình thiết lập nơi nhận thư gửi đi, phương thức kết nối và thông tin xác thực của tài khoản gửi. Nội dung thư được cung cấp khi thực hiện thao tác gửi."
+    ]
+  },
+  {
+    "id": "19",
+    "text": "payOS, Tài liệu API thanh toán, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://payos.vn/docs/api/"
+    ],
+    "contexts": [
+      "payOS cung cấp API tạo liên kết thanh toán và tra cứu thông tin thanh toán. Khi tạo liên kết, hệ thống gửi các thông tin như mã đơn hàng, số tiền, nội dung thanh toán và địa chỉ quay lại. Dữ liệu yêu cầu có chữ ký kiểm tra theo quy định của dịch vụ."
+    ]
+  },
+  {
+    "id": "20",
+    "text": "Vitest, Getting Started, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://vitest.dev/guide/"
+    ],
+    "contexts": [
+      "Kiểm thử tự động thực hiện những tình huống đã được mô tả bằng mã rồi so sánh kết quả nhận được với kết quả mong đợi. Vitest là công cụ chạy kiểm thử trong hệ sinh thái JavaScript và TypeScript. Công cụ hỗ trợ khai báo các trường hợp kiểm tra, kiểm tra kết quả và thay thế thành phần phụ thuộc khi cần tách riêng phần đang được kiểm thử."
+    ]
+  },
+  {
+    "id": "21",
+    "text": "NestJS, OpenAPI và Swagger, truy cập ngày 22 tháng 11 năm 2026.",
+    "urls": [
+      "https://docs.nestjs.com/openapi/introduction"
+    ],
+    "contexts": [
+      "OpenAPI là cách mô tả API HTTP theo một cấu trúc có thể đọc và xử lý bằng công cụ. Nội dung mô tả gồm đường dẫn, phương thức, dữ liệu đầu vào và các phản hồi. Thư viện Swagger dành cho NestJS hỗ trợ tạo tài liệu từ khai báo trong chương trình và cung cấp giao diện xem, gửi thử yêu cầu API."
+    ]
+  },
+  {
+    "id": "22",
+    "text": "MongoDB, “Unique Indexes and Duplicate Values,” Database Manual; xem mục về unique partial indexes, truy cập ngày 7 tháng 12 năm 2026.",
+    "urls": [
+      "https://www.mongodb.com/docs/manual/core/index-unique/"
+    ],
+    "contexts": [
+      "Kiểm tra còn lượt rồi cập nhật ở hai bước độc lập có thể gặp tranh chấp khi nhiều yêu cầu cùng đến. Tính nguyên tử của một thao tác ghi và ràng buộc duy nhất ở cơ sở dữ liệu được dùng để quyết định yêu cầu nào chiếm được cùng một vị trí. Chỉ mục duy nhất có điều kiện chỉ ràng buộc những tài liệu thỏa điều kiện đã chỉ định."
+    ]
+  },
+  {
+    "id": "23",
+    "text": "LangChain, “Retrieval,” tài liệu về kết hợp truy xuất thông tin với mô hình ngôn ngữ, truy cập ngày 7 tháng 12 năm 2026.",
+    "urls": [
+      "https://docs.langchain.com/oss/javascript/deepagents/retrieval"
+    ],
+    "contexts": [
+      "Mô hình ngôn ngữ lớn xử lý yêu cầu viết bằng ngôn ngữ tự nhiên nhưng không tự có quyền đọc dữ liệu cập nhật của ứng dụng. Cách tiếp cận RAG kết hợp truy xuất nguồn bên ngoài với xử lý của mô hình để câu trả lời có ngữ cảnh từ tài liệu hoặc dữ liệu liên quan. Truy xuất có thể dựa trên từ khóa; embedding và tìm kiếm vector là một lựa chọn triển khai, không phải điều kiện bắt buộc của mọi cách truy xuất."
+    ]
+  },
+  {
+    "id": "24",
+    "text": "LangChain, “LangGraph overview,” tài liệu về tổ chức luồng có trạng thái; cấu trúc áp dụng trong NextCode được đối chiếu với src/modules/chat/chat.service.ts, truy cập ngày 7 tháng 12 năm 2026.",
+    "urls": [
+      "https://docs.langchain.com/oss/javascript/langgraph/overview"
+    ],
+    "contexts": [
+      "LangChain cung cấp các thành phần kết nối mô hình, mô tả công cụ và xử lý thông điệp. LangGraph tổ chức luồng xử lý bằng đồ thị có trạng thái: mỗi nút thực hiện một bước, còn cạnh xác định bước tiếp theo. Zod mô tả cấu trúc dữ liệu và kiểm tra giá trị nhận được. Các công cụ này giúp tách việc hiểu yêu cầu khỏi truy vấn dữ liệu và kiểm tra kết quả."
+    ]
+  },
+  {
+    "id": "25",
+    "text": "Google, “OpenAI compatibility,” Gemini API Documentation, truy cập ngày 7 tháng 12 năm 2026.",
+    "urls": [
+      "https://aistudio.google.com/docs/openai"
+    ],
+    "contexts": [
+      "Thư viện @langchain/openai kết nối provider qua API tương thích OpenAI. Mã nguồn hỗ trợ Gemini hoặc OpenAI theo cấu hình chính và dự phòng; Gemini dùng điểm cuối tương thích do Google cung cấp. Khi gặp nhóm lỗi dịch vụ cho phép, một lượt có thể chuyển sang provider dự phòng tối đa một lần. Sai schema, yêu cầu bị từ chối hoặc người dùng hủy không phải lý do tự chuyển provider. Cả hai provider phải tuân cùng phạm vi dữ liệu và bước kiểm chứng."
+    ]
+  },
+  {
+    "id": "26",
+    "text": "MDN Web Docs, “Using server-sent events,” các mục về định dạng luồng và sự kiện, truy cập ngày 7 tháng 12 năm 2026.",
+    "urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+    ],
+    "contexts": [
+      "Server-Sent Events, viết tắt SSE, truyền các sự kiện từ máy chủ đến máy khách trong một phản hồi HTTP được giữ mở. Luồng sử dụng kiểu nội dung text/event-stream; các trường event, data và id mô tả tên sự kiện, dữ liệu và định danh khi có. Trình duyệt có thể cập nhật giao diện khi nhận từng phần thay vì chờ toàn bộ phản hồi hoàn tất."
+    ]
+  }
+]

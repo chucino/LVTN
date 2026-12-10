@@ -1,0 +1,45 @@
+{
+  "checksum_verified": true,
+  "source_sha256": "06d205d2f20677c9e1872ef501a69d15c417f128fe9d2ce70be40b4eeb976f83",
+  "report": {
+    "id": "1CJI3WMARIrKRH7V__prCvlSSkw3zXZOb",
+    "title": "LUANVAN.docx",
+    "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": null,
+    "url": "https://docs.google.com/document/d/1CJI3WMARIrKRH7V__prCvlSSkw3zXZOb/edit?usp=drivesdk&ouid=111508692285027479947&rtpof=true&sd=true",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": "2026-12-08T11:05:33.640Z",
+    "parent_ids": [
+      "1phrj8AFrhK14BiZpIO1d59dgrFXzCVSG"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "sha256_checksum": "c66cbedb39424a1a4d8879096e9f680493776957198e156f084912d392c2f153"
+  },
+  "evidence": {
+    "id": "1dkj1YqCWKamaRqoz77QL8l1ucMfLE4EK",
+    "title": "Bang_chung_ra_soat_Chuong4_20261208.zip",
+    "mime_type": "application/zip",
+    "size": null,
+    "url": "https://drive.google.com/file/d/1dkj1YqCWKamaRqoz77QL8l1ucMfLE4EK/view?usp=drivesdk",
+    "display_url": "https://drive.google.com/file/d/1dkj1YqCWKamaRqoz77QL8l1ucMfLE4EK/view?usp=drivesdk",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": "2026-12-08T11:05:18.491Z",
+    "parent_ids": [
+      "1phrj8AFrhK14BiZpIO1d59dgrFXzCVSG"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "sha256_checksum": "64ae15e33da2d770e3aa183cbb87eb5c05b3013c5d7f384449c6f5e129ed3509"
+  }
+}

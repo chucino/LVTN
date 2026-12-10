@@ -1,0 +1,44 @@
+{
+  "checksum_verified": true,
+  "report": {
+    "id": "1ph2886O4GW57ynpSrrrc_ADDs5sY4hV7",
+    "title": "LUANVAN.docx",
+    "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": null,
+    "url": "https://docs.google.com/document/d/1ph2886O4GW57ynpSrrrc_ADDs5sY4hV7/edit?usp=drivesdk&ouid=111508692285027479947&rtpof=true&sd=true",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": "2026-12-08T02:37:40.788Z",
+    "parent_ids": [
+      "1phrj8AFrhK14BiZpIO1d59dgrFXzCVSG"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "sha256_checksum": "a9c447e242cff38827f433c621ed3c05b9587c98314dd1d92c22a910c352dc2a"
+  },
+  "evidence": {
+    "id": "1bWKaXV7o1B8LolPFbN7EB4fo_73NFRvM",
+    "title": "Bang_chung_kiem_thu_NextCode_20261208.zip",
+    "mime_type": "application/zip",
+    "size": null,
+    "url": "https://drive.google.com/file/d/1bWKaXV7o1B8LolPFbN7EB4fo_73NFRvM/view?usp=drivesdk",
+    "display_url": "https://drive.google.com/file/d/1bWKaXV7o1B8LolPFbN7EB4fo_73NFRvM/view?usp=drivesdk",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": "2026-12-08T02:29:18.448Z",
+    "parent_ids": [
+      "1phrj8AFrhK14BiZpIO1d59dgrFXzCVSG"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "sha256_checksum": "4375aee905c14e673ae1f8ed634f668448700c36b781d8310b34d40ea2729b00"
+  }
+}

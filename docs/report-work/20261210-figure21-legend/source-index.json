@@ -1,0 +1,44 @@
+{
+  "figure": {
+    "caption_index": 701,
+    "image_index": 698,
+    "target": "word/media/image24.png",
+    "local": "C:\\Users\\congchuc\\OneDrive - zzz\\LVTN\\docs\\report-work\\20261210-figure21-legend\\image24.png",
+    "relationship": "rId13"
+  },
+  "legend": {
+    "index": 1100,
+    "rows": [
+      [
+        "Ký hiệu",
+        "Tên thành phần",
+        "Ý nghĩa"
+      ],
+      [
+        "Tròn tô đen",
+        "Bắt đầu",
+        "Điểm bắt đầu của luồng được mô tả."
+      ],
+      [
+        "Chữ nhật bo góc",
+        "Hành động",
+        "Công việc của chủ thể được ghi trong hình."
+      ],
+      [
+        "Hình thoi",
+        "Quyết định",
+        "Rẽ nhánh theo điều kiện; nhãn trên mũi tên nêu kết quả."
+      ],
+      [
+        "Đường có mũi tên",
+        "Luồng điều khiển",
+        "Thứ tự chuyển từ hành động hoặc quyết định sang bước kế."
+      ],
+      [
+        "Tròn kép có tâm đen",
+        "Kết thúc",
+        "Kết thúc luồng trong phạm vi sơ đồ."
+      ]
+    ]
+  }
+}

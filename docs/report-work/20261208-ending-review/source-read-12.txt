@@ -1,0 +1,77 @@
+[1320] 4.5 Đánh giá kết quả kiểm thử
+[1321] Sau khi rà soát nội dung và kiểm thử lại trên mã nguồn hiện tại ngày 08/12/2026, 66/66 trường hợp đại diện tại Bảng 4.4 đạt trong phạm vi đã thực hiện. KT65 đã được kiểm tra lại sau thay đổi giao diện và chuyển từ Không đạt sang Đạt; kết quả lần chạy trước được giữ trong bộ bằng chứng cũ để đối chiếu.
+[1323] Bảng 4.4 Bảng kết quả kiểm thử
+[1324 TABLE]
+Mã kịch bản | Mô tả | Số lượng test case | Số test case thành công | Số test case thất bại
+TS_01 | Kiểm thử từ chối đăng ký khi mật khẩu xác nhận không khớp. | 1 | 1 | 0
+TS_02 | Kiểm thử từ chối đăng ký bằng email đã thuộc tài khoản đang hoạt động. | 1 | 1 | 0
+TS_03 | Kiểm thử tạo tài khoản chờ xác thực và gọi gửi mã OTP khi đăng ký hợp lệ. | 1 | 1 | 0
+TS_04 | Kiểm thử làm mới phiên theo bộ chọn chỉ mục và xoay vòng mã làm mới. | 1 | 1 | 0
+TS_05 | Kiểm thử từ chối mã làm mới sai bí mật mà không làm ảnh hưởng phiên khác. | 1 | 1 | 0
+TS_06 | Kiểm thử phát hiện tái sử dụng mã làm mới đã bị thu hồi. | 1 | 1 | 0
+TS_07 | Kiểm thử kiểm tra trạng thái tài khoản khi làm mới phiên và đăng xuất thu hồi đúng phiên. | 1 | 1 | 0
+TS_08 | Kiểm thử lưu bản băm Argon2 của mã làm mới thay vì lưu chuỗi gốc. | 1 | 1 | 0
+TS_09 | Kiểm thử chỉ làm mới phiên một lần khi có nhiều yêu cầu 401 đồng thời phía giao diện. | 1 | 1 | 0
+TS_10 | Kiểm thử khởi động giao diện về trạng thái khách khi làm mới phiên thất bại. | 1 | 1 | 0
+TS_11 | Kiểm thử chặn quản trị viên tự hạ quyền của chính mình. | 1 | 1 | 0
+TS_12 | Kiểm thử phân quyền người dùng mới và thu hồi mã làm mới của tài khoản bị đổi quyền. | 1 | 1 | 0
+TS_13 | Kiểm thử lọc danh sách khóa học công khai, sắp xếp giá thực tế và chặn khoảng giá sai. | 1 | 1 | 0
+TS_14 | Kiểm thử ẩn học liệu nội bộ và thông tin riêng của giảng viên ở trang chi tiết công khai. | 1 | 1 | 0
+TS_15 | Kiểm thử xử lý mã khóa học sai định dạng hoặc khóa chưa được công bố. | 1 | 1 | 0
+TS_16 | Kiểm thử chặn giảng viên truy cập khóa học không được phân công. | 1 | 1 | 0
+TS_17 | Kiểm thử điều kiện sẵn sàng của bài học có video và không có video. | 1 | 1 | 0
+TS_18 | Kiểm thử sắp xếp lại thứ tự chương và từ chối chỉ số đáp án trắc nghiệm ngoài danh sách. | 1 | 1 | 0
+TS_19 | Kiểm thử gửi duyệt khóa học từ trạng thái nháp và khóa quyền chỉnh sửa khi chờ duyệt. | 1 | 1 | 0
+TS_20 | Kiểm thử vòng đời xét duyệt công bố và chặn chuyển trạng thái không hợp lệ. | 1 | 1 | 0
+TS_21 | Kiểm thử đăng ký khóa học miễn phí và chỉ mở khóa bài học đầu tiên. | 1 | 1 | 0
+TS_22 | Kiểm thử chặn đăng ký trực tiếp khóa Pro khi chưa qua luồng thanh toán. | 1 | 1 | 0
+TS_23 | Kiểm thử học tuần tự theo ngưỡng 60% video, chấm trắc nghiệm và ghi nhận hoàn thành khóa. | 1 | 1 | 0
+TS_24 | Kiểm thử phân quyền xem danh sách học viên theo khóa giữa giảng viên và quản trị viên. | 1 | 1 | 0
+TS_25 | Kiểm thử chế độ xem thử bài giảng cho giảng viên và quản trị viên không ghi tiến độ. | 1 | 1 | 0
+TS_26 | Kiểm thử chặn học viên bình luận ở bài chưa mở khóa hoặc khi đang bị cấm bình luận. | 1 | 1 | 0
+TS_27 | Kiểm thử hiển thị bình luận gốc bị ẩn khi còn hoặc không còn phản hồi con. | 1 | 1 | 0
+TS_28 | Kiểm thử tạo báo cáo vi phạm hai tuyến và tự động chuyển cấp khi tài khoản đã có từ 3 vi phạm. | 1 | 1 | 0
+TS_29 | Kiểm thử giảng viên xử lý báo cáo trùng không cộng dồn nhiều lần vi phạm. | 1 | 1 | 0
+TS_30 | Kiểm thử quản trị viên áp dụng bậc chế tài cấm bình luận 24 giờ và khóa tài khoản ngay. | 1 | 1 | 0
+TS_31 | Kiểm thử điều kiện hoàn thành 100% để gửi đánh giá và giữ quyền sửa đánh giá khi khóa thêm bài. | 1 | 1 | 0
+TS_32 | Kiểm thử chặn nhận xét chữ khi đang bị cấm bình luận và tính lại điểm trung bình khi ẩn đánh giá. | 1 | 1 | 0
+TS_33 | Kiểm thử tạo chữ ký liên kết thanh toán và xác thực chữ ký webhook payOS bằng HMAC-SHA256. | 1 | 1 | 0
+TS_34 | Kiểm thử tính giá khóa Pro từ cơ sở dữ liệu, áp dụng giảm giá và chặn mua lại khóa đã sở hữu. | 1 | 1 | 0
+TS_35 | Kiểm thử xử lý webhook hợp lệ hoàn tất đơn hàng và chặn giả lập thanh toán khi tắt cấu hình. | 1 | 1 | 0
+TS_36 | Kiểm thử phân trang lịch sử đơn vượt 50 bản ghi và giữ nguyên thống kê tổng theo tài khoản. | 1 | 1 | 0
+TS_37 | Kiểm thử cách ly lịch sử giao dịch theo chủ tài khoản khi truyền mã đơn của người khác. | 1 | 1 | 0
+TS_38 | Kiểm thử đồng bộ bộ lọc đơn hủy của quản trị viên với nhóm thống kê hủy/hết hạn. | 1 | 1 | 0
+TS_39 | Kiểm thử loại bỏ phản hồi lỗi thời và điều kiện gợi ý thanh toán đơn chờ phía giao diện. | 1 | 1 | 0
+TS_40 | Kiểm thử tranh chấp lượt mã cuối cùng với 12 yêu cầu giữ lượt đồng thời trên MongoDB. | 1 | 1 | 0
+TS_41 | Kiểm thử ràng buộc giới hạn lượt mỗi người dùng chung cho nhiều mã cùng chương trình. | 1 | 1 | 0
+TS_42 | Kiểm thử hạn mức độc lập theo từng mã phát hành khi không có hạn mức tổng chương trình. | 1 | 1 | 0
+TS_43 | Kiểm thử xem trước mã không giữ lượt, tôn trọng trần giảm và tái sử dụng đơn chờ. | 1 | 1 | 0
+TS_44 | Kiểm thử tự động hoàn trả lượt mã và đóng đơn khi tạo liên kết thanh toán QR thất bại. | 1 | 1 | 0
+TS_45 | Kiểm thử hoàn trả lượt mã khi học viên hủy đơn hoặc đơn quá hạn thanh toán. | 1 | 1 | 0
+TS_46 | Kiểm thử đổi mã giảm giá trên đơn chờ tự động trả lượt cũ và giữ lượt mới. | 1 | 1 | 0
+TS_47 | Kiểm thử webhook thanh toán lặp không ghi nhận hai giao dịch và không hoàn trả lượt đã dùng. | 1 | 1 | 0
+TS_48 | Kiểm thử tiền thanh toán đến sau khi lượt mã đã được hoàn trả phải đưa sang đối soát. | 1 | 1 | 0
+TS_49 | Kiểm thử tạm dừng chương trình chặn lượt mới nhưng giữ nguyên bản chụp chính sách cho đơn đã lập. | 1 | 1 | 0
+TS_50 | Kiểm thử xóa mềm mã đã sử dụng vẫn bảo toàn lịch sử và khôi phục về trạng thái tắt an toàn. | 1 | 1 | 0
+TS_51 | Kiểm thử xóa mềm chương trình giảm giá không làm hỏng đơn chờ đã giữ lượt. | 1 | 1 | 0
+TS_52 | Kiểm thử khôi phục chương trình cha không tự động khôi phục mã con đã xóa riêng. | 1 | 1 | 0
+TS_53 | Kiểm thử tương thích dữ liệu cũ chưa có trường xóa mềm và hoàn trả lượt sau xóa. | 1 | 1 | 0
+TS_54 | Kiểm thử phạm vi khóa học, thời hạn, người nhận được chỉ định và ẩn mã riêng tư. | 1 | 1 | 0
+TS_55 | Kiểm thử từ chối token Bearer sai và lấy vai trò người dùng hiện hành từ cơ sở dữ liệu. | 1 | 1 | 0
+TS_56 | Kiểm thử chặn khách truy cập dữ liệu riêng tư và cách ly phạm vi đọc theo từng vai trò. | 1 | 1 | 0
+TS_57 | Kiểm thử lọc mã bằng chứng giả, chặn câu lệnh vượt phạm vi và tránh nhầm chủ đề Java/JavaScript. | 1 | 1 | 0
+TS_58 | Kiểm thử chuyển nhà cung cấp AI dự phòng khi quá thời gian chờ nhưng không chuyển khi người dùng hủy. | 1 | 1 | 0
+TS_59 | Kiểm thử giải mã luồng SSE tiếng Việt bị chia từng byte UTF-8 và phát hiện ngắt kết nối. | 1 | 1 | 0
+TS_60 | Kiểm thử nhận dạng magic bytes ảnh/video, chặn tệp giả định dạng và chống duyệt đường dẫn. | 1 | 1 | 0
+TS_61 | Kiểm thử phân trang phía giao diện không trùng lặp, đặt lại trang khi đổi bộ lọc và co trang khi dữ liệu giảm. | 1 | 1 | 0
+TS_62 | Kiểm thử phân quyền API quản lý mã giảm giá qua HTTP thật với khách, học viên và quản trị viên. | 1 | 1 | 0
+TS_63 | Kiểm thử xác thực đầu vào DTO, phát hành mã KHAIGIANG20 và xem trước giá qua HTTP thật. | 1 | 1 | 0
+TS_64 | Kiểm thử hộp chọn người nhận 26 học viên, tìm kiếm phân trang và thùng rác xóa–khôi phục trên trình duyệt. | 1 | 1 | 0
+TS_65 | Kiểm thử thao tác quản trị mã giảm giá và khả năng thích ứng bố cục ở khung nhìn 1.440, 768 và 390 px. | 1 | 1 | 0
+TS_66 | Kiểm thử học viên áp dụng mã KHAIGIANG20 trên trang thanh toán ở khung nhìn 1.440 px và 390 px. | 1 | 1 | 0
+Tổng cộng | - | 66 | 66 | 0
+[1325] Xét trên toàn bộ đơn vị đếm của đợt kiểm thử, cả 191/191 trường hợp kiểm thử tự động Vitest trong 24 tệp đều đạt (tỷ lệ 100%), bao gồm 165 trường hợp ở bộ chạy thư mục gốc (trong đó có 15 trường hợp tích hợp trên MongoDB cục bộ cho luồng mã giảm giá–đơn hàng) và 26 trường hợp ở bộ kiểm thử giao diện client. Hai lệnh biên dịch và đóng gói độc lập là npm run build (máy chủ NestJS) và npm --prefix client run build (vue-tsc -b và vite build) đều kết thúc thành công với mã thoát 0. Phép đo độ bao phủ mã nguồn bằng bộ đếm V8 lọc riêng 111 tệp TypeScript thuộc thư mục src của máy chủ (loại trừ tệp kiểm thử, hạt giống dữ liệu và tệp client dùng chung ở ca SSE) ghi nhận 2.491/4.339 dòng mã (57,41%), 2.541/4.493 câu lệnh (56,55%), 375/748 hàm (50,13%) và 1.700/3.280 nhánh rẽ (51,83%). Các chỉ số này xác nhận các quy tắc nghiệp vụ cốt lõi về xác thực, xoay vòng phiên, xét duyệt khóa học, học tuần tự, kiểm duyệt hai tuyến, tính tiền, hạn mức mã giảm giá và kiểm soát phạm vi chatbot vận hành đúng thiết kế trong phạm vi đã chạy, song tỷ lệ bao phủ không đồng nghĩa khẳng định toàn bộ mã nguồn không còn lỗi.
+[1326] Kịch bản HTTP và trình duyệt được chạy lại bằng bản dựng mới, vẫn sử dụng cơ sở dữ liệu cách ly và không thanh toán thật. Cả năm mốc HT01–HT05, tương ứng KT62–KT66, đều đạt. Riêng KT65, lần chạy trước ghi nhận nội dung danh sách rộng 548 px trong khung bố cục 390 px. Ở lần kiểm thử lại sau thay đổi giao diện, chiều rộng nội dung và khung bố cục đều bằng 390 px; sai lệch cũ không còn tái hiện. Các phép kiểm tra mới đối chiếu trực tiếp chiều rộng nội dung với khung bố cục và độ rộng đã đặt, tránh bỏ sót lỗi khi cửa sổ hiển thị bị giãn. Danh sách, chi tiết và hộp chọn người nhận được kiểm tra ở 1.440, 768 và 390 px; biểu mẫu ở 1.440 và 390 px; trang thanh toán ở 1.440 và 390 px. Hình 4.1 được thay bằng ảnh danh sách ở lần kiểm thử lại; Hình 4.2 tiếp tục minh họa trạng thái áp dụng mã trên trang thanh toán. Kết quả chỉ xác nhận các màn hình và thao tác đã chạy, không thay cho đánh giá toàn bộ giao diện.
+[1329] Hình 4.1 Danh sách chương trình ở khung nhìn 390 px sau khi kiểm thử lại
+[1332] Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt
+[1333] Tuy nhiên, kết quả trên mới phản ánh mức độ đáp ứng của hệ thống trong môi trường kiểm thử nội bộ với cơ sở dữ liệu cục bộ, dữ liệu mẫu và các thành phần mock/stub cho dịch vụ bên ngoài. Nhiều phạm vi thực tế vẫn ở trạng thái Chưa đánh giá và cần tiếp tục kiểm chứng trước khi đưa vào vận hành rộng rãi, bao gồm: bốn nhóm chức năng chưa có kiểm thử tự động hoặc trình duyệt trong đợt này (UC03 khôi phục mật khẩu, UC04 quản lý hồ sơ và đổi mật khẩu, UC05 thông báo, UC07 tra cứu chứng chỉ công khai); luồng đăng ký và nhận mã OTP qua hộp thư SMTP thật; giao dịch chuyển khoản và nhận webhook thật từ cổng payOS; chất lượng trả lời và độ bám sát bằng chứng từ mô hình AI thật (Gemini/OpenAI); toàn luồng học tập, nộp trắc nghiệm và tạo/tải tệp PDF chứng chỉ trên trình duyệt; tải lên học liệu ảnh/video đầy đủ qua multipart HTTP; cũng như kiểm thử chịu tải nhiều người dùng đồng thời và kiểm thử tương thích trên thiết bị di động vật lý. Do đó, kết quả Chương 4 là cơ sở xác nhận hệ thống đáp ứng các quy tắc nghiệp vụ cốt lõi trong phạm vi thử nghiệm đã công bố, đồng thời chỉ rõ các điểm cần khắc phục và mở rộng kiểm thử ở giai đoạn tiếp theo.

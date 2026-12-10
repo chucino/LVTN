@@ -1,0 +1,743 @@
+[
+  {
+    "id": "KT01",
+    "title": "Kiểm thử đăng ký khi mật khẩu xác nhận không khớp.",
+    "new_cases": [
+      "KT02"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT02",
+    "title": "Kiểm thử đăng ký bằng email đã được sử dụng.",
+    "new_cases": [
+      "KT02"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT03",
+    "title": "Kiểm thử đăng ký hợp lệ và yêu cầu gửi mã xác thực.",
+    "new_cases": [
+      "KT01"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT04",
+    "title": "Kiểm thử cấp lại mã phiên khi mã làm mới hợp lệ.",
+    "new_cases": [
+      "KT03"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT05",
+    "title": "Kiểm thử làm mới phiên bằng mã có phần bí mật sai.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Biến thể kiểm tra bí mật mã làm mới, giữ ở kiểm thử bảo mật thành phần."
+  },
+  {
+    "id": "KT06",
+    "title": "Kiểm thử sử dụng lại mã làm mới đã bị thu hồi.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Phát hiện tái sử dụng mã làm mới và xử lý phiên được lưu riêng, gồm các sai lệch còn tồn tại."
+  },
+  {
+    "id": "KT07",
+    "title": "Kiểm thử làm mới phiên của tài khoản bị khóa và thu hồi phiên khi đăng xuất.",
+    "new_cases": [
+      "KT03"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT08",
+    "title": "Kiểm thử bảo vệ mã làm mới phiên khi lưu trữ.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Cách lưu bản băm là chi tiết triển khai bảo mật, không phải một luồng thao tác độc lập."
+  },
+  {
+    "id": "KT09",
+    "title": "Kiểm thử làm mới phiên khi nhiều yêu cầu cùng hết hiệu lực.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Gom yêu cầu làm mới đồng thời là chi tiết xử lý mạng phía giao diện."
+  },
+  {
+    "id": "KT10",
+    "title": "Kiểm thử khôi phục phiên thất bại khi khởi động giao diện.",
+    "new_cases": [
+      "KT03"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT11",
+    "title": "Kiểm thử quản trị viên tự hạ quyền của mình.",
+    "new_cases": [
+      "KT33"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT12",
+    "title": "Kiểm thử đổi vai trò và thu hồi mã làm mới phiên cũ.",
+    "new_cases": [
+      "KT33"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT13",
+    "title": "Kiểm thử lọc, sắp xếp và phân trang khóa học công khai.",
+    "new_cases": [
+      "KT08"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT14",
+    "title": "Kiểm thử bảo vệ nội dung học và thông tin riêng trong chi tiết khóa công khai.",
+    "new_cases": [
+      "KT09"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT15",
+    "title": "Kiểm thử xem chi tiết bằng mã khóa học không hợp lệ hoặc chưa công bố.",
+    "new_cases": [
+      "KT09"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT16",
+    "title": "Kiểm thử giảng viên truy cập khóa học không được phân công.",
+    "new_cases": [
+      "KT27"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT17",
+    "title": "Kiểm thử điều kiện nội dung trước khi gửi duyệt khóa học.",
+    "new_cases": [
+      "KT27"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT18",
+    "title": "Kiểm thử sắp xếp thứ tự chương.",
+    "new_cases": [
+      "KT26"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT19",
+    "title": "Kiểm thử đáp án trắc nghiệm ngoài danh sách lựa chọn.",
+    "new_cases": [
+      "KT27"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT20",
+    "title": "Kiểm thử gửi duyệt khóa nháp và giới hạn chỉnh sửa khi chờ duyệt.",
+    "new_cases": [
+      "KT28"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT21",
+    "title": "Kiểm thử các thao tác xét duyệt và chuyển trạng thái khóa học.",
+    "new_cases": [
+      "KT28"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT22",
+    "title": "Kiểm thử đăng ký khóa miễn phí và mở bài học đầu tiên.",
+    "new_cases": [
+      "KT10"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT23",
+    "title": "Kiểm thử đăng ký trực tiếp khóa Pro khi chưa thanh toán.",
+    "new_cases": [
+      "KT11"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT24",
+    "title": "Kiểm thử học tuần tự, hoàn thành trắc nghiệm và ghi nhận chứng chỉ.",
+    "new_cases": [
+      "KT14",
+      "KT15",
+      "KT17"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT25",
+    "title": "Kiểm thử quyền theo dõi học viên của khóa học.",
+    "new_cases": [
+      "KT29"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT26",
+    "title": "Kiểm thử xem thử bài học của giảng viên mà không lưu tiến độ.",
+    "new_cases": [
+      "KT27"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT27",
+    "title": "Kiểm thử bình luận ở bài chưa mở hoặc khi đang bị cấm bình luận.",
+    "new_cases": [
+      "KT21"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT28",
+    "title": "Kiểm thử giữ mạch trao đổi khi bình luận gốc bị ẩn.",
+    "new_cases": [
+      "KT20"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT29",
+    "title": "Kiểm thử chuyển báo cáo vi phạm đến đúng cấp xử lý.",
+    "new_cases": [
+      "KT22"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT30",
+    "title": "Kiểm thử xử lý bình luận vi phạm có nhiều báo cáo trùng.",
+    "new_cases": [
+      "KT23"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT31",
+    "title": "Kiểm thử thời hạn cấm bình luận và khóa tài khoản do vi phạm nghiêm trọng.",
+    "new_cases": [
+      "KT24"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT32",
+    "title": "Kiểm thử quyền đánh giá và chỉnh sửa đánh giá khi khóa học thêm bài.",
+    "new_cases": [
+      "KT18",
+      "KT19"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT33",
+    "title": "Kiểm thử nhận xét khi bị cấm bình luận và điểm trung bình sau khi ẩn đánh giá.",
+    "new_cases": [
+      "KT19",
+      "KT23"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT34",
+    "title": "Kiểm thử chữ ký xác thực thông báo thanh toán.",
+    "new_cases": [
+      "KT12"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT35",
+    "title": "Kiểm thử tính giá thanh toán và chặn mua khóa đã sở hữu.",
+    "new_cases": [
+      "KT11",
+      "KT12"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT36",
+    "title": "Kiểm thử hoàn tất đơn qua thông báo thanh toán và giới hạn thanh toán giả lập.",
+    "new_cases": [
+      "KT12"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT37",
+    "title": "Kiểm thử phân trang lịch sử đơn và số liệu tổng hợp theo tài khoản.",
+    "new_cases": [
+      "KT30"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT38",
+    "title": "Kiểm thử giới hạn lịch sử giao dịch theo tài khoản đã đăng nhập.",
+    "new_cases": [
+      "KT30"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT39",
+    "title": "Kiểm thử bộ lọc và đếm đơn hủy, hết hạn phía quản trị.",
+    "new_cases": [
+      "KT31"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT40",
+    "title": "Kiểm thử phản hồi lịch sử đến muộn.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Phản hồi lịch sử đến muộn là kiểm tra kỹ thuật của danh sách, được giữ trong hồi quy."
+  },
+  {
+    "id": "KT41",
+    "title": "Kiểm thử thao tác được gợi ý theo trạng thái đơn và quyền học.",
+    "new_cases": [
+      "KT30"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT42",
+    "title": "Kiểm thử nhiều người cùng giữ lượt cuối của mã giảm giá.",
+    "new_cases": [
+      "KT35"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT43",
+    "title": "Kiểm thử giới hạn mỗi người khi dùng nhiều mã cùng chương trình.",
+    "new_cases": [
+      "KT35"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT44",
+    "title": "Kiểm thử hạn mức riêng của từng mã giảm giá.",
+    "new_cases": [
+      "KT35"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT45",
+    "title": "Kiểm thử xem trước giá, giới hạn giảm và tái sử dụng đơn chờ.",
+    "new_cases": [
+      "KT11",
+      "KT35"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT46",
+    "title": "Kiểm thử trả lượt mã khi tạo liên kết thanh toán thất bại.",
+    "new_cases": [
+      "KT13"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT47",
+    "title": "Kiểm thử trả lượt mã khi hủy đơn hoặc đơn hết hạn.",
+    "new_cases": [
+      "KT13"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT48",
+    "title": "Kiểm thử đổi mã giảm giá trên đơn chờ.",
+    "new_cases": [
+      "KT11"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT49",
+    "title": "Kiểm thử thông báo thanh toán trùng khi cấp quyền học.",
+    "new_cases": [
+      "KT12"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT50",
+    "title": "Kiểm thử thanh toán đến muộn sau khi đơn đã hủy và trả lượt mã.",
+    "new_cases": [
+      "KT13",
+      "KT31"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT51",
+    "title": "Kiểm thử tạm dừng chương trình sau khi đơn đã giữ lượt mã.",
+    "new_cases": [
+      "KT34"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT52",
+    "title": "Kiểm thử xóa và khôi phục mã giảm giá đã có lịch sử sử dụng.",
+    "new_cases": [
+      "KT36"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT53",
+    "title": "Kiểm thử xóa chương trình khi còn đơn chờ đã giữ lượt.",
+    "new_cases": [
+      "KT36"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT54",
+    "title": "Kiểm thử khôi phục chương trình có mã đã bị xóa riêng.",
+    "new_cases": [
+      "KT36"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT55",
+    "title": "Kiểm thử dữ liệu cũ chưa có thông tin xóa và trả lượt của mã đã xóa.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Tương thích dữ liệu cũ và trường xóa mềm được giữ trong hồ sơ hồi quy dữ liệu."
+  },
+  {
+    "id": "KT56",
+    "title": "Kiểm thử thời hạn, phạm vi áp dụng và người nhận mã giảm giá.",
+    "new_cases": [
+      "KT35"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT57",
+    "title": "Kiểm thử xác thực và vai trò hiện hành khi truy vấn chatbot.",
+    "new_cases": [
+      "KT38"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT58",
+    "title": "Kiểm thử giới hạn dữ liệu chatbot theo vai trò và chủ tài khoản.",
+    "new_cases": [
+      "KT38"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT59",
+    "title": "Kiểm thử tính hợp lệ của dẫn chứng chatbot.",
+    "new_cases": [
+      "KT37"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT60",
+    "title": "Kiểm thử chặn yêu cầu chatbot vượt phạm vi.",
+    "new_cases": [
+      "KT38"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT61",
+    "title": "Kiểm thử đối chiếu chủ đề và truy xuất khóa học liên quan.",
+    "new_cases": [
+      "KT37"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT62",
+    "title": "Kiểm thử chuyển dịch vụ AI dự phòng và hủy yêu cầu.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Chuyển dịch vụ AI dự phòng và hủy yêu cầu là kiểm tra kỹ thuật; AI thật chưa đánh giá."
+  },
+  {
+    "id": "KT63",
+    "title": "Kiểm thử tiếp nhận câu trả lời chatbot truyền theo luồng.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Giải mã luồng dữ liệu chatbot là kiểm tra giao tiếp, không tách thành nghiệp vụ riêng."
+  },
+  {
+    "id": "KT64",
+    "title": "Kiểm thử định dạng, quyền tải ảnh và xóa tệp an toàn.",
+    "new_cases": [
+      "KT05",
+      "KT26"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT65",
+    "title": "Kiểm thử phân trang danh sách phía giao diện.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Phân trang giao diện là kiểm tra thành phần dùng chung, tránh lặp với nghiệp vụ tra cứu."
+  },
+  {
+    "id": "KT66",
+    "title": "Kiểm thử quyền truy cập chức năng quản lý mã giảm giá qua HTTP.",
+    "new_cases": [
+      "KT34"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT67",
+    "title": "Kiểm thử dữ liệu chương trình, phát hành mã và xem trước thanh toán qua HTTP.",
+    "new_cases": [
+      "KT34",
+      "KT35"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT68",
+    "title": "Kiểm thử chọn người nhận mã và thao tác thùng rác trên trình duyệt.",
+    "new_cases": [
+      "KT34",
+      "KT36"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT69",
+    "title": "Kiểm thử giao diện quản trị mã giảm giá trên trình duyệt ở ba độ rộng màn hình.",
+    "new_cases": [],
+    "decision": "Giữ ở hồ sơ kiểm thử kỹ thuật",
+    "reason": "Bố cục nhiều độ rộng màn hình được giữ làm bằng chứng giao diện, không tính một nghiệp vụ riêng."
+  },
+  {
+    "id": "KT70",
+    "title": "Kiểm thử áp dụng mã và bố cục trang thanh toán trên trình duyệt.",
+    "new_cases": [
+      "KT11"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT71",
+    "title": "Kiểm thử xác minh email và giới hạn mã OTP.",
+    "new_cases": [
+      "KT01",
+      "KT02"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT72",
+    "title": "Kiểm thử đăng nhập và trạng thái tài khoản qua HTTP.",
+    "new_cases": [
+      "KT03"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT73",
+    "title": "Kiểm thử khôi phục mật khẩu và thu hồi phiên cũ.",
+    "new_cases": [
+      "KT04"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT74",
+    "title": "Kiểm thử cập nhật hồ sơ cá nhân theo quyền.",
+    "new_cases": [
+      "KT05"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT75",
+    "title": "Kiểm thử đổi mật khẩu và thu hồi các phiên đăng nhập cũ.",
+    "new_cases": [
+      "KT06"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT76",
+    "title": "Kiểm thử thông báo và đánh dấu đã đọc theo tài khoản.",
+    "new_cases": [
+      "KT07"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT77",
+    "title": "Kiểm thử tra cứu chứng chỉ công khai.",
+    "new_cases": [
+      "KT17"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT78",
+    "title": "Kiểm thử lưu, xem và tải chứng chỉ hoàn thành.",
+    "new_cases": [
+      "KT17"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT79",
+    "title": "Kiểm thử hoàn thành bài đọc và bài đọc có trắc nghiệm.",
+    "new_cases": [
+      "KT15",
+      "KT16"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT80",
+    "title": "Kiểm thử đặt câu hỏi, phản hồi và lượt thích.",
+    "new_cases": [
+      "KT20",
+      "KT21"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT81",
+    "title": "Kiểm thử tạo khóa học và phân công giảng viên.",
+    "new_cases": [
+      "KT25"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT82",
+    "title": "Kiểm thử xác nhận thanh toán thủ công theo trạng thái đơn.",
+    "new_cases": [
+      "KT31"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  },
+  {
+    "id": "KT83",
+    "title": "Kiểm thử tạo, khóa, mở khóa và đổi quyền tài khoản quản lý.",
+    "new_cases": [
+      "KT32",
+      "KT33"
+    ],
+    "decision": "Gộp hoặc diễn đạt lại theo nghiệp vụ",
+    "reason": "Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng."
+  }
+]

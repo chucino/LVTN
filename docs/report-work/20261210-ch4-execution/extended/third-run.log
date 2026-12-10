@@ -1,0 +1,28 @@
+(node:16448) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+M01 passed
+M02 passed
+(node:16448) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 16448  - 10/12/2026, 20.33.57    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1aaa44a9709d496d750bb0. Đã thu hồi toàn bộ token của người dùng.
+M03 passed
+M04 passed
+(node:16448) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+M05 failed
+M06 passed
+M09 passed
+M07 passed
+M08 passed
+M10 passed
+M11 passed
+M12 passed
+(node:16448) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Nest] 16448  - 10/12/2026, 20.34.05    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1aaa4da9709d496d750bf5. Đã thu hồi toàn bộ token của người dùng.
+(node:16448) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:16448) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+M13 passed
+EX-price passed
+[Nest] 16448  - 10/12/2026, 20.34.05    WARN [OrdersService] Đơn DH9649GN nhận số tiền 499999đ thấp hơn số tiền cần thanh toán 500000đ
+EX-underpay failed
+EX-switch passed
+EX-video passed
+EX-upload passed

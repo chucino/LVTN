@@ -1,0 +1,12 @@
+{
+  "total": 197,
+  "passed": 197,
+  "old_index_drift": [
+    [
+      "KT55",
+      22,
+      23,
+      "takes account role freshly from DB, not claimed JWT role"
+    ]
+  ]
+}

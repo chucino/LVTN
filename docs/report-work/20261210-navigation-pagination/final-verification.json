@@ -1,0 +1,19 @@
+{
+  "all_original_body_text_unchanged": true,
+  "all_table_contents_and_formats_identical": true,
+  "all_equations_identical": true,
+  "all_original_non_navigation_parts_preserved": true,
+  "all_navigation_titles_match_body": true,
+  "all_navigation_page_numbers_match_render": true,
+  "footer_numbers_verified_on_every_page": true,
+  "pages": 171,
+  "main_first_number": "1",
+  "main_last_number": "156",
+  "physical_start_page": 16,
+  "navigation_counts": {
+    "toc": 195,
+    "tables": 61,
+    "figures": 27
+  },
+  "sha256": "2f03fbbb8e7159a96af67b9a804eb28ccfc7e479397f81e84c81049d28ee128a"
+}

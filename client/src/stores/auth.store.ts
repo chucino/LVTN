@@ -207,15 +207,19 @@ export const useAuthStore = defineStore('auth', () => {
     return sessionRestorePromise;
   }
 
+  function clearSession() {
+    accessToken.value = null;
+    user.value = null;
+    sessionReady.value = true;
+  }
+
   async function logout() {
     try {
       await authApi.logout();
     } catch {
       // Bỏ qua lỗi mạng khi logout
     } finally {
-      accessToken.value = null;
-      user.value = null;
-      sessionReady.value = true;
+      clearSession();
     }
   }
 
@@ -263,6 +267,7 @@ export const useAuthStore = defineStore('auth', () => {
     fetchMe,
     refreshSession,
     ensureSessionRestored,
+    clearSession,
     logout,
     assignRole,
     syncUser,

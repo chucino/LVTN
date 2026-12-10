@@ -189,10 +189,6 @@ onMounted(searchCourses);
         Đã chọn {{ form.applicableCourseIds.length }} khóa.
       </p>
     </fieldset>
-    <p class="text-sm text-muted">
-      Chính sách được khóa sau khi phát hành mã đầu tiên. Số lượng được đặt
-      riêng cho từng mã.
-    </p>
     <div class="flex justify-end gap-3">
       <button
         type="button"

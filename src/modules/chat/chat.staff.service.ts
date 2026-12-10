@@ -3,7 +3,8 @@ import { InjectConnection } from '@nestjs/mongoose';
 import type { Connection } from 'mongoose';
 import { Types } from 'mongoose';
 import { assertChatAccess, type ChatActor } from './chat.access.js';
-import type { Evidence } from './chat.policy.js';
+import type { CourseView, Evidence } from './chat.policy.js';
+import type { CourseStatus } from '../../common/constants/course.enum.js';
 const statuses: Record<string, string> = {
   DRAFT: 'Nháp',
   PENDING: 'Chờ duyệt',
@@ -19,19 +20,20 @@ export class ChatStaffService {
     query: string,
     courseIds: string[] = [],
     excludeIds: string[] = [],
+    options: {
+      view?: CourseView;
+      courseType?: 'ANY' | 'FREE' | 'PRO';
+      courseStatus?: CourseStatus;
+    } = {},
   ): Promise<Evidence[]> {
     assertChatAccess(kind, actor);
     const match: Record<string, unknown> = {};
-    if (
-      ['my_teaching', 'teaching_students', 'moderation_summary'].includes(
-        kind,
-      ) &&
-      actor.role === 'INSTRUCTOR'
-    )
-      match.instructorId = new Types.ObjectId(actor.userId);
-    if (kind === 'my_teaching')
+    if (kind === 'my_teaching' || actor.role === 'INSTRUCTOR')
       match.instructorId = new Types.ObjectId(actor.userId);
     if (kind === 'pending_courses') match.status = 'PENDING';
+    else if (options.courseStatus) match.status = options.courseStatus;
+    if (options.courseType && options.courseType !== 'ANY')
+      match.type = options.courseType;
     if (query)
       match.title = {
         $regex: query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
@@ -45,7 +47,7 @@ export class ChatStaffService {
       };
     if (excludeIds.length)
       match._id = {
-        ...((match._id as Record<string, unknown>) ?? {}),
+        ...(match._id as Record<string, unknown> | undefined),
         $nin: excludeIds
           .filter(Types.ObjectId.isValid)
           .map((id) => new Types.ObjectId(id)),
@@ -140,15 +142,35 @@ export class ChatStaffService {
         },
       ];
     }
-    const courses = await this.db
-      .collection('courses')
+    const collection = this.db.collection('courses');
+    const source = 'Dữ liệu khóa học theo quyền phụ trách';
+    if (options.view === 'count' && kind !== 'teaching_students') {
+      const courseCount = await collection.countDocuments(match);
+      return [
+        {
+          id: 'course-count',
+          text: `${courseCount} khóa học`,
+          source,
+          courseCount,
+        },
+      ];
+    }
+    const detail =
+      options.view === 'detail' && (!!query || courseIds.length > 0);
+    const courses = await collection
       .find(match)
       .project({
         title: 1,
         type: 1,
         status: 1,
-        totalChapters: 1,
-        totalLessons: 1,
+        ...(detail
+          ? {
+              totalChapters: 1,
+              totalLessons: 1,
+              description: 1,
+              'chapters.title': 1,
+            }
+          : {}),
       })
       .sort({ _id: 1 })
       .limit(3)
@@ -157,9 +179,18 @@ export class ChatStaffService {
     for (const c of courses) {
       const data = [
         `Trạng thái: ${statuses[c.status] ?? c.status}.`,
-        `Loại khóa: ${c.type}.`,
-        `${c.totalChapters ?? 0} chương · ${c.totalLessons ?? 0} bài học.`,
+        `Loại khóa: ${c.type === 'FREE' ? 'Miễn phí' : 'Pro'}.`,
       ];
+      if (detail) {
+        data.push(
+          `${c.totalChapters ?? 0} chương · ${c.totalLessons ?? 0} bài học.`,
+        );
+        if (c.description) data.push(String(c.description).slice(0, 1000));
+        const chapters = (c.chapters ?? [])
+          .slice(0, 8)
+          .map((chapter: { title: string }) => chapter.title);
+        if (chapters.length) data.push(`Chương học: ${chapters.join(', ')}.`);
+      }
       if (kind === 'teaching_students') {
         const [total, complete] = await Promise.all([
           this.db.collection('enrollments').countDocuments({ courseId: c._id }),
@@ -174,7 +205,7 @@ export class ChatStaffService {
       result.push({
         id: String(c._id),
         text: data.join('\n'),
-        source: 'Dữ liệu khóa học theo quyền phụ trách',
+        source,
         card: {
           title: c.title,
           subtitle: statuses[c.status] ?? c.status,
@@ -183,7 +214,11 @@ export class ChatStaffService {
               ? `/dashboard/courses/${c._id}/students`
               : `/dashboard/courses/${c._id}/edit`,
           actionLabel:
-            kind === 'teaching_students' ? 'Xem học viên' : 'Xem quản lý khóa',
+            kind === 'teaching_students'
+              ? 'Xem học viên'
+              : actor.role === 'INSTRUCTOR'
+                ? 'Xem khóa giảng dạy'
+                : 'Mở quản lý khóa',
         },
       });
     }

@@ -1,0 +1,10 @@
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+[Nest] 30060  - 10/12/2026, 21.33.16    WARN [OrdersService] Từ chối webhook payOS do chữ ký không hợp lệ
+[Nest] 26820  - 10/12/2026, 21.33.16    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab82c59abb76228179722. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 26820  - 10/12/2026, 21.33.16    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab82c59abb76228179724. Đã thu hồi toàn bộ token của người dùng.
+(node:31144) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 31144  - 10/12/2026, 21.33.20    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab82fe7308c1d18f149d9. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 31144  - 10/12/2026, 21.33.21    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1ab82fe7308c1d18f149d9. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 23904  - 10/12/2026, 21.33.21    WARN [OrdersService] Đơn DHKRDMW4: Đã nhận thanh toán nhưng lượt mã đã được trả. Admin cần đối soát giao dịch trước khi cấp quyền học.
+JSON report written to C:/Users/congchuc/OneDrive - zzz/LVTN/docs/report-work/20261210-fix-review/server.json

@@ -1,0 +1,17 @@
+{
+  "content_text_preserved": true,
+  "all_tables_exactly_preserved": true,
+  "all_equations_exactly_preserved": true,
+  "all_media_parts_preserved": true,
+  "heading_number_sequences_valid": true,
+  "caption_number_sequences_valid": true,
+  "counts": {
+    "toc": 195,
+    "tables": 61,
+    "figures": 27
+  },
+  "repaired_heading_style": "3.3. Thiết kế lớp và cơ sở dữ liệu",
+  "page_number_start": "PHẦN I GIỚI THIỆU = 1",
+  "source_sha256": "a25312a6456b3fba8f24e5e986c3ab024dcb1636ed6fb2d5149454ac46320a31",
+  "output_sha256": "d248e7f665db567db76e02cb07567ce97d9002984c98396076f77247630562e2"
+}

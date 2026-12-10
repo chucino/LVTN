@@ -1,0 +1,1896 @@
+[
+  {
+    "id": "KT01",
+    "scenario": "TS_01",
+    "old": 1,
+    "new": null,
+    "req": "UC01",
+    "title": "Kiểm thử đăng ký khi mật khẩu xác nhận không khớp.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "index": 1,
+        "title": "nên throw BadRequestException nếu password và confirmPassword không khớp khi đăng ký",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT02",
+    "scenario": "TS_02",
+    "old": 2,
+    "new": null,
+    "req": "UC01",
+    "title": "Kiểm thử đăng ký bằng email đã được sử dụng.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "index": 2,
+        "title": "nên throw ConflictException nếu email đã tồn tại và đã được kích hoạt (status ACTIVE)",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT03",
+    "scenario": "TS_03",
+    "old": 3,
+    "new": null,
+    "req": "UC01",
+    "title": "Kiểm thử đăng ký hợp lệ và yêu cầu gửi mã xác thực.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "index": 3,
+        "title": "nên tạo người dùng pending, tạo OTP và gửi email khi đăng ký hợp lệ",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M01",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT04",
+    "scenario": "TS_04",
+    "old": 4,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử cấp lại mã phiên khi mã làm mới hợp lệ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "index": 1,
+        "title": "verifies one indexed record without scanning other sessions",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT05",
+    "scenario": "TS_05",
+    "old": 5,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử làm mới phiên bằng mã có phần bí mật sai.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "index": 2,
+        "title": "does not revoke sessions for a wrong secret with a valid selector",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT06",
+    "scenario": "TS_06",
+    "old": 6,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử sử dụng lại mã làm mới đã bị thu hồi.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "index": 4,
+        "title": "keeps reuse detection and revokes the owner sessions for a verified revoked token",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT07",
+    "scenario": "TS_07",
+    "old": 7,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử làm mới phiên của tài khoản bị khóa và thu hồi phiên khi đăng xuất.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "index": 7,
+        "title": "checks account status before granting access",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "index": 8,
+        "title": "logs out through the indexed lookup and revokes only the matching record",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT08",
+    "scenario": "TS_08",
+    "old": 8,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử bảo vệ mã làm mới phiên khi lưu trữ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "index": 9,
+        "title": "generates a random secret bound to its selector, storing only an Argon2 hash",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT09",
+    "scenario": "TS_09",
+    "old": 9,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử làm mới phiên khi nhiều yêu cầu cùng hết hiệu lực.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "client/src/services/http.test.ts",
+        "index": 1,
+        "title": "refreshes once for concurrent 401s and never retries either request twice",
+        "status": "passed",
+        "result_file": "client-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT10",
+    "scenario": "TS_10",
+    "old": 10,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử khôi phục phiên thất bại khi khởi động giao diện.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "client/src/stores/auth.store.test.ts",
+        "index": 2,
+        "title": "finishes boot as a guest on refresh rejection instead of waiting indefinitely",
+        "status": "passed",
+        "result_file": "client-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT11",
+    "scenario": "TS_11",
+    "old": 11,
+    "new": null,
+    "req": "UC23",
+    "title": "Kiểm thử quản trị viên tự hạ quyền của mình.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "index": 4,
+        "title": "nên throw BadRequestException nếu Admin tự hạ quyền ADMIN của chính mình",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M13",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT12",
+    "scenario": "TS_12",
+    "old": 12,
+    "new": null,
+    "req": "UC23",
+    "title": "Kiểm thử đổi vai trò và thu hồi mã làm mới phiên cũ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "index": 6,
+        "title": "nên phân quyền thành công và thu hồi refresh token của user được phân quyền",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M13",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT13",
+    "scenario": "TS_13",
+    "old": 13,
+    "new": null,
+    "req": "UC06",
+    "title": "Kiểm thử lọc, sắp xếp và phân trang khóa học công khai.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "index": 1,
+        "title": "filters approved courses and applies effective-price sort and database pagination",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "index": 2,
+        "title": "rejects an inverted price range",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT14",
+    "scenario": "TS_14",
+    "old": 14,
+    "new": null,
+    "req": "UC06",
+    "title": "Kiểm thử bảo vệ nội dung học và thông tin riêng trong chi tiết khóa công khai.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "index": 5,
+        "title": "returns only approved public detail fields and excludes lesson secrets and private instructor data",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT15",
+    "scenario": "TS_15",
+    "old": 15,
+    "new": null,
+    "req": "UC06",
+    "title": "Kiểm thử xem chi tiết bằng mã khóa học không hợp lệ hoặc chưa công bố.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "index": 6,
+        "title": "returns 404 for malformed or non-approved course ids",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT16",
+    "scenario": "TS_16",
+    "old": 16,
+    "new": null,
+    "req": "UC17",
+    "title": "Kiểm thử giảng viên truy cập khóa học không được phân công.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 1,
+        "title": "blocks instructors from accessing another instructor course in the service",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT17",
+    "scenario": "TS_17",
+    "old": 17,
+    "new": null,
+    "req": "UC18",
+    "title": "Kiểm thử điều kiện nội dung trước khi gửi duyệt khóa học.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 5,
+        "title": "reports readiness blockers and non-blocking PRO lesson warnings (allowing lessons without video)",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT18",
+    "scenario": "TS_18",
+    "old": 18,
+    "new": null,
+    "req": "UC18",
+    "title": "Kiểm thử sắp xếp thứ tự chương.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 12,
+        "title": "reorders chapters and assigns continuous order values",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 13,
+        "title": "rejects quiz answers outside the zero-based options range",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT19",
+    "scenario": "TS_19",
+    "old": 18,
+    "new": null,
+    "req": "UC18",
+    "title": "Kiểm thử đáp án trắc nghiệm ngoài danh sách lựa chọn.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 12,
+        "title": "reorders chapters and assigns continuous order values",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 13,
+        "title": "rejects quiz answers outside the zero-based options range",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT20",
+    "scenario": "TS_20",
+    "old": 19,
+    "new": null,
+    "req": "UC19",
+    "title": "Kiểm thử gửi duyệt khóa nháp và giới hạn chỉnh sửa khi chờ duyệt.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 6,
+        "title": "allows valid DRAFT to PENDING transition with a conditional status update",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 9,
+        "title": "blocks instructor edits while the course is PENDING",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT21",
+    "scenario": "TS_21",
+    "old": 20,
+    "new": null,
+    "req": "UC19",
+    "title": "Kiểm thử các thao tác xét duyệt và chuyển trạng thái khóa học.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 7,
+        "title": "supports withdraw, reject, approve, hide, and re-approve transitions",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "index": 8,
+        "title": "rejects invalid status transitions with 409",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT22",
+    "scenario": "TS_22",
+    "old": 21,
+    "new": null,
+    "req": "UC08",
+    "title": "Kiểm thử đăng ký khóa miễn phí và mở bài học đầu tiên.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "index": 1,
+        "title": "cho phép học viên đăng ký khóa học FREE ngay lập tức và chỉ mở bài đầu tiên",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT23",
+    "scenario": "TS_23",
+    "old": 22,
+    "new": null,
+    "req": "UC08",
+    "title": "Kiểm thử đăng ký trực tiếp khóa Pro khi chưa thanh toán.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "index": 2,
+        "title": "chặn đăng ký trực tiếp khóa học PRO khi chưa qua luồng thanh toán",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT24",
+    "scenario": "TS_24",
+    "old": 23,
+    "new": null,
+    "req": "UC11, UC12, UC13",
+    "title": "Kiểm thử học tuần tự, hoàn thành trắc nghiệm và ghi nhận chứng chỉ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "index": 3,
+        "title": "kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "EX-video",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT25",
+    "scenario": "TS_25",
+    "old": 24,
+    "new": null,
+    "req": "UC20",
+    "title": "Kiểm thử quyền theo dõi học viên của khóa học.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "index": 4,
+        "title": "Quản lý học viên: Giảng viên chỉ xem được khóa của mình, Admin xem được tất cả",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT26",
+    "scenario": "TS_26",
+    "old": 25,
+    "new": null,
+    "req": "UC11",
+    "title": "Kiểm thử xem thử bài học của giảng viên mà không lưu tiến độ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "index": 5,
+        "title": "Chế độ Xem như học viên (Preview Mode): Giảng viên và Admin mở khóa toàn bộ bài giảng và làm thử trắc nghiệm không lưu DB",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT27",
+    "scenario": "TS_27",
+    "old": 26,
+    "new": null,
+    "req": "UC15",
+    "title": "Kiểm thử bình luận ở bài chưa mở hoặc khi đang bị cấm bình luận.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 5,
+        "title": "forbids commenting when lesson is still LOCKED for student",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 6,
+        "title": "blocks commenting while the account is banned from commenting",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT28",
+    "scenario": "TS_28",
+    "old": 27,
+    "new": null,
+    "req": "UC15",
+    "title": "Kiểm thử giữ mạch trao đổi khi bình luận gốc bị ẩn.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 2,
+        "title": "keeps a hidden root comment as a placeholder when it still has visible replies",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 3,
+        "title": "fully hides a hidden root comment that has no visible replies",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT29",
+    "scenario": "TS_29",
+    "old": 28,
+    "new": null,
+    "req": "UC16",
+    "title": "Kiểm thử chuyển báo cáo vi phạm đến đúng cấp xử lý.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 9,
+        "title": "creates a PENDING report when the target is a student",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 10,
+        "title": "auto-escalates a report to ESCALATED when the target student already has >= 3 violations",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT30",
+    "scenario": "TS_30",
+    "old": 29,
+    "new": null,
+    "req": "UC21",
+    "title": "Kiểm thử xử lý bình luận vi phạm có nhiều báo cáo trùng.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 11,
+        "title": "instructor deletes (soft hides) a student comment, adds +1 violation once and resolves all duplicate reports",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 12,
+        "title": "does not add another violation when the comment was already recorded",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT31",
+    "scenario": "TS_31",
+    "old": 30,
+    "new": null,
+    "req": "UC21",
+    "title": "Kiểm thử thời hạn cấm bình luận và khóa tài khoản do vi phạm nghiêm trọng.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 17,
+        "title": "admin applies a 24h comment ban at the 4th violation, stacking on the existing ban",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "index": 18,
+        "title": "admin locks the account immediately for a severe violation",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT32",
+    "scenario": "TS_32",
+    "old": 31,
+    "new": null,
+    "req": "UC14",
+    "title": "Kiểm thử quyền đánh giá và chỉnh sửa đánh giá khi khóa học thêm bài.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "index": 1,
+        "title": "chặn học viên chưa hoàn thành 100% khóa học gửi đánh giá",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "index": 2,
+        "title": "cho phép học viên hoàn thành 100% gửi đánh giá, giữ quyền sửa kể cả khi khóa học thêm bài mới và ưu tiên đánh giá có chữ lên đầu",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT33",
+    "scenario": "TS_33",
+    "old": 32,
+    "new": null,
+    "req": "UC14, UC21",
+    "title": "Kiểm thử nhận xét khi bị cấm bình luận và điểm trung bình sau khi ẩn đánh giá.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "index": 3,
+        "title": "chặn viết nhận xét chữ khi đang bị cấm bình luận (#035), và khi xóa mềm đánh giá vi phạm thì tự động trừ khỏi điểm trung bình khóa học",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT34",
+    "scenario": "TS_34",
+    "old": 33,
+    "new": null,
+    "req": "UC09, UC10",
+    "title": "Kiểm thử chữ ký xác thực thông báo thanh toán.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "index": 1,
+        "title": "tính chữ ký tạo link thanh toán và xác thực chữ ký Webhook payOS chuẩn HMAC-SHA256",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT35",
+    "scenario": "TS_35",
+    "old": 34,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử tính giá thanh toán và chặn mua khóa đã sở hữu.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "index": 2,
+        "title": "tính toán đúng giá khóa học Pro từ DB và áp dụng mã giảm giá NEXTCODE10 / TEST2K",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "index": 3,
+        "title": "chặn tạo đơn hàng nếu học viên đã sở hữu khóa học",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT36",
+    "scenario": "TS_36",
+    "old": 35,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử hoàn tất đơn qua thông báo thanh toán và giới hạn thanh toán giả lập.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "index": 4,
+        "title": "xử lý Webhook payOS thành công, cập nhật trạng thái COMPLETED và mở khóa học Pro",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "index": 5,
+        "title": "từ chối giả lập thanh toán khi PAYMENT_SIMULATION_ENABLED=false hoặc NODE_ENV=production",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "EX-underpay",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT37",
+    "scenario": "TS_37",
+    "old": 36,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử phân trang lịch sử đơn và số liệu tổng hợp theo tài khoản.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.history.spec.ts",
+        "index": 3,
+        "title": "paginates past 50 and clamps the page while retaining unfiltered scoped totals",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT38",
+    "scenario": "TS_38",
+    "old": 37,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử giới hạn lịch sử giao dịch theo tài khoản đã đăng nhập.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.history.spec.ts",
+        "index": 5,
+        "title": "keeps successful transactions scoped to the authenticated student, even with a foreign order ID",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT39",
+    "scenario": "TS_39",
+    "old": 38,
+    "new": null,
+    "req": "UC22",
+    "title": "Kiểm thử bộ lọc và đếm đơn hủy, hết hạn phía quản trị.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.history.spec.ts",
+        "index": 1,
+        "title": "matches the admin cancelled filter with the cancelled/expired summary group",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT40",
+    "scenario": "TS_40",
+    "old": 39,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử phản hồi lịch sử đến muộn.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "client/src/composables/useStudentOrders.test.ts",
+        "index": 1,
+        "title": "discards stale responses after a new page request",
+        "status": "passed",
+        "result_file": "client-current.json"
+      },
+      {
+        "source": "client/src/lib/student-orders.test.ts",
+        "index": 1,
+        "title": "offers payment only for an active pending order",
+        "status": "passed",
+        "result_file": "client-current.json"
+      },
+      {
+        "source": "client/src/lib/student-orders.test.ts",
+        "index": 2,
+        "title": "keeps access for a previously purchased course even on a cancelled duplicate order",
+        "status": "passed",
+        "result_file": "client-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT41",
+    "scenario": "TS_41",
+    "old": 39,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử thao tác được gợi ý theo trạng thái đơn và quyền học.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "client/src/composables/useStudentOrders.test.ts",
+        "index": 1,
+        "title": "discards stale responses after a new page request",
+        "status": "passed",
+        "result_file": "client-current.json"
+      },
+      {
+        "source": "client/src/lib/student-orders.test.ts",
+        "index": 1,
+        "title": "offers payment only for an active pending order",
+        "status": "passed",
+        "result_file": "client-current.json"
+      },
+      {
+        "source": "client/src/lib/student-orders.test.ts",
+        "index": 2,
+        "title": "keeps access for a previously purchased course even on a cancelled duplicate order",
+        "status": "passed",
+        "result_file": "client-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT42",
+    "scenario": "TS_42",
+    "old": 40,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử nhiều người cùng giữ lượt cuối của mã giảm giá.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 1,
+        "title": "only one of 12 concurrent shoppers can reserve the last coupon slot",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT43",
+    "scenario": "TS_43",
+    "old": 41,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử giới hạn mỗi người khi dùng nhiều mã cùng chương trình.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 2,
+        "title": "enforces the user limit across two sibling codes under concurrency",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT44",
+    "scenario": "TS_44",
+    "old": 42,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử hạn mức riêng của từng mã giảm giá.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 3,
+        "title": "reserves independently per code without an overall campaign quota",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT45",
+    "scenario": "TS_45",
+    "old": 43,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử xem trước giá, giới hạn giảm và tái sử dụng đơn chờ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 4,
+        "title": "keeps preview read-only, honors price caps, then reuses one pending order and reservation",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "EX-price",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT46",
+    "scenario": "TS_46",
+    "old": 44,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử trả lượt mã khi tạo liên kết thanh toán thất bại.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 5,
+        "title": "a failed QR request returns the coupon slot and closes the saved order",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT47",
+    "scenario": "TS_47",
+    "old": 45,
+    "new": null,
+    "req": "UC09, UC10",
+    "title": "Kiểm thử trả lượt mã khi hủy đơn hoặc đơn hết hạn.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 6,
+        "title": "cancel and expiration return slots even without a student opening the order again",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT48",
+    "scenario": "TS_48",
+    "old": 46,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử đổi mã giảm giá trên đơn chờ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 7,
+        "title": "switching codes releases the old hold and reserves the new code",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "EX-switch",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT49",
+    "scenario": "TS_49",
+    "old": 47,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử thông báo thanh toán trùng khi cấp quyền học.",
+    "assessment": "Không đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 8,
+        "title": "duplicate payments use the slot once and cannot be released afterwards",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "EX-duplicate-race",
+        "status": "failed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT50",
+    "scenario": "TS_50",
+    "old": 48,
+    "new": null,
+    "req": "UC10, UC22",
+    "title": "Kiểm thử thanh toán đến muộn sau khi đơn đã hủy và trả lượt mã.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 9,
+        "title": "late payment after a returned hold is flagged for review without granting enrollment",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT51",
+    "scenario": "TS_51",
+    "old": 49,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử tạm dừng chương trình sau khi đơn đã giữ lượt mã.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 10,
+        "title": "pausing blocks new use; an already reserved order retains its saved policy",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT52",
+    "scenario": "TS_52",
+    "old": 50,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử xóa và khôi phục mã giảm giá đã có lịch sử sử dụng.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 11,
+        "title": "soft-deletes a used code without losing the order, recipient or redemption history",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT53",
+    "scenario": "TS_53",
+    "old": 51,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử xóa chương trình khi còn đơn chờ đã giữ lượt.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 12,
+        "title": "deleting a campaign blocks new use and generation but preserves an already reserved payment",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT54",
+    "scenario": "TS_54",
+    "old": 52,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử khôi phục chương trình có mã đã bị xóa riêng.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 13,
+        "title": "keeps individually deleted children deleted when their parent is restored",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT55",
+    "scenario": "TS_55",
+    "old": 53,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử dữ liệu cũ chưa có thông tin xóa và trả lượt của mã đã xóa.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 14,
+        "title": "includes legacy documents with no deletion metadata and returns holds after a deleted code is canceled",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT56",
+    "scenario": "TS_56",
+    "old": 54,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử thời hạn, phạm vi áp dụng và người nhận mã giảm giá.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "index": 15,
+        "title": "validates dates, course scope, sale conditions, and recipient; hides private codes",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT57",
+    "scenario": "TS_57",
+    "old": 55,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử xác thực và vai trò hiện hành khi truy vấn chatbot.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 2,
+        "title": "rejects invalid bearer credentials instead of falling back to guest",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 23,
+        "title": "takes account role freshly from DB, not claimed JWT role",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT58",
+    "scenario": "TS_58",
+    "old": 56,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử giới hạn dữ liệu chatbot theo vai trò và chủ tài khoản.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 4,
+        "title": "denies guest my_courses",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 5,
+        "title": "denies guest continue",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 6,
+        "title": "denies guest orders",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 7,
+        "title": "denies guest certificates",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 8,
+        "title": "denies guest my_teaching",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 9,
+        "title": "denies guest system_stats",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 17,
+        "title": "denies student and accountant administrative course data",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 18,
+        "title": "allows assigned teaching queries but no global financial data to instructors",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 20,
+        "title": "denies guest private DB reads before opening any collection",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "index": 21,
+        "title": "ANDs requested course IDs with the current instructor ownership",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.read.service.spec.ts",
+        "index": 2,
+        "title": "scopes orders to actor and only reads",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT59",
+    "scenario": "TS_59",
+    "old": 57,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử tính hợp lệ của dẫn chứng chatbot.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "index": 2,
+        "title": "rejects forged and duplicate evidence IDs",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "index": 5,
+        "title": "blocks injection and other-user instructions",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.related.spec.ts",
+        "index": 1,
+        "title": "does not match Java against JavaScript",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT60",
+    "scenario": "TS_60",
+    "old": 57,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử chặn yêu cầu chatbot vượt phạm vi.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "index": 2,
+        "title": "rejects forged and duplicate evidence IDs",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "index": 5,
+        "title": "blocks injection and other-user instructions",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.related.spec.ts",
+        "index": 1,
+        "title": "does not match Java against JavaScript",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT61",
+    "scenario": "TS_61",
+    "old": 57,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử đối chiếu chủ đề và truy xuất khóa học liên quan.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "index": 2,
+        "title": "rejects forged and duplicate evidence IDs",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "index": 5,
+        "title": "blocks injection and other-user instructions",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.related.spec.ts",
+        "index": 1,
+        "title": "does not match Java against JavaScript",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT62",
+    "scenario": "TS_62",
+    "old": 58,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử chuyển dịch vụ AI dự phòng và hủy yêu cầu.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.provider.spec.ts",
+        "index": 10,
+        "title": "times out, aborts the old request and switches",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.provider.spec.ts",
+        "index": 11,
+        "title": "never switches on user cancellation",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT63",
+    "scenario": "TS_63",
+    "old": 59,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử tiếp nhận câu trả lời chatbot truyền theo luồng.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.stream.spec.ts",
+        "index": 1,
+        "title": "parses byte-fragmented UTF8 and multiple events",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/chat/chat.stream.spec.ts",
+        "index": 2,
+        "title": "does not mark a disconnected stream as success",
+        "status": "passed",
+        "result_file": "server-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT64",
+    "scenario": "TS_64",
+    "old": 60,
+    "new": null,
+    "req": "NFR",
+    "title": "Kiểm thử định dạng, quyền tải ảnh và xóa tệp an toàn.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "index": 1,
+        "title": "detects JPEG, PNG and WEBP magic bytes accurately",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "index": 2,
+        "title": "detects MP4 and WEBM video magic bytes accurately",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "index": 3,
+        "title": "accepts a valid PNG image and returns its /public/images/courses URL, then deletes it safely",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "index": 4,
+        "title": "accepts a valid MP4 video in public/videos and deletes it safely",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "index": 5,
+        "title": "rejects and deletes a spoofed file whose magic bytes are not an image or video",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "index": 6,
+        "title": "ignores external URLs or path traversal attempts in deleteLocalFile",
+        "status": "passed",
+        "result_file": "server-current.json"
+      },
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "EX-upload",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT65",
+    "scenario": "TS_65",
+    "old": 61,
+    "new": null,
+    "req": "NFR",
+    "title": "Kiểm thử phân trang danh sách phía giao diện.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "client/src/composables/useClientPagination.test.ts",
+        "index": 1,
+        "title": "shows six student courses and the remaining five without overlap",
+        "status": "passed",
+        "result_file": "client-current.json"
+      },
+      {
+        "source": "client/src/composables/useClientPagination.test.ts",
+        "index": 5,
+        "title": "resets to page one when a filter changes, even if its page count is unchanged",
+        "status": "passed",
+        "result_file": "client-current.json"
+      },
+      {
+        "source": "client/src/composables/useClientPagination.test.ts",
+        "index": 6,
+        "title": "moves to the last valid page when refreshed data shrinks",
+        "status": "passed",
+        "result_file": "client-current.json"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT66",
+    "scenario": "TS_66",
+    "old": 62,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử quyền truy cập chức năng quản lý mã giảm giá qua HTTP.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "browser/results.json",
+        "checkpoint": 1,
+        "level": "HTTP/browser; isolated MongoDB; payOS stub"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT67",
+    "scenario": "TS_67",
+    "old": 63,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử dữ liệu chương trình, phát hành mã và xem trước thanh toán qua HTTP.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "browser/results.json",
+        "checkpoint": 2,
+        "level": "HTTP/browser; isolated MongoDB; payOS stub"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT68",
+    "scenario": "TS_68",
+    "old": 64,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử chọn người nhận mã và thao tác thùng rác trên trình duyệt.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "browser/results.json",
+        "checkpoint": 3,
+        "level": "HTTP/browser; isolated MongoDB; payOS stub"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT69",
+    "scenario": "TS_69",
+    "old": 65,
+    "new": null,
+    "req": "UC25, NFR",
+    "title": "Kiểm thử giao diện quản trị mã giảm giá trên trình duyệt ở ba độ rộng màn hình.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "browser/results.json",
+        "checkpoint": 4,
+        "level": "HTTP/browser; isolated MongoDB; payOS stub"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT70",
+    "scenario": "TS_70",
+    "old": 66,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử áp dụng mã và bố cục trang thanh toán trên trình duyệt.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "browser/results.json",
+        "checkpoint": 5,
+        "level": "HTTP/browser; isolated MongoDB; payOS stub"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT71",
+    "scenario": "TS_71",
+    "old": null,
+    "new": "M01",
+    "req": "UC01",
+    "title": "Kiểm thử xác minh email và giới hạn mã OTP.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M01",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT72",
+    "scenario": "TS_72",
+    "old": null,
+    "new": "M02",
+    "req": "UC02",
+    "title": "Kiểm thử đăng nhập và trạng thái tài khoản qua HTTP.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M02",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT73",
+    "scenario": "TS_73",
+    "old": null,
+    "new": "M03",
+    "req": "UC03",
+    "title": "Kiểm thử khôi phục mật khẩu và thu hồi phiên cũ.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M03",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT74",
+    "scenario": "TS_74",
+    "old": null,
+    "new": "M04",
+    "req": "UC04",
+    "title": "Kiểm thử cập nhật hồ sơ cá nhân theo quyền.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M04",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT75",
+    "scenario": "TS_75",
+    "old": null,
+    "new": "M05",
+    "req": "UC04",
+    "title": "Kiểm thử đổi mật khẩu và thu hồi các phiên đăng nhập cũ.",
+    "assessment": "Không đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M05",
+        "status": "failed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT76",
+    "scenario": "TS_76",
+    "old": null,
+    "new": "M06",
+    "req": "UC05",
+    "title": "Kiểm thử thông báo và đánh dấu đã đọc theo tài khoản.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M06",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT77",
+    "scenario": "TS_77",
+    "old": null,
+    "new": "M07",
+    "req": "UC07",
+    "title": "Kiểm thử tra cứu chứng chỉ công khai.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M07",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT78",
+    "scenario": "TS_78",
+    "old": null,
+    "new": "M08",
+    "req": "UC13",
+    "title": "Kiểm thử lưu, xem và tải chứng chỉ hoàn thành.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M08",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT79",
+    "scenario": "TS_79",
+    "old": null,
+    "new": "M09",
+    "req": "UC11, UC12",
+    "title": "Kiểm thử hoàn thành bài đọc và bài đọc có trắc nghiệm.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M09",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT80",
+    "scenario": "TS_80",
+    "old": null,
+    "new": "M10",
+    "req": "UC15",
+    "title": "Kiểm thử đặt câu hỏi, phản hồi và lượt thích.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M10",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT81",
+    "scenario": "TS_81",
+    "old": null,
+    "new": "M11",
+    "req": "UC17",
+    "title": "Kiểm thử tạo khóa học và phân công giảng viên.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M11",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT82",
+    "scenario": "TS_82",
+    "old": null,
+    "new": "M12",
+    "req": "UC22",
+    "title": "Kiểm thử xác nhận thanh toán thủ công theo trạng thái đơn.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M12",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  },
+  {
+    "id": "KT83",
+    "scenario": "TS_83",
+    "old": null,
+    "new": "M13",
+    "req": "UC23",
+    "title": "Kiểm thử tạo, khóa, mở khóa và đổi quyền tài khoản quản lý.",
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "result_file": "extended/results.json",
+        "checkpoint": "M13",
+        "status": "passed"
+      }
+    ],
+    "note": "References identify current-run evidence. Split cases select relevant assertions from the same source group; a group is not a count of representative cases."
+  }
+]

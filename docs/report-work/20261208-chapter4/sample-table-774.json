@@ -1,0 +1,560 @@
+[
+  [
+    "Mã test case",
+    "Mã kịch bản",
+    "Nội dung kiểm thử",
+    "Các bước/Hành động",
+    "Kết quả mong đợi",
+    "Kết quả thực nhận",
+    "Đánh giá"
+  ],
+  [
+    "KT01",
+    "TS_01",
+    "Kiểm thử đăng nhập với thông tin hợp lệ.",
+    "Điều kiện: KH01 hoạt động; trình duyệt chưa đăng nhập.\nMở trang bản đồ, bấm Đăng nhập.\nNhập thông tin tại biểu mẫu:\n   - Email: email của KH01.\n   - Mật khẩu: mật khẩu đúng của KH01.\nBấm Đăng nhập một lần.\nKiểm tra giao diện sau đăng nhập, mở menu ảnh đại diện rồi vào trang cá nhân.\nĐối chiếu họ tên và thông tin tài khoản với dữ liệu KH01 đã chuẩn bị.\nTải lại trang cá nhân, chờ tải xong rồi mở lại menu tài khoản.\nTừ menu ảnh đại diện, chọn Yêu cầu đặt xe rồi mở thẻ Của tôi để kiểm tra phiên.",
+    "Đăng nhập thành công; hiển thị đúng KH01. Tải lại không làm mất phiên còn hiệu lực; chức năng có xác thực mở được.",
+    "Đăng nhập thành công và hiển thị đúng thông tin của KH01. Khi tải lại trang cá nhân, phiên đăng nhập vẫn được giữ nguyên; các chức năng yêu cầu đăng nhập đều mở và sử dụng bình thường.",
+    "Đạt"
+  ],
+  [
+    "KT02",
+    "TS_02",
+    "Kiểm thử đăng nhập bằng mật khẩu sai.",
+    "Điều kiện: KH01 hoạt động; dùng mật khẩu sai, chưa đến ngưỡng khóa.\nMở Đăng nhập trong cửa sổ chưa có phiên.\nNhập thông tin tại biểu mẫu:\n   - Email: email của KH01.\n   - Mật khẩu: mật khẩu sai, chưa đến ngưỡng khóa.\nBấm Đăng nhập.\nĐọc thông báo phản hồi và kiểm tra trang có chuyển sang trạng thái đăng nhập hay không.\nTải lại trang; thử mở trang cá nhân bằng địa chỉ đã lưu.\nĐối chiếu số phiên trước và sau tại môi trường cách ly.\nKiểm tra bộ đếm đăng nhập thất bại của tài khoản thử.",
+    "Báo lỗi xác thực; không tạo phiên mới. Trang riêng yêu cầu đăng nhập; số lần sai được ghi nhận, không trả dữ liệu riêng.",
+    "Hệ thống báo lỗi mật khẩu không chính xác và không tạo phiên đăng nhập mới. Khi mở trực tiếp trang cá nhân, hệ thống yêu cầu đăng nhập lại; số lần nhập sai được ghi nhận và không làm lộ dữ liệu riêng.",
+    "Đạt"
+  ],
+  [
+    "KT03",
+    "TS_03",
+    "Kiểm thử đăng nhập mới thay thế phiên trước.",
+    "Điều kiện: Hai trình duyệt A, B; KH01; đăng ký thiết bị giả ở môi trường cách ly.\nTại A, đăng nhập KH01 và mở trang cá nhân; ghi nhận phiên đang hoạt động.\nĐăng ký thiết bị thử cho phiên A tại tầng dịch vụ, không gửi thông báo thật.\nTại B, đăng nhập cùng KH01 bằng thông tin hợp lệ.\nQuay lại A, tải lại dữ liệu tài khoản và thử thao tác cần xác thực.\nTại B, mở trang cá nhân rồi tải lại để kiểm tra phiên mới.\nTại tầng dịch vụ, kiểm tra token cũ, số phiên hoạt động và đăng ký thiết bị.\nLàm mới token của B; thử dùng lại refresh token vừa được thay thế.",
+    "B là phiên hiện hành; A bị từ chối xác thực. Chỉ có một phiên hoạt động; đăng ký thiết bị cũ được xóa. Làm mới token giữ mã phiên, không cho tái dùng refresh token cũ.",
+    "Phiên trên trình duyệt B hoạt động bình thường, còn phiên trên trình duyệt A bị từ chối và thoát ra khi tải lại. Hệ thống chỉ giữ một phiên hoạt động duy nhất, xóa liên kết thiết bị cũ và không cho dùng lại mã làm mới phiên đã thay thế.",
+    "Đạt"
+  ],
+  [
+    "KT04",
+    "TS_04",
+    "Kiểm thử khóa và mở khóa tài khoản.",
+    "Điều kiện: QT01 và bản sao KH01 trong môi trường cách ly; KH01 đã có phiên.\nQT01 đăng nhập trang quản trị, vào Người dùng và tìm KH01 bằng dữ liệu thử.\nMở chi tiết KH01, chọn thao tác khóa và xác nhận trong hộp thoại.\nỞ trình duyệt KH01, tải lại trang riêng; thử đăng nhập bằng thông tin đúng.\nQT01 kiểm tra trạng thái khóa rồi chọn mở khóa KH01 và xác nhận.\nKH01 đăng nhập lại, mở trang cá nhân và tải lại dữ liệu.\nQT01 vào Nhật ký quản trị, tìm hai thao tác vừa thực hiện.\nDùng quyền USER gọi lại thao tác quản trị tại tầng dịch vụ để đối chiếu phân quyền.",
+    "Khi khóa, đăng nhập và xác thực phiên hiện có đều bị chặn. Mở khóa cho phép đăng nhập lại. Hai quyết định có nhật ký; USER không được thực hiện thao tác quản trị.",
+    "Khi QT01 khóa tài khoản KH01, phiên đang mở lập tức bị chặn và không thể đăng nhập lại. Sau khi QT01 mở khóa, KH01 đăng nhập và sử dụng lại bình thường. Cả hai quyết định đều được ghi trong nhật ký quản trị; KH01 không thể tự thực hiện thao tác quản trị.",
+    "Đạt"
+  ],
+  [
+    "KT05",
+    "TS_05",
+    "Kiểm thử lọc danh mục và khu vực dịch vụ.",
+    "Điều kiện: Có dịch vụ hợp lệ thuộc hai danh mục, ở trong và ngoài vùng tìm.\nMở bản đồ, chọn lớp Dịch vụ.\nMở bộ lọc, chọn một danh mục đã chuẩn bị và áp dụng.\nĐối chiếu ghim bản đồ với danh sách dịch vụ; mở một kết quả.\nKiểm tra tên, loại hình và vị trí trong bảng chi tiết.\nDi chuyển sang khu vực thử khác, thực hiện tìm kiếm lại theo vùng đang xem.\nĐổi sang danh mục thứ hai rồi xóa bộ lọc để đối chiếu kết quả.",
+    "Ghim, danh sách và chi tiết thống nhất với danh mục và vùng đã chọn. Đổi hoặc xóa bộ lọc không để lại kết quả thuộc điều kiện trước.",
+    "Ghim trên bản đồ, danh sách và trang chi tiết hiển thị đồng nhất theo đúng danh mục và khu vực đã chọn. Khi đổi khu vực, đổi danh mục hoặc bỏ lọc, kết quả cũ được làm sạch hoàn toàn, không lẫn sang điều kiện mới.",
+    "Đạt"
+  ],
+  [
+    "KT06",
+    "TS_06",
+    "Kiểm thử điều kiện xuất hiện công khai.",
+    "Điều kiện: Bốn dịch vụ thử: chờ duyệt, bị từ chối, ngoại tuyến và đã duyệt đang hoạt động.\nGhi tên và trạng thái bốn dịch vụ từ môi trường thử.\nMở bản đồ bằng cửa sổ khách chưa đăng nhập, chọn lớp Dịch vụ và đúng vùng.\nTìm lần lượt từng dịch vụ bằng tên hoặc mở danh sách trong vùng.\nĐối chiếu các ghim tìm thấy với trạng thái quản trị đã chuẩn bị.\nĐăng nhập KH01, tìm lại cùng bộ lọc.\nMở dịch vụ hợp lệ và kiểm tra khả năng gửi yêu cầu theo cấu hình.",
+    "Chỉ dịch vụ đủ điều kiện xuất hiện theo quy tắc công khai. Nội dung chờ duyệt/bị từ chối không bị công khai nhầm; dịch vụ ngoại tuyến không được trình bày như đang nhận việc.",
+    "Trên cả chế độ khách và tài khoản KH01, chỉ dịch vụ đã được duyệt và đang trực tuyến như NCC01 xuất hiện công khai. Các dịch vụ chờ duyệt, bị từ chối hoặc đang ngoại tuyến đều được ẩn khỏi bản đồ và danh sách tìm kiếm.",
+    "Đạt"
+  ],
+  [
+    "KT07",
+    "TS_07",
+    "Kiểm thử chỉ đường đến dịch vụ.",
+    "Điều kiện: KH01 có vị trí hiện tại hợp lệ; dịch vụ đích có tọa độ.\nMở bản đồ, chọn một dịch vụ trong danh sách và mở chi tiết.\nBấm Chỉ đường; đối chiếu điểm xuất phát và điểm đến.\nChọn Xe máy, chờ tuyến đường và các thông tin tham khảo hiển thị.\nĐổi sang Ô tô; chờ tải xong rồi đối chiếu phương tiện, quãng đường và thời gian.\nBấm Dừng để thoát dẫn đường.\nMở lại chi tiết dịch vụ khác để kiểm tra bản đồ tiếp tục sử dụng được.",
+    "Hiển thị tuyến đến đúng dịch vụ, đúng phương tiện; thông tin là giá trị tham khảo từ dịch vụ bản đồ. Dừng đóng điều hướng và phục hồi thao tác khám phá.",
+    "Bản đồ hiển thị đúng tuyến đường từ vị trí người dùng đến NCC01 theo từng phương tiện xe máy hoặc ô tô, kèm quãng đường và thời gian ước tính tham khảo. Khi bấm dừng, chế độ chỉ đường đóng gọn và quay lại thao tác khám phá bình thường.",
+    "Đạt"
+  ],
+  [
+    "KT08",
+    "TS_08",
+    "Kiểm thử tra cứu khi từ chối quyền vị trí.",
+    "Điều kiện: Quyền vị trí của trang bị chặn; không có GPS dùng được.\nTrong cài đặt quyền trình duyệt, chặn Vị trí cho trang thử.\nTải lại bản đồ và chọn thao tác lấy vị trí hiện tại.\nĐọc thông báo thiếu quyền; kiểm tra có xuất hiện tọa độ giả định hay không.\nDi chuyển bản đồ tới vùng dữ liệu thử và lọc dịch vụ theo vùng.\nMở chi tiết một kết quả; thử Chỉ đường khi chưa có điểm xuất phát.\nCấp lại quyền và lấy GPS mới để kiểm tra khả năng tiếp tục.",
+    "Có thể khám phá theo vùng thủ công. Thao tác cần GPS giải thích điều kiện thiếu; không coi điểm chọn trên bản đồ là GPS thật hoặc tự xác nhận bàn giao.",
+    "Khi tắt quyền vị trí, người dùng vẫn kéo bản đồ và lọc được dịch vụ theo khu vực thủ công. Các thao tác cần định vị đều hiển thị thông báo giải thích rõ lý do thiếu quyền, không tự tạo tọa độ giả; sau khi cấp lại quyền thì định vị và chỉ đường hoạt động bình thường.",
+    "Đạt"
+  ],
+  [
+    "KT09",
+    "TS_09",
+    "Kiểm thử đăng ký và duyệt dịch vụ mới.",
+    "Điều kiện: KH01; loại hình được cấp chức năng; ảnh và dữ liệu thử hợp lệ.\nKH01 mở menu tài khoản, vào trang cá nhân và bấm Đăng ký dịch vụ mới.\nChọn danh mục, loại hình; bấm Tiếp tục.\nTại Thông tin chung, nhập:\n   - Tên dịch vụ: Dịch vụ kiểm thử.\n   - Mô tả: nội dung giới thiệu thử phù hợp loại hình.\n   - Thông tin liên hệ: số điện thoại hoặc địa chỉ liên hệ thử đã chuẩn bị.\nBấm Tiếp tục.\nTại Cấu hình dịch vụ, nhập dữ liệu theo loại hình; bấm Tiếp tục.\nTại Vị trí dịch vụ, chọn địa chỉ hoặc xác minh GPS theo kiểu hoạt động.\nTại Kiểm tra thông tin, chọn ảnh và đối chiếu các phần đã nhập.\nTới bước kiểm tra, đối chiếu nội dung rồi bấm Gửi đăng ký.\nQT01 mở Hàng đợi xét duyệt, chọn đúng bản vừa gửi và xem từng nội dung.\nQT01 chấp thuận; chủ dịch vụ bật tiếp nhận theo quyền đã cấp.\nMở bản đồ bằng cửa sổ khách để đối chiếu thông tin công khai.",
+    "Thông tin mới chờ xét duyệt, chưa công khai trước quyết định. Sau duyệt và đủ điều kiện hoạt động, bản công khai đúng nội dung đã duyệt; quyền tiếp nhận theo cấu hình được cấp.",
+    "Hồ sơ đăng ký dịch vụ mới của KH01 chuyển sang chờ xét duyệt và chưa hiển thị công khai trước khi được duyệt. Sau khi QT01 phê duyệt và chủ dịch vụ bật hoạt động, dịch vụ xuất hiện công khai đúng thông tin đã duyệt với đầy đủ thao tác tiếp nhận theo quyền được cấp.",
+    "Đạt"
+  ],
+  [
+    "KT10",
+    "TS_10",
+    "Kiểm thử thiếu trường bắt buộc khi đăng ký.",
+    "Điều kiện: Đã chọn loại hình; cố ý để trống tên dịch vụ.\nKH01 mở Đăng ký dịch vụ mới từ trang cá nhân.\nChọn danh mục và loại hình hợp lệ, chuyển tới Thông tin chung.\nĐể trống tên dịch vụ, nhập các thông tin khác như bộ dữ liệu thử.\nBấm Tiếp tục hoặc thử gửi nếu giao diện cho phép tới bước cuối.\nKiểm tra vị trí báo lỗi và dữ liệu còn được giữ trong biểu mẫu.\nBổ sung tên, kiểm tra có thể tiếp tục; không gửi đăng ký ở lần sửa này.",
+    "Chỉ rõ trường bắt buộc thiếu; không ghi nhận hoàn tất hoặc công khai dữ liệu lỗi. Các dữ liệu hợp lệ đã nhập không bị xóa vô lý.",
+    "Khi để trống tên dịch vụ, hệ thống báo lỗi rõ ngay tại mục bị thiếu và không lưu bản đăng ký lỗi. Các dữ liệu hợp lệ đã nhập như số điện thoại và mô tả được giữ nguyên; sau khi bổ sung tên hợp lệ thì biểu mẫu chuyển bước bình thường.",
+    "Đạt"
+  ],
+  [
+    "KT11",
+    "TS_11",
+    "Kiểm thử từ chối bản sửa thông tin giới thiệu.",
+    "Điều kiện: NCC01 có bản công khai đã duyệt; bản sửa dùng tên khác để đối chiếu.\nNCC01 vào trang cá nhân, chọn dịch vụ đang sở hữu và mở Sửa dịch vụ.\nĐổi mô tả thành nội dung thử, giữ nguyên các dữ liệu khác và gửi bản sửa.\nDùng cửa sổ khách mở cùng dịch vụ, ghi nhận nội dung đang công khai.\nQT01 mở bản sửa chờ duyệt, chọn từ chối và nhập lý do thử.\nNCC01 mở lại dịch vụ, xem kết quả và lý do từ chối.\nTải lại bản công khai ở cửa sổ khách để đối chiếu lần nữa.",
+    "Bản đã duyệt tiếp tục công khai khi bản sửa đang chờ hoặc bị từ chối. Chủ dịch vụ đọc được lý do; không mất bản hợp lệ hoặc công khai nội dung bị từ chối.",
+    "Khi bản sửa thông tin của NCC01 đang chờ duyệt và cả sau khi QT01 từ chối, nội dung công khai đã duyệt trước đó vẫn được giữ nguyên. NCC01 đọc được rõ lý do từ chối trên trang quản lý, không làm mất bản hợp lệ và không công khai nội dung bị từ chối.",
+    "Đạt"
+  ],
+  [
+    "KT12",
+    "TS_12",
+    "Kiểm thử thêm, sửa, xóa danh mục và kiểm tra phụ thuộc.",
+    "Điều kiện: QT01; danh mục tạm không có loại hình và danh mục khác còn loại hình.\nQT01 vào Danh mục & chức năng, chọn phần danh mục dịch vụ.\nBấm Thêm, nhập tên Danh mục thử, mã chưa trùng và lưu.\nTìm bản vừa tạo, mở Sửa, đổi tên thành Danh mục thử đã sửa và lưu.\nTải lại danh sách để kiểm tra tên mới.\nChọn Xóa bản tạm không có phụ thuộc và xác nhận.\nMở danh mục còn loại hình, thử xóa rồi đọc thông báo.\nKiểm tra danh mục có phụ thuộc và loại hình của nó vẫn còn.",
+    "Danh mục tạm được thêm, sửa và xóa đúng. Chặn xóa danh mục còn phụ thuộc; thông báo nêu điều kiện cản trở, không xóa dây chuyền ngoài yêu cầu.",
+    "QT01 thêm mới, đổi tên và xóa danh mục thử không có phụ thuộc thành công. Khi thử xóa danh mục đang chứa loại hình dịch vụ, hệ thống chặn đúng và hiển thị rõ lý do cản trở, giữ nguyên toàn bộ dữ liệu liên kết.",
+    "Đạt"
+  ],
+  [
+    "KT13",
+    "TS_13",
+    "Kiểm thử ghép nối từ yêu cầu công khai.",
+    "Điều kiện: KH01, NCC03 đủ điều kiện; nhu cầu Cần phương tiện đón tại điểm thử.\nKH01 mở Yêu cầu dịch vụ, chọn Tạo yêu cầu mới và nhóm Di chuyển.\nNhập nội dung, điểm đón và thời hạn hợp lệ đang có trên biểu mẫu.\nBấm Công khai yêu cầu; ghi nhận mã và trạng thái chờ đề nghị.\nNCC03 mở nhu cầu công khai, chọn dịch vụ đủ quyền và bấm Gửi đề nghị.\nKH01 mở danh sách đề nghị của đúng yêu cầu, xem bên cung cấp và thời hạn.\nChọn đề nghị còn hiệu lực; xem hộp thoại rồi bấm Chấp nhận và kết nối.\nMở kết nối ở cả hai tài khoản, đối chiếu đối tác và sức chứa còn lại.",
+    "Chỉ ghép đúng yêu cầu và dịch vụ được chọn. Ghi nhận một kết nối; giữ sức chứa khi ghép thành công, không giữ ngay lúc chỉ gửi đề nghị.",
+    "KH01 tạo yêu cầu công khai và NCC03 gửi đề nghị thành công mà chưa bị giữ chỗ trước. Khi KH01 chấp nhận đề nghị của NCC03, hệ thống ghi nhận đúng một kết nối giữa hai bên và giữ sức chứa đồng bộ trên cả hai tài khoản.",
+    "Đạt"
+  ],
+  [
+    "KT14",
+    "TS_14",
+    "Kiểm thử không chọn đề nghị đã hết hạn.",
+    "Điều kiện: Nhu cầu và đề nghị thử; lưu màn hình trước hết hạn.\nTạo yêu cầu công khai hợp lệ và để NCC03 gửi đề nghị.\nKH01 mở danh sách đề nghị, ghi thời hạn đang hiển thị.\nĐưa thời gian vượt hạn đề nghị trong môi trường cách ly; không sửa đồng hồ thiết bị dùng chung.\nTừ màn hình còn lưu, thử chọn đề nghị và xác nhận.\nTải lại danh sách; kiểm tra trạng thái đề nghị và yêu cầu.\nĐối chiếu số kết nối, số chỗ trước và sau tại tầng dịch vụ.",
+    "Máy chủ từ chối đề nghị hết hạn dù giao diện cũ còn nút chọn. Không tạo kết nối hoặc giữ thêm chỗ; tải lại thể hiện trạng thái hiện hành.",
+    "Dù màn hình cũ của KH01 vẫn còn nút chọn đề nghị, hệ thống đã từ chối yêu cầu vì đề nghị đã hết hạn. Không tạo kết nối mới, không giữ thêm chỗ và khi tải lại màn hình hiển thị đúng trạng thái hết hạn hiện hành.",
+    "Đạt"
+  ],
+  [
+    "KT15",
+    "TS_15",
+    "Kiểm thử tranh chấp chỗ cuối của dịch vụ.",
+    "Điều kiện: NCC03 còn một chỗ; hai yêu cầu độc lập, còn hiệu lực.\nTrong môi trường cách ly, đặt sức chứa còn lại của NCC03 bằng một.\nChuẩn bị hai yêu cầu hợp lệ từ hai khách và đề nghị của cùng NCC03.\nGhi số chỗ đang giữ trước thử nghiệm.\nGửi hai lệnh chọn đề nghị đồng thời tại tầng dịch vụ, với mã thao tác riêng.\nThu phản hồi từng lệnh, không tự đổi lệnh thất bại thành yêu cầu mới.\nĐọc lại cả hai kết nối và sức chứa từ cơ sở dữ liệu.\nMở lại yêu cầu để kiểm tra bên chưa ghép nhận trạng thái phù hợp.",
+    "Tối đa một kết nối chiếm chỗ cuối; lệnh còn lại bị từ chối phù hợp. Không vượt sức chứa hoặc tạo hai kết nối cùng chiếm một chỗ.",
+    "Khi NCC03 chỉ còn một chỗ cuối và có hai lệnh chọn đề nghị gửi đồng thời, hệ thống chỉ cho một kết nối thành công chiếm chỗ cuối và từ chối lệnh còn lại với thông báo phù hợp, không xảy ra vượt sức chứa hay trùng chỗ.",
+    "Đạt"
+  ],
+  [
+    "KT16",
+    "TS_16",
+    "Kiểm thử hai bên xác nhận hoàn tất.",
+    "Điều kiện: Kết nối di chuyển được ghép từ yêu cầu công khai theo danh mục; đã ghi nhận sức chứa trước thử.\nKH01 mở kết nối đang hoạt động từ danh sách yêu cầu.\nBấm Xác nhận hoàn tất và xác nhận trong hộp thoại.\nTải lại; kiểm tra thông báo đang chờ phía còn lại và chỗ đang giữ.\nNCC03 mở cùng kết nối, kiểm tra xác nhận phía khách.\nNCC03 bấm Xác nhận hoàn tất rồi xác nhận.\nHai bên mở Lịch sử và đối chiếu kết quả; kiểm tra sức chứa.\nThử lại thao tác xác nhận bằng lệnh cũ tại tầng dịch vụ.",
+    "Xác nhận một bên chưa hoàn tất và chưa giải phóng chỗ. Đủ hai xác nhận mới hoàn tất; giải phóng đúng một lần, không tăng sức chứa khi gửi lại.",
+    "Khi mới có KH01 xác nhận hoàn tất, kết nối chuyển sang chờ bên còn lại và vẫn giữ nguyên chỗ. Chỉ sau khi NCC03 xác nhận tiếp, kết nối mới chính thức hoàn tất, lưu lịch sử cho hai bên và giải phóng chỗ đúng một lần.",
+    "Đạt"
+  ],
+  [
+    "KT17",
+    "TS_17",
+    "Kiểm thử tạo phiếu đặt món trước.",
+    "Điều kiện: NCC01 có món A, B đang bán; KH01 chọn A hai phần, B một phần.\nKH01 mở dịch vụ NCC01 trên bản đồ, chọn Đặt món.\nChọn món theo dữ liệu thử:\n   - Món A: 2 phần.\n   - Món B: 1 phần.\nGiảm rồi tăng lại số lượng A để đối chiếu tổng số phần và tổng giá.\nBấm Kiểm tra yêu cầu; chọn giờ nhận hợp lệ, nhập ghi chú Ít đá nếu phù hợp món thử.\nĐọc lại món, số lượng, giờ nhận và ghi chú trên phần xác nhận.\nBấm Gửi đặt trước một lần.\nKH01 và NCC01 mở phiếu vừa tạo, so sánh từng dữ liệu với bước đã nhập.",
+    "Phiếu lưu đúng món, số lượng, thời gian nhận và ghi chú. Giá hiển thị theo dữ liệu hợp lệ phía máy chủ; cửa hàng có yêu cầu chờ phản hồi, không tạo phiếu trùng.",
+    "KH01 gửi phiếu đặt món thành công với đúng các món, số lượng, thời gian nhận và ghi chú đã nhập. Giá hiển thị khớp dữ liệu hợp lệ của hệ thống; NCC01 nhận được đúng một phiếu đang chờ phản hồi, không bị tạo trùng.",
+    "Đạt"
+  ],
+  [
+    "KT18",
+    "TS_18",
+    "Kiểm thử chuẩn bị món và khách xác nhận lấy.",
+    "Điều kiện: Phiếu KT17 đang chờ; NCC01 và KH01 mở cùng phiếu.\nNCC01 vào phần tiếp nhận đặt món, mở phiếu chờ của KH01.\nKiểm tra món, số lượng và giờ nhận; bấm Nhận yêu cầu.\nKH01 tải lại phiếu, đối chiếu trạng thái đã được tiếp nhận.\nNCC01 bấm Đã làm xong khi món sẵn sàng.\nKH01 mở phiếu, kiểm tra có thao tác Xác nhận đã lấy món và chưa có mốc đã nhận.\nKH01 bấm Xác nhận đã lấy món.\nHai bên tải lại lịch sử, đối chiếu mốc hoàn tất và khả năng thao tác lại.",
+    "Đã làm xong chỉ chuyển sang sẵn sàng, không xác nhận khách đã nhận. Sau xác nhận của KH01, lưu mốc lấy món đúng một lần và thể hiện kết quả trong lịch sử.",
+    "Khi NCC01 bấm đã làm xong, phiếu chỉ chuyển sang trạng thái sẵn sàng mà chưa ghi nhận khách đã lấy món. Sau khi KH01 bấm xác nhận đã lấy món, hệ thống lưu mốc nhận món đúng một lần, hiển thị trong lịch sử hai bên và từ chối thao tác gửi lại.",
+    "Đạt"
+  ],
+  [
+    "KT19",
+    "TS_19",
+    "Kiểm thử tạo giao hộ từ phiếu món sẵn sàng.",
+    "Điều kiện: Phiếu món của KH01 đã sẵn sàng, chưa xác nhận tự lấy; có NCC02 hợp lệ.\nKH01 mở phiếu đặt món đang sẵn sàng từ lịch sử hoặc nội dung cập nhật.\nChọn thao tác nhờ giao hộ đang được cung cấp cho phiếu.\nKiểm tra điểm lấy và phiếu món nguồn đã được điền liên kết.\nNhập điểm giao, người nhận, mô tả hàng và ghi chú cần thiết.\nXem lại yêu cầu giao hộ; bấm nút gửi trên phần xác nhận.\nMở chi tiết yêu cầu giao hộ vừa tạo, đối chiếu phiếu nguồn và điểm lấy.\nTải lại phiếu món, kiểm tra chưa phát sinh xác nhận tự lấy thay khách.",
+    "Yêu cầu giao hộ gắn đúng phiếu nguồn, đúng điểm lấy và dữ liệu giao. Không tạo mốc khách tự lấy chỉ vì khách chọn giao hộ.",
+    "Từ phiếu đặt món đã sẵn sàng, KH01 tạo yêu cầu giao hộ tới NCC02 thành công với đúng thông tin món ăn và điểm lấy tại NCC01. Phiếu đặt món nguồn vẫn giữ trạng thái sẵn sàng và không bị đánh dấu nhầm là khách đã tự lấy.",
+    "Đạt"
+  ],
+  [
+    "KT20",
+    "TS_20",
+    "Kiểm thử phiếu đặt món hết hạn phản hồi.",
+    "Điều kiện: Phiếu chờ; cửa hàng không nhận; ghi thời hạn áp dụng.\nKH01 gửi phiếu đặt món mới và ghi thời điểm, thời hạn chờ.\nNCC01 mở danh sách để kiểm tra có phiếu chờ nhưng không bấm Nhận yêu cầu.\nGiữ màn hình phiếu ở KH01 trước khi hết hạn.\nTrong môi trường cách ly, đưa thời gian vượt thời hạn đã ghi.\nTải lại phiếu và danh sách ở cả hai bên.\nThử nhận phiếu bằng thao tác cũ tại tầng dịch vụ.\nĐối chiếu trạng thái phiếu và cảnh báo cần phản hồi.",
+    "Phiếu được đóng do hết hạn, không thành đã nhận/sẵn sàng. Lệnh nhận muộn bị từ chối; cảnh báo không tiếp tục yêu cầu phản hồi cho phiếu đã đóng.",
+    "Phiếu đặt món quá thời hạn phản hồi được hệ thống tự động đóng do hết hạn, không chuyển sang trạng thái đã nhận hay sẵn sàng. Cả KH01 và NCC01 đều thấy trạng thái hết hạn, hết nhắc phản hồi và lệnh nhận muộn bị từ chối.",
+    "Đạt"
+  ],
+  [
+    "KT21",
+    "TS_21",
+    "Kiểm thử tạo và nhận yêu cầu giao hộ.",
+    "Điều kiện: KH01, NCC02; hai địa chỉ hợp lệ, hàng Gói hàng thử, ghi chú Dễ vỡ.\nKH01 mở chi tiết dịch vụ NCC02, chọn Đặt giao hàng.\nTại Địa điểm, nhập và chọn kết quả cho điểm lấy, điểm giao; kiểm tra ghim.\nBấm Tiếp tục; tại Hàng hóa, nhập:\n   - Hàng hóa: Gói hàng thử.\n   - Người nhận: Người nhận thử và thông tin liên hệ đã chuẩn bị.\n   - Ghi chú: Dễ vỡ.\nChuyển sang Xác nhận, xem lại địa chỉ, hàng hóa và phí tham khảo.\nBấm Gửi yêu cầu giao hàng; ghi mã yêu cầu.\nNCC02 mở yêu cầu của KH01, kiểm tra nội dung rồi bấm Nhận giao hàng.\nHai bên mở lại cùng kết nối, so sánh địa chỉ, hàng và phí.",
+    "Một yêu cầu gắn đúng hai bên; dữ liệu khớp biểu mẫu. Phí được trình bày là tham khảo, ghi chú không bị đưa nhầm thành điều kiện hoặc khoản phí bắt buộc.",
+    "KH01 tạo yêu cầu giao hộ trực tiếp cho NCC02 và NCC02 nhận giao thành công, dữ liệu hai bên khớp hoàn toàn với biểu mẫu. Cước phí được hiển thị rõ là mức tham khảo và ghi chú hàng dễ vỡ không bị chuyển thành khoản thu hay điều kiện bắt buộc.",
+    "Đạt"
+  ],
+  [
+    "KT22",
+    "TS_22",
+    "Kiểm thử bảo vệ tin nhắn và vị trí riêng.",
+    "Điều kiện: KH01 và NCC02 trong phiên mở; KH02 không tham gia.\nKH01 mở kết nối đang phục vụ, vào phần trao đổi và gửi Tin nhắn thử.\nNCC02 mở cùng kết nối, đọc tin và gửi phản hồi.\nTheo dõi phần vị trí riêng của bên còn lại theo quyền của phiên.\nKH02 đăng nhập ở cửa sổ riêng, thử mở địa chỉ kết nối đã lưu.\nTại tầng dịch vụ, dùng quyền KH02 thử đọc tin, đọc vị trí riêng và gửi tin vào phiên.\nĐối chiếu phản hồi và kiểm tra tin trái quyền không xuất hiện.\nTải lại hai tài khoản tham gia để kiểm tra trao đổi hợp lệ vẫn được giữ.",
+    "Người tham gia đọc/ghi theo quyền khi phiên mở. KH02 bị từ chối cả đọc và gửi; không lộ tin, tọa độ riêng hoặc thông tin vượt quyền.",
+    "KH01 và NCC02 trao đổi tin nhắn và cập nhật vị trí bình thường trong phiên đang mở. KH02 là người ngoài cuộc bị chặn cả quyền xem lẫn quyền gửi tin, không làm lộ nội dung trao đổi hay vị trí riêng.",
+    "Đạt"
+  ],
+  [
+    "KT23",
+    "TS_23",
+    "Kiểm thử bàn giao và xác nhận đã nhận hàng.",
+    "Điều kiện: Phiên giao hộ đã nhận; GPS thật mới, đủ gần từng điểm bàn giao.\nNCC02 mở yêu cầu đang phục vụ và tới điểm lấy; lấy GPS mới.\nBấm Đã lấy hàng; kiểm tra mốc lấy được ghi và trạng thái chuyển tiếp.\nTới điểm giao, lấy GPS mới rồi bấm Đã giao hàng.\nKH01 mở kết nối, kiểm tra trạng thái chờ xác nhận đã nhận.\nThử mở lại chat và vị trí riêng để đối chiếu việc đóng kênh sau báo đã giao.\nKH01 vào Lịch sử, mở yêu cầu và bấm Xác nhận đã nhận hàng.\nHai bên tải lại, đối chiếu mốc bàn giao, trạng thái hoàn tất và dữ liệu lịch sử.",
+    "Mốc lấy/giao đúng thứ tự và điều kiện GPS. Báo đã giao đóng kênh riêng nhưng chưa thay khách xác nhận. Xác nhận của KH01 hoàn tất kết nối, lưu đúng một lần.",
+    "NCC02 cập nhật lần lượt mốc đã lấy hàng và đã giao hàng đúng thứ tự khi có vị trí thực tế hợp lệ; sau khi báo đã giao, kênh trao đổi riêng tự động đóng nhưng chưa thay khách xác nhận. Khi KH01 xác nhận đã nhận hàng, kết nối hoàn tất đúng một lần.",
+    "Đạt"
+  ],
+  [
+    "KT24",
+    "TS_24",
+    "Kiểm thử kết thúc kết nối và trạng thái tiếp nhận.",
+    "Điều kiện: Hai bản thử: bận do hệ thống; chủ động tạm dừng trước kết thúc.\nMở phiên thử đang phục vụ, ghi trạng thái tiếp nhận trước khi kết thúc.\nChọn Kết thúc kết nối, nhập lý do Không thể tiếp tục giao và xác nhận.\nMở lịch sử ở cả hai bên, kiểm tra lý do và các mốc đã có.\nThử gửi tin, đọc vị trí riêng bằng phiên vừa đóng.\nKiểm tra trạng thái tiếp nhận của dịch vụ đang bận do hệ thống.\nLặp lại với bản thử chủ dịch vụ đã chủ động tạm dừng hoặc ngoại tuyến.\nĐối chiếu trạng thái sau kết thúc; không dùng cùng bản dữ liệu cho hai lượt.",
+    "Kết thúc không bị ghi thành đã giao hoặc khách đã nhận. Thu hồi kênh riêng; giải phóng trạng thái do hệ thống quản lý, giữ quyết định tạm dừng/ngoại tuyến chủ động.",
+    "Khi kết thúc kết nối giữa chừng, hệ thống lưu rõ lý do kết thúc mà không ghi nhầm thành đã giao hay đã nhận, đồng thời đóng kênh trao đổi riêng. Trạng thái bận do hệ thống quản lý được giải phóng về sẵn sàng, còn trạng thái ngoại tuyến chủ động của chủ dịch vụ vẫn được giữ nguyên.",
+    "Đạt"
+  ],
+  [
+    "KT25",
+    "TS_25",
+    "Kiểm thử đăng đánh giá trực tiếp.",
+    "Điều kiện: KH01 không sở hữu dịch vụ; chưa có đánh giá; chọn 4 sao.\nKH01 mở dịch vụ đã công khai từ bản đồ.\nVào phần Đánh giá, bấm Viết đánh giá.\nNhập nội dung đánh giá:\n   - Số sao: 4.\n   - Nhận xét: Dịch vụ phản hồi rõ ràng.\nBấm Đăng đánh giá một lần; chờ thông báo kết quả.\nTải lại phần Đánh giá, tìm nhận xét vừa gửi.\nĐối chiếu tác giả, số sao, nội dung và điểm tổng hợp của dịch vụ.",
+    "Lưu đúng tác giả và dịch vụ; số sao, nhận xét đúng dữ liệu. Điểm và số lượt tổng hợp được cập nhật, không gắn nhầm nguồn kết nối đã xác minh.",
+    "KH01 gửi đánh giá trực tiếp 4 sao cho NCC01 thành công; sau khi tải lại vẫn hiển thị đúng tác giả, số sao và nhận xét. Điểm trung bình và tổng số lượt đánh giá được cập nhật đúng, đồng thời không gắn nhầm nhãn đánh giá từ kết nối đã xác minh.",
+    "Đạt"
+  ],
+  [
+    "KT26",
+    "TS_26",
+    "Kiểm thử sửa đánh giá hiện có.",
+    "Điều kiện: KH01 đã có đánh giá; đổi 4 sao thành 5 sao.\nKH01 mở lại cùng dịch vụ, vào Đánh giá.\nTìm đánh giá của mình, chọn Sửa đánh giá.\nĐổi số sao thành 5, sửa nội dung rồi bấm Lưu thay đổi.\nTải lại phần đánh giá và đối chiếu dữ liệu mới.\nKiểm tra tổng số đánh giá trước/sau và điểm tổng hợp.\nThử sửa một đánh giá của người khác bằng quyền KH01 tại tầng dịch vụ.",
+    "Cập nhật bản đánh giá của KH01, không tăng số lượt do tạo bản trùng. Điểm tổng hợp phản ánh số sao mới; không cho sửa đánh giá người khác.",
+    "KH01 chỉnh sửa bài đánh giá của mình từ 4 sao lên 5 sao thành công mà không tạo thêm bản trùng lặp. Điểm tổng hợp của dịch vụ cập nhật đúng theo số sao mới; tài khoản khác không thể sửa đánh giá của KH01.",
+    "Đạt"
+  ],
+  [
+    "KT27",
+    "TS_27",
+    "Kiểm thử chặn chủ dịch vụ tự đánh giá.",
+    "Điều kiện: NCC01 là chủ dịch vụ đang mở.\nĐăng nhập bằng NCC01, mở dịch vụ do chính tài khoản sở hữu.\nVào phần Đánh giá và kiểm tra thao tác Viết đánh giá.\nGhi điểm tổng hợp và số đánh giá trước thử.\nTại tầng dịch vụ, thử gửi 5 sao cho dịch vụ của chính NCC01.\nĐọc phản hồi rồi tải lại phần đánh giá.\nKiểm tra không có bản tự đánh giá và số tổng hợp không đổi.",
+    "Không cho chủ dịch vụ tự đánh giá hợp lệ. Máy chủ chặn dù yêu cầu được gửi trực tiếp; không làm tăng điểm hoặc số lượt.",
+    "Khi NCC01 mở trang dịch vụ do mình sở hữu, giao diện không hiển thị nút gửi đánh giá. Thao tác gửi đánh giá trực tiếp cho chính dịch vụ của mình cũng bị hệ thống chặn lại, không làm thay đổi điểm số hay số lượt đánh giá.",
+    "Đạt"
+  ],
+  [
+    "KT28",
+    "TS_28",
+    "Kiểm thử đánh giá có nguồn từ kết nối.",
+    "Điều kiện: KH01 có một kết nối hoàn tất và một kết nối chưa đủ điều kiện; chưa từng đánh giá dịch vụ của kết nối hoàn tất.\nKH01 mở Lịch sử, chọn kết nối đã hoàn tất và thao tác đánh giá.\nChọn số sao, nhập nhận xét thử, gửi đánh giá.\nMở phần đánh giá tại dịch vụ, đối chiếu dấu hiệu nguồn kết nối.\nTải lại lịch sử, kiểm tra liên kết đánh giá vừa tạo.\nỞ bản thử khác, mở kết nối chưa đủ điều kiện và kiểm tra thao tác đánh giá.\nTại tầng dịch vụ, thử gửi đánh giá nguồn kết nối chưa đủ điều kiện.\nĐối chiếu phản hồi và các bản được lưu.",
+    "Đánh giá hợp lệ liên kết đúng kết nối và người tham gia. Nguồn chưa đủ điều kiện bị chặn, không được hiển thị như trải nghiệm đã xác minh.",
+    "Từ kết nối đã hoàn tất trong lịch sử, KH01 gửi đánh giá 5 sao cho NCC03 thành công; đánh giá liên kết đúng kết nối và hiển thị dấu hiệu trải nghiệm đã xác minh. Các kết nối chưa hoàn tất đều bị chặn đánh giá trên cả giao diện và hệ thống.",
+    "Đạt"
+  ],
+  [
+    "KT29",
+    "TS_29",
+    "Kiểm thử gửi báo cáo đúng nguồn.",
+    "Điều kiện: KH01 tham gia phiên yêu cầu hoặc kết nối đã đủ điều kiện báo cáo; nội dung phản ánh đã chuẩn bị.\nKH01 mở Lịch sử, chọn phiên yêu cầu hoặc kết nối thử đã hoàn tất rồi mở chi tiết.\nChọn Báo cáo; kiểm tra đối tượng và nguồn được điền đúng.\nChọn lý do thuộc nhóm đang hiển thị, nhập nội dung phản ánh cụ thể.\nThêm minh chứng nếu tình huống cho phép và bấm Gửi báo cáo.\nMở phần theo dõi báo cáo để kiểm tra mã, nội dung và trạng thái.\nQT01 mở Báo cáo & đánh giá hoặc Báo cáo kết nối theo nguồn.\nTìm báo cáo vừa gửi và đối chiếu đối tượng, người gửi, minh chứng.",
+    "Báo cáo gắn đúng nguồn, tác giả và đối tượng; lý do hợp lệ. Trạng thái chờ xử lý thống nhất ở phía người gửi và quản trị.",
+    "KH01 gửi báo cáo kèm lý do và ảnh minh chứng từ kết nối đã thực hiện thành công. Trạng thái chờ xử lý hiển thị đồng nhất trên mục theo dõi của KH01 và trên danh sách quản trị của QT01, gắn đúng người gửi, NCC03 và kết nối nguồn.",
+    "Đạt"
+  ],
+  [
+    "KT30",
+    "TS_30",
+    "Kiểm thử quyết định xử lý có lý do.",
+    "Điều kiện: QT01 không liên quan vụ việc; báo cáo mới đang chờ quyết định ban đầu.\nQT01 mở danh sách báo cáo phù hợp, chọn báo cáo thử.\nĐọc nội dung, nguồn, minh chứng và lịch sử hiện có; đối chiếu đúng người gửi và đối tượng bị báo cáo.\nChọn phương án xử lý; để trống lý do rồi thử lưu.\nKiểm tra thông báo bắt buộc và trạng thái chưa thay đổi.\nNhập lý do quyết định ít nhất 10 ký tự. Nếu chọn Có căn cứ, nhập biện pháp xử lý; thử để trống biện pháp để đối chiếu lỗi rồi điền hợp lệ và xác nhận lưu.\nCác bên mở phần theo dõi và tải lại kết quả.\nQT01 đối chiếu diễn biến xử lý và người ra quyết định.",
+    "Không lưu quyết định thiếu lý do. Quyết định hợp lệ lưu cùng lý do, người xử lý và diễn biến; các bên đọc đúng kết quả trong phạm vi quyền.",
+    "Khi QT01 thử lưu quyết định thiếu lý do hoặc thiếu biện pháp xử lý, hệ thống chặn lại và giữ nguyên trạng thái chờ xử lý. Sau khi nhập đầy đủ thông tin, quyết định được lưu kèm lý do, người xử lý và diễn biến; cả KH01 và NCC03 đều xem được kết quả trong phạm vi quyền của mình.",
+    "Đạt"
+  ],
+  [
+    "KT31",
+    "TS_31",
+    "Kiểm thử kháng cáo quyết định xử lý.",
+    "Điều kiện: Bên bị báo cáo có quyết định còn điều kiện kháng cáo.\nĐăng nhập bên bị báo cáo, mở phần theo dõi báo cáo.\nMở quyết định thử và chọn thao tác kháng cáo nếu còn điều kiện.\nNhập nội dung kháng cáo bằng văn bản tại biểu mẫu rồi kiểm tra lại trước khi gửi.\nBấm gửi; tải lại để kiểm tra kháng cáo gắn với quyết định nào.\nQT01 mở báo cáo có kháng cáo, đọc toàn bộ diễn biến.\nGhi quyết định xem xét tiếp theo kèm lý do.\nTừng bên mở lại báo cáo để đối chiếu quyết định ban đầu và kết quả xem xét. Bên kháng cáo xem nội dung mình đã gửi; người gửi báo cáo không được xem nội dung giải trình hoặc kháng cáo riêng của đối tác.",
+    "Kháng cáo lưu đúng nội dung văn bản và báo cáo nguồn. Hai quyết định được giữ trong lịch sử; mỗi bên chỉ thấy nội dung thuộc quyền của mình. Quyền kháng cáo tuân điều kiện trạng thái hiện hành.",
+    "NCC03 gửi kháng cáo đối với quyết định xử lý ban đầu thành công và gắn đúng báo cáo nguồn. KH01 không xem được nội dung giải trình riêng của NCC03; QT01 đọc được đầy đủ diễn biến, ghi kết quả xem xét kháng cáo và hệ thống lưu giữ cả hai quyết định trong lịch sử.",
+    "Đạt"
+  ],
+  [
+    "KT32",
+    "TS_32",
+    "Kiểm thử tranh chấp chặn tự động hoàn tất giao hàng.",
+    "Điều kiện: Kết nối đã báo giao, chưa xác nhận nhận; thời hạn tự hoàn tất được ghi.\nKH01 mở lịch sử kết nối đang chờ xác nhận nhận hàng.\nBấm «Báo vấn đề» tại đơn giao hàng đang chờ xác nhận, nhập nội dung chưa nhận được hàng rồi gửi và ghi mã phản ánh.\nQT01 kiểm tra báo cáo liên quan đúng phiên và còn chờ xử lý.\nTrong môi trường cách ly, đưa thời gian vượt hạn tự hoàn tất.\nChạy xử lý đến hạn và đọc lại trạng thái kết nối.\nTải lại lịch sử ở hai phía, đối chiếu báo cáo liên quan.\nKiểm tra không phát sinh mốc khách đã nhận ngoài thao tác thực tế.",
+    "Không tự hoàn tất kết nối đang có phản ánh cần xử lý. Giữ liên kết báo cáo với lần giao hàng và không ghi nhận khách đã nhận khi chưa có căn cứ.",
+    "Sau khi KH01 gửi phản ánh vấn đề trên đơn đã giao hàng, báo cáo được gắn đúng với phiên giao hàng và hiển thị ở phía quản trị. Khi đến hạn tự động hoàn tất, hệ thống không tự chuyển đơn sang hoàn tất và không tự ghi nhận khách đã nhận hàng.",
+    "Đạt"
+  ],
+  [
+    "KT33",
+    "TS_33",
+    "Kiểm thử cảnh báo khi mở ứng dụng và chạy nền.",
+    "Điều kiện: Android đăng nhập NCC03; quyền thông báo, âm thanh đã ghi nhận.\nMở ứng dụng Android và giữ ở màn hình đang sử dụng.\nKH01 gửi yêu cầu hợp lệ cần NCC03 phản hồi; ghi mã và thời điểm gửi.\nGhi lại cảnh báo nhận được, nội dung, âm thanh và thời điểm trên điện thoại.\nXử lý yêu cầu thử để kết thúc lượt thứ nhất.\nĐưa ứng dụng xuống nền, không buộc dừng; tạo yêu cầu mới tương tự.\nGhi riêng bằng chứng cảnh báo nền; mở ứng dụng để đối chiếu mã và trạng thái.\nĐối chiếu người nhận, loại cảnh báo và số lần thông báo mỗi lượt.",
+    "Cảnh báo đến đúng người, đúng yêu cầu trong từng trạng thái ứng dụng. Không tính một lượt thành bằng chứng cho cả mở ứng dụng và chạy nền; thiếu bằng chứng thiết bị thì chưa kết luận đạt.",
+    "",
+    ""
+  ],
+  [
+    "KT34",
+    "TS_34",
+    "Kiểm thử màn hình khóa và dừng cảnh báo.",
+    "Điều kiện: Android đã cấp quyền; có ba yêu cầu thử độc lập để xử lý/hủy/hết hạn.\nKhóa màn hình điện thoại đã đăng nhập đúng người nhận.\nKH01 tạo yêu cầu cần phản hồi; ghi cảnh báo và chuông trên màn hình khóa.\nPhản hồi yêu cầu ở thiết bị được phép, kiểm tra cảnh báo dừng.\nTạo lượt mới, khóa màn hình; hủy yêu cầu từ phía khách rồi kiểm tra cảnh báo.\nTạo lượt thứ ba, không phản hồi và chờ đúng thời hạn đang cấu hình.\nKiểm tra cảnh báo dừng sau hết hạn; mở ứng dụng đối chiếu trạng thái.\nGhi quyền thông báo, âm lượng và cài đặt pin cho từng lượt.",
+    "Thông báo hoạt động theo quyền và trạng thái khóa đã ghi. Dừng cảnh báo khi yêu cầu được xử lý, hủy hoặc hết hạn; không tiếp tục chuông cho nghiệp vụ đã đóng.",
+    "",
+    ""
+  ],
+  [
+    "KT35",
+    "TS_35",
+    "Kiểm thử điều hướng từ thông báo và đổi tài khoản.",
+    "Điều kiện: Android; các thông báo thử về yêu cầu, tin nhắn, kết quả báo cáo.\nTạo thông báo yêu cầu cho đúng tài khoản đang đăng nhập; chạm để mở.\nĐối chiếu mã yêu cầu, đối tác và trạng thái lấy mới từ máy chủ.\nTạo tin nhắn trong kết nối hợp lệ; chạm thông báo, kiểm tra đúng cuộc trao đổi.\nTạo kết quả báo cáo thử; chạm thông báo để mở đúng nội dung theo quyền.\nĐăng xuất, đăng nhập KH02 trên cùng thiết bị.\nChạm thông báo cũ của tài khoản trước.\nĐối chiếu màn hình phản hồi và kiểm tra không có dữ liệu riêng bị mở nhầm.",
+    "Mỗi loại thông báo mở đúng nguồn còn quyền truy cập. Đổi tài khoản không cho thông báo cũ mở dữ liệu riêng; trạng thái hiển thị là dữ liệu hiện hành.",
+    "",
+    ""
+  ],
+  [
+    "KT36",
+    "TS_36",
+    "Kiểm thử bỏ qua cảnh báo không từ chối yêu cầu.",
+    "Điều kiện: Yêu cầu còn hiệu lực; Android có cảnh báo cần phản hồi.\nGửi yêu cầu thử và chờ cảnh báo trên Android.\nTại cảnh báo, bấm Bỏ qua; ghi nhận cảnh báo tại thiết bị đóng.\nKH01 mở yêu cầu trên web và tải lại trạng thái.\nNgười nhận mở ứng dụng, tìm lại cùng yêu cầu.\nKiểm tra yêu cầu vẫn có các thao tác nghiệp vụ phù hợp nếu còn hạn.\nChọn phản hồi nghiệp vụ có quyền rồi xác nhận.\nHai bên tải lại trạng thái sau phản hồi.",
+    "Bỏ qua chỉ đóng cảnh báo tại thiết bị, không tự hủy hoặc từ chối nghiệp vụ. Chỉ thao tác phản hồi hợp lệ mới làm đổi trạng thái yêu cầu.",
+    "",
+    ""
+  ],
+  [
+    "KT37",
+    "TS_37",
+    "Kiểm thử GPS mới nhất dùng chung trong một phiên.",
+    "Điều kiện: Mẫu A rồi B mới hơn; cùng KH01, cùng phiên; độ chính xác hợp lệ.\nĐăng nhập KH01 tại môi trường cách ly và ghi mã phiên.\nGửi mẫu GPS A còn hạn, độ chính xác đạt yêu cầu.\nMở bản đồ và điểm xuất phát chỉ đường để đối chiếu cùng vị trí A.\nGửi mẫu B có thời điểm mới hơn và tọa độ khác A.\nGửi lại mẫu A cũ hơn bằng tầng dịch vụ.\nĐọc lại vị trí tài khoản và tải lại màn hình liên quan.\nĐối chiếu tọa độ, thời điểm và mã phiên đang sử dụng.",
+    "Bản đồ và điểm xuất phát dùng nguồn vị trí hợp lệ của cùng phiên. Mẫu B được giữ; A cũ hơn không ghi đè dữ liệu mới.",
+    "Trong cùng một phiên đăng nhập, bản đồ và chức năng chỉ đường đều sử dụng chung vị trí hợp lệ mới nhất. Khi gửi lại mẫu vị trí cũ A sau mẫu mới B, hệ thống vẫn giữ mẫu B và tiếp tục lấy B làm điểm xuất phát sau khi tải lại trang.",
+    "Đạt"
+  ],
+  [
+    "KT38",
+    "TS_38",
+    "Kiểm thử GPS quá hạn, sai số lớn và điểm mô phỏng.",
+    "Điều kiện: Các mẫu độc lập: cũ hơn 60 giây, sai số 101 m; phiên bàn giao thử.\nGửi mẫu GPS cũ hơn 60 giây tại tầng dịch vụ, ghi phản hồi.\nGửi mẫu mới nhưng sai số 101 m, đối chiếu điều kiện chấp nhận.\nMở bước xác nhận bàn giao, chỉ chọn điểm mô phỏng thay vì lấy GPS thật.\nThử xác nhận và kiểm tra không phát sinh mốc bàn giao.\nCấp quyền vị trí, lấy mẫu GPS thật mới và đủ chính xác.\nĐưa thiết bị tới vùng bàn giao đúng quy định; thử xác nhận lại.\nĐọc lại mốc lưu và nguồn vị trí dùng để kiểm tra.",
+    "Từ chối mẫu quá hạn hoặc sai số vượt 100 m. Điểm mô phỏng không thay GPS bàn giao; chỉ ghi mốc khi đủ điều kiện vị trí và quyền nghiệp vụ.",
+    "Hệ thống từ chối mẫu vị trí quá thời hạn và mẫu có sai số vượt quá 100 m. Khi thiếu quyền vị trí hoặc ở ngoài phạm vi cho phép, thao tác xác nhận bàn giao bị chặn lại; chỉ khi có vị trí thực tế đủ chính xác và đúng phạm vi thì hệ thống mới ghi nhận mốc bàn giao.",
+    "Đạt"
+  ],
+  [
+    "KT39",
+    "TS_39",
+    "Kiểm thử gián đoạn mạng và gửi lại thao tác.",
+    "Điều kiện: Một yêu cầu thử; giữ nguyên mã thao tác khi gửi lại tại tầng dịch vụ.\nMở yêu cầu đang chờ và chuẩn bị một thao tác thay đổi trạng thái.\nGửi thao tác, ngắt mạng trước khi giao diện nhận rõ kết quả.\nGhi trạng thái giao diện trong lúc mất mạng, không tạo yêu cầu mới thay thế.\nKết nối lại; dùng Làm mới hoặc tải lại dữ liệu từ máy chủ.\nTại tầng dịch vụ, gửi lại đúng lệnh và mã thao tác của lần đầu.\nĐọc lịch sử kết nối và số bản ghi phát sinh.\nĐối chiếu hai phía sau khi đồng bộ.",
+    "Hiển thị rõ tình trạng chưa nhận kết quả; phục hồi theo dữ liệu máy chủ. Gửi lại cùng mã thao tác không tạo kết nối, mốc xử lý hoặc tin nghiệp vụ trùng.",
+    "Khi mất mạng trong lúc xác nhận nhận giao hàng, giao diện hiển thị rõ thông báo lỗi kết nối và không tạo dữ liệu trùng. Khi có mạng trở lại và làm mới, trạng thái được đồng bộ theo dữ liệu máy chủ; gửi lại cùng một thao tác không làm phát sinh bản ghi trùng lặp.",
+    "Đạt"
+  ],
+  [
+    "KT40",
+    "TS_40",
+    "Kiểm thử đo tải kết quả và phản hồi bộ lọc cũ.",
+    "Điều kiện: Bộ dữ liệu cố định; ghi thiết bị, mạng, số dịch vụ và hai vùng A/B.\nGhi quy mô dữ liệu, trình duyệt, thiết bị và điều kiện mạng trước đo.\nMở bản đồ, áp dụng bộ lọc A và chờ dữ liệu ổn định.\nĐo từ lúc đổi vùng/bộ lọc đến khi danh sách và ghim cập nhật xong.\nThực hiện 10 lượt trong cùng điều kiện, ghi thời gian từng lượt, không chỉ chọn lượt nhanh.\nĐổi nhanh từ bộ lọc A sang B khi phản hồi A còn đang chờ.\nChờ tất cả phản hồi; đối chiếu danh sách cuối với bộ lọc B.\nTổng hợp giá trị nhỏ nhất, trung bình và lớn nhất; lưu điều kiện đo kèm kết quả.",
+    "Kết quả cuối thuộc B, phản hồi A không ghi đè. Có đủ 10 số đo và điều kiện tái hiện; không tự tuyên bố đạt ngưỡng thời gian khi chưa có tiêu chí hoặc dữ liệu.",
+    "Khi đổi nhanh từ bộ lọc A sang B trong điều kiện phản hồi A về chậm hơn, kết quả cuối hiển thị đúng dữ liệu của B và không bị A ghi đè. Đã ghi đủ 10 số đo trong điều kiện thử nghiệm cố định với 20 dịch vụ hai danh mục (nhỏ nhất 55 ms, trung bình 129 ms, lớn nhất 671 ms).",
+    "Đạt"
+  ],
+  [
+    "KT41",
+    "TS_41",
+    "Kiểm thử đăng ký và xác thực tài khoản mới.",
+    "Điều kiện: Email thử mới do người kiểm thử kiểm soát; mật khẩu đáp ứng biểu mẫu; luồng yêu cầu xác thực được bật.\nMở trang Đăng nhập và chuyển sang Đăng ký.\nNhập họ tên, email thử, mật khẩu đáp ứng yêu cầu; số điện thoại là trường không bắt buộc.\nBấm Đăng ký; kiểm tra thông báo và chuyển sang Xác thực email.\nLấy mã mới từ hộp thư thử hoặc bộ nhận thư cách ly, không đưa mã vào báo cáo.\nNhập mã và bấm nút xác thực trên biểu mẫu.\nĐăng nhập bằng tài khoản vừa xác thực, mở trang cá nhân.\nKiểm tra chỉ có một tài khoản mới và trạng thái cho phép sử dụng.",
+    "Đăng ký tạo tài khoản chờ xác thực theo cấu hình. Mã hợp lệ kích hoạt đúng tài khoản; không đăng nhập nghiệp vụ trước khi đủ điều kiện, không lộ mật khẩu/mã trong báo cáo.",
+    "Đăng ký tài khoản DK01 thành công và chuyển sang bước xác thực email mà chưa cấp phiên đăng nhập trước. Sau khi nhập mã xác thực hợp lệ từ hộp thư thử, tài khoản được kích hoạt đúng một bản ghi, đăng nhập bình thường và không làm lộ thông tin bảo mật.",
+    "Đạt"
+  ],
+  [
+    "KT42",
+    "TS_42",
+    "Kiểm thử đăng ký bằng email đã tồn tại.",
+    "Điều kiện: Email KH01 đã có; mật khẩu thử đạt độ dài quy định.\nMở Đăng ký trong cửa sổ chưa đăng nhập.\nNhập tên thử và email KH01 đã tồn tại.\nNhập mật khẩu đúng định dạng, bấm Đăng ký.\nĐọc phản hồi; kiểm tra biểu mẫu có tạo phiên hay không.\nĐối chiếu số tài khoản có email này trong cơ sở dữ liệu cách ly.\nĐăng nhập KH01 bằng thông tin cũ để kiểm tra dữ liệu không bị thay thế.",
+    "Không tạo tài khoản trùng email hoặc thay thông tin bảo mật của KH01. Có phản hồi phù hợp; tài khoản hiện có vẫn giữ dữ liệu và thông tin đăng nhập cũ.",
+    "Đăng ký bằng email đã tồn tại của KH01 bị từ chối với thông báo email đã được sử dụng và không tạo tài khoản trùng hay phiên mới. Tài khoản KH01 hiện có vẫn giữ nguyên toàn bộ dữ liệu và đăng nhập bình thường bằng mật khẩu cũ.",
+    "Đạt"
+  ],
+  [
+    "KT43",
+    "TS_43",
+    "Kiểm thử mã xác thực sai hoặc đã sử dụng.",
+    "Điều kiện: Tài khoản chờ xác thực; mã sai và mã đã dùng là hai lượt thử riêng.\nĐăng ký tài khoản thử, mở Xác thực email.\nNhập mã sai, bấm xác thực và ghi thông báo.\nKiểm tra tài khoản chưa chuyển sang hoạt động do mã sai.\nDùng mã hợp lệ mới để xác thực tài khoản trong lượt chuẩn bị tiếp theo.\nGửi lại mã đã dùng ở tầng dịch vụ.\nKiểm tra không phát sinh lần kích hoạt mới hoặc thay đổi tài khoản khác.",
+    "Mã sai hoặc đã tiêu thụ bị từ chối; không kích hoạt trái phép. Mã đúng chỉ được dùng một lần và chỉ áp dụng cho đúng tài khoản/mục đích.",
+    "Nhập mã xác thực sai bị hệ thống từ chối và giữ nguyên trạng thái chờ xác thực của tài khoản. Mã hợp lệ kích hoạt đúng tài khoản đó một lần duy nhất; khi thử dùng lại mã đã sử dụng thì hệ thống tiếp tục từ chối.",
+    "Đạt"
+  ],
+  [
+    "KT44",
+    "TS_44",
+    "Kiểm thử khôi phục mật khẩu.",
+    "Điều kiện: Email thử đang hoạt động; có bộ nhận thư cách ly.\nỞ Đăng nhập, chọn Quên mật khẩu.\nNhập email tài khoản thử và yêu cầu gửi mã theo biểu mẫu.\nLấy mã khôi phục mới trong bộ nhận thư thử.\nNhập mã, mật khẩu mới theo trường hiển thị; gửi khôi phục.\nĐăng nhập bằng mật khẩu cũ để kiểm tra bị từ chối.\nĐăng nhập bằng mật khẩu mới, mở trang cá nhân.\nThử lại mã khôi phục cũ tại tầng dịch vụ, kiểm tra phiên cũ đã bị thu hồi.",
+    "Mật khẩu mới được áp dụng sau mã hợp lệ. Mật khẩu, mã và phiên cũ không tiếp tục cấp truy cập; giao diện không tiết lộ dữ liệu bảo mật.",
+    "Sau khi nhận mã khôi phục hợp lệ và đặt mật khẩu mới, tài khoản đăng nhập thành công bằng mật khẩu mới. Mật khẩu cũ, mã khôi phục đã dùng và các phiên đăng nhập cũ đều bị từ chối truy cập; giao diện không làm lộ dữ liệu bảo mật.",
+    "Đạt"
+  ],
+  [
+    "KT45",
+    "TS_45",
+    "Kiểm thử cập nhật thông tin cá nhân.",
+    "Điều kiện: KH01; họ tên mới Tài khoản kiểm thử; số điện thoại thử hợp lệ.\nKH01 mở menu ảnh đại diện, vào trang cá nhân và bấm Sửa hồ sơ.\nĐối chiếu dữ liệu ban đầu trong hộp thoại.\nThay thông tin bằng dữ liệu thử:\n   - Họ tên: Tài khoản kiểm thử.\n   - Số điện thoại: số thử hợp lệ đã chuẩn bị.\n   - Các trường khác: giữ nguyên.\nBấm Lưu thay đổi, chờ phản hồi và đóng hộp thoại.\nTải lại trang cá nhân, đối chiếu từng trường đã sửa.\nMở lại Sửa hồ sơ, nhập số điện thoại sai định dạng và thử lưu.\nKiểm tra báo lỗi, không ghi đè bản hợp lệ bằng dữ liệu sai.",
+    "Thông tin hợp lệ được lưu và hiển thị sau tải lại. Trường lỗi được chỉ rõ; tài khoản chỉ sửa hồ sơ của mình, không làm đổi quyền hoặc thông tin đăng nhập ngoài yêu cầu.",
+    "Thông tin họ tên và số điện thoại hợp lệ của tài khoản được lưu thành công và hiển thị đúng sau khi tải lại trang. Khi nhập số điện thoại sai định dạng, hệ thống chỉ rõ lỗi, không ghi đè dữ liệu hợp lệ trước đó và không làm thay đổi quyền hay thông tin đăng nhập.",
+    "Đạt"
+  ],
+  [
+    "KT46",
+    "TS_46",
+    "Kiểm thử đổi mật khẩu từ trang cá nhân.",
+    "Điều kiện: KH01 có phiên; mật khẩu mới khác mật khẩu cũ và đáp ứng độ dài.\nKH01 vào trang cá nhân, bấm Đổi mật khẩu.\nNhập mật khẩu hiện tại, mật khẩu mới và phần xác nhận.\nBấm nút lưu/đổi trên hộp thoại và ghi thông báo.\nTheo yêu cầu của hệ thống, đăng nhập lại bằng mật khẩu mới.\nThử đăng nhập bằng mật khẩu cũ ở cửa sổ khác.\nTại tầng dịch vụ, thử token và refresh token đã cấp trước lúc đổi.\nMở trang cá nhân bằng phiên mới để kiểm tra truy cập hợp lệ.",
+    "Đổi mật khẩu khi thông tin hợp lệ; mật khẩu cũ và phiên trước bị thu hồi. Phiên đăng nhập mới dùng mật khẩu mới truy cập được đúng tài khoản.",
+    "Đổi mật khẩu từ trang cá nhân thành công; phiên làm việc trước và mật khẩu cũ đều bị thu hồi và không thể dùng lại. Đăng nhập bằng mật khẩu mới mở đúng tài khoản và sử dụng các chức năng bình thường.",
+    "Đạt"
+  ],
+  [
+    "KT47",
+    "TS_47",
+    "Kiểm thử đăng xuất và ngăn dùng lại phiên.",
+    "Điều kiện: KH01 đã đăng nhập, đã mở một trang cần xác thực.\nKH01 mở menu ảnh đại diện và chọn Đăng xuất.\nKiểm tra giao diện trở về trạng thái khách.\nDùng nút Quay lại của trình duyệt để trở về trang riêng đã mở.\nTải lại dữ liệu trang và thử thao tác cần đăng nhập.\nTại tầng dịch vụ, thử làm mới bằng refresh token vừa đăng xuất.\nĐăng nhập lại hợp lệ và mở trang cá nhân.",
+    "Không sử dụng tiếp dữ liệu riêng bằng phiên đã đăng xuất. Refresh token cũ bị từ chối; đăng nhập lại tạo phiên hợp lệ mới, không phục hồi token đã thu hồi.",
+    "Sau khi đăng xuất, giao diện quay về trạng thái chưa đăng nhập; bấm quay lại trên trình duyệt hoặc mở lại trang cá nhân đều không truy cập được dữ liệu riêng. Phiên và mã làm mới phiên cũ bị từ chối; đăng nhập lại tạo phiên hợp lệ mới độc lập.",
+    "Đạt"
+  ],
+  [
+    "KT48",
+    "TS_48",
+    "Kiểm thử khám phá và xem địa điểm.",
+    "Điều kiện: Một địa điểm công khai và một địa điểm nháp/ẩn; có ảnh, phân loại và tọa độ thử.\nMở bản đồ, chọn lớp địa điểm du lịch hoặc danh mục khám phá địa điểm.\nLọc phân loại đã chuẩn bị và tìm địa điểm công khai.\nMở chi tiết, xem tên, ảnh, địa chỉ, nội dung giới thiệu và vị trí.\nChọn Chỉ đường để kiểm tra điểm đến đúng địa điểm.\nTìm địa điểm đang nháp/ẩn bằng cùng điều kiện.\nTải lại danh mục và đối chiếu với quyết định công khai ở trang quản trị.",
+    "Khách xem được đúng địa điểm công khai và chi tiết tương ứng. Địa điểm nháp/ẩn không bị công bố nhầm; không nhầm địa điểm tham quan thành dịch vụ đang tiếp nhận yêu cầu.",
+    "Trên lớp du lịch và trang danh mục, khách hàng lọc và xem được đúng địa điểm công khai kèm đầy đủ hình ảnh, địa chỉ, mô tả và chỉ đường, không bị gắn nhầm thao tác nhận việc của dịch vụ. Địa điểm ở trạng thái nháp bị ẩn hoàn toàn khỏi kênh công khai.",
+    "Đạt"
+  ],
+  [
+    "KT49",
+    "TS_49",
+    "Kiểm thử gửi yêu cầu đặt phương tiện trực tiếp.",
+    "Điều kiện: KH01; NCC03 đang nhận yêu cầu và còn chỗ.\nKH01 mở chi tiết NCC03 trên bản đồ, chọn thao tác đặt phương tiện.\nChọn điểm đón trên biểu mẫu và kiểm tra tuyến tài xế đến đón; nhập các thông tin khác nếu màn hình đang mở có hỗ trợ.\nKiểm tra tuyến và thông tin tham khảo rồi bấm Đặt phương tiện.\nNCC03 mở yêu cầu gửi trực tiếp, kiểm tra đúng khách và điểm đón đã gửi.\nNCC03 bấm Nhận yêu cầu.\nHai bên tải lại kết nối và kiểm tra sức chứa đã giữ.\nThử mở yêu cầu bằng KH02 không tham gia để đối chiếu quyền.",
+    "Yêu cầu chỉ gửi đến dịch vụ đã chọn; nhận hợp lệ tạo một kết nối và giữ đúng chỗ. KH02 không truy cập chi tiết riêng ngoài quyền.",
+    "Yêu cầu đặt phương tiện trực tiếp của KH01 chỉ gửi tới NCC03; khi NCC03 chấp nhận, hệ thống tạo đúng một kết nối và giữ chỗ tương ứng. KH02 không xem được yêu cầu và bị chặn quyền truy cập vào thông tin riêng của kết nối.",
+    "Đạt"
+  ],
+  [
+    "KT50",
+    "TS_50",
+    "Kiểm thử rút đề nghị trước khi khách chọn.",
+    "Điều kiện: NCC03 đã gửi đề nghị còn hiệu lực; KH01 chưa chọn.\nKH01 mở danh sách đề nghị của yêu cầu thử.\nNCC03 mở đề nghị của mình và bấm Rút đề nghị.\nXác nhận rút theo hộp thoại nếu có, chờ phản hồi.\nKH01 tải lại danh sách rồi thử chọn đề nghị từ màn hình cũ.\nĐối chiếu trạng thái đề nghị tại máy chủ.\nKiểm tra không tạo kết nối hoặc giữ sức chứa sau khi đề nghị đã rút.",
+    "Đề nghị đã rút không còn được chọn dù màn hình cũ còn nút thao tác. Không tạo kết nối, không giữ chỗ và không xóa lịch sử cần đối chiếu.",
+    "Sau khi NCC03 rút đề nghị, đề nghị chuyển sang trạng thái đã rút và được lưu lại trong lịch sử. Thao tác bấm chọn đề nghị này từ phía KH01 bị hệ thống từ chối, không tạo kết nối và không giữ chỗ của NCC03.",
+    "Đạt"
+  ],
+  [
+    "KT51",
+    "TS_51",
+    "Kiểm thử chỉnh sửa nhu cầu đang công khai.",
+    "Điều kiện: KH01 có nhu cầu chưa ghép và đề nghị hiện có.\nKH01 mở Yêu cầu dịch vụ, tìm nhu cầu đang công khai và bấm Chỉnh sửa.\nĐổi nội dung nhu cầu và điểm đón; chọn thời hạn còn hợp lệ.\nBấm Lưu thay đổi, kiểm tra dữ liệu sau lưu.\nNCC03 mở lại nhu cầu, đối chiếu nội dung, điểm đón và thời hạn.\nKH01 thử chọn đề nghị được gửi trước lần sửa.\nNCC03 gửi đề nghị mới cho nội dung đã sửa, KH01 xem lại.\nTại tầng dịch vụ, đối chiếu thời hạn với thời điểm tạo ban đầu.",
+    "Sửa đúng nhu cầu chưa ghép; đề nghị cũ không được dùng cho điều kiện đã đổi. Thời hạn vẫn tuân thời điểm tạo ban đầu, không được kéo dài trái quy tắc.",
+    "KH01 chỉnh sửa thành công nhu cầu công khai chưa ghép; đề nghị cũ tự động hết hiệu lực và bị từ chối nếu chọn lại. Thời hạn hiệu lực vẫn tính theo thời điểm tạo ban đầu, không bị kéo dài thêm; NCC03 thấy thông tin mới và gửi đề nghị mới thành công.",
+    "Đạt"
+  ],
+  [
+    "KT52",
+    "TS_52",
+    "Kiểm thử vận hành và cấu hình dịch vụ của chủ sở hữu.",
+    "Điều kiện: NCC01 có dịch vụ đã duyệt và được cấp đặt món; QT01 duyệt bản sửa, KH02 không sở hữu; lưu lại thực đơn trước thử.\nNCC01 mở Hồ sơ cá nhân, chọn dịch vụ và bấm «Chỉnh sửa» để mở thông tin giới thiệu hiện tại.\nTrong phần cấu hình ăn uống, thêm hoặc sửa món thử rồi gửi bản cập nhật để xét duyệt.\nMở bản công khai để kiểm tra vẫn giữ thực đơn đã duyệt. QT01 duyệt bản cập nhật; tải lại trang khách và đối chiếu thực đơn mới.\nChuyển tạm dừng tiếp nhận rồi thử đặt món ở KH01.\nBật lại tiếp nhận, tải lại trang khách để đối chiếu.\nDùng KH02 thử sửa cấu hình cùng dịch vụ tại tầng dịch vụ.\nTạo bản sửa để bỏ món thử, gửi duyệt và để QT01 duyệt khôi phục. Đối chiếu các phiếu đặt món đã tạo trước đó.",
+    "Bật hoặc tạm dừng tiếp nhận có hiệu lực theo trạng thái vận hành. Thực đơn công khai chỉ đổi sau khi bản sửa được duyệt. Người khác không sửa được; lịch sử phiếu giữ nội dung đã ghi.",
+    "Khi NCC01 tạm dừng tiếp nhận, khách không thể đặt đơn mới; khi mở lại thì đặt đơn bình thường. Bản sửa thêm món mới chỉ hiển thị công khai sau khi QT01 phê duyệt. KH02 bị chặn không cho sửa hồ sơ hay trạng thái vận hành; lịch sử phiếu cũ vẫn được giữ nguyên vẹn.",
+    "Đạt"
+  ],
+  [
+    "KT53",
+    "TS_53",
+    "Kiểm thử quyền chức năng theo loại hình và dịch vụ.",
+    "Điều kiện: QT01; loại hình và dịch vụ thử riêng, chưa có kết nối đang chạy.\nQT01 vào Danh mục & chức năng, chọn loại hình thử.\nMở Quyền chức năng của loại hình, cấp một chức năng hợp lệ và lưu.\nChủ dịch vụ mở cấu hình, bật chức năng vừa được cấp và lưu.\nKH01 mở dịch vụ, kiểm tra thao tác nghiệp vụ tương ứng.\nQT01 thu hồi quyền chức năng của loại hình thử.\nTải lại phía chủ dịch vụ và khách, thử thao tác cũ tại tầng dịch vụ.\nĐối chiếu dữ liệu: quyền loại hình và cấu hình riêng của dịch vụ không bị nhầm phạm vi.",
+    "Dịch vụ chỉ dùng chức năng khi loại hình được cấp và cấu hình dịch vụ cho phép. Thu hồi quyền loại hình chặn yêu cầu mới dù cấu hình cũ còn lưu; không áp dụng nhầm sang mọi dịch vụ khác.",
+    "Dịch vụ chỉ mở chức năng đặt món khi loại hình được QT01 cấp quyền và chủ dịch vụ bật cho phép. Khi QT01 thu hồi quyền ở loại hình thử, chức năng đặt món bị chặn ngay cả khi cấu hình cũ vẫn còn lưu, đồng thời không ảnh hưởng sang dịch vụ NCC01 thuộc loại hình khác.",
+    "Đạt"
+  ],
+  [
+    "KT54",
+    "TS_54",
+    "Kiểm thử đình chỉ và gỡ đình chỉ dịch vụ.",
+    "Điều kiện: QT01; dịch vụ thử đã duyệt, không có khách thật.\nQT01 mở Dịch vụ, tìm dịch vụ thử và vào chi tiết.\nChọn đình chỉ, nhập lý do và thời hạn theo hộp thoại; xác nhận.\nChủ dịch vụ mở lại trang quản lý, kiểm tra lý do và giới hạn hoạt động.\nKH01 thử tìm và gửi yêu cầu từ màn hình dịch vụ đã lưu.\nQT01 gỡ đình chỉ theo thao tác được cung cấp và ghi lý do nếu yêu cầu.\nChủ dịch vụ tải lại trạng thái; KH01 kiểm tra điều kiện tiếp nhận sau gỡ.\nQT01 mở Nhật ký quản trị, đối chiếu các quyết định vừa thực hiện.",
+    "Đình chỉ chặn hoạt động thuộc phạm vi quyết định; chủ dịch vụ xem được lý do. Gỡ đình chỉ không tự vượt quyền tiếp nhận hoặc thay quyết định tạm dừng của chủ; có nhật ký quản trị.",
+    "Khi QT01 đình chỉ dịch vụ kèm lý do, chủ dịch vụ xem được lý do, dịch vụ bị ẩn khỏi bản đồ và không thể nhận đơn mới. Khi QT01 gỡ đình chỉ, trạng thái tạm dừng chủ động trước đó của chủ dịch vụ vẫn được giữ nguyên; cả hai quyết định đều ghi nhận trong nhật ký quản trị.",
+    "Đạt"
+  ],
+  [
+    "KT55",
+    "TS_55",
+    "Kiểm thử kiểm duyệt đánh giá và điểm tổng hợp.",
+    "Điều kiện: QT01; đánh giá thử hợp lệ về cấu trúc, có lý do cần ẩn.\nQT01 vào Báo cáo & đánh giá, mở phần đánh giá dịch vụ.\nTìm đánh giá thử, đọc nội dung và đối chiếu tác giả, dịch vụ.\nChọn thao tác ẩn/kiểm duyệt được cung cấp, nhập lý do và xác nhận.\nKH01 mở bản công khai dịch vụ, tải lại phần đánh giá.\nĐối chiếu nội dung công khai với trạng thái kiểm duyệt; kiểm tra điểm và nội dung gốc còn được giữ để truy vết.\nQT01 xem lại trạng thái kiểm duyệt và lịch sử xử lý.\nDùng người không có quyền thử thực hiện thao tác kiểm duyệt ở tầng dịch vụ.",
+    "Quyết định kiểm duyệt áp dụng đúng đánh giá; hiển thị và tổng hợp tuân trạng thái hợp lệ. Lý do được lưu, không cho USER kiểm duyệt hoặc sửa quyết định quản trị.",
+    "QT01 ẩn đánh giá 1 sao vi phạm của KH02 kèm lý do rõ ràng; trên trang công khai đánh giá này được ẩn đi và điểm tổng hợp cập nhật tương ứng từ 3,0 lên 5,0. Lý do kiểm duyệt được lưu lại trong hệ thống; tài khoản người dùng thường không thể thực hiện kiểm duyệt.",
+    "Đạt"
+  ],
+  [
+    "KT56",
+    "TS_56",
+    "Kiểm thử quản lý phân loại địa điểm.",
+    "Điều kiện: QT01; mã phân loại thử chưa trùng.\nQT01 vào Địa điểm du lịch, mở thẻ Phân loại.\nTại Thêm phân loại, nhập:\n   - Tên phân loại: Phân loại thử.\n   - Mã: phan-loai-thu, chưa trùng.\nBấm Thêm phân loại.\nTìm bản vừa tạo theo tên/mã, kiểm tra xuất hiện đúng một lần.\nBấm Ngừng chọn mới ở phân loại thử.\nMở biểu mẫu địa điểm mới, kiểm tra phân loại đã ngừng không được chọn mới.\nQuay lại phân loại, bấm Cho phép chọn và thử chọn lại.\nThử tạo bản khác dùng mã trùng, kiểm tra phản hồi và số bản lưu.",
+    "Tạo phân loại đúng dữ liệu; bật/tắt chỉ điều khiển khả năng chọn mới theo thiết kế. Mã trùng bị chặn; không xóa liên kết lịch sử hoặc tạo bản trùng.",
+    "QT01 tạo mới phân loại địa điểm thành công; thao tác bật hoặc tắt chỉ điều khiển khả năng chọn mới trên biểu mẫu mà không làm mất liên kết lịch sử. Thử tạo phân loại trùng mã bị hệ thống chặn rõ ràng và không sinh bản ghi trùng.",
+    "Đạt"
+  ],
+  [
+    "KT57",
+    "TS_57",
+    "Kiểm thử tạo, sửa, công khai và ẩn địa điểm.",
+    "Điều kiện: QT01; tọa độ thử hợp lệ, phân loại đang cho phép chọn.\nQT01 vào Địa điểm du lịch, mở thao tác thêm địa điểm.\nNhập tên Địa điểm kiểm thử, giới thiệu, địa chỉ, phân loại và tọa độ; lưu nháp.\nTìm bản vừa tạo, mở Chi tiết, sửa mô tả và lưu.\nDùng cửa sổ khách tìm địa điểm nháp để kiểm tra chưa được công khai.\nQT01 chọn Công khai, xác nhận; khách tìm lại và mở chi tiết.\nQT01 chọn Ẩn địa điểm, xác nhận rồi khách tải lại bản đồ/danh mục.\nĐối chiếu trạng thái quản trị với khả năng xem công khai sau từng lần.",
+    "Lưu và sửa nháp không công khai ngoài ý muốn. Công khai hiển thị đúng bản đã lưu; ẩn rút khỏi kênh công khai mà vẫn giữ bản quản trị để tiếp tục xử lý.",
+    "QT01 lưu bản nháp và sửa mô tả địa điểm mà không làm xuất hiện công khai ngoài ý muốn. Sau khi bấm công khai, khách hàng xem được đầy đủ địa điểm trên danh mục và bản đồ; sau khi bấm ẩn, địa điểm rút khỏi kênh công khai nhưng vẫn lưu trên trang quản trị để xử lý tiếp.",
+    "Đạt"
+  ],
+  [
+    "KT58",
+    "TS_58",
+    "Kiểm thử nhập địa điểm từ tệp hợp lệ.",
+    "Điều kiện: Tệp CSV hai dòng thử, có tên, kinh độ, vĩ độ, địa chỉ; chưa có bản trùng.\nQT01 vào Địa điểm du lịch, chọn thẻ Nhập dữ liệu.\nChọn tệp CSV thử bằng trường Tệp dữ liệu.\nGhép cột trong tệp với các trường:\n   - Tên địa điểm.\n   - Kinh độ.\n   - Vĩ độ.\n   - Địa chỉ.\nChọn phân loại dùng cho tệp, bấm Kiểm tra và xem trước.\nĐọc kết quả từng dòng; chỉ chọn một trong hai dòng hợp lệ.\nBấm Lưu số dòng đã chọn, chờ phản hồi.\nMở danh sách địa điểm, tìm cả hai tên và đối chiếu trạng thái công khai.",
+    "Chỉ lưu dòng đã chọn với trường ghép đúng. Địa điểm nhập mới là bản nháp; dòng không chọn không được tạo và chưa xuất hiện công khai.",
+    "Sau khi tải tệp dữ liệu hợp lệ, ghép cột và chỉ chọn một dòng để lưu, danh sách quản trị chỉ tạo đúng địa điểm đã chọn ở trạng thái nháp với đầy đủ địa chỉ và tọa độ. Dòng không chọn không được tạo và địa điểm nháp chưa hiển thị công khai.",
+    "Đạt"
+  ],
+  [
+    "KT59",
+    "TS_59",
+    "Kiểm thử nhập tệp có dòng sai và tên tương tự.",
+    "Điều kiện: Tệp thử có dòng thiếu tên, tọa độ sai và dòng có tên giống địa điểm đã có.\nQT01 mở thẻ Nhập dữ liệu của địa điểm, chọn tệp thử và ghép các cột.\nBấm Kiểm tra và xem trước.\nĐọc lỗi tại dòng thiếu tên và dòng tọa độ sai; thử đánh dấu hai dòng lỗi.\nĐọc cảnh báo tên tương tự, mở thông tin đối chiếu trước khi quyết định tạo/cập nhật.\nChỉ chọn một dòng hợp lệ đã kiểm tra, bấm lưu các dòng được chọn.\nTìm lại dữ liệu trong danh sách quản trị.\nKiểm tra dòng lỗi và dòng cảnh báo chưa được chọn không bị lưu tự động.",
+    "Lỗi được chỉ theo dòng, không cho lưu dòng không hợp lệ. Tên tương tự cần đối chiếu; không tự ghi đè địa điểm đã có hoặc nhập tất cả dòng ngoài lựa chọn.",
+    "Màn hình xem trước chỉ rõ lỗi ở dòng thiếu tên và dòng sai tọa độ, khóa không cho chọn lưu dòng lỗi, đồng thời cảnh báo dòng có tên tương tự để đối chiếu. Hệ thống chỉ lưu đúng một dòng hợp lệ đã chọn sang trạng thái nháp, không tự ghi đè địa điểm sẵn có.",
+    "Đạt"
+  ],
+  [
+    "KT60",
+    "TS_60",
+    "Kiểm thử phân quyền truy cập trang quản trị.",
+    "Điều kiện: KH01 có vai trò USER; QT01 có vai trò ADMIN.\nKH01 đăng nhập web, thử mở địa chỉ trang quản trị bằng trình duyệt.\nThử mở trực tiếp danh sách tài khoản hoặc trang cấu hình quản trị.\nTại tầng dịch vụ/HTTP kiểm thử cách ly, dùng token KH01 gửi yêu cầu quản trị.\nKiểm tra phản hồi và dữ liệu riêng có bị trả về hay không.\nQT01 đăng nhập trang quản trị, mở cùng danh sách và chi tiết được cấp quyền.\nQT01 đăng xuất; tải lại địa chỉ quản trị đã mở.\nĐối chiếu quyền trước và sau đăng xuất, không chỉ dựa vào việc ẩn menu.",
+    "USER và khách chưa đăng nhập không đọc/ghi chức năng quản trị; máy chủ chặn độc lập với giao diện. ADMIN đang hoạt động sử dụng được; phiên đăng xuất không giữ quyền.",
+    "Khi KH01 hoặc khách chưa đăng nhập mở trực tiếp các trang quản trị hay gửi thao tác quản trị, hệ thống đều chặn quyền và chuyển về màn hình đăng nhập. QT01 đăng nhập sử dụng được đầy đủ chức năng quản trị; sau khi đăng xuất, tải lại trang quản trị lập tức bị chặn.",
+    "Đạt"
+  ],
+  [
+    "KT61",
+    "TS_61",
+    "Kiểm thử giám sát và truy vết quyết định.",
+    "Điều kiện: QT01; dữ liệu thử đã biết, có thao tác khóa/mở khóa và xét duyệt.\nQT01 mở Tổng quan, ghi bộ lọc và khoảng thời gian đang chọn.\nChọn bộ lọc theo phạm vi dữ liệu thử; đối chiếu số liệu với danh sách nguồn.\nMở Nhật ký quản trị, lọc theo loại thao tác cần kiểm tra.\nMở một dòng khóa/mở khóa và một dòng xét duyệt dịch vụ.\nĐối chiếu tài khoản thực hiện, đối tượng, thời điểm và nội dung quyết định.\nĐổi bộ lọc sang loại không có dữ liệu, kiểm tra trạng thái danh sách rỗng.\nTải lại và đặt lại bộ lọc để kiểm tra dữ liệu không bị lẫn giữa các lần xem.",
+    "Số liệu thống nhất trong cùng phạm vi và thời gian. Nhật ký xác định được người, đối tượng và quyết định; danh sách rỗng có thông báo phù hợp, không lẫn kết quả bộ lọc cũ.",
+    "Trang tổng quan hiển thị số liệu dịch vụ và tài khoản thống nhất với danh sách nguồn. Nhật ký quản trị lọc và truy vết đúng QT01, đối tượng, thời điểm và nội dung từng quyết định; khi lọc loại không có dữ liệu thì hiển thị thông báo danh sách rỗng và đặt lại bộ lọc không bị lẫn kết quả cũ.",
+    "Đạt"
+  ]
+]

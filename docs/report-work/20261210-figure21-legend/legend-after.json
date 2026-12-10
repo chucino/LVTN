@@ -1,0 +1,42 @@
+[
+  [
+    "Ký hiệu",
+    "Tên thành phần",
+    "Ý nghĩa"
+  ],
+  [
+    "Tròn tô đen",
+    "Bắt đầu",
+    "Điểm bắt đầu của luồng được mô tả."
+  ],
+  [
+    "Chữ nhật bo góc",
+    "Hành động",
+    "Công việc của chủ thể được ghi trong hình."
+  ],
+  [
+    "Hình thoi",
+    "Rẽ nhánh hoặc hợp nhất",
+    "Rẽ nhánh theo điều kiện ghi trên mũi tên; hợp nhất các nhánh lựa chọn trước khi tiếp tục."
+  ],
+  [
+    "Đường có mũi tên",
+    "Luồng điều khiển",
+    "Thứ tự chuyển từ hành động hoặc quyết định sang bước kế."
+  ],
+  [
+    "Thanh đen ngang",
+    "Phân nhánh hoặc đồng bộ",
+    "Tách các hoạt động độc lập để thực hiện song song; chờ các nhánh cần thiết hoàn tất trước khi tiếp tục."
+  ],
+  [
+    "Các làn trách nhiệm",
+    "Bên thực hiện",
+    "Phân chia sơ đồ theo bên thực hiện; đặt mỗi hành động trong làn của người dùng hoặc thành phần chịu trách nhiệm."
+  ],
+  [
+    "Tròn kép có tâm đen",
+    "Kết thúc",
+    "Kết thúc luồng trong phạm vi sơ đồ."
+  ]
+]

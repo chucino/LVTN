@@ -1,0 +1,64 @@
+{
+  "scope": "PHẦN II, Chương 1 và Chương 2; cập nhật số trang tự động trong mục lục và danh mục, không sửa nội dung chương khác.",
+  "reference": "BaoCaoLuanVan_B2303811_VoMinhHieu.pdf, Chương 1 và Chương 2 (trang vật lý 24–59); chỉ tham khảo văn phong và mức độ chi tiết.",
+  "code_evidence": {
+    "chatbot": [
+      "src/modules/chat/chat.service.ts",
+      "src/modules/chat/chat.context.ts",
+      "src/modules/chat/chat.knowledge.ts",
+      "src/modules/chat/chat.provider.ts",
+      "src/modules/chat/chat.read.service.ts",
+      "client/src/services/chat.api.ts",
+      "docs/Chatbot_AI.md"
+    ],
+    "coupons": [
+      "src/modules/coupons/coupons.service.ts",
+      "src/modules/coupons/schemas/coupon-redemption.schema.ts"
+    ],
+    "payments": [
+      "src/modules/orders/payos.service.ts",
+      "src/modules/orders/orders.service.ts"
+    ],
+    "learning": [
+      "src/modules/enrollments/enrollments.service.ts"
+    ],
+    "auth": [
+      "src/modules/auth/auth.service.ts",
+      "client/src/services/http.ts"
+    ],
+    "courses": [
+      "src/modules/courses/course-manage.service.ts",
+      "src/modules/courses/manage-course-readiness.ts"
+    ],
+    "frontend_backend": [
+      "client/src/main.ts",
+      "client/src/plugins/vuetify.ts",
+      "src/main.ts",
+      "package.json"
+    ]
+  },
+  "decisions": [
+    "Giữ các quy tắc 60% video, 70% trắc nghiệm nhiều câu và chứng chỉ hoàn thành.",
+    "Đổi tên nội bộ chatbot thành mô tả chức năng; giữ phân quyền độc lập với mô hình.",
+    "Giữ cơ sở ràng buộc lượt mã và xử lý lặp; lược tên trường, trạng thái lập trình và chi tiết thuật toán.",
+    "Chương 1 giữ phần lớn nội dung rõ ràng; Chương 2 rút các phần triển khai và ý lặp.",
+    "Không có công thức toán độc lập trong phạm vi hai chương của bản nguồn; không tác động công thức ở phần khác.",
+    "Không dùng tài liệu mô tả hệ thống cũ làm căn cứ cho công nghệ hoặc chức năng trái mã nguồn hiện tại."
+  ],
+  "primary_sources_verified": [
+    "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
+    "https://vuejs.org/guide/introduction.html",
+    "https://docs.nestjs.com/providers",
+    "https://docs.nestjs.com/techniques/validation",
+    "https://www.mongodb.com/docs/manual/data-modeling/",
+    "https://www.mongodb.com/docs/manual/core/index-unique/",
+    "https://mongoosejs.com/docs/guide.html",
+    "https://payos.vn/docs/api/",
+    "https://nodemailer.com/smtp",
+    "https://vitest.dev/guide/",
+    "https://docs.langchain.com/oss/javascript/deepagents/retrieval",
+    "https://docs.langchain.com/oss/javascript/langgraph/overview",
+    "https://ai.google.dev/gemini-api/docs/openai",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+  ]
+}

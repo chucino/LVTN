@@ -1,0 +1,33 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+graph [ranksep="0.55",nodesep="0.40"];
+User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>User</B></TD></TR><HR/><TR><TD ALIGN="LEFT">role: Role<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Course [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Course</B></TD></TR><HR/><TR><TD ALIGN="LEFT">chapters: Chapter[]<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Enrollment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Enrollment</B></TD></TR><HR/><TR><TD ALIGN="LEFT">studentId, courseId: ObjectId<BR ALIGN="LEFT"/>status: EnrollmentStatus<BR ALIGN="LEFT"/>progressPercent: number<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Certificate [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Certificate</B></TD></TR><HR/><TR><TD ALIGN="LEFT">studentId, courseId: ObjectId<BR ALIGN="LEFT"/>certificateCode: string<BR ALIGN="LEFT"/>status: CertificateStatus<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+LessonProgress [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>LessonProgress</B></TD></TR><HR/><TR><TD ALIGN="LEFT">enrollmentId: ObjectId<BR ALIGN="LEFT"/>lessonId: ObjectId<BR ALIGN="LEFT"/>status: LessonStatus<BR ALIGN="LEFT"/>quizPassed: boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Lesson [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Lesson</B></TD></TR><HR/><TR><TD ALIGN="LEFT">[nhúng trong Course]<BR ALIGN="LEFT"/>_id: ObjectId<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+QuizAttempt [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>QuizAttempt</B></TD></TR><HR/><TR><TD ALIGN="LEFT">studentId, questionId: ObjectId<BR ALIGN="LEFT"/>selectedOption: number<BR ALIGN="LEFT"/>isCorrect: boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+QuizQuestion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>QuizQuestion</B></TD></TR><HR/><TR><TD ALIGN="LEFT">[nhúng trong Lesson]<BR ALIGN="LEFT"/>_id: ObjectId<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+{rank=same; User;Course;}
+User -> Course [style=invis,weight=100];
+User -> Enrollment [style=invis,weight=100,minlen=2];
+{rank=same; Enrollment;Certificate;}
+Enrollment -> Certificate [style=invis,weight=100];
+Enrollment -> LessonProgress [style=invis,weight=100,minlen=2];
+{rank=same; LessonProgress;Lesson;}
+LessonProgress -> Lesson [style=invis,weight=100];
+LessonProgress -> QuizAttempt [style=invis,weight=100,minlen=2];
+{rank=same; QuizAttempt;QuizQuestion;}
+QuizAttempt -> QuizQuestion [style=invis,weight=100];
+User -> Enrollment [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+Course -> Enrollment [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+Enrollment -> LessonProgress [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+Lesson -> LessonProgress [label="(mã bài)", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> QuizAttempt [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+QuizQuestion -> QuizAttempt [label="(mã câu)", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> Certificate [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+Course -> Certificate [label="", fontsize="10", labeldistance="0.8", labelangle="30", constraint="false", taillabel="1", headlabel="0..*", arrowhead="none"];
+}

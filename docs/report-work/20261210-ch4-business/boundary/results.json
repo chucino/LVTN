@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "db": "nextcode_report_qa_1796916711108_29852",
+  "external": {
+    "email": "captured in memory; not sent",
+    "payos": "stub",
+    "ai": "disabled"
+  },
+  "results": [
+    {
+      "id": "B05-quiz-70",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "real HTTP and MongoDB",
+          "6/10 fails",
+          "7/10 passes",
+          "completion and certificate at 70 percent"
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/courses/6b1ac5ec8fce0ff1efb77ec7/enroll",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/enrollments/courses/6b1ac5ec8fce0ff1efb77ec7/lessons/6b1ac5ec8fce0ff1efb77ebc/progress",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "path": "/enrollments/courses/6b1ac5ec8fce0ff1efb77ec7/lessons/6b1ac5ec8fce0ff1efb77ebc/quiz-submit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/enrollments/courses/6b1ac5ec8fce0ff1efb77ec7/lessons/6b1ac5ec8fce0ff1efb77ebc/quiz-submit",
+      "method": "POST",
+      "status": 200
+    }
+  ]
+}

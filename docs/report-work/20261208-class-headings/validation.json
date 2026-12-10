@@ -1,0 +1,210 @@
+{
+  "changed_headings": 22,
+  "changed_toc_titles": 22,
+  "all_format_properties_preserved": true,
+  "all_other_body_nodes_identical": true,
+  "changed_package_parts": [
+    "word/document.xml"
+  ],
+  "changes": [
+    {
+      "section": "3.3.2",
+      "before": "3.3.2 Tài khoản người dùng",
+      "after": "3.3.2 Bảng users",
+      "body_indices": [
+        143,
+        888
+      ]
+    },
+    {
+      "section": "3.3.3",
+      "before": "3.3.3 Mã xác minh qua email",
+      "after": "3.3.3 Bảng otps",
+      "body_indices": [
+        144,
+        895
+      ]
+    },
+    {
+      "section": "3.3.4",
+      "before": "3.3.4 Mã làm mới phiên",
+      "after": "3.3.4 Bảng refreshtokens",
+      "body_indices": [
+        145,
+        902
+      ]
+    },
+    {
+      "section": "3.3.5",
+      "before": "3.3.5 Danh mục khóa học",
+      "after": "3.3.5 Bảng categories",
+      "body_indices": [
+        146,
+        909
+      ]
+    },
+    {
+      "section": "3.3.6",
+      "before": "3.3.6 Khóa học",
+      "after": "3.3.6 Bảng courses",
+      "body_indices": [
+        147,
+        916
+      ]
+    },
+    {
+      "section": "3.3.7",
+      "before": "3.3.7 Cấu trúc chương trong khóa học",
+      "after": "3.3.7 Bảng chapters (nhúng trong courses)",
+      "body_indices": [
+        148,
+        923
+      ]
+    },
+    {
+      "section": "3.3.8",
+      "before": "3.3.8 Cấu trúc bài học trong chương",
+      "after": "3.3.8 Bảng lessons (nhúng trong chapters)",
+      "body_indices": [
+        149,
+        929
+      ]
+    },
+    {
+      "section": "3.3.9",
+      "before": "3.3.9 Cấu trúc câu hỏi trắc nghiệm",
+      "after": "3.3.9 Bảng quizQuestions (nhúng trong lessons)",
+      "body_indices": [
+        150,
+        935
+      ]
+    },
+    {
+      "section": "3.3.10",
+      "before": "3.3.10 Đăng ký học",
+      "after": "3.3.10 Bảng enrollments",
+      "body_indices": [
+        151,
+        941
+      ]
+    },
+    {
+      "section": "3.3.11",
+      "before": "3.3.11 Tiến độ từng bài học",
+      "after": "3.3.11 Bảng lesson_progresses",
+      "body_indices": [
+        152,
+        948
+      ]
+    },
+    {
+      "section": "3.3.12",
+      "before": "3.3.12 Kết quả trả lời câu hỏi",
+      "after": "3.3.12 Bảng quiz_attempts",
+      "body_indices": [
+        153,
+        955
+      ]
+    },
+    {
+      "section": "3.3.13",
+      "before": "3.3.13 Chứng chỉ hoàn thành",
+      "after": "3.3.13 Bảng certificates",
+      "body_indices": [
+        154,
+        962
+      ]
+    },
+    {
+      "section": "3.3.14",
+      "before": "3.3.14 Đơn hàng mua khóa học",
+      "after": "3.3.14 Bảng orders",
+      "body_indices": [
+        155,
+        969
+      ]
+    },
+    {
+      "section": "3.3.15",
+      "before": "3.3.15 Giao dịch thanh toán",
+      "after": "3.3.15 Bảng payment_transactions",
+      "body_indices": [
+        156,
+        976
+      ]
+    },
+    {
+      "section": "3.3.16",
+      "before": "3.3.16 Hỏi đáp tại bài học",
+      "after": "3.3.16 Bảng lesson_comments",
+      "body_indices": [
+        157,
+        983
+      ]
+    },
+    {
+      "section": "3.3.17",
+      "before": "3.3.17 Đánh giá khóa học",
+      "after": "3.3.17 Bảng course_reviews",
+      "body_indices": [
+        158,
+        990
+      ]
+    },
+    {
+      "section": "3.3.18",
+      "before": "3.3.18 Báo cáo vi phạm",
+      "after": "3.3.18 Bảng reports",
+      "body_indices": [
+        159,
+        997
+      ]
+    },
+    {
+      "section": "3.3.19",
+      "before": "3.3.19 Thông báo trong hệ thống",
+      "after": "3.3.19 Bảng notifications",
+      "body_indices": [
+        160,
+        1004
+      ]
+    },
+    {
+      "section": "3.3.20",
+      "before": "3.3.20 Chương trình giảm giá",
+      "after": "3.3.20 Bảng coupon_campaigns",
+      "body_indices": [
+        161,
+        1011
+      ]
+    },
+    {
+      "section": "3.3.21",
+      "before": "3.3.21 Mã giảm giá được phát hành",
+      "after": "3.3.21 Bảng coupon_codes",
+      "body_indices": [
+        162,
+        1017
+      ]
+    },
+    {
+      "section": "3.3.22",
+      "before": "3.3.22 Lượt giữ và sử dụng mã",
+      "after": "3.3.22 Bảng coupon_redemptions",
+      "body_indices": [
+        163,
+        1023
+      ]
+    },
+    {
+      "section": "3.3.23",
+      "before": "3.3.23 Ngữ cảnh tra cứu của chatbot",
+      "after": "3.3.23 Bảng chat_contexts",
+      "body_indices": [
+        164,
+        1029
+      ]
+    }
+  ],
+  "output_sha256": "c645d10367a8cb5d6daf770b7eb2fa854f6436a536ef6a6093c9cfe4630e1146"
+}

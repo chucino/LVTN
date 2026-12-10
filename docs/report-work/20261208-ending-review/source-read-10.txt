@@ -1,0 +1,165 @@
+[1209] Khi kết nối thanh toán thật, payOS phải truy cập được /api/v1/payments/payos/webhook; SMTP phải kết nối được máy chủ thư. Chatbot cần cấu hình nhà cung cấp, mô hình và khóa hợp lệ cho các yêu cầu dùng mô hình; cấu hình dự phòng là tùy chọn. Các phản hồi chào hỏi và giới thiệu cố định có thể được xử lý trực tiếp. Thư mục public và MongoDB cần được lưu giữ khi thay đổi bản chạy. Với SSE, hạ tầng phân phối cần cho phép truyền phản hồi theo luồng thay vì đợi gom toàn bộ nội dung.
+[1211] 3.6 Tổng kết chương
+[1212] Chương 3 đã trình bày kiến trúc và cách phối hợp các thành phần NextCode, thiết kế dữ liệu MongoDB, giao diện minh họa và các luồng xử lý chính. Mã giảm giá được gắn với chính sách, lượt giữ và lịch sử đơn hàng; chatbot tra cứu theo quyền và kiểm tra bằng chứng trước khi trả lời. Các quy tắc học tập, chứng chỉ và kiểm duyệt tiếp tục được kiểm tra tại máy chủ. Cấu hình và giới hạn triển khai nêu trong chương là cơ sở xác định phạm vi kiểm thử, đánh giá ở chương tiếp theo.
+[1214] CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ
+[1216] 4.1 Giới thiệu
+[1218] 4.1.1 Mục tiêu kiểm thử
+[1219] Kiểm thử nhằm xác định các chức năng của NextCode có đáp ứng yêu cầu và các luồng xử lý đã trình bày ở Chương 1, Chương 3 hay không. Các mục tiêu chính gồm:
+[1220] •Kiểm tra các chức năng xác thực, quản lý khóa học, học tập, trao đổi và đánh giá, thanh toán, mã giảm giá và tra cứu bằng chatbot theo yêu cầu đã đặc tả.
+[1221] •Kiểm tra quyền truy cập của khách, học viên, giảng viên, kế toán và quản trị viên; bảo đảm dữ liệu riêng chỉ được truy cập trong phạm vi được phép.
+[1222] •Kiểm tra cách hệ thống xử lý dữ liệu sai, thao tác không hợp lệ, phản hồi hoặc thanh toán đến muộn, thông báo thanh toán lặp và nhiều yêu cầu cùng sử dụng lượt mã giảm giá cuối.
+[1223] •Ghi nhận kết quả và sai lệch để đối chiếu, kiểm tra lại sau chỉnh sửa và đánh giá mức độ đáp ứng của hệ thống trong phạm vi đã thực hiện.
+[1225] 4.1.2 Phạm vi kiểm thử
+[1226] Đợt kiểm thử ngày 08/12/2026 tập trung vào các chức năng chính và những tình huống có thể làm sai quyền truy cập, tiến độ học tập hoặc dữ liệu đơn hàng. Việc kiểm tra kết hợp kiểm thử tự động ở từng thành phần, kiểm tra nghiệp vụ với cơ sở dữ liệu cục bộ và thao tác trên trình duyệt. Khả năng tạo bản dựng và độ bao phủ mã nguồn máy chủ cũng được ghi nhận để hỗ trợ đánh giá.
+[1227] Phạm vi chưa đánh giá gồm gửi và nhận email thật, chuyển khoản qua ngân hàng hoặc payOS, chất lượng trả lời của mô hình AI thật, toàn bộ luồng học tập đến tạo/tải chứng chỉ trên trình duyệt và quy trình tải tệp học liệu hoàn chỉnh lên hệ thống. Các chức năng khôi phục mật khẩu, quản lý hồ sơ và đổi mật khẩu, thông báo, tra cứu chứng chỉ công khai cũng chưa được kiểm thử trong đợt này. Kiểm thử chịu tải nhiều người dùng và kiểm tra trên thiết bị di động thật chưa được thực hiện. Kết quả chỉ áp dụng cho những nội dung đã có bằng chứng, không mở rộng sang các phạm vi này.
+[1229] 4.2 Chi tiết kế hoạch kiểm thử
+[1231] 4.2.1 Các chức năng được kiểm thử
+[1232] Các chức năng được lựa chọn dựa trên danh mục trường hợp sử dụng tại Bảng 1.2 và các luồng xử lý chính của NextCode. Phạm vi kiểm tra của từng chức năng được thể hiện cụ thể trong các trường hợp kiểm thử:
+[1233] •Đăng ký tài khoản và yêu cầu tạo, gửi mã xác thực OTP bằng thành phần mô phỏng (UC01).
+[1234] •Duy trì và khôi phục phiên đăng nhập, thay mã làm mới phiên, ngăn sử dụng lại mã cũ và thu hồi mã khi đăng xuất (UC02).
+[1235] •Tìm kiếm, lọc, sắp xếp và xem thông tin khóa học công khai (UC06).
+[1236] •Đăng ký khóa miễn phí và ngăn đăng ký trực tiếp khóa Pro qua luồng miễn phí (UC08).
+[1237] •Tính tiền mua khóa Pro, xem trước và áp dụng mã giảm giá, giữ lượt mã và trả lượt khi tạo liên kết thanh toán thất bại (UC09).
+[1238] •Xác thực thông báo thanh toán thử, hoàn tất đơn, xử lý thông báo lặp, nhận diện thanh toán đến muộn và giới hạn lịch sử giao dịch theo tài khoản (UC10).
+[1239] •Học tuần tự, cập nhật tiến độ, làm trắc nghiệm, xem thử không lưu tiến độ và kiểm tra điều kiện cấp chứng chỉ bằng dữ liệu học tập mô phỏng (UC11, UC12, UC13).
+[1240] •Gửi và sửa đánh giá khóa học theo điều kiện hoàn thành; cập nhật điểm trung bình khi ẩn đánh giá vi phạm (UC14).
+[1241] •Bình luận tại bài học, báo cáo vi phạm và xử lý báo cáo theo quyền của giảng viên, quản trị viên (UC15, UC16, UC21).
+[1242] •Biên soạn nội dung khóa học, kiểm tra quyền phụ trách và xét duyệt công bố khóa học (UC17, UC18, UC19).
+[1243] •Theo dõi học viên theo phạm vi khóa học được phân công (UC20).
+[1244] •Tra cứu đơn hàng phía quản trị và ghi nhận giao dịch đến muộn cần đối soát (UC22).
+[1245] •Thay đổi vai trò tài khoản và thu hồi mã làm mới phiên cũ của tài khoản được đổi quyền (UC23).
+[1246] •Tra cứu bằng chatbot theo quyền người dùng, kiểm tra nguồn dẫn chứng, tiếp nhận câu trả lời theo luồng và chuyển dịch vụ AI dự phòng bằng thành phần mô phỏng (UC24).
+[1247] •Quản lý chương trình giảm giá, phát hành và chỉ định mã, đưa dữ liệu vào thùng rác, khôi phục và thao tác trên giao diện quản trị (UC25).
+[1248] •Nhận dạng định dạng từ phần đầu tệp tải lên, phân trang danh sách và kiểm tra bố cục ở các kích thước màn hình đã chọn (NFR).
+[1250] 4.2.2 Cách tiếp cận
+[1251] •Điều kiện cần chuẩn bị cho kiểm thử:
+[1252] –Nguyên nhân: Kết quả chỉ có thể đối chiếu khi biết rõ yêu cầu, dữ liệu ban đầu và cách kiểm tra. Dùng chung dữ liệu đang vận hành hoặc kết nối ngoài dự kiến đến dịch vụ thật có thể làm sai kết quả và ảnh hưởng dữ liệu.
+[1253] –Giải pháp: Chuẩn bị tài khoản, dữ liệu và cơ sở dữ liệu riêng cho kiểm thử. Mô phỏng các thành phần gửi thư, thanh toán và AI để kiểm tra quy tắc xử lý. Chỉ dọn dữ liệu tạm sau khi xác nhận đúng cơ sở dữ liệu thử.
+[1254] •Các bước cần thực hiện cho kiểm thử:
+[1255] –Xác định chức năng cần kiểm tra và các nội dung chưa thuộc phạm vi thực hiện.
+[1256] –Xây dựng kịch bản gắn với các yêu cầu thuộc phạm vi kiểm thử đã nêu ở Chương 1.
+[1257] –Chuẩn bị điều kiện ban đầu, dữ liệu, các bước thực hiện và kết quả mong đợi cho từng trường hợp.
+[1258] –Thực hiện kiểm thử tự động, kiểm tra với cơ sở dữ liệu và thao tác trên trình duyệt. Kiểm tra khả năng tạo bản dựng và thu thập độ bao phủ mã nguồn theo phạm vi đã xác định.
+[1259] –Đối chiếu kết quả thực nhận với mong đợi; kiểm tra dữ liệu và ảnh chụp giao diện, ghi lại các sai lệch.
+[1260] –Tổng hợp kết quả và lưu bằng chứng kèm thông tin nhận diện phiên bản kiểm thử để phục vụ đối chiếu, kiểm tra lại.
+[1262] 4.2.3 Tiêu chí kiểm thử thành công / thất bại
+[1263] •Tiêu chí thành công:
+[1264] –Một trường hợp được đánh giá Đạt khi đã thực hiện đủ các bước, đúng điều kiện và kết quả phù hợp mong đợi. Với dữ liệu sai hoặc thao tác vượt quyền, hệ thống từ chối đúng yêu cầu cũng được đánh giá Đạt.
+[1265] –Đối với kiểm thử trên trình duyệt, thao tác phải cho kết quả đúng, không ghi nhận lỗi và không làm nội dung toàn trang tràn ngang khỏi khung bố cục.
+[1266] •Tiêu chí thất bại: Trường hợp được đánh giá Không đạt khi kết quả khác mong đợi, sai quy tắc dữ liệu, phân quyền hoặc hiển thị. Sai lệch quan sát được vẫn phải ghi nhận dù kiểm tra tự động chưa phát hiện.
+[1267] •Quy định về trạng thái Chưa đánh giá: Nội dung chưa thực hiện hoặc thiếu bằng chứng được ghi Chưa đánh giá, không tính là đạt hay không đạt. Kết quả từ thành phần mô phỏng chỉ xác nhận phần xử lý đã thử; hoạt động với dịch vụ thật vẫn chưa được đánh giá.
+[1269] 4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại
+[1270] •Tiêu chí đình chỉ: Tạm dừng các ca liên quan khi có nguy cơ ảnh hưởng dữ liệu dùng chung, kết nối ngoài dự kiến đến dịch vụ thật hoặc lỗi nghiêm trọng về phân quyền và dữ liệu tài chính.
+[1271] •Yêu cầu đánh giá lại: Sau khi sửa lỗi, khôi phục điều kiện ban đầu và chạy lại ca lỗi cùng các ca liên quan. Chỉ cập nhật kết quả khi có bằng chứng kiểm tra lại.
+[1273] 4.2.5 Sản phẩm bàn giao của kiểm thử
+[1274] •Kế hoạch kiểm thử, môi trường thực hiện và quy ước dữ liệu thử.
+[1275] •Bảng kịch bản gắn với yêu cầu (Bảng 4.2) và các trường hợp kiểm thử chi tiết (Bảng 4.3).
+[1276] •Bằng chứng gồm kết quả kiểm thử tự động, nhật ký, ảnh chụp, số đo bố cục và báo cáo độ bao phủ mã nguồn; lưu kèm thông tin phiên bản để đối chiếu.
+[1277] •Bảng tổng hợp kết quả (Bảng 4.4), các sai lệch đã phát hiện, kết quả kiểm tra lại và nội dung cần kiểm thử tiếp.
+[1279] 4.2.6 Môi trường kiểm thử
+[1280] •Phần cứng:
+[1281] –Máy tính dùng bộ xử lý Intel Core i5-11400H 2,70 GHz, bộ nhớ hệ thống nhận diện khoảng 7,77 GiB, chạy Windows 11 Home Single Language.
+[1282] –Màn hình nhỏ được kiểm tra bằng khung nhìn 390 px trên trình duyệt; không sử dụng thiết bị di động thật trong đợt này.
+[1283] •Phần mềm:
+[1284] –Máy chủ sử dụng Node.js 22.20.0 và NestJS 12.1.2, với mã nguồn TypeScript.
+[1285] –Giao diện sử dụng Vue 3.5.43; Vite được dùng để tạo bản dựng phục vụ kiểm thử.
+[1286] –MongoDB 8.2.1 chạy cục bộ; dữ liệu được đặt trong cơ sở dữ liệu kiểm thử riêng và tách khỏi dữ liệu ứng dụng.
+[1287] –Vitest 4.1.11 dùng cho kiểm thử tự động và đo độ bao phủ mã nguồn. Các thao tác giao diện được kiểm tra bằng trình duyệt Chrome/Chromium tự động ở độ rộng 1.440, 768 và 390 px theo từng màn hình.
+[1288] –Gửi thư, thanh toán payOS và phản hồi từ mô hình AI được mô phỏng trong các tình huống liên quan. Đợt thử không gửi thư, chuyển tiền hay gọi mô hình AI thật.
+[1290] 4.2.7 Tài nguyên
+[1291] Tài nguyên kiểm thử gồm đặc tả yêu cầu, các luồng xử lý, mã nguồn, bộ kiểm thử tự động, dữ liệu mẫu và bằng chứng đã lưu. Tài khoản được chuẩn bị theo từng vai trò trong môi trường thử. Các ký hiệu dưới đây dùng để thống nhất cách đọc bảng kiểm thử; mỗi bộ dữ liệu có thể sử dụng những tài khoản riêng:
+[1292] •DK01: dữ liệu đăng ký tài khoản mới, dùng để kiểm tra mật khẩu xác nhận, email đã được sử dụng và yêu cầu gửi mã xác thực.
+[1293] •HV01: học viên chính trong từng bộ dữ liệu thử, dùng cho đăng ký và học khóa, bình luận, đánh giá, đặt mua và áp dụng mã giảm giá.
+[1294] •HV02: học viên khác với HV01, dùng để đối chiếu quyền truy cập và dữ liệu riêng. Những tình huống chọn người nhận hoặc cạnh tranh lượt mã có thêm các danh tính học viên thử theo yêu cầu của từng trường hợp.
+[1295] •GV01, GV02: giảng viên phụ trách khóa và giảng viên không phụ trách khóa, dùng để kiểm tra quyền biên soạn, gửi duyệt, xem thử, theo dõi học viên và xử lý báo cáo.
+[1296] •KT01: danh tính kế toán trong bộ dữ liệu chatbot, dùng để kiểm tra giới hạn tra cứu theo vai trò.
+[1297] •QT01: quản trị viên trong từng bộ dữ liệu thử, dùng cho phân quyền, xét duyệt khóa học, xử lý vi phạm, tra cứu đơn hàng và quản lý mã giảm giá.
+[1298] •KH01, KH02: KH01 là khóa miễn phí “Nền tảng HTML & CSS”, gồm ba bài video dài 300 giây. KH02 là khóa Pro có giá gốc 600.000đ, giá ưu đãi 500.000đ; kịch bản trình duyệt dùng khóa thử “Lập trình NestJS và Vue” có cùng mức giá ưu đãi.
+[1299] •MG01, MG02: MG01 là NEXTCODE10, giảm 10%, trần 100.000đ trong nhóm kiểm thử với cơ sở dữ liệu. MG02 là KHAIGIANG20, giảm 20%, trần 200.000đ trong kịch bản trình duyệt. Hai nhóm dùng dữ liệu riêng; hạn mức và trạng thái được chuẩn bị theo từng tình huống.
+[1301] 4.2.8 Các rủi ro
+[1303] Bảng 4.1 Bảng các rủi ro
+[1304 TABLE]
+Tên rủi ro | Mức độ | Kế hoạch
+Nhầm dữ liệu thử với dữ liệu đang sử dụng hoặc kết nối ngoài dự kiến đến dịch vụ thật. | Cao | Dùng cơ sở dữ liệu kiểm thử tách biệt và kiểm tra đúng cơ sở dữ liệu trước khi dọn. Mô phỏng gửi thư, thanh toán và AI để không tạo giao dịch hoặc chi phí thật.
+Kết quả kiểm tra một thành phần chưa phản ánh đầy đủ hoạt động của cả hệ thống. | Cao | Phân biệt kiểm thử bằng thành phần mô phỏng, kiểm tra với cơ sở dữ liệu và thao tác trên trình duyệt. Đối chiếu các kết quả trong đúng phạm vi, không xem kết quả từng thành phần là bằng chứng cho toàn bộ quy trình.
+Sai lệch do thời hạn xử lý hoặc nhiều yêu cầu cùng giữ lượt mã cuối. | Trung bình | Chủ động chuẩn bị mốc thời gian cho tình huống hết hạn, quá thời gian chờ và kiểm tra nhiều yêu cầu cùng giữ lượt mã. Phân biệt kiểm tra tranh chấp dữ liệu với kiểm thử chịu tải nhiều người dùng.
+Bỏ sót lỗi hiển thị trên màn hình nhỏ khi chỉ dựa vào kiểm tra tự động. | Trung bình | Đối chiếu ảnh chụp với số đo chiều rộng nội dung và khung bố cục ở các kích thước đã chọn. Ghi nhận sai lệch và kiểm tra lại sau khi chỉnh sửa.
+Kết luận về chất lượng hệ thống vượt quá bằng chứng đã thu thập. | Trung bình | Phân biệt số trường hợp đạt với độ bao phủ mã nguồn và mức đáp ứng yêu cầu. Chỉ kết luận trong phạm vi đã thực hiện, đồng thời nêu rõ các nội dung chưa được đánh giá.
+[1306] 4.3 Kịch bản kiểm thử
+[1307] Toàn bộ đợt kiểm thử ngày 08/12/2026 đã thực thi 191 trường hợp kiểm thử tự động bằng Vitest (165 trường hợp thuộc bộ chạy thư mục gốc, trong đó có 15 trường hợp tích hợp MongoDB cục bộ, và 26 trường hợp thuộc bộ giao diện client) cùng 5 mốc kiểm tra HTTP và trình duyệt Chromium headless. Để trình bày cô đọng, có hệ thống và tránh lặp lại các biến thể tham số gần nhau, Bảng 4.2 tổng hợp 66 kịch bản kiểm thử tiêu biểu (TS_01 đến TS_66) đại diện cho toàn bộ các nhóm chức năng, luồng hợp lệ, nhánh từ chối, xử lý tranh chấp và kiểm tra giao diện đã thực hiện, được ánh xạ trực tiếp với các mã yêu cầu (UC01–UC25 và NFR) của Chương 1.
+[1309] Bảng 4.2 Bảng kịch bản kiểm thử
+[1310 TABLE]
+Tên dự án | Xây dựng hệ thống quản lý, đăng ký khóa học và thanh toán trực tuyến cho trung tâm đào tạo ngắn hạn (NextCode)
+Người kiểm thử | Nguyễn Công Chức
+Ngày kiểm thử | 08/12/2026
+Mã yêu cầu | Mã kịch bản | Mô tả | Số lượng test case
+UC01 | TS_01 | Kiểm thử từ chối đăng ký khi mật khẩu xác nhận không khớp. | 1
+UC01 | TS_02 | Kiểm thử từ chối đăng ký bằng email đã thuộc tài khoản đang hoạt động. | 1
+UC01 | TS_03 | Kiểm thử tạo tài khoản chờ xác thực và gọi gửi mã OTP khi đăng ký hợp lệ. | 1
+UC02 | TS_04 | Kiểm thử làm mới phiên theo bộ chọn chỉ mục và xoay vòng mã làm mới. | 1
+UC02 | TS_05 | Kiểm thử từ chối mã làm mới sai bí mật mà không làm ảnh hưởng phiên khác. | 1
+UC02 | TS_06 | Kiểm thử phát hiện tái sử dụng mã làm mới đã bị thu hồi. | 1
+UC02 | TS_07 | Kiểm thử kiểm tra trạng thái tài khoản khi làm mới phiên và đăng xuất thu hồi đúng phiên. | 1
+UC02 | TS_08 | Kiểm thử lưu bản băm Argon2 của mã làm mới thay vì lưu chuỗi gốc. | 1
+UC02 | TS_09 | Kiểm thử chỉ làm mới phiên một lần khi có nhiều yêu cầu 401 đồng thời phía giao diện. | 1
+UC02 | TS_10 | Kiểm thử khởi động giao diện về trạng thái khách khi làm mới phiên thất bại. | 1
+UC23 | TS_11 | Kiểm thử chặn quản trị viên tự hạ quyền của chính mình. | 1
+UC23 | TS_12 | Kiểm thử phân quyền người dùng mới và thu hồi mã làm mới của tài khoản bị đổi quyền. | 1
+UC06 | TS_13 | Kiểm thử lọc danh sách khóa học công khai, sắp xếp giá thực tế và chặn khoảng giá sai. | 1
+UC06 | TS_14 | Kiểm thử ẩn học liệu nội bộ và thông tin riêng của giảng viên ở trang chi tiết công khai. | 1
+UC06 | TS_15 | Kiểm thử xử lý mã khóa học sai định dạng hoặc khóa chưa được công bố. | 1
+UC17 | TS_16 | Kiểm thử chặn giảng viên truy cập khóa học không được phân công. | 1
+UC18 | TS_17 | Kiểm thử điều kiện sẵn sàng của bài học có video và không có video. | 1
+UC18 | TS_18 | Kiểm thử sắp xếp lại thứ tự chương và từ chối chỉ số đáp án trắc nghiệm ngoài danh sách. | 1
+UC19 | TS_19 | Kiểm thử gửi duyệt khóa học từ trạng thái nháp và khóa quyền chỉnh sửa khi chờ duyệt. | 1
+UC19 | TS_20 | Kiểm thử vòng đời xét duyệt công bố và chặn chuyển trạng thái không hợp lệ. | 1
+UC08 | TS_21 | Kiểm thử đăng ký khóa học miễn phí và chỉ mở khóa bài học đầu tiên. | 1
+UC08 | TS_22 | Kiểm thử chặn đăng ký trực tiếp khóa Pro khi chưa qua luồng thanh toán. | 1
+UC11, UC12, UC13 | TS_23 | Kiểm thử học tuần tự theo ngưỡng 60% video, chấm trắc nghiệm và ghi nhận hoàn thành khóa. | 1
+UC20 | TS_24 | Kiểm thử phân quyền xem danh sách học viên theo khóa giữa giảng viên và quản trị viên. | 1
+UC11 | TS_25 | Kiểm thử chế độ xem thử bài giảng cho giảng viên và quản trị viên không ghi tiến độ. | 1
+UC15 | TS_26 | Kiểm thử chặn học viên bình luận ở bài chưa mở khóa hoặc khi đang bị cấm bình luận. | 1
+UC15 | TS_27 | Kiểm thử hiển thị bình luận gốc bị ẩn khi còn hoặc không còn phản hồi con. | 1
+UC16 | TS_28 | Kiểm thử tạo báo cáo vi phạm hai tuyến và tự động chuyển cấp khi tài khoản đã có từ 3 vi phạm. | 1
+UC21 | TS_29 | Kiểm thử giảng viên xử lý báo cáo trùng không cộng dồn nhiều lần vi phạm. | 1
+UC21 | TS_30 | Kiểm thử quản trị viên áp dụng bậc chế tài cấm bình luận 24 giờ và khóa tài khoản ngay. | 1
+UC14 | TS_31 | Kiểm thử điều kiện hoàn thành 100% để gửi đánh giá và giữ quyền sửa đánh giá khi khóa thêm bài. | 1
+UC14, UC21 | TS_32 | Kiểm thử chặn nhận xét chữ khi đang bị cấm bình luận và tính lại điểm trung bình khi ẩn đánh giá. | 1
+UC09, UC10 | TS_33 | Kiểm thử tạo chữ ký liên kết thanh toán và xác thực chữ ký webhook payOS bằng HMAC-SHA256. | 1
+UC09 | TS_34 | Kiểm thử tính giá khóa Pro từ cơ sở dữ liệu, áp dụng giảm giá và chặn mua lại khóa đã sở hữu. | 1
+UC10 | TS_35 | Kiểm thử xử lý webhook hợp lệ hoàn tất đơn hàng và chặn giả lập thanh toán khi tắt cấu hình. | 1
+UC10 | TS_36 | Kiểm thử phân trang lịch sử đơn vượt 50 bản ghi và giữ nguyên thống kê tổng theo tài khoản. | 1
+UC10 | TS_37 | Kiểm thử cách ly lịch sử giao dịch theo chủ tài khoản khi truyền mã đơn của người khác. | 1
+UC22 | TS_38 | Kiểm thử đồng bộ bộ lọc đơn hủy của quản trị viên với nhóm thống kê hủy/hết hạn. | 1
+UC10 | TS_39 | Kiểm thử loại bỏ phản hồi lỗi thời và điều kiện gợi ý thanh toán đơn chờ phía giao diện. | 1
+UC09, UC25 | TS_40 | Kiểm thử tranh chấp lượt mã cuối cùng với 12 yêu cầu giữ lượt đồng thời trên MongoDB. | 1
+UC09, UC25 | TS_41 | Kiểm thử ràng buộc giới hạn lượt mỗi người dùng chung cho nhiều mã cùng chương trình. | 1
+UC25 | TS_42 | Kiểm thử hạn mức độc lập theo từng mã phát hành khi không có hạn mức tổng chương trình. | 1
+UC09 | TS_43 | Kiểm thử xem trước mã không giữ lượt, tôn trọng trần giảm và tái sử dụng đơn chờ. | 1
+UC09 | TS_44 | Kiểm thử tự động hoàn trả lượt mã và đóng đơn khi tạo liên kết thanh toán QR thất bại. | 1
+UC09, UC10 | TS_45 | Kiểm thử hoàn trả lượt mã khi học viên hủy đơn hoặc đơn quá hạn thanh toán. | 1
+UC09 | TS_46 | Kiểm thử đổi mã giảm giá trên đơn chờ tự động trả lượt cũ và giữ lượt mới. | 1
+UC10 | TS_47 | Kiểm thử webhook thanh toán lặp không ghi nhận hai giao dịch và không hoàn trả lượt đã dùng. | 1
+UC10, UC22 | TS_48 | Kiểm thử tiền thanh toán đến sau khi lượt mã đã được hoàn trả phải đưa sang đối soát. | 1
+UC25 | TS_49 | Kiểm thử tạm dừng chương trình chặn lượt mới nhưng giữ nguyên bản chụp chính sách cho đơn đã lập. | 1
+UC25 | TS_50 | Kiểm thử xóa mềm mã đã sử dụng vẫn bảo toàn lịch sử và khôi phục về trạng thái tắt an toàn. | 1
+UC25 | TS_51 | Kiểm thử xóa mềm chương trình giảm giá không làm hỏng đơn chờ đã giữ lượt. | 1
+UC25 | TS_52 | Kiểm thử khôi phục chương trình cha không tự động khôi phục mã con đã xóa riêng. | 1
+UC25 | TS_53 | Kiểm thử tương thích dữ liệu cũ chưa có trường xóa mềm và hoàn trả lượt sau xóa. | 1
+UC09, UC25 | TS_54 | Kiểm thử phạm vi khóa học, thời hạn, người nhận được chỉ định và ẩn mã riêng tư. | 1
+UC24 | TS_55 | Kiểm thử từ chối token Bearer sai và lấy vai trò người dùng hiện hành từ cơ sở dữ liệu. | 1
+UC24 | TS_56 | Kiểm thử chặn khách truy cập dữ liệu riêng tư và cách ly phạm vi đọc theo từng vai trò. | 1
+UC24 | TS_57 | Kiểm thử lọc mã bằng chứng giả, chặn câu lệnh vượt phạm vi và tránh nhầm chủ đề Java/JavaScript. | 1
+UC24 | TS_58 | Kiểm thử chuyển nhà cung cấp AI dự phòng khi quá thời gian chờ nhưng không chuyển khi người dùng hủy. | 1
+UC24 | TS_59 | Kiểm thử giải mã luồng SSE tiếng Việt bị chia từng byte UTF-8 và phát hiện ngắt kết nối. | 1
+NFR | TS_60 | Kiểm thử nhận dạng magic bytes ảnh/video, chặn tệp giả định dạng và chống duyệt đường dẫn. | 1
+NFR | TS_61 | Kiểm thử phân trang phía giao diện không trùng lặp, đặt lại trang khi đổi bộ lọc và co trang khi dữ liệu giảm. | 1
+UC25 | TS_62 | Kiểm thử phân quyền API quản lý mã giảm giá qua HTTP thật với khách, học viên và quản trị viên. | 1
+UC09, UC25 | TS_63 | Kiểm thử xác thực đầu vào DTO, phát hành mã KHAIGIANG20 và xem trước giá qua HTTP thật. | 1
+UC25 | TS_64 | Kiểm thử hộp chọn người nhận 26 học viên, tìm kiếm phân trang và thùng rác xóa–khôi phục trên trình duyệt. | 1
+UC25, NFR | TS_65 | Kiểm thử thao tác quản trị mã giảm giá và khả năng thích ứng bố cục ở khung nhìn 1.440, 768 và 390 px. | 1
+UC09 | TS_66 | Kiểm thử học viên áp dụng mã KHAIGIANG20 trên trang thanh toán ở khung nhìn 1.440 px và 390 px. | 1
+Tổng cộng | 66
+[1312] 4.4 Các trường hợp kiểm thử
+[1313] Bảng 4.3 trình bày chi tiết 66 trường hợp kiểm thử đại diện (KT01 đến KT66) tương ứng với 66 kịch bản trong Bảng 4.2. Mỗi trường hợp ghi rõ điều kiện thực hiện, mức kiểm thử, các bước thao tác, kết quả mong đợi, kết quả thực nhận và mức đánh giá cuối cùng. KT65 được kiểm thử lại trên bản dựng mới và chuyển sang Đạt theo số đo cùng ảnh chụp mới; kết quả Không đạt của lần chạy trước vẫn được lưu để đối chiếu.
+[1316] Bảng 4.3 Bảng các trường hợp kiểm thử

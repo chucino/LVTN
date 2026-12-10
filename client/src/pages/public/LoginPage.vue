@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.store';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import { Eye, EyeOff, ShieldAlert } from 'lucide-vue-next';
+import { CheckCircle2, Eye, EyeOff, ShieldAlert } from 'lucide-vue-next';
 
 const router = useRouter();
 const route = useRoute();
@@ -13,6 +13,9 @@ const email = ref('');
 const password = ref('');
 const showPassword = ref(false);
 const errorMessage = ref<string | null>(null);
+const passwordChangedNotice = computed(
+  () => route.query.passwordChanged === '1',
+);
 
 const handleLogin = async () => {
   if (!email.value || !password.value) {
@@ -48,6 +51,18 @@ const handleLogin = async () => {
       <p class="mt-1 text-base text-muted">
         Nhập email và mật khẩu đã đăng ký với hệ thống NextCode.
       </p>
+    </div>
+
+    <div
+      v-if="passwordChangedNotice && !errorMessage"
+      role="status"
+      class="mb-5 flex items-start gap-2.5 bg-teal-tint p-4 text-sm text-ink"
+    >
+      <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-teal" />
+      <span>
+        Đổi mật khẩu thành công. Các phiên đăng nhập cũ đã được thu hồi, vui lòng
+        đăng nhập lại bằng mật khẩu mới.
+      </span>
     </div>
 
     <div

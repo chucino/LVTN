@@ -1,0 +1,476 @@
+{
+  "automated": {
+    "server": 177,
+    "client": 26,
+    "passed": 203,
+    "failed": 0,
+    "skipped": 0
+  },
+  "builds": {
+    "server": "passed",
+    "client": "passed"
+  },
+  "integration_http_browser": {
+    "passed": 20,
+    "failed": 2
+  },
+  "results": [
+    {
+      "id": "M01",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "pending account and password hash",
+          "OTP hash",
+          "wrong/expired/exhausted/reused rejected",
+          "resend cooldown",
+          "activation"
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "valid login",
+          "wrong password",
+          "pending account",
+          "locked account"
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "wrong OTP and wrong-purpose OTP rejected",
+          "new password works",
+          "old password and refresh rejected"
+        ]
+      }
+    },
+    {
+      "id": "M04",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "own profile updated",
+          "role injection and bad date rejected",
+          "other account unchanged"
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "status": "passed",
+      "observed": {
+        "activeOldRefreshRecords": 0,
+        "currentSessionRefreshStatus": 401,
+        "otherSessionRefreshStatus": 401,
+        "oldAccessStatus": 200
+      }
+    },
+    {
+      "id": "KT75-stale-after-new-login",
+      "status": "failed",
+      "observed": {
+        "staleRefreshStatus": 401,
+        "newSessionRefreshStatus": 401
+      }
+    },
+    {
+      "id": "KT75-refresh-in-flight",
+      "status": "failed",
+      "observed": {
+        "inFlightRefreshStatus": 200,
+        "refreshFromOldSessionAfterChange": 200,
+        "activeRefreshRecords": 1
+      }
+    },
+    {
+      "id": "M06",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "one own notification",
+          "read count",
+          "read-all does not affect other account"
+        ]
+      }
+    },
+    {
+      "id": "M09",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "sequential lock",
+          "text completion",
+          "wrong answer then correct answer",
+          "100 percent and real certificate"
+        ]
+      }
+    },
+    {
+      "id": "M07",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "public lookup",
+          "case normalization",
+          "unknown code 404",
+          "correct course and learner"
+        ]
+      }
+    },
+    {
+      "id": "M08",
+      "status": "passed",
+      "observed": {
+        "pdfBytes": 342786,
+        "verified": [
+          "real persisted certificate",
+          "repeat does not duplicate",
+          "own list isolation",
+          "browser PDF download"
+        ]
+      }
+    },
+    {
+      "id": "KT75-browser",
+      "status": "passed",
+      "observed": {
+        "refreshCookiesRemaining": 0,
+        "otherDeviceRefreshStatus": 401,
+        "verified": [
+          "real UI password form",
+          "login redirect and notice",
+          "refresh cookie removed",
+          "other device refresh rejected",
+          "profile remains protected after navigation"
+        ]
+      }
+    },
+    {
+      "id": "M10",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "create question",
+          "reply",
+          "like and unlike",
+          "non-enrolled blocked"
+        ],
+        "commentId": true,
+        "replyId": true,
+        "reactions": [
+          {
+            "id": "6b1ab8b812baf6554a85a595",
+            "courseId": "6b1ab8a812baf6554a85a57e",
+            "lessonId": "6b1ab8a812baf6554a85a57b",
+            "parentId": null,
+            "replyToUser": null,
+            "author": {
+              "id": "6b1ab8a312baf6554a85a54f",
+              "fullName": "Hồ sơ đã cập nhật",
+              "avatar": null,
+              "role": "STUDENT",
+              "isCourseAuthor": false
+            },
+            "content": "Cho em hỏi nội dung bài đọc?",
+            "visibilityStatus": "VISIBLE",
+            "totalReactions": 1,
+            "reactionSummary": [
+              {
+                "type": "LIKE",
+                "count": 1
+              }
+            ],
+            "myReaction": "LIKE",
+            "isReportedByMe": false,
+            "reportsCount": 0,
+            "canDelete": true,
+            "createdAt": "2026-12-10T14:35:36.180Z",
+            "replies": []
+          },
+          {
+            "id": "6b1ab8b812baf6554a85a595",
+            "courseId": "6b1ab8a812baf6554a85a57e",
+            "lessonId": "6b1ab8a812baf6554a85a57b",
+            "parentId": null,
+            "replyToUser": null,
+            "author": {
+              "id": "6b1ab8a312baf6554a85a54f",
+              "fullName": "Hồ sơ đã cập nhật",
+              "avatar": null,
+              "role": "STUDENT",
+              "isCourseAuthor": false
+            },
+            "content": "Cho em hỏi nội dung bài đọc?",
+            "visibilityStatus": "VISIBLE",
+            "totalReactions": 0,
+            "reactionSummary": [],
+            "myReaction": null,
+            "isReportedByMe": false,
+            "reportsCount": 0,
+            "canDelete": true,
+            "createdAt": "2026-12-10T14:35:36.180Z",
+            "replies": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "M11",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "student denied",
+          "admin creates draft",
+          "correct instructor and price"
+        ]
+      }
+    },
+    {
+      "id": "M12",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "student denied",
+          "pending and expired manual completion",
+          "cancelled rejected",
+          "repeat does not duplicate enrollment",
+          "confirmer recorded"
+        ]
+      }
+    },
+    {
+      "id": "M13",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "role guards",
+          "create account",
+          "lock revokes refresh",
+          "unlock",
+          "self-lock and self-demotion denied",
+          "role change revokes previous refresh"
+        ]
+      }
+    },
+    {
+      "id": "EX-price",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "percentage reaches 100000 cap",
+          "fixed amount leaves minimum 2000"
+        ]
+      }
+    },
+    {
+      "id": "EX-underpay",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "underpayment not complete",
+          "no enrollment",
+          "signature stub explicitly used"
+        ],
+        "callbackOutcomes": [
+          {
+            "status": "fulfilled"
+          },
+          {
+            "status": "fulfilled"
+          }
+        ],
+        "enrollmentCount": 1,
+        "successfulTransactions": 1
+      }
+    },
+    {
+      "id": "EX-switch",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "old hold released",
+          "new hold belongs to new code and new order"
+        ]
+      }
+    },
+    {
+      "id": "EX-duplicate-race",
+      "status": "passed",
+      "observed": {
+        "attempts": [
+          {
+            "iteration": 1,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 2,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 3,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 4,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 5,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 6,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 7,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          },
+          {
+            "iteration": 8,
+            "callbacks": [
+              {
+                "status": "fulfilled"
+              },
+              {
+                "status": "fulfilled"
+              }
+            ],
+            "enrollments": 1,
+            "transactions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "EX-video",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "HTTP with real MongoDB",
+          "179 seconds not complete",
+          "180 of 300 completes",
+          "certificate persisted"
+        ],
+        "limit": "Playback itself was not exercised; progress submitted through HTTP."
+      }
+    },
+    {
+      "id": "EX-upload",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "complete PNG multipart HTTP",
+          "served bytes match",
+          "student denied course images",
+          "spoof rejected",
+          "temporary image deleted"
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "id": "KT75-refresh-in-flight",
+      "source": "src/modules/users/users.service.ts:361; src/modules/auth/auth.service.ts:462",
+      "description": "Refresh that has passed validation before password revocation can issue a new refresh record afterwards. Controlled interleaving reproduced via real HTTP and isolated MongoDB. Subsequent refresh succeeds (200).",
+      "proposal": "Coordinate session issuance with security-state change so an old-session refresh cannot cross the password-change boundary. Verify stale security/session version and commit issuance safely; test the interleaving."
+    },
+    {
+      "priority": "P2",
+      "id": "KT75-stale-after-new-login",
+      "source": "src/modules/auth/auth.service.ts:433",
+      "description": "An intentionally revoked pre-password-change token replay triggers account-wide revocation, also invalidating a newly logged-in session. Old refresh 401, fresh refresh 401.",
+      "proposal": "Distinguish administrative/password-change revocation from rotation reuse and scope reuse handling appropriately. Preserve valid newly authenticated sessions under the agreed policy."
+    }
+  ],
+  "application_source_edited_by_reviewer": false,
+  "report_edited": false,
+  "external_services": "payOS stub; email captured; no real AI or payments",
+  "KT49_progress_preservation": [
+    {
+      "id": "KT49-preserve-progress",
+      "status": "passed",
+      "observed": {
+        "verified": [
+          "8 concurrent real enrollment grants",
+          "missing second progress created once",
+          "existing watch position and quiz result preserved",
+          "lesson lock states preserved"
+        ],
+        "progressRows": 2
+      }
+    }
+  ]
+}

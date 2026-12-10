@@ -1,0 +1,31 @@
+{
+  "verified": true,
+  "pages": 165,
+  "chapter2_word_reduction_percent": 39.8,
+  "unchanged_elements_outside_edits": 1626,
+  "navigation_only_changes_outside_scope": [
+    17,
+    23,
+    28
+  ],
+  "headings_figures_tables_citations_formats_preserved": true,
+  "internal_code_identifiers_removed_from_chapters1_2": true,
+  "navigation_links_verified": 277,
+  "navigation_render_changes": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    75
+  ],
+  "chapter3_onward_page_content_identical_except_page_numbers": 87,
+  "source_md5": "5433a0e5b0d57997ae2d01f08c722a8c",
+  "final_md5": "e04a16f817c2db19b8e50be84b1445bb",
+  "final_sha256": "f8c2c7b8071942da92acdd0107301873bb1f5dee2bdfada3a70dbbef4f6aadeb"
+}

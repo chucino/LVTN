@@ -1,0 +1,12 @@
+{
+  "old": 83,
+  "representative": 38,
+  "scenarios": 21,
+  "use_cases": 25,
+  "passed_selected": 38,
+  "extended_failures_retained": 2,
+  "technical_only_old_cases": 10,
+  "outside_chapter4_preserved": true,
+  "table_properties_preserved": true,
+  "source_md5": "fc8b839172479a55edeb503e4823a196"
+}

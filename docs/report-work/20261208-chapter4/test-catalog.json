@@ -1,0 +1,1339 @@
+[
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 1,
+    "title": "verifies one indexed record without scanning other sessions",
+    "fullName": "refresh session lookup verifies one indexed record without scanning other sessions",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 2,
+    "title": "does not revoke sessions for a wrong secret with a valid selector",
+    "fullName": "refresh session lookup does not revoke sessions for a wrong secret with a valid selector",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 3,
+    "title": "rejects expired or unknown selectors without trying the legacy scan",
+    "fullName": "refresh session lookup rejects expired or unknown selectors without trying the legacy scan",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 4,
+    "title": "keeps reuse detection and revokes the owner sessions for a verified revoked token",
+    "fullName": "refresh session lookup keeps reuse detection and revokes the owner sessions for a verified revoked token",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 5,
+    "title": "migrates a valid legacy cookie and still checks revoked legacy cookies",
+    "fullName": "refresh session lookup migrates a valid legacy cookie and still checks revoked legacy cookies",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 6,
+    "title": "rejects malformed cookies before querying or hashing",
+    "fullName": "refresh session lookup rejects malformed cookies before querying or hashing",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 7,
+    "title": "checks account status before granting access",
+    "fullName": "refresh session lookup checks account status before granting access",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 8,
+    "title": "logs out through the indexed lookup and revokes only the matching record",
+    "fullName": "refresh session lookup logs out through the indexed lookup and revokes only the matching record",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.refresh.spec.ts",
+    "test_index": 9,
+    "title": "generates a random secret bound to its selector, storing only an Argon2 hash",
+    "fullName": "refresh session lookup generates a random secret bound to its selector, storing only an Argon2 hash",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.service.spec.ts",
+    "test_index": 1,
+    "title": "nên throw BadRequestException nếu password và confirmPassword không khớp khi đăng ký",
+    "fullName": "AuthService (Unit Tests) nên throw BadRequestException nếu password và confirmPassword không khớp khi đăng ký",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.service.spec.ts",
+    "test_index": 2,
+    "title": "nên throw ConflictException nếu email đã tồn tại và đã được kích hoạt (status ACTIVE)",
+    "fullName": "AuthService (Unit Tests) nên throw ConflictException nếu email đã tồn tại và đã được kích hoạt (status ACTIVE)",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.service.spec.ts",
+    "test_index": 3,
+    "title": "nên tạo người dùng pending, tạo OTP và gửi email khi đăng ký hợp lệ",
+    "fullName": "AuthService (Unit Tests) nên tạo người dùng pending, tạo OTP và gửi email khi đăng ký hợp lệ",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.service.spec.ts",
+    "test_index": 4,
+    "title": "nên throw BadRequestException nếu Admin tự hạ quyền ADMIN của chính mình",
+    "fullName": "AuthService (Unit Tests) nên throw BadRequestException nếu Admin tự hạ quyền ADMIN của chính mình",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.service.spec.ts",
+    "test_index": 5,
+    "title": "nên throw NotFoundException nếu không tìm thấy user cần phân quyền",
+    "fullName": "AuthService (Unit Tests) nên throw NotFoundException nếu không tìm thấy user cần phân quyền",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/auth/auth.service.spec.ts",
+    "test_index": 6,
+    "title": "nên phân quyền thành công và thu hồi refresh token của user được phân quyền",
+    "fullName": "AuthService (Unit Tests) nên phân quyền thành công và thu hồi refresh token của user được phân quyền",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 1,
+    "title": "only one of 12 concurrent shoppers can reserve the last coupon slot",
+    "fullName": "Coupons: real MongoDB constraints and checkout only one of 12 concurrent shoppers can reserve the last coupon slot",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 2,
+    "title": "enforces the user limit across two sibling codes under concurrency",
+    "fullName": "Coupons: real MongoDB constraints and checkout enforces the user limit across two sibling codes under concurrency",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 3,
+    "title": "reserves independently per code without an overall campaign quota",
+    "fullName": "Coupons: real MongoDB constraints and checkout reserves independently per code without an overall campaign quota",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 4,
+    "title": "keeps preview read-only, honors price caps, then reuses one pending order and reservation",
+    "fullName": "Coupons: real MongoDB constraints and checkout keeps preview read-only, honors price caps, then reuses one pending order and reservation",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 5,
+    "title": "a failed QR request returns the coupon slot and closes the saved order",
+    "fullName": "Coupons: real MongoDB constraints and checkout a failed QR request returns the coupon slot and closes the saved order",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 6,
+    "title": "cancel and expiration return slots even without a student opening the order again",
+    "fullName": "Coupons: real MongoDB constraints and checkout cancel and expiration return slots even without a student opening the order again",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 7,
+    "title": "switching codes releases the old hold and reserves the new code",
+    "fullName": "Coupons: real MongoDB constraints and checkout switching codes releases the old hold and reserves the new code",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 8,
+    "title": "duplicate payments use the slot once and cannot be released afterwards",
+    "fullName": "Coupons: real MongoDB constraints and checkout duplicate payments use the slot once and cannot be released afterwards",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 9,
+    "title": "late payment after a returned hold is flagged for review without granting enrollment",
+    "fullName": "Coupons: real MongoDB constraints and checkout late payment after a returned hold is flagged for review without granting enrollment",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 10,
+    "title": "pausing blocks new use; an already reserved order retains its saved policy",
+    "fullName": "Coupons: real MongoDB constraints and checkout pausing blocks new use; an already reserved order retains its saved policy",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 11,
+    "title": "soft-deletes a used code without losing the order, recipient or redemption history",
+    "fullName": "Coupons: real MongoDB constraints and checkout soft-deletes a used code without losing the order, recipient or redemption history",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 12,
+    "title": "deleting a campaign blocks new use and generation but preserves an already reserved payment",
+    "fullName": "Coupons: real MongoDB constraints and checkout deleting a campaign blocks new use and generation but preserves an already reserved payment",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 13,
+    "title": "keeps individually deleted children deleted when their parent is restored",
+    "fullName": "Coupons: real MongoDB constraints and checkout keeps individually deleted children deleted when their parent is restored",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 14,
+    "title": "includes legacy documents with no deletion metadata and returns holds after a deleted code is canceled",
+    "fullName": "Coupons: real MongoDB constraints and checkout includes legacy documents with no deletion metadata and returns holds after a deleted code is canceled",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/coupons/coupons.integration.spec.ts",
+    "test_index": 15,
+    "title": "validates dates, course scope, sale conditions, and recipient; hides private codes",
+    "fullName": "Coupons: real MongoDB constraints and checkout validates dates, course scope, sale conditions, and recipient; hides private codes",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.answer.spec.ts",
+    "test_index": 1,
+    "title": "distinguishes completed courses from lessons to continue and preserves evidence IDs",
+    "fullName": "Grounded answer prose distinguishes completed courses from lessons to continue and preserves evidence IDs",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.answer.spec.ts",
+    "test_index": 2,
+    "title": "never suggests continuing when every returned course is completed",
+    "fullName": "Grounded answer prose never suggests continuing when every returned course is completed",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.answer.spec.ts",
+    "test_index": 3,
+    "title": "retains verified guidance without inventing a course",
+    "fullName": "Grounded answer prose retains verified guidance without inventing a course",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.catalog.spec.ts",
+    "test_index": 1,
+    "title": "excludes registered courses and previous pages, scoped to current user",
+    "fullName": "Public catalog retrieval excludes registered courses and previous pages, scoped to current user",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.catalog.spec.ts",
+    "test_index": 2,
+    "title": "returns public course details rather than personal progress for enrolled titles",
+    "fullName": "Public catalog retrieval returns public course details rather than personal progress for enrolled titles",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.catalog.spec.ts",
+    "test_index": 3,
+    "title": "filters contextual IDs by approved status and does not fall back to random details",
+    "fullName": "Public catalog retrieval filters contextual IDs by approved status and does not fall back to random details",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.catalog.spec.ts",
+    "test_index": 4,
+    "title": "filters subsequent catalog pages and limits public results",
+    "fullName": "Public catalog retrieval filters subsequent catalog pages and limits public results",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.catalog.spec.ts",
+    "test_index": 5,
+    "title": "uses owner plus conversation ID, checks expiry and never accepts another owner ID",
+    "fullName": "Conversation reference ownership uses owner plus conversation ID, checks expiry and never accepts another owner ID",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.policy.spec.ts",
+    "test_index": 1,
+    "title": "allows MongoDB as a course topic without granting DB query tools",
+    "fullName": "Chat boundary allows MongoDB as a course topic without granting DB query tools",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.policy.spec.ts",
+    "test_index": 2,
+    "title": "rejects forged and duplicate evidence IDs",
+    "fullName": "Chat boundary rejects forged and duplicate evidence IDs",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.policy.spec.ts",
+    "test_index": 3,
+    "title": "does not skip prerequisites even if later progress says unlocked",
+    "fullName": "Chat boundary does not skip prerequisites even if later progress says unlocked",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.policy.spec.ts",
+    "test_index": 4,
+    "title": "selects first incomplete and permits review",
+    "fullName": "Chat boundary selects first incomplete and permits review",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.policy.spec.ts",
+    "test_index": 5,
+    "title": "blocks injection and other-user instructions",
+    "fullName": "Chat boundary blocks injection and other-user instructions",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.policy.spec.ts",
+    "test_index": 6,
+    "title": "retrieves approved knowledge and abstains on unrelated topics",
+    "fullName": "Chat boundary retrieves approved knowledge and abstains on unrelated topics",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 1,
+    "title": "uses primary exclusively when healthy",
+    "fullName": "AI provider routing uses primary exclusively when healthy",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 2,
+    "title": "switches on API status 429 and stays on secondary",
+    "fullName": "AI provider routing switches on API status 429 and stays on secondary",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 3,
+    "title": "switches on API status 503 and stays on secondary",
+    "fullName": "AI provider routing switches on API status 503 and stays on secondary",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 4,
+    "title": "switches on API status 401 and stays on secondary",
+    "fullName": "AI provider routing switches on API status 401 and stays on secondary",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 5,
+    "title": "switches on API status 404 and stays on secondary",
+    "fullName": "AI provider routing switches on API status 404 and stays on secondary",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 6,
+    "title": "does not switch when the model rejects scope",
+    "fullName": "AI provider routing does not switch when the model rejects scope",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 7,
+    "title": "does not switch for validation or policy errors",
+    "fullName": "AI provider routing does not switch for validation or policy errors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 8,
+    "title": "does not switch for validation or policy errors",
+    "fullName": "AI provider routing does not switch for validation or policy errors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 9,
+    "title": "does not switch for validation or policy errors",
+    "fullName": "AI provider routing does not switch for validation or policy errors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 10,
+    "title": "times out, aborts the old request and switches",
+    "fullName": "AI provider routing times out, aborts the old request and switches",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 11,
+    "title": "never switches on user cancellation",
+    "fullName": "AI provider routing never switches on user cancellation",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 12,
+    "title": "fails once if both providers fail",
+    "fullName": "AI provider routing fails once if both providers fail",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 13,
+    "title": "works without a secondary key and never invents one",
+    "fullName": "AI provider routing works without a secondary key and never invents one",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 14,
+    "title": "recognizes nested network failures but not generic errors",
+    "fullName": "AI provider routing recognizes nested network failures but not generic errors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.provider.spec.ts",
+    "test_index": 15,
+    "title": "creates Gemini default model on the fixed Google endpoint",
+    "fullName": "AI provider routing creates Gemini default model on the fixed Google endpoint",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.read.service.spec.ts",
+    "test_index": 1,
+    "title": "rejects locked users before reading private data",
+    "fullName": "Chat read isolation rejects locked users before reading private data",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.read.service.spec.ts",
+    "test_index": 2,
+    "title": "scopes orders to actor and only reads",
+    "fullName": "Chat read isolation scopes orders to actor and only reads",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.related.spec.ts",
+    "test_index": 1,
+    "title": "does not match Java against JavaScript",
+    "fullName": "Related course alternatives does not match Java against JavaScript",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.related.spec.ts",
+    "test_index": 2,
+    "title": "requires relevance in actual course metadata",
+    "fullName": "Related course alternatives requires relevance in actual course metadata",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.related.spec.ts",
+    "test_index": 3,
+    "title": "keeps type, ownership exclusions and seen IDs during fallback",
+    "fullName": "Related course alternatives keeps type, ownership exclusions and seen IDs during fallback",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.related.spec.ts",
+    "test_index": 4,
+    "title": "labels alternatives clearly without claiming exact Java coverage",
+    "fullName": "Related course alternatives labels alternatives clearly without claiming exact Java coverage",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.related.spec.ts",
+    "test_index": 5,
+    "title": "does not substitute unrelated topics or named course details",
+    "fullName": "Related course alternatives does not substitute unrelated topics or named course details",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.related.spec.ts",
+    "test_index": 6,
+    "title": "returns direct matches without running fallback",
+    "fullName": "Related course alternatives returns direct matches without running fallback",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 1,
+    "title": "gives guests signed, separate identities and preserves a valid guest cookie",
+    "fullName": "Optional chatbot identity gives guests signed, separate identities and preserves a valid guest cookie",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 2,
+    "title": "rejects invalid bearer credentials instead of falling back to guest",
+    "fullName": "Optional chatbot identity rejects invalid bearer credentials instead of falling back to guest",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 3,
+    "title": "uses signed subject, never a client supplied owner or role",
+    "fullName": "Optional chatbot identity uses signed subject, never a client supplied owner or role",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 4,
+    "title": "denies guest my_courses",
+    "fullName": "Role and ownership boundaries denies guest my_courses",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 5,
+    "title": "denies guest continue",
+    "fullName": "Role and ownership boundaries denies guest continue",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 6,
+    "title": "denies guest orders",
+    "fullName": "Role and ownership boundaries denies guest orders",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 7,
+    "title": "denies guest certificates",
+    "fullName": "Role and ownership boundaries denies guest certificates",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 8,
+    "title": "denies guest my_teaching",
+    "fullName": "Role and ownership boundaries denies guest my_teaching",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 9,
+    "title": "denies guest system_stats",
+    "fullName": "Role and ownership boundaries denies guest system_stats",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 10,
+    "title": "allows public greeting for all visitors",
+    "fullName": "Role and ownership boundaries allows public greeting for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 11,
+    "title": "allows public about for all visitors",
+    "fullName": "Role and ownership boundaries allows public about for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 12,
+    "title": "allows public capabilities for all visitors",
+    "fullName": "Role and ownership boundaries allows public capabilities for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 13,
+    "title": "allows public courses for all visitors",
+    "fullName": "Role and ownership boundaries allows public courses for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 14,
+    "title": "allows public recommend for all visitors",
+    "fullName": "Role and ownership boundaries allows public recommend for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 15,
+    "title": "allows public course_details for all visitors",
+    "fullName": "Role and ownership boundaries allows public course_details for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 16,
+    "title": "allows public instructor_courses for all visitors",
+    "fullName": "Role and ownership boundaries allows public instructor_courses for all visitors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 17,
+    "title": "denies student and accountant administrative course data",
+    "fullName": "Role and ownership boundaries denies student and accountant administrative course data",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 18,
+    "title": "allows assigned teaching queries but no global financial data to instructors",
+    "fullName": "Role and ownership boundaries allows assigned teaching queries but no global financial data to instructors",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 19,
+    "title": "does not access enrollments/users for guest course listing",
+    "fullName": "Role and ownership boundaries does not access enrollments/users for guest course listing",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 20,
+    "title": "denies guest private DB reads before opening any collection",
+    "fullName": "Role and ownership boundaries denies guest private DB reads before opening any collection",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 21,
+    "title": "ANDs requested course IDs with the current instructor ownership",
+    "fullName": "Role and ownership boundaries ANDs requested course IDs with the current instructor ownership",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 22,
+    "title": "takes account role freshly from DB, not claimed JWT role",
+    "fullName": "Role and ownership boundaries takes account role freshly from DB, not claimed JWT role",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 23,
+    "title": "resolves an explicitly named published course to its teacher without reading private teacher fields",
+    "fullName": "Role and ownership boundaries resolves an explicitly named published course to its teacher without reading private teacher fields",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 24,
+    "title": "includes only public instructor names and never email in course facts",
+    "fullName": "Role and ownership boundaries includes only public instructor names and never email in course facts",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 25,
+    "title": "recognizes exact greetings/about without interpreting mixed unsafe prompts as greetings",
+    "fullName": "Basic language and empty states recognizes exact greetings/about without interpreting mixed unsafe prompts as greetings",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 26,
+    "title": "greeting never requires a model provider",
+    "fullName": "Basic language and empty states greeting never requires a model provider",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.roles.spec.ts",
+    "test_index": 27,
+    "title": "offers actual published courses when a student has no enrollments",
+    "fullName": "Basic language and empty states offers actual published courses when a student has no enrollments",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.stream.spec.ts",
+    "test_index": 1,
+    "title": "parses byte-fragmented UTF8 and multiple events",
+    "fullName": "SSE consumer parses byte-fragmented UTF8 and multiple events",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/chat/chat.stream.spec.ts",
+    "test_index": 2,
+    "title": "does not mark a disconnected stream as success",
+    "fullName": "SSE consumer does not mark a disconnected stream as success",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/enrollments/enrollments.service.spec.ts",
+    "test_index": 1,
+    "title": "cho phép học viên đăng ký khóa học FREE ngay lập tức và chỉ mở bài đầu tiên",
+    "fullName": "EnrollmentsService cho phép học viên đăng ký khóa học FREE ngay lập tức và chỉ mở bài đầu tiên",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/enrollments/enrollments.service.spec.ts",
+    "test_index": 2,
+    "title": "chặn đăng ký trực tiếp khóa học PRO khi chưa qua luồng thanh toán",
+    "fullName": "EnrollmentsService chặn đăng ký trực tiếp khóa học PRO khi chưa qua luồng thanh toán",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/enrollments/enrollments.service.spec.ts",
+    "test_index": 3,
+    "title": "kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+    "fullName": "EnrollmentsService kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/enrollments/enrollments.service.spec.ts",
+    "test_index": 4,
+    "title": "Quản lý học viên: Giảng viên chỉ xem được khóa của mình, Admin xem được tất cả",
+    "fullName": "EnrollmentsService Quản lý học viên: Giảng viên chỉ xem được khóa của mình, Admin xem được tất cả",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/enrollments/enrollments.service.spec.ts",
+    "test_index": 5,
+    "title": "Chế độ Xem như học viên (Preview Mode): Giảng viên và Admin mở khóa toàn bộ bài giảng và làm thử trắc nghiệm không lưu DB",
+    "fullName": "EnrollmentsService Chế độ Xem như học viên (Preview Mode): Giảng viên và Admin mở khóa toàn bộ bài giảng và làm thử trắc nghiệm không lưu DB",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 1,
+    "title": "blocks instructors from accessing another instructor course in the service",
+    "fullName": "CourseManageService blocks instructors from accessing another instructor course in the service",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 2,
+    "title": "denies access to unsupported roles in the service, not only in the route guard",
+    "fullName": "CourseManageService denies access to unsupported roles in the service, not only in the route guard",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 3,
+    "title": "filters instructor lists by JWT identity and paginates in MongoDB",
+    "fullName": "CourseManageService filters instructor lists by JWT identity and paginates in MongoDB",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 4,
+    "title": "computes permissions from both course state and ownership",
+    "fullName": "CourseManageService computes permissions from both course state and ownership",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 5,
+    "title": "reports readiness blockers and non-blocking PRO lesson warnings (allowing lessons without video)",
+    "fullName": "CourseManageService reports readiness blockers and non-blocking PRO lesson warnings (allowing lessons without video)",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 6,
+    "title": "allows valid DRAFT to PENDING transition with a conditional status update",
+    "fullName": "CourseManageService allows valid DRAFT to PENDING transition with a conditional status update",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 7,
+    "title": "supports withdraw, reject, approve, hide, and re-approve transitions",
+    "fullName": "CourseManageService supports withdraw, reject, approve, hide, and re-approve transitions",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 8,
+    "title": "rejects invalid status transitions with 409",
+    "fullName": "CourseManageService rejects invalid status transitions with 409",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 9,
+    "title": "blocks instructor edits while the course is PENDING",
+    "fullName": "CourseManageService blocks instructor edits while the course is PENDING",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 10,
+    "title": "clears PRO-only lesson fields and resets pricing when changing DRAFT to FREE",
+    "fullName": "CourseManageService clears PRO-only lesson fields and resets pricing when changing DRAFT to FREE",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 11,
+    "title": "rejects reorder requests that do not contain exactly the existing chapter IDs",
+    "fullName": "CourseManageService rejects reorder requests that do not contain exactly the existing chapter IDs",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 12,
+    "title": "reorders chapters and assigns continuous order values",
+    "fullName": "CourseManageService reorders chapters and assigns continuous order values",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 13,
+    "title": "rejects quiz answers outside the zero-based options range",
+    "fullName": "CourseManageService rejects quiz answers outside the zero-based options range",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 14,
+    "title": "rejects null for non-nullable patch fields while allowing nullable lesson notes and optional video/text/files",
+    "fullName": "CourseManageService rejects null for non-nullable patch fields while allowing nullable lesson notes and optional video/text/files",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/course-manage.service.spec.ts",
+    "test_index": 15,
+    "title": "allows creating and approving courses with empty optional fields or short strings without minimum length limits",
+    "fullName": "CourseManageService allows creating and approving courses with empty optional fields or short strings without minimum length limits",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/courses.service.spec.ts",
+    "test_index": 1,
+    "title": "filters approved courses and applies effective-price sort and database pagination",
+    "fullName": "CoursesService filters approved courses and applies effective-price sort and database pagination",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/courses.service.spec.ts",
+    "test_index": 2,
+    "title": "rejects an inverted price range",
+    "fullName": "CoursesService rejects an inverted price range",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/courses.service.spec.ts",
+    "test_index": 3,
+    "title": "orders featured courses by rating and recency and limits results",
+    "fullName": "CoursesService orders featured courses by rating and recency and limits results",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/courses.service.spec.ts",
+    "test_index": 4,
+    "title": "validates page limits and rejects a featured limit above twelve",
+    "fullName": "CoursesService validates page limits and rejects a featured limit above twelve",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/courses.service.spec.ts",
+    "test_index": 5,
+    "title": "returns only approved public detail fields and excludes lesson secrets and private instructor data",
+    "fullName": "CoursesService returns only approved public detail fields and excludes lesson secrets and private instructor data",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/courses/courses.service.spec.ts",
+    "test_index": 6,
+    "title": "returns 404 for malformed or non-approved course ids",
+    "fullName": "CoursesService returns 404 for malformed or non-approved course ids",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 1,
+    "title": "matches the admin cancelled filter with the cancelled/expired summary group",
+    "fullName": "student history read API matches the admin cancelled filter with the cancelled/expired summary group",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 2,
+    "title": "requires student authentication and passes the identity from CurrentUser",
+    "fullName": "student history read API requires student authentication and passes the identity from CurrentUser",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 3,
+    "title": "paginates past 50 and clamps the page while retaining unfiltered scoped totals",
+    "fullName": "student history read API paginates past 50 and clamps the page while retaining unfiltered scoped totals",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 4,
+    "title": "returns honest zero totals for a new student",
+    "fullName": "student history read API returns honest zero totals for a new student",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 5,
+    "title": "keeps successful transactions scoped to the authenticated student, even with a foreign order ID",
+    "fullName": "student history read API keeps successful transactions scoped to the authenticated student, even with a foreign order ID",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 6,
+    "title": "escapes search syntax, supports course and reference search and exclusive date end",
+    "fullName": "student history read API escapes search syntax, supports course and reference search and exclusive date end",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 7,
+    "title": "rejects reversed ranges before accessing data",
+    "fullName": "student history read API rejects reversed ranges before accessing data",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.history.spec.ts",
+    "test_index": 8,
+    "title": "validates paging, enum, date, object ID and rejects injected ownership",
+    "fullName": "student history read API validates paging, enum, date, object ID and rejects injected ownership",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.service.spec.ts",
+    "test_index": 1,
+    "title": "tính chữ ký tạo link thanh toán và xác thực chữ ký Webhook payOS chuẩn HMAC-SHA256",
+    "fullName": "PayosService & OrdersService tính chữ ký tạo link thanh toán và xác thực chữ ký Webhook payOS chuẩn HMAC-SHA256",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.service.spec.ts",
+    "test_index": 2,
+    "title": "tính toán đúng giá khóa học Pro từ DB và áp dụng mã giảm giá NEXTCODE10 / TEST2K",
+    "fullName": "PayosService & OrdersService tính toán đúng giá khóa học Pro từ DB và áp dụng mã giảm giá NEXTCODE10 / TEST2K",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.service.spec.ts",
+    "test_index": 3,
+    "title": "chặn tạo đơn hàng nếu học viên đã sở hữu khóa học",
+    "fullName": "PayosService & OrdersService chặn tạo đơn hàng nếu học viên đã sở hữu khóa học",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.service.spec.ts",
+    "test_index": 4,
+    "title": "xử lý Webhook payOS thành công, cập nhật trạng thái COMPLETED và mở khóa học Pro",
+    "fullName": "PayosService & OrdersService xử lý Webhook payOS thành công, cập nhật trạng thái COMPLETED và mở khóa học Pro",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/orders/orders.service.spec.ts",
+    "test_index": 5,
+    "title": "từ chối giả lập thanh toán khi PAYMENT_SIMULATION_ENABLED=false hoặc NODE_ENV=production",
+    "fullName": "PayosService & OrdersService từ chối giả lập thanh toán khi PAYMENT_SIMULATION_ENABLED=false hoặc NODE_ENV=production",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 1,
+    "title": "maps accumulated violations to the 4 penalty tiers (1-3, 4-6, 7-10, >10)",
+    "fullName": "computePenalty maps accumulated violations to the 4 penalty tiers (1-3, 4-6, 7-10, >10)",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 2,
+    "title": "keeps a hidden root comment as a placeholder when it still has visible replies",
+    "fullName": "QuestionsService listLessonComments keeps a hidden root comment as a placeholder when it still has visible replies",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 3,
+    "title": "fully hides a hidden root comment that has no visible replies",
+    "fullName": "QuestionsService listLessonComments fully hides a hidden root comment that has no visible replies",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 4,
+    "title": "returns myCommentBannedUntil while the viewer is banned",
+    "fullName": "QuestionsService listLessonComments returns myCommentBannedUntil while the viewer is banned",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 5,
+    "title": "forbids commenting when lesson is still LOCKED for student",
+    "fullName": "QuestionsService createLessonComment forbids commenting when lesson is still LOCKED for student",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 6,
+    "title": "blocks commenting while the account is banned from commenting",
+    "fullName": "QuestionsService createLessonComment blocks commenting while the account is banned from commenting",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 7,
+    "title": "toggles LIKE reaction on and off",
+    "fullName": "QuestionsService toggles LIKE reaction on and off",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 8,
+    "title": "creates an ESCALATED report when the target is the course instructor",
+    "fullName": "QuestionsService reportComment creates an ESCALATED report when the target is the course instructor",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 9,
+    "title": "creates a PENDING report when the target is a student",
+    "fullName": "QuestionsService reportComment creates a PENDING report when the target is a student",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 10,
+    "title": "auto-escalates a report to ESCALATED when the target student already has >= 3 violations",
+    "fullName": "QuestionsService reportComment auto-escalates a report to ESCALATED when the target student already has >= 3 violations",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 11,
+    "title": "instructor deletes (soft hides) a student comment, adds +1 violation once and resolves all duplicate reports",
+    "fullName": "QuestionsService resolveReport instructor deletes (soft hides) a student comment, adds +1 violation once and resolves all duplicate reports",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 12,
+    "title": "does not add another violation when the comment was already recorded",
+    "fullName": "QuestionsService resolveReport does not add another violation when the comment was already recorded",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 13,
+    "title": "syncs DISMISSED status to every duplicate report of the same comment",
+    "fullName": "QuestionsService resolveReport syncs DISMISSED status to every duplicate report of the same comment",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 14,
+    "title": "escalates all duplicate PENDING reports to ESCALATED without adding a violation",
+    "fullName": "QuestionsService resolveReport escalates all duplicate PENDING reports to ESCALATED without adding a violation",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 15,
+    "title": "forbids instructor from applying penalties or touching ESCALATED reports",
+    "fullName": "QuestionsService resolveReport forbids instructor from applying penalties or touching ESCALATED reports",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 16,
+    "title": "rejects resolving an already processed report",
+    "fullName": "QuestionsService resolveReport rejects resolving an already processed report",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 17,
+    "title": "admin applies a 24h comment ban at the 4th violation, stacking on the existing ban",
+    "fullName": "QuestionsService resolveReport admin applies a 24h comment ban at the 4th violation, stacking on the existing ban",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 18,
+    "title": "admin locks the account immediately for a severe violation",
+    "fullName": "QuestionsService resolveReport admin locks the account immediately for a severe violation",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 19,
+    "title": "forbids admin from escalating a report",
+    "fullName": "QuestionsService resolveReport forbids admin from escalating a report",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 20,
+    "title": "marks the assigned course instructor with isCourseAuthor = true and other instructors with isCourseAuthor = false",
+    "fullName": "QuestionsService instructor preview & author badge differentiation marks the assigned course instructor with isCourseAuthor = true and other instructors with isCourseAuthor = false",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/questions/questions.service.spec.ts",
+    "test_index": 21,
+    "title": "forbids another instructor from accessing lesson Q&A when the course is not APPROVED",
+    "fullName": "QuestionsService instructor preview & author badge differentiation forbids another instructor from accessing lesson Q&A when the course is not APPROVED",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/uploads/uploads.service.spec.ts",
+    "test_index": 1,
+    "title": "detects JPEG, PNG and WEBP magic bytes accurately",
+    "fullName": "UploadsService detects JPEG, PNG and WEBP magic bytes accurately",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/uploads/uploads.service.spec.ts",
+    "test_index": 2,
+    "title": "detects MP4 and WEBM video magic bytes accurately",
+    "fullName": "UploadsService detects MP4 and WEBM video magic bytes accurately",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/uploads/uploads.service.spec.ts",
+    "test_index": 3,
+    "title": "accepts a valid PNG image and returns its /public/images/courses URL, then deletes it safely",
+    "fullName": "UploadsService accepts a valid PNG image and returns its /public/images/courses URL, then deletes it safely",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/uploads/uploads.service.spec.ts",
+    "test_index": 4,
+    "title": "accepts a valid MP4 video in public/videos and deletes it safely",
+    "fullName": "UploadsService accepts a valid MP4 video in public/videos and deletes it safely",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/uploads/uploads.service.spec.ts",
+    "test_index": 5,
+    "title": "rejects and deletes a spoofed file whose magic bytes are not an image or video",
+    "fullName": "UploadsService rejects and deletes a spoofed file whose magic bytes are not an image or video",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/uploads/uploads.service.spec.ts",
+    "test_index": 6,
+    "title": "ignores external URLs or path traversal attempts in deleteLocalFile",
+    "fullName": "UploadsService ignores external URLs or path traversal attempts in deleteLocalFile",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/reviews/reviews.service.spec.ts",
+    "test_index": 1,
+    "title": "chặn học viên chưa hoàn thành 100% khóa học gửi đánh giá",
+    "fullName": "ReviewsService & Moderation Integration chặn học viên chưa hoàn thành 100% khóa học gửi đánh giá",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/reviews/reviews.service.spec.ts",
+    "test_index": 2,
+    "title": "cho phép học viên hoàn thành 100% gửi đánh giá, giữ quyền sửa kể cả khi khóa học thêm bài mới và ưu tiên đánh giá có chữ lên đầu",
+    "fullName": "ReviewsService & Moderation Integration cho phép học viên hoàn thành 100% gửi đánh giá, giữ quyền sửa kể cả khi khóa học thêm bài mới và ưu tiên đánh giá có chữ lên đầu",
+    "status": "passed"
+  },
+  {
+    "source": "src/modules/reviews/reviews.service.spec.ts",
+    "test_index": 3,
+    "title": "chặn viết nhận xét chữ khi đang bị cấm bình luận (#035), và khi xóa mềm đánh giá vi phạm thì tự động trừ khỏi điểm trung bình khóa học",
+    "fullName": "ReviewsService & Moderation Integration chặn viết nhận xét chữ khi đang bị cấm bình luận (#035), và khi xóa mềm đánh giá vi phạm thì tự động trừ khỏi điểm trung bình khóa học",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/lib/student-orders.test.ts",
+    "test_index": 1,
+    "title": "offers payment only for an active pending order",
+    "fullName": "student order presentation offers payment only for an active pending order",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/lib/student-orders.test.ts",
+    "test_index": 2,
+    "title": "keeps access for a previously purchased course even on a cancelled duplicate order",
+    "fullName": "student order presentation keeps access for a previously purchased course even on a cancelled duplicate order",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/lib/student-orders.test.ts",
+    "test_index": 3,
+    "title": "distinguishes demo payments from payOS and manual confirmations",
+    "fullName": "student order presentation distinguishes demo payments from payOS and manual confirmations",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/lib/student-orders.test.ts",
+    "test_index": 4,
+    "title": "includes the whole end day across month boundaries",
+    "fullName": "calendar date filters includes the whole end day across month boundaries",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/lib/student-orders.test.ts",
+    "test_index": 5,
+    "title": "supports open ranges and rejects impossible or reversed dates",
+    "fullName": "calendar date filters supports open ranges and rejects impossible or reversed dates",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/services/http.test.ts",
+    "test_index": 1,
+    "title": "refreshes once for concurrent 401s and never retries either request twice",
+    "fullName": "HTTP authentication recovery refreshes once for concurrent 401s and never retries either request twice",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/services/http.test.ts",
+    "test_index": 2,
+    "title": "settles every queued request if rotation fails",
+    "fullName": "HTTP authentication recovery settles every queued request if rotation fails",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/services/http.test.ts",
+    "test_index": 3,
+    "title": "does not recursively refresh the refresh endpoint or initial profile verification",
+    "fullName": "HTTP authentication recovery does not recursively refresh the refresh endpoint or initial profile verification",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/stores/auth.store.test.ts",
+    "test_index": 1,
+    "title": "deduplicates refresh and user restoration across concurrent route guards",
+    "fullName": "session bootstrap deduplicates refresh and user restoration across concurrent route guards",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/stores/auth.store.test.ts",
+    "test_index": 2,
+    "title": "finishes boot as a guest on refresh rejection instead of waiting indefinitely",
+    "fullName": "session bootstrap finishes boot as a guest on refresh rejection instead of waiting indefinitely",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/stores/auth.store.test.ts",
+    "test_index": 3,
+    "title": "does not trust a token when profile verification fails",
+    "fullName": "session bootstrap does not trust a token when profile verification fails",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/stores/auth.store.test.ts",
+    "test_index": 4,
+    "title": "shares an in-flight rotation with the HTTP interceptor",
+    "fullName": "session bootstrap shares an in-flight rotation with the HTTP interceptor",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 1,
+    "title": "shows six student courses and the remaining five without overlap",
+    "fullName": "client list pagination shows six student courses and the remaining five without overlap",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 2,
+    "title": "splits seven authorized reports into pages of three, three and one",
+    "fullName": "client list pagination splits seven authorized reports into pages of three, three and one",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 3,
+    "title": "does not add an extra page for an exact multiple",
+    "fullName": "client list pagination does not add an extra page for an exact multiple",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 4,
+    "title": "keeps an empty or one-item list on page one",
+    "fullName": "client list pagination keeps an empty or one-item list on page one",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 5,
+    "title": "resets to page one when a filter changes, even if its page count is unchanged",
+    "fullName": "client list pagination resets to page one when a filter changes, even if its page count is unchanged",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 6,
+    "title": "moves to the last valid page when refreshed data shrinks",
+    "fullName": "client list pagination moves to the last valid page when refreshed data shrinks",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 7,
+    "title": "does not jump back to a stale page when new data arrives",
+    "fullName": "client list pagination does not jump back to a stale page when new data arrives",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 8,
+    "title": "rejects invalid page sizes",
+    "fullName": "client list pagination rejects invalid page sizes",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 9,
+    "title": "clamps navigation to the first and last page",
+    "fullName": "page bounds clamps navigation to the first and last page",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useClientPagination.test.ts",
+    "test_index": 10,
+    "title": "normalizes zero totals and invalid numeric input",
+    "fullName": "page bounds normalizes zero totals and invalid numeric input",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useStudentOrders.test.ts",
+    "test_index": 1,
+    "title": "discards stale responses after a new page request",
+    "fullName": "student history request state discards stale responses after a new page request",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useStudentOrders.test.ts",
+    "test_index": 2,
+    "title": "distinguishes a failed request from an empty history and retries",
+    "fullName": "student history request state distinguishes a failed request from an empty history and retries",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useStudentOrders.test.ts",
+    "test_index": 3,
+    "title": "resets pagination when status changes and keeps the shared five row limit",
+    "fullName": "student history request state resets pagination when status changes and keeps the shared five row limit",
+    "status": "passed"
+  },
+  {
+    "source": "client/src/composables/useStudentOrders.test.ts",
+    "test_index": 4,
+    "title": "links transactions to one order without carrying incompatible date and status filters",
+    "fullName": "student history request state links transactions to one order without carrying incompatible date and status filters",
+    "status": "passed"
+  }
+]

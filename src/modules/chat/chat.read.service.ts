@@ -11,7 +11,12 @@ import { InjectConnection } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 // Type-only: Mongoose CommonJS does not expose Connection as an ESM named export.
 import type { Connection } from 'mongoose';
-import { accessibleLesson, type Evidence } from './chat.policy.js';
+import {
+  accessibleLesson,
+  type CourseView,
+  type Evidence,
+} from './chat.policy.js';
+import type { CourseStatus } from '../../common/constants/course.enum.js';
 @Injectable()
 export class ChatReadService {
   constructor(
@@ -50,6 +55,8 @@ export class ChatReadService {
       courseIds?: string[];
       courseType?: 'ANY' | 'FREE' | 'PRO';
       instructorName?: string;
+      courseStatus?: CourseStatus;
+      view?: CourseView;
     } = {},
   ): Promise<Evidence[]> {
     const actor = await this.actor(userId);
@@ -76,6 +83,7 @@ export class ChatReadService {
         query,
         options.courseIds,
         options.excludeIds,
+        options,
       );
     }
     const studentId = userId ? new Types.ObjectId(userId) : undefined;
@@ -111,7 +119,8 @@ export class ChatReadService {
       !options.courseIds?.length
     )
       return [];
-    if (kind === 'continue' && !query.trim()) return [];
+    if (kind === 'continue' && !query.trim() && !options.courseIds?.length)
+      return [];
     const publicLookup = [
       'courses',
       'recommend',
@@ -119,20 +128,12 @@ export class ChatReadService {
       'instructor_courses',
     ].includes(kind);
     const enrolledIds =
-      publicLookup && studentId
+      ['recommend', 'my_courses'].includes(kind) && studentId
         ? await this.db
             .collection('enrollments')
             .distinct('courseId', { studentId })
         : [];
     const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const enrollments = publicLookup
-      ? []
-      : await this.db
-          .collection('enrollments')
-          .find({ studentId })
-          .project({ courseId: 1, lastLessonId: 1, progressPercent: 1 })
-          .limit(200)
-          .toArray();
     const filter: Record<string, unknown> = { status: 'APPROVED' };
     if (query && kind !== 'instructor_courses') {
       if (['courses', 'recommend'].includes(kind)) {
@@ -144,21 +145,34 @@ export class ChatReadService {
         ];
       } else filter.title = { $regex: escaped, $options: 'i' };
     }
-    if (publicLookup && options.courseType && options.courseType !== 'ANY')
+    if (options.courseType && options.courseType !== 'ANY')
       filter.type = options.courseType;
     const validIds = (ids: string[]) =>
       ids
         .filter((id) => Types.ObjectId.isValid(id))
         .map((id) => new Types.ObjectId(id));
-    if (kind === 'my_courses')
-      filter._id = { $in: enrollments.map((e) => e.courseId) };
+    if (kind === 'my_courses') {
+      const referenced = options.courseIds?.length
+        ? new Set(options.courseIds)
+        : undefined;
+      filter._id = {
+        $in: referenced
+          ? enrolledIds.filter((id) => referenced.has(String(id)))
+          : enrolledIds,
+        $nin: validIds(options.excludeIds ?? []),
+      };
+      if (referenced) delete filter.title;
+    }
     if (kind === 'recommend')
       filter._id = {
         $nin: [...enrolledIds, ...validIds(options.excludeIds ?? [])],
       };
     if (kind === 'courses' && options.excludeIds?.length)
       filter._id = { $nin: validIds(options.excludeIds) };
-    if (kind === 'course_details' && options.courseIds?.length) {
+    if (
+      ['course_details', 'continue'].includes(kind) &&
+      options.courseIds?.length
+    ) {
       filter._id = { $in: validIds(options.courseIds) };
       delete filter.title;
     }
@@ -171,12 +185,10 @@ export class ChatReadService {
         });
         if (ids.length !== 1) return [];
       } else if (query.trim() && !options.instructorName) {
-        ids = await this.db
-          .collection('courses')
-          .distinct('instructorId', {
-            status: 'APPROVED',
-            title: { $regex: escaped, $options: 'i' },
-          });
+        ids = await this.db.collection('courses').distinct('instructorId', {
+          status: 'APPROVED',
+          title: { $regex: escaped, $options: 'i' },
+        });
         if (ids.length !== 1) return [];
       } else {
         const name = (options.instructorName || '').trim();
@@ -203,28 +215,62 @@ export class ChatReadService {
       if (options.excludeIds?.length)
         filter._id = { $nin: validIds(options.excludeIds) };
     }
-    // Public queries never load lesson bodies, URLs, answers or private progress.
+    const courseCollection = this.db.collection('courses');
+    if (
+      options.view === 'count' &&
+      ['courses', 'my_courses', 'instructor_courses'].includes(kind)
+    ) {
+      const courseCount = await courseCollection.countDocuments(filter);
+      return [
+        {
+          id: 'course-count',
+          text: `${courseCount} khóa học`,
+          courseCount,
+          source: publicLookup
+            ? 'Danh mục công khai NextCode'
+            : 'Khóa đã đăng ký NextCode',
+        },
+      ];
+    }
+    const isDetail = kind === 'course_details';
+    const needsLesson =
+      kind === 'continue' ||
+      (kind === 'my_courses' &&
+        options.view === 'detail' &&
+        (!!query || !!options.courseIds?.length));
+    // Read only the public description fields or the lesson identifiers needed for navigation.
     const projection = publicLookup
       ? {
           title: 1,
           instructorId: 1,
           type: 1,
-          description: 1,
-          totalChapters: 1,
-          totalLessons: 1,
-          level: 1,
-          learningOutcomes: 1,
-          requirements: 1,
-          price: 1,
-          discountPrice: 1,
+          ...(isDetail
+            ? {
+                description: 1,
+                totalChapters: 1,
+                totalLessons: 1,
+                level: 1,
+                learningOutcomes: 1,
+                requirements: 1,
+                price: 1,
+                discountPrice: 1,
+              }
+            : {}),
         }
-      : { title: 1, chapters: 1 };
-    let courses = await this.db
-      .collection('courses')
+      : needsLesson
+        ? {
+            title: 1,
+            'chapters.order': 1,
+            'chapters.lessons._id': 1,
+            'chapters.lessons.order': 1,
+            'chapters.lessons.title': 1,
+          }
+        : { title: 1 };
+    let courses = await courseCollection
       .find(filter)
       .project(projection)
       .sort(kind === 'recommend' ? { avgRating: -1, _id: 1 } : { _id: 1 })
-      .limit(publicLookup ? 3 : 6)
+      .limit(3)
       .toArray();
     let alternative:
       { topic: string; reason: string; matchedTerms: string[] } | undefined;
@@ -248,7 +294,7 @@ export class ChatReadService {
         const candidates = await this.db
           .collection('courses')
           .find(relatedFilter)
-          .project(projection)
+          .project({ ...projection, description: 1, learningOutcomes: 1 })
           .sort({ _id: 1 })
           .limit(150)
           .toArray();
@@ -280,6 +326,17 @@ export class ChatReadService {
         };
       }
     }
+    const enrollments =
+      !publicLookup && courses.length
+        ? await this.db
+            .collection('enrollments')
+            .find({
+              studentId,
+              courseId: { $in: courses.map((course) => course._id) },
+            })
+            .project({ courseId: 1, progressPercent: 1 })
+            .toArray()
+        : [];
     const result: Evidence[] = [];
     for (const c of courses) {
       const cid = String(c._id);
@@ -299,17 +356,19 @@ export class ChatReadService {
           typeof c.description === 'string' && c.description.trim()
             ? c.description.trim()
             : 'Khóa học chưa có mô tả công khai.';
-        const isDetail = kind === 'course_details';
         const facts = [
           ...(kind === 'recommend' && studentId
             ? ['Bạn chưa đăng ký khóa học này.']
             : []),
           `Giảng viên: ${teacherName}.`,
           `Loại khóa: ${type}.`,
-          `Cấp độ: ${c.level ?? 'Chưa cập nhật'}.`,
-          `${c.totalChapters ?? 0} chương · ${c.totalLessons ?? 0} bài học.`,
-          isDetail ? description.slice(0, 3000) : description.slice(0, 240),
         ];
+        if (isDetail)
+          facts.push(
+            `Cấp độ: ${c.level ?? 'Chưa cập nhật'}.`,
+            `${c.totalChapters ?? 0} chương · ${c.totalLessons ?? 0} bài học.`,
+            description.slice(0, 3000),
+          );
         if (isDetail && c.learningOutcomes?.length)
           facts.push(
             'Nội dung đạt được: ' +
@@ -320,7 +379,7 @@ export class ChatReadService {
           facts.push(
             'Yêu cầu đầu vào: ' + String(c.requirements).slice(0, 600),
           );
-        if (c.type === 'PRO')
+        if (isDetail && c.type === 'PRO')
           facts.push(
             'Học phí: ' +
               new Intl.NumberFormat('vi-VN').format(
@@ -361,6 +420,7 @@ export class ChatReadService {
         continue;
       }
       if (!enrollment) {
+        if (kind === 'my_courses') continue;
         result.push({
           id: cid,
           text: `Bạn chưa đăng ký khóa “${c.title}”. Hãy mở trang chi tiết để xem điều kiện đăng ký.`,
@@ -370,6 +430,20 @@ export class ChatReadService {
             subtitle: 'Chưa đăng ký',
             path: `/courses/${cid}`,
             actionLabel: 'Xem chi tiết',
+          },
+        });
+        continue;
+      }
+      if (!needsLesson) {
+        result.push({
+          id: cid,
+          text: `Đã hoàn thành ${enrollment.progressPercent}% khóa học.`,
+          source: 'Tiến độ cá nhân NextCode',
+          card: {
+            title: c.title,
+            subtitle: 'Đã đăng ký',
+            path: `/courses/${cid}`,
+            actionLabel: 'Xem khóa học',
           },
         });
         continue;

@@ -1,0 +1,4 @@
+{
+  "source_sha256": "7f2ee2b8a001b450ed7aac50b749c085fcddfafd6963832f7376c85d9acacf8f",
+  "note": "Only import/output paths and read-only metric collection changed; assertions retained."
+}

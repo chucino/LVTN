@@ -1,0 +1,15 @@
+{
+  "node": "v22.20.0",
+  "os": "Windows_NT 10.0.26200",
+  "arch": "x64",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "logicalCpu": 12,
+  "memoryGiB": "7.77",
+  "@nestjs/core": "12.1.2",
+  "mongoose": "9.11.1",
+  "vitest": "4.1.11",
+  "typescript": "6.0.3",
+  "vue": "3.5.43",
+  "vite": "8.3.2",
+  "vue-tsc": "3.3.12"
+}

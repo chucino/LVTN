@@ -1,0 +1,898 @@
+{
+  "source_sha256": "57ba67e1e7150e3f7ec57c608c1c6f3f309ffab12e65bceaedae3b19899403c2",
+  "output_sha256": "2d17f3399644a95cdad9a52b4e790edcd0601ec4096958919b266368f08cdbc7",
+  "bibliography_count": 15,
+  "selected_original_references": [
+    1,
+    2,
+    4,
+    5,
+    13,
+    15,
+    16,
+    20,
+    21,
+    24,
+    25
+  ],
+  "captions": [
+    {
+      "type": "tbl",
+      "number": "1.1",
+      "title": "Bảng 1.1 Các tác nhân và phạm vi sử dụng",
+      "anchor": "_nc_caption_tbl_1_1"
+    },
+    {
+      "type": "fig",
+      "number": "1.1",
+      "title": "Hình 1.1 Sơ đồ use case các chức năng cốt lõi của NextCode",
+      "anchor": "_nc_caption_fig_1_1"
+    },
+    {
+      "type": "fig",
+      "number": "1.2",
+      "title": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên",
+      "anchor": "_nc_caption_fig_1_2"
+    },
+    {
+      "type": "fig",
+      "number": "1.3",
+      "title": "Hình 1.3 Sơ đồ use case của giảng viên",
+      "anchor": "_nc_caption_fig_1_3"
+    },
+    {
+      "type": "fig",
+      "number": "1.4",
+      "title": "Hình 1.4 Sơ đồ use case của quản trị viên",
+      "anchor": "_nc_caption_fig_1_4"
+    },
+    {
+      "type": "tbl",
+      "number": "1.2",
+      "title": "Bảng 1.2 Danh mục chức năng của NextCode",
+      "anchor": "_nc_caption_tbl_1_2"
+    },
+    {
+      "type": "fig",
+      "number": "1.5",
+      "title": "Hình 1.5 Use case bổ sung về chatbot và quản lý mã giảm giá",
+      "anchor": "_nc_caption_fig_1_5"
+    },
+    {
+      "type": "tbl",
+      "number": "1.3",
+      "title": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email",
+      "anchor": "_nc_caption_tbl_1_3"
+    },
+    {
+      "type": "tbl",
+      "number": "1.4",
+      "title": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất",
+      "anchor": "_nc_caption_tbl_1_4"
+    },
+    {
+      "type": "tbl",
+      "number": "1.5",
+      "title": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu",
+      "anchor": "_nc_caption_tbl_1_5"
+    },
+    {
+      "type": "tbl",
+      "number": "1.6",
+      "title": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân và đổi mật khẩu",
+      "anchor": "_nc_caption_tbl_1_6"
+    },
+    {
+      "type": "tbl",
+      "number": "1.7",
+      "title": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo",
+      "anchor": "_nc_caption_tbl_1_7"
+    },
+    {
+      "type": "tbl",
+      "number": "1.8",
+      "title": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học",
+      "anchor": "_nc_caption_tbl_1_8"
+    },
+    {
+      "type": "tbl",
+      "number": "1.9",
+      "title": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai",
+      "anchor": "_nc_caption_tbl_1_9"
+    },
+    {
+      "type": "tbl",
+      "number": "1.10",
+      "title": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí",
+      "anchor": "_nc_caption_tbl_1_10"
+    },
+    {
+      "type": "tbl",
+      "number": "1.11",
+      "title": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán",
+      "anchor": "_nc_caption_tbl_1_11"
+    },
+    {
+      "type": "tbl",
+      "number": "1.12",
+      "title": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân",
+      "anchor": "_nc_caption_tbl_1_12"
+    },
+    {
+      "type": "tbl",
+      "number": "1.13",
+      "title": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ",
+      "anchor": "_nc_caption_tbl_1_13"
+    },
+    {
+      "type": "tbl",
+      "number": "1.14",
+      "title": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài",
+      "anchor": "_nc_caption_tbl_1_14"
+    },
+    {
+      "type": "tbl",
+      "number": "1.15",
+      "title": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành",
+      "anchor": "_nc_caption_tbl_1_15"
+    },
+    {
+      "type": "tbl",
+      "number": "1.16",
+      "title": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học",
+      "anchor": "_nc_caption_tbl_1_16"
+    },
+    {
+      "type": "tbl",
+      "number": "1.17",
+      "title": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng",
+      "anchor": "_nc_caption_tbl_1_17"
+    },
+    {
+      "type": "tbl",
+      "number": "1.18",
+      "title": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm",
+      "anchor": "_nc_caption_tbl_1_18"
+    },
+    {
+      "type": "tbl",
+      "number": "1.19",
+      "title": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học",
+      "anchor": "_nc_caption_tbl_1_19"
+    },
+    {
+      "type": "tbl",
+      "number": "1.20",
+      "title": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm",
+      "anchor": "_nc_caption_tbl_1_20"
+    },
+    {
+      "type": "tbl",
+      "number": "1.21",
+      "title": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học",
+      "anchor": "_nc_caption_tbl_1_21"
+    },
+    {
+      "type": "tbl",
+      "number": "1.22",
+      "title": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa",
+      "anchor": "_nc_caption_tbl_1_22"
+    },
+    {
+      "type": "tbl",
+      "number": "1.23",
+      "title": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm",
+      "anchor": "_nc_caption_tbl_1_23"
+    },
+    {
+      "type": "tbl",
+      "number": "1.24",
+      "title": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán",
+      "anchor": "_nc_caption_tbl_1_24"
+    },
+    {
+      "type": "tbl",
+      "number": "1.25",
+      "title": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền",
+      "anchor": "_nc_caption_tbl_1_25"
+    },
+    {
+      "type": "tbl",
+      "number": "1.26",
+      "title": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot",
+      "anchor": "_nc_caption_tbl_1_26"
+    },
+    {
+      "type": "tbl",
+      "number": "1.27",
+      "title": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá",
+      "anchor": "_nc_caption_tbl_1_27"
+    },
+    {
+      "type": "tbl",
+      "number": "1.28",
+      "title": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm",
+      "anchor": "_nc_caption_tbl_1_28"
+    },
+    {
+      "type": "fig",
+      "number": "2.1",
+      "title": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode",
+      "anchor": "_nc_caption_fig_2_1"
+    },
+    {
+      "type": "tbl",
+      "number": "2.1",
+      "title": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode",
+      "anchor": "_nc_caption_tbl_2_1"
+    },
+    {
+      "type": "fig",
+      "number": "3.1",
+      "title": "Hình 3.1 Kiến trúc tổng quan của NextCode",
+      "anchor": "_nc_caption_fig_3_1"
+    },
+    {
+      "type": "tbl",
+      "number": "3.1",
+      "title": "Bảng 3.1 Tổ chức mã nguồn của NextCode",
+      "anchor": "_nc_caption_tbl_3_1"
+    },
+    {
+      "type": "fig",
+      "number": "3.2",
+      "title": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode",
+      "anchor": "_nc_caption_fig_3_2"
+    },
+    {
+      "type": "fig",
+      "number": "3.3",
+      "title": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode",
+      "anchor": "_nc_caption_fig_3_3"
+    },
+    {
+      "type": "tbl",
+      "number": "3.2",
+      "title": "Bảng 3.2 Các thuộc tính của User",
+      "anchor": "_nc_caption_tbl_3_2"
+    },
+    {
+      "type": "tbl",
+      "number": "3.3",
+      "title": "Bảng 3.3 Các thuộc tính của Otp",
+      "anchor": "_nc_caption_tbl_3_3"
+    },
+    {
+      "type": "tbl",
+      "number": "3.4",
+      "title": "Bảng 3.4 Các thuộc tính của RefreshToken",
+      "anchor": "_nc_caption_tbl_3_4"
+    },
+    {
+      "type": "tbl",
+      "number": "3.5",
+      "title": "Bảng 3.5 Các thuộc tính của Category",
+      "anchor": "_nc_caption_tbl_3_5"
+    },
+    {
+      "type": "tbl",
+      "number": "3.6",
+      "title": "Bảng 3.6 Các thuộc tính của Course",
+      "anchor": "_nc_caption_tbl_3_6"
+    },
+    {
+      "type": "tbl",
+      "number": "3.7",
+      "title": "Bảng 3.7 Các thuộc tính của Chapter",
+      "anchor": "_nc_caption_tbl_3_7"
+    },
+    {
+      "type": "tbl",
+      "number": "3.8",
+      "title": "Bảng 3.8 Các thuộc tính của Lesson",
+      "anchor": "_nc_caption_tbl_3_8"
+    },
+    {
+      "type": "tbl",
+      "number": "3.9",
+      "title": "Bảng 3.9 Các thuộc tính của QuizQuestion",
+      "anchor": "_nc_caption_tbl_3_9"
+    },
+    {
+      "type": "tbl",
+      "number": "3.10",
+      "title": "Bảng 3.10 Các thuộc tính của Enrollment",
+      "anchor": "_nc_caption_tbl_3_10"
+    },
+    {
+      "type": "tbl",
+      "number": "3.11",
+      "title": "Bảng 3.11 Các thuộc tính của LessonProgress",
+      "anchor": "_nc_caption_tbl_3_11"
+    },
+    {
+      "type": "tbl",
+      "number": "3.12",
+      "title": "Bảng 3.12 Các thuộc tính của QuizAttempt",
+      "anchor": "_nc_caption_tbl_3_12"
+    },
+    {
+      "type": "tbl",
+      "number": "3.13",
+      "title": "Bảng 3.13 Các thuộc tính của Certificate",
+      "anchor": "_nc_caption_tbl_3_13"
+    },
+    {
+      "type": "tbl",
+      "number": "3.14",
+      "title": "Bảng 3.14 Các thuộc tính của Order",
+      "anchor": "_nc_caption_tbl_3_14"
+    },
+    {
+      "type": "tbl",
+      "number": "3.15",
+      "title": "Bảng 3.15 Các thuộc tính của PaymentTransaction",
+      "anchor": "_nc_caption_tbl_3_15"
+    },
+    {
+      "type": "tbl",
+      "number": "3.16",
+      "title": "Bảng 3.16 Các thuộc tính của LessonComment",
+      "anchor": "_nc_caption_tbl_3_16"
+    },
+    {
+      "type": "tbl",
+      "number": "3.17",
+      "title": "Bảng 3.17 Các thuộc tính của CourseReview",
+      "anchor": "_nc_caption_tbl_3_17"
+    },
+    {
+      "type": "tbl",
+      "number": "3.18",
+      "title": "Bảng 3.18 Các thuộc tính của Report",
+      "anchor": "_nc_caption_tbl_3_18"
+    },
+    {
+      "type": "tbl",
+      "number": "3.19",
+      "title": "Bảng 3.19 Các thuộc tính của Notification",
+      "anchor": "_nc_caption_tbl_3_19"
+    },
+    {
+      "type": "tbl",
+      "number": "3.20",
+      "title": "Bảng 3.20 Các thuộc tính của CouponCampaign",
+      "anchor": "_nc_caption_tbl_3_20"
+    },
+    {
+      "type": "tbl",
+      "number": "3.21",
+      "title": "Bảng 3.21 Các thuộc tính của CouponCode",
+      "anchor": "_nc_caption_tbl_3_21"
+    },
+    {
+      "type": "tbl",
+      "number": "3.22",
+      "title": "Bảng 3.22 Các thuộc tính của CouponRedemption",
+      "anchor": "_nc_caption_tbl_3_22"
+    },
+    {
+      "type": "tbl",
+      "number": "3.23",
+      "title": "Bảng 3.23 Các trường của ChatContext",
+      "anchor": "_nc_caption_tbl_3_23"
+    },
+    {
+      "type": "tbl",
+      "number": "3.24",
+      "title": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động",
+      "anchor": "_nc_caption_tbl_3_24"
+    },
+    {
+      "type": "fig",
+      "number": "3.4",
+      "title": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP",
+      "anchor": "_nc_caption_fig_3_4"
+    },
+    {
+      "type": "fig",
+      "number": "3.5",
+      "title": "Hình 3.5 Giao diện đăng ký tài khoản",
+      "anchor": "_nc_caption_fig_3_5"
+    },
+    {
+      "type": "fig",
+      "number": "3.6",
+      "title": "Hình 3.6 Luồng đăng nhập và làm mới phiên",
+      "anchor": "_nc_caption_fig_3_6"
+    },
+    {
+      "type": "fig",
+      "number": "3.7",
+      "title": "Hình 3.7 Giao diện đăng nhập tài khoản",
+      "anchor": "_nc_caption_fig_3_7"
+    },
+    {
+      "type": "fig",
+      "number": "3.8",
+      "title": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí",
+      "anchor": "_nc_caption_fig_3_8"
+    },
+    {
+      "type": "fig",
+      "number": "3.9",
+      "title": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học",
+      "anchor": "_nc_caption_fig_3_9"
+    },
+    {
+      "type": "fig",
+      "number": "3.10",
+      "title": "Hình 3.10 Giao diện chi tiết khóa học",
+      "anchor": "_nc_caption_fig_3_10"
+    },
+    {
+      "type": "fig",
+      "number": "3.11",
+      "title": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học",
+      "anchor": "_nc_caption_fig_3_11"
+    },
+    {
+      "type": "tbl",
+      "number": "3.25",
+      "title": "Bảng 3.25 Chuyển trạng thái công bố khóa học",
+      "anchor": "_nc_caption_tbl_3_25"
+    },
+    {
+      "type": "fig",
+      "number": "3.12",
+      "title": "Hình 3.12 Giao diện danh sách khóa học được phân công",
+      "anchor": "_nc_caption_fig_3_12"
+    },
+    {
+      "type": "fig",
+      "number": "3.13",
+      "title": "Hình 3.13 Giao diện biên soạn nội dung khóa học",
+      "anchor": "_nc_caption_fig_3_13"
+    },
+    {
+      "type": "fig",
+      "number": "3.14",
+      "title": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học",
+      "anchor": "_nc_caption_fig_3_14"
+    },
+    {
+      "type": "fig",
+      "number": "3.15",
+      "title": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro",
+      "anchor": "_nc_caption_fig_3_15"
+    },
+    {
+      "type": "fig",
+      "number": "3.16",
+      "title": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ",
+      "anchor": "_nc_caption_fig_3_16"
+    },
+    {
+      "type": "fig",
+      "number": "3.17",
+      "title": "Hình 3.17 Giao diện tra cứu chứng chỉ",
+      "anchor": "_nc_caption_fig_3_17"
+    },
+    {
+      "type": "fig",
+      "number": "3.18",
+      "title": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến",
+      "anchor": "_nc_caption_fig_3_18"
+    },
+    {
+      "type": "fig",
+      "number": "3.19",
+      "title": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã",
+      "anchor": "_nc_caption_fig_3_19"
+    },
+    {
+      "type": "fig",
+      "number": "3.20",
+      "title": "Hình 3.20 Giao diện quản lý chương trình giảm giá",
+      "anchor": "_nc_caption_fig_3_20"
+    },
+    {
+      "type": "fig",
+      "number": "3.21",
+      "title": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng",
+      "anchor": "_nc_caption_fig_3_21"
+    },
+    {
+      "type": "fig",
+      "number": "3.22",
+      "title": "Hình 3.22 Giao diện chatbot với khách truy cập",
+      "anchor": "_nc_caption_fig_3_22"
+    },
+    {
+      "type": "tbl",
+      "number": "3.26",
+      "title": "Bảng 3.26 Một số API đại diện của hệ thống",
+      "anchor": "_nc_caption_tbl_3_26"
+    },
+    {
+      "type": "tbl",
+      "number": "3.27",
+      "title": "Bảng 3.27 Các nhóm cấu hình đang sử dụng",
+      "anchor": "_nc_caption_tbl_3_27"
+    },
+    {
+      "type": "tbl",
+      "number": "4.1",
+      "title": "Bảng 4.1 Bảng các rủi ro",
+      "anchor": "_nc_caption_tbl_4_1"
+    },
+    {
+      "type": "tbl",
+      "number": "4.2",
+      "title": "Bảng 4.2 Bảng kịch bản kiểm thử",
+      "anchor": "_nc_caption_tbl_4_2"
+    },
+    {
+      "type": "tbl",
+      "number": "4.3",
+      "title": "Bảng 4.3 Bảng các trường hợp kiểm thử",
+      "anchor": "_nc_caption_tbl_4_3"
+    },
+    {
+      "type": "tbl",
+      "number": "4.4",
+      "title": "Bảng 4.4 Bảng kết quả kiểm thử",
+      "anchor": "_nc_caption_tbl_4_4"
+    },
+    {
+      "type": "fig",
+      "number": "4.1",
+      "title": "Hình 4.1 Danh sách chương trình ở khung nhìn 390 px sau khi kiểm thử lại",
+      "anchor": "_nc_caption_fig_4_1"
+    },
+    {
+      "type": "fig",
+      "number": "4.2",
+      "title": "Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt",
+      "anchor": "_nc_caption_fig_4_2"
+    },
+    {
+      "type": "tbl",
+      "number": "PL.1",
+      "title": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode",
+      "anchor": "_nc_caption_tbl_PL_1"
+    },
+    {
+      "type": "tbl",
+      "number": "PL.2",
+      "title": "Bảng PL.2 Các điều kiện cần kiểm tra khi sử dụng bản chạy",
+      "anchor": "_nc_caption_tbl_PL_2"
+    }
+  ],
+  "changes": [
+    {
+      "before": "[1]",
+      "after": "[5]"
+    },
+    {
+      "before": "[2]",
+      "after": "[6]"
+    },
+    {
+      "before": "[4]",
+      "after": "[7]"
+    },
+    {
+      "before": "[5]",
+      "after": "[8]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[13]",
+      "after": "[9]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[15]",
+      "after": "[10]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[16]",
+      "after": "[11]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[20]",
+      "after": "[12]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[21]",
+      "after": "[13]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[24]",
+      "after": "[14]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "[25]",
+      "after": "[15]"
+    },
+    {
+      "before": "  [Online]. Available:",
+      "after": " Địa chỉ:"
+    },
+    {
+      "before": "HƯỚNG DẪN SỬ DỤNG VÀ TRA CỨU TÀI LIỆU BỔ TRỢ",
+      "after": "YÊU CẦU MÔI TRƯỜNG VÀ HƯỚNG DẪN SỬ DỤNG HỆ THỐNG"
+    },
+    {
+      "before": "Phụ lục cung cấp trình tự sử dụng cơ bản và chỉ dẫn tra cứu tài liệu của NextCode. Các bước cấu hình, cài đặt và chạy chương trình đã được trình bày ở mục 3.5; các hình giao diện và luồng xử lý tương ứng nằm ở mục 3.4. Hướng dẫn dưới đây mô tả chức năng hiện có, không được dùng thay cho bằng chứng xác nhận chức năng đã được kiểm thử.",
+      "after": "Phụ lục trình bày môi trường cần chuẩn bị, cách sử dụng NextCode theo từng vai trò và các lưu ý khi chạy chương trình. Các bước cấu hình và khởi chạy chi tiết xem tại mục 3.5; giao diện và luồng xử lý xem tại mục 3.4."
+    },
+    {
+      "before": "Nội dung",
+      "after": "Thành phần"
+    },
+    {
+      "before": "Điểm cần kiểm tra",
+      "after": "Yêu cầu và lưu ý"
+    },
+    {
+      "before": "Địa chỉ truy cập",
+      "after": "Node.js và npm"
+    },
+    {
+      "before": "Ở cấu hình phát triển mặc định, giao diện chạy tại http://localhost:5173 và tài liệu API tại http://localhost:3000/api/docs. Dùng địa chỉ thực tế của nơi triển khai nếu đã thay đổi cấu hình.",
+      "after": "Môi trường đã dùng để kiểm thử sử dụng Node.js 22.20.0. Cài các gói của máy chủ và giao diện theo tệp quản lý phụ thuộc tương ứng; không chỉ cài gói ở một trong hai thư mục."
+    },
+    {
+      "before": "Dữ liệu và học liệu",
+      "after": "Cơ sở dữ liệu"
+    },
+    {
+      "before": "MongoDB phải kết nối được; cơ sở dữ liệu và thư mục học liệu cần được lưu giữ khi thay bản chạy. Dữ liệu mẫu dùng cho phát triển không được coi là dữ liệu giao dịch thực tế.",
+      "after": "Chuẩn bị kết nối MongoDB và cơ sở dữ liệu phù hợp. Phiên bản MongoDB 8.2.1 đã được sử dụng trong môi trường kiểm thử cục bộ của luận văn."
+    },
+    {
+      "before": "Xác minh email",
+      "after": "Trình duyệt"
+    },
+    {
+      "before": "Cần cấu hình SMTP hợp lệ để gửi mã xác minh. Việc khởi động được website chưa đủ xác nhận thư đã đến hộp thư người nhận.",
+      "after": "Sử dụng trình duyệt web hiện đại có hỗ trợ phát video và nhận phản hồi theo luồng. Đợt kiểm thử dùng Chrome/Chromium; chưa đánh giá trên thiết bị di động thật."
+    },
+    {
+      "before": "Thanh toán",
+      "after": "Lưu trữ và kết nối"
+    },
+    {
+      "before": "Khi dùng payOS thật, cổng thanh toán phải truy cập được địa chỉ nhận thông báo trên máy chủ. Phân biệt rõ chế độ giả lập và giao dịch thật trước khi hướng dẫn người dùng thanh toán.",
+      "after": "Chuẩn bị dung lượng cho dữ liệu và học liệu tải lên; nhu cầu phụ thuộc số lượng, kích thước tệp thực tế. Máy sử dụng cần truy cập được địa chỉ giao diện và máy chủ."
+    },
+    {
+      "before": "Tra cứu bằng AI",
+      "after": "Dịch vụ tích hợp"
+    },
+    {
+      "before": "Những câu hỏi cần mô hình yêu cầu cấu hình nhà cung cấp hợp lệ. Phản hồi chào hỏi cố định không đủ để xác nhận dịch vụ AI đã kết nối hoặc tra cứu dữ liệu thành công.",
+      "after": "Chuẩn bị cấu hình SMTP, payOS và nhà cung cấp AI cho các chức năng tương ứng. Thông tin xác thực được quản lý riêng trên máy chủ; không đưa khóa hoặc mật khẩu vào tài liệu hướng dẫn."
+    },
+    {
+      "before": "1. Hướng dẫn",
+      "after": "2. Hướng dẫn"
+    },
+    {
+      "before": "1.1.",
+      "after": "2.1."
+    },
+    {
+      "before": "1.2.",
+      "after": "2.2."
+    },
+    {
+      "before": "1.3.",
+      "after": "2.3."
+    },
+    {
+      "before": "1.4.",
+      "after": "2.4."
+    },
+    {
+      "before": "2. Lưu ý",
+      "after": "3. Lưu ý"
+    },
+    {
+      "before": "Bảng PL.1",
+      "after": "Bảng PL.2"
+    },
+    {
+      "before": "Bảng PL.1",
+      "after": "Bảng PL.2"
+    },
+    {
+      "before": "Thiết kế được trình bày từ các lớp nghiệp vụ và quan hệ giữa chúng đến cấu trúc dữ liệu lưu trữ. Các sơ đồ được chia theo nhóm để đọc rõ tên lớp, thuộc tính tiêu biểu và bội số; những lớp xuất hiện lại ở nhiều hình biểu diễn cùng một lớp của hệ thống. Các bảng ở phần sau mô tả chi tiết trường dữ liệu theo mã nguồn hiện tại.",
+      "after": "Thiết kế được trình bày từ sơ đồ lớp tổng thể và các mối quan hệ đến cấu trúc dữ liệu lưu trữ. Hình 3.3 thể hiện các lớp nghiệp vụ của NextCode; các bảng ở phần sau mô tả chi tiết trường dữ liệu theo mã nguồn hiện tại."
+    },
+    {
+      "before": "Hình 3.9",
+      "after": "Hình 3.4"
+    },
+    {
+      "before": "Hình 3.10",
+      "after": "Hình 3.5"
+    },
+    {
+      "before": "Hình 3.11",
+      "after": "Hình 3.6"
+    },
+    {
+      "before": "Hình 3.12",
+      "after": "Hình 3.7"
+    },
+    {
+      "before": "Hình 3.13",
+      "after": "Hình 3.8"
+    },
+    {
+      "before": "Hình 3.14",
+      "after": "Hình 3.9"
+    },
+    {
+      "before": "Hình 3.15",
+      "after": "Hình 3.10"
+    },
+    {
+      "before": "Hình 3.16",
+      "after": "Hình 3.11"
+    },
+    {
+      "before": "Hình 3.17",
+      "after": "Hình 3.12"
+    },
+    {
+      "before": "Hình 3.18",
+      "after": "Hình 3.13"
+    },
+    {
+      "before": "Hình 3.19",
+      "after": "Hình 3.14"
+    },
+    {
+      "before": "Hình 3.20",
+      "after": "Hình 3.15"
+    },
+    {
+      "before": "Hình 3.21",
+      "after": "Hình 3.16"
+    },
+    {
+      "before": "Hình 3.22",
+      "after": "Hình 3.17"
+    },
+    {
+      "before": "Hình 3.23",
+      "after": "Hình 3.18"
+    },
+    {
+      "before": "Hình 3.24",
+      "after": "Hình 3.19"
+    },
+    {
+      "before": "Hình 3.25",
+      "after": "Hình 3.20"
+    },
+    {
+      "before": "Hình 3.26",
+      "after": "Hình 3.21"
+    },
+    {
+      "before": "Hình 3.27",
+      "after": "Hình 3.22"
+    },
+    {
+      "before": "Hình 3.9",
+      "after": "Hình 3.4"
+    },
+    {
+      "before": "Hình 3.10",
+      "after": "Hình 3.5"
+    },
+    {
+      "before": "Hình 3.11",
+      "after": "Hình 3.6"
+    },
+    {
+      "before": "Hình 3.12",
+      "after": "Hình 3.7"
+    },
+    {
+      "before": "Hình 3.13",
+      "after": "Hình 3.8"
+    },
+    {
+      "before": "Hình 3.14",
+      "after": "Hình 3.9"
+    },
+    {
+      "before": "Hình 3.15",
+      "after": "Hình 3.10"
+    },
+    {
+      "before": "Hình 3.16",
+      "after": "Hình 3.11"
+    },
+    {
+      "before": "Hình 3.17",
+      "after": "Hình 3.12"
+    },
+    {
+      "before": "Hình 3.18",
+      "after": "Hình 3.13"
+    },
+    {
+      "before": "Hình 3.19",
+      "after": "Hình 3.14"
+    },
+    {
+      "before": "Hình 3.20",
+      "after": "Hình 3.15"
+    },
+    {
+      "before": "Hình 3.21",
+      "after": "Hình 3.16"
+    },
+    {
+      "before": "Hình 3.22",
+      "after": "Hình 3.17"
+    },
+    {
+      "before": "Hình 3.23",
+      "after": "Hình 3.18"
+    },
+    {
+      "before": "Hình 3.24",
+      "after": "Hình 3.19"
+    },
+    {
+      "before": "Hình 3.25",
+      "after": "Hình 3.20"
+    },
+    {
+      "before": "Hình 3.26",
+      "after": "Hình 3.21"
+    },
+    {
+      "before": "Hình 3.27",
+      "after": "Hình 3.22"
+    }
+  ],
+  "images_and_footnotes_unchanged": true,
+  "changed_parts": [
+    "word/document.xml"
+  ]
+}

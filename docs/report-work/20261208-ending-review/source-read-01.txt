@@ -1,0 +1,354 @@
+[1 TABLE]
+ĐẠI HỌC CẦN THƠ
+TRƯỜNG CÔNG NGHỆ THÔNG TIN - TRUYỀN THÔNG
+ 
+
+  
+LUẬN VĂN TỐT NGHIỆP ĐẠI HỌC
+NGÀNH KỸ THUẬT PHẦN MỀM
+  
+Đề tài
+XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN 
+    
+Sinh viên thực hiện: Nguyễn Công Chức
+Mã số: B2303800 Khóa: 49
+   
+Cần Thơ, 12/2026
+ 
+
+ĐẠI HỌC CẦN THƠ
+TRƯỜNG CÔNG NGHỆ THÔNG TIN - TRUYỀN THÔNG
+KHOA CÔNG NGHỆ PHẦN MỀM
+ 
+
+  
+LUẬN VĂN TỐT NGHIỆP ĐẠI HỌC
+NGÀNH KỸ THUẬT PHẦN MỀM
+  
+Đề tài
+XÂY DỰNG HỆ THỐNG QUẢN LÝ, ĐĂNG KÝ KHÓA HỌC VÀ THANH TOÁN TRỰC TUYẾN CHO TRUNG TÂM ĐÀO TẠO NGẮN HẠN
+    
+Người hướng dẫn: ThS. Phan Huy Cường
+Sinh viên thực hiện: Nguyễn Công Chức
+Mã số: B2303811 Khóa: 49
+ 
+Cần Thơ, 12/2026
+ 
+[3] LỜI CẢM ƠN
+[4] Em xin chân thành cảm ơn ThS. Phan Huy Cường, giảng viên hướng dẫn đề tài Xây dựng website đăng ký và học tập trực tuyến các khóa học lập trình cho trung tâm đào tạo. Em trân trọng sự hướng dẫn của thầy trong quá trình thực hiện luận văn.
+[5] Em xin cảm ơn quý thầy cô Khoa Công nghệ phần mềm, Trường Công nghệ thông tin và Truyền thông, Trường Đại học Cần Thơ đã giảng dạy và giúp em có nền tảng kiến thức để thực hiện đề tài. Những kiến thức về phân tích yêu cầu, thiết kế hệ thống, lập trình và kiểm thử là cơ sở để em xây dựng sản phẩm và trình bày báo cáo.
+[6] Em cũng xin cảm ơn gia đình và bạn bè đã quan tâm, hỗ trợ em trong thời gian học tập và thực hiện luận văn.
+[7] Bản báo cáo và chương trình có thể còn những điểm chưa đầy đủ. Em mong nhận được góp ý từ thầy cô để tiếp tục chỉnh sửa và hoàn thiện.
+[8] Cần Thơ, ngày … tháng … năm …
+[9] Sinh viên thực hiện
+[10] Nguyễn Công Chức
+[13] MỤC LỤC
+[14] LỜI CẢM ƠNContent not found
+[15] DANH MỤC BẢNG VÀ HÌNHContent not found
+[16] Danh mục bảngContent not found
+[17] Danh mục hìnhContent not found
+[18] CAM KẾT KẾT QUẢContent not found
+[19] TÓM LƯỢCContent not found
+[20] ABSTRACTContent not found
+[21] PHẦN I GIỚI THIỆUContent not found
+[22] 1 Đặt vấn đềContent not found
+[23] 2 Lịch sử giải quyết vấn đềContent not found
+[24] 2.1 Các nền tảng học tập đã cóContent not found
+[25] 2.2 Hướng giải quyết được kế thừaContent not found
+[26] 3 Mục tiêu đề tàiContent not found
+[27] 3.1 Mục tiêu tổng quátContent not found
+[28] 3.2 Mục tiêu cụ thểContent not found
+[29] 4 Đối tượng và phạm vi nghiên cứuContent not found
+[30] 4.1 Đối tượng nghiên cứuContent not found
+[31] 4.2 Phạm vi nghiên cứuContent not found
+[32] 5 Nội dung nghiên cứuContent not found
+[33] 5.1 Quy trình thực hiệnContent not found
+[34] 5.2 Công nghệ và công cụ sử dụngContent not found
+[35] 6 Những đóng góp chính của đề tàiContent not found
+[36] 7 Bố cục luận vănContent not found
+[37] PHẦN II NỘI DUNGContent not found
+[38] CHƯƠNG 1 MÔ TẢ BÀI TOÁNContent not found
+[39] 1.1 Mô tả bài toánContent not found
+[40] 1.1.1 Hoạt động cung cấp và học khóa học trực tuyếnContent not found
+[41] 1.1.2 Nội dung khóa học và hình thức tham giaContent not found
+[42] 1.1.3 Các tác nhân và phạm vi sử dụngContent not found
+[43] 1.2 Các yêu cầu chức năng của hệ thốngContent not found
+[44] 1.2.1 Sơ đồ use case tổng quátContent not found
+[45] 1.2.2 Sơ đồ use case của khách truy cập và học viênContent not found
+[46] 1.2.3 Sơ đồ use case của giảng viênContent not found
+[47] 1.2.4 Sơ đồ use case của quản trị viênContent not found
+[48] 1.2.5 Danh mục chức năng của hệ thốngContent not found
+[49] 1.2.6 Các trường hợp sử dụng bổ sung về chatbot và mã giảm giá1
+[50] 1.3 Đặc tả các trường hợp sử dụngContent not found
+[51] 1.3.1 Đăng ký tài khoản và xác thực emailContent not found
+[52] 1.3.2 Đăng nhập, duy trì phiên và đăng xuấtContent not found
+[53] 1.3.3 Khôi phục mật khẩuContent not found
+[54] 1.3.4 Quản lý hồ sơ cá nhân và đổi mật khẩuContent not found
+[55] 1.3.5 Xem và đánh dấu đã đọc thông báoContent not found
+[56] 1.3.6 Tìm kiếm, lọc và xem chi tiết khóa họcContent not found
+[57] 1.3.7 Tra cứu chứng chỉ công khaiContent not found
+[58] 1.3.8 Đăng ký khóa học miễn phíContent not found
+[59] 1.3.9 Đặt mua khóa Pro và tạo yêu cầu thanh toánContent not found
+[60] 1.3.10 Thanh toán và quản lý đơn hàng cá nhânContent not found
+[61] 1.3.11 Học bài giảng và lưu tiến độContent not found
+[62] 1.3.12 Làm trắc nghiệm cuối bàiContent not found
+[63] 1.3.13 Nhận, xem và tải chứng chỉ hoàn thànhContent not found
+[64] 1.3.14 Đánh giá và nhận xét khóa họcContent not found
+[65] 1.3.15 Thảo luận hỏi đáp tại bài giảngContent not found
+[66] 1.3.16 Báo cáo bình luận hoặc đánh giá vi phạmContent not found
+[67] 1.3.17 Tạo và quản lý thông tin khóa họcContent not found
+[68] 1.3.18 Biên soạn chương, bài giảng và trắc nghiệmContent not found
+[69] 1.3.19 Gửi duyệt và quản lý công bố khóa họcContent not found
+[70] 1.3.20 Theo dõi học viên và tiến độ theo khóaContent not found
+[71] 1.3.21 Xử lý báo cáo vi phạmContent not found
+[72] 1.3.22 Quản lý đơn hàng và xác nhận thanh toánContent not found
+[73] 1.3.23 Quản lý người dùng và phân quyềnContent not found
+[74] 1.3.24 Tra cứu thông tin bằng chatbot1
+[75] 1.3.25 Quản lý chương trình và mã giảm giá1
+[76] 1.4 Quy trình nghiệp vụ và các quy tắc xử lýContent not found
+[77] 1.4.1 Từ chuẩn bị khóa học đến cung cấp cho học viênContent not found
+[78] 1.4.2 Đăng ký và xác nhận quyền họcContent not found
+[79] 1.4.3 Học tuần tự và ghi nhận hoàn thànhContent not found
+[80] 1.4.4 Hỏi đáp, đánh giá và xử lý phản ánhContent not found
+[81] 1.4.5 Quản lý và sử dụng mã giảm giá1
+[82] 1.4.6 Tra cứu bằng chatbot và kiểm soát phạm vi1
+[83] 1.5 Dữ liệu và các mối liên hệ nghiệp vụContent not found
+[84] 1.6 Yêu cầu phi chức năngContent not found
+[85] 1.6.1 Dễ sử dụng và dễ tiếp cậnContent not found
+[86] 1.6.2 Bảo vệ tài khoản và dữ liệuContent not found
+[87] 1.6.3 Tính đúng đắn và khả năng phục hồiContent not found
+[88] 1.6.4 Khả năng đáp ứngContent not found
+[89] 1.6.5 Khả năng bảo trì và điều kiện vận hànhContent not found
+[90] 1.7 Phân tích và lựa chọn hướng giải quyếtContent not found
+[91] 1.8 Tổng kết chươngContent not found
+[92] CHƯƠNG 2 CƠ SỞ LÝ THUYẾTContent not found
+[93] 2.1 Mô hình ứng dụng web và phương thức trao đổi dữ liệuContent not found
+[94] 2.1.1 Mô hình máy khách và máy chủContent not found
+[95] 2.1.2 HTTP, API và dữ liệu JSONContent not found
+[96] 2.2 Ngôn ngữ lập trình TypeScriptContent not found
+[97] 2.3 Các công nghệ xây dựng giao diệnContent not found
+[98] 2.3.1 Vue 3Content not found
+[99] 2.3.2 Vue RouterContent not found
+[100] 2.3.3 PiniaContent not found
+[101] 2.3.4 Vuetify và Tailwind CSSContent not found
+[102] 2.3.5 ViteContent not found
+[103] 2.3.6 AxiosContent not found
+[104] 2.4 Các công nghệ xây dựng máy chủContent not found
+[105] 2.4.1 Node.jsContent not found
+[106] 2.4.2 NestJS và cách tổ chức chương trìnhContent not found
+[107] 2.4.3 Kiểm tra đầu vào và xử lý phản hồiContent not found
+[108] 2.5 Cơ sở dữ liệu MongoDB và thư viện MongooseContent not found
+[109] 2.5.1 Mô hình dữ liệu MongoDBContent not found
+[110] 2.5.2 Schema, model và chỉ mục trong MongooseContent not found
+[111] 2.6 Xác thực và kiểm soát quyền truy cậpContent not found
+[112] 2.6.1 Xác thực bằng JWT và duy trì phiên đăng nhậpContent not found
+[113] 2.6.2 Băm mật khẩu bằng Argon2 và xác minh OTPContent not found
+[114] 2.6.3 Phân quyền và các biện pháp hỗ trợContent not found
+[115] 2.7 Gửi email bằng Nodemailer và SMTPContent not found
+[116] 2.8 Thanh toán qua payOS và mã QR chuyển khoảnContent not found
+[117] 2.8.1 Liên kết thanh toán và mã QRContent not found
+[118] 2.8.2 Webhook và kiểm tra dữ liệu giao dịchContent not found
+[119] 2.9 Công cụ kiểm thử và tài liệu APIContent not found
+[120] 2.9.1 Kiểm thử bằng VitestContent not found
+[121] 2.9.2 Tài liệu API bằng OpenAPI và SwaggerContent not found
+[122] 2.10 Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng1
+[123] 2.10.1 Chính sách giảm giá và bản chụp tại thời điểm giao dịch1
+[124] 2.10.2 Giữ lượt, tính nguyên tử và xử lý lặp1
+[125] 2.10.3 Xóa mềm và bảo toàn lịch sử1
+[126] 2.11 Cơ sở xây dựng chatbot tra cứu có kiểm soát1
+[127] 2.11.1 Mô hình ngôn ngữ và truy xuất nguồn dữ liệu1
+[128] 2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc1
+[129] 2.11.3 Truyền phản hồi bằng Server-Sent Events1
+[130] 2.11.4 Phân quyền, bằng chứng và ngữ cảnh hội thoại1
+[131] 2.12 Tổng kết chươngContent not found
+[132] CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁPContent not found
+[133] 3.1 Kiến trúc tổng quan của hệ thốngContent not found
+[134] 3.1.1 Các thành phần và sự liên kếtContent not found
+[135] 3.1.2 Tổ chức mã nguồnContent not found
+[136] 3.2 Cài đặt các thành phần hệ thống1
+[137] 3.2.1 Giao diện web và quản lý trạng thái1
+[138] 3.2.2 Máy chủ nghiệp vụ và kiểm soát truy cập1
+[139] 3.2.3 Truy cập dữ liệu và lưu trữ học liệu1
+[140] 3.2.4 Tích hợp email, thanh toán và chatbot1
+[141] 3.3 Thiết kế lớp và cơ sở dữ liệu1
+[142] 3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu1
+[143] 3.3.2 Tài khoản người dùng1
+[144] 3.3.3 Mã xác minh qua email1
+[145] 3.3.4 Mã làm mới phiên1
+[146] 3.3.5 Danh mục khóa học1
+[147] 3.3.6 Khóa học1
+[148] 3.3.7 Cấu trúc chương trong khóa học1
+[149] 3.3.8 Cấu trúc bài học trong chương1
+[150] 3.3.9 Cấu trúc câu hỏi trắc nghiệm1
+[151] 3.3.10 Đăng ký học1
+[152] 3.3.11 Tiến độ từng bài học1
+[153] 3.3.12 Kết quả trả lời câu hỏi1
+[154] 3.3.13 Chứng chỉ hoàn thành1
+[155] 3.3.14 Đơn hàng mua khóa học1
+[156] 3.3.15 Giao dịch thanh toán1
+[157] 3.3.16 Hỏi đáp tại bài học1
+[158] 3.3.17 Đánh giá khóa học1
+[159] 3.3.18 Báo cáo vi phạm1
+[160] 3.3.19 Thông báo trong hệ thống1
+[161] 3.3.20 Chương trình giảm giá1
+[162] 3.3.21 Mã giảm giá được phát hành1
+[163] 3.3.22 Lượt giữ và sử dụng mã1
+[164] 3.3.23 Ngữ cảnh tra cứu của chatbot1
+[165] 3.4 Các luồng xử lý chính1
+[166] 3.4.1 Đăng ký tài khoản và xác minh email1
+[167] 3.4.2 Đăng nhập, làm mới phiên và kiểm soát truy cập1
+[168] 3.4.3 Tra cứu khóa học và đăng ký học miễn phí1
+[169] 3.4.4 Biên soạn, xét duyệt và công bố khóa học1
+[170] 3.4.5 Mua khóa Pro và thanh toán có áp dụng mã1
+[171] 3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ1
+[172] 3.4.7 Hỏi đáp, đánh giá và xử lý báo cáo vi phạm1
+[173] 3.4.8 Quản lý chương trình, phát hành và giữ lượt mã giảm giá1
+[174] 3.4.9 Tra cứu bằng chatbot và kiểm chứng nguồn1
+[175] 3.4.10 Tải học liệu và các API phối hợp1
+[176] 3.5 Cấu hình và chạy hệ thống1
+[177] 3.5.1 Cấu hình môi trường1
+[178] 3.5.2 Chạy chương trình trong môi trường phát triển1
+[179] 3.5.3 Phân phối bản dựng và kết nối dịch vụ1
+[180] 3.6 Tổng kết chương1
+[181] CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ1
+[182] 4.1 Giới thiệu1
+[183] 4.1.1 Mục tiêu kiểm thử1
+[184] 4.1.2 Phạm vi kiểm thử1
+[185] 4.2 Chi tiết kế hoạch kiểm thử1
+[186] 4.2.1 Các chức năng được kiểm thử1
+[187] 4.2.2 Cách tiếp cận1
+[188] 4.2.3 Tiêu chí kiểm thử thành công / thất bại1
+[189] 4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại1
+[190] 4.2.5 Sản phẩm bàn giao của kiểm thử1
+[191] 4.2.6 Môi trường kiểm thử1
+[192] 4.2.7 Tài nguyên1
+[193] 4.2.8 Các rủi ro1
+[194] 4.3 Kịch bản kiểm thử1
+[195] 4.4 Các trường hợp kiểm thử1
+[196] 4.5 Đánh giá kết quả kiểm thử1
+[198] DANH MỤC BẢNG VÀ HÌNH
+[200] Danh mục bảng
+[201] Bảng 1.1 Các tác nhân và phạm vi sử dụng1
+[202] Bảng 1.2 Danh mục chức năng của NextCode1
+[203] Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email1
+[204] Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất1
+[205] Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu1
+[206] Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân và đổi mật khẩu1
+[207] Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo1
+[208] Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học1
+[209] Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai1
+[210] Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí1
+[211] Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán1
+[212] Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân1
+[213] Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ1
+[214] Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài1
+[215] Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành1
+[216] Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học1
+[217] Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng1
+[218] Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm1
+[219] Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học1
+[220] Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm1
+[221] Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học1
+[222] Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa1
+[223] Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm1
+[224] Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán1
+[225] Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền1
+[226] Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot1
+[227] Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá1
+[228] Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm1
+[229] Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode1
+[230] Bảng 3.1 Tổ chức mã nguồn của NextCode1
+[231] Bảng 3.2 Các thuộc tính của User1
+[232] Bảng 3.3 Các thuộc tính của Otp1
+[233] Bảng 3.4 Các thuộc tính của RefreshToken1
+[234] Bảng 3.5 Các thuộc tính của Category1
+[235] Bảng 3.6 Các thuộc tính của Course1
+[236] Bảng 3.7 Các thuộc tính của Chapter1
+[237] Bảng 3.8 Các thuộc tính của Lesson1
+[238] Bảng 3.9 Các thuộc tính của QuizQuestion1
+[239] Bảng 3.10 Các thuộc tính của Enrollment1
+[240] Bảng 3.11 Các thuộc tính của LessonProgress1
+[241] Bảng 3.12 Các thuộc tính của QuizAttempt1
+[242] Bảng 3.13 Các thuộc tính của Certificate1
+[243] Bảng 3.14 Các thuộc tính của Order1
+[244] Bảng 3.15 Các thuộc tính của PaymentTransaction1
+[245] Bảng 3.16 Các thuộc tính của LessonComment1
+[246] Bảng 3.17 Các thuộc tính của CourseReview1
+[247] Bảng 3.18 Các thuộc tính của Report1
+[248] Bảng 3.19 Các thuộc tính của Notification1
+[249] Bảng 3.20 Các thuộc tính của CouponCampaign1
+[250] Bảng 3.21 Các thuộc tính của CouponCode1
+[251] Bảng 3.22 Các thuộc tính của CouponRedemption1
+[252] Bảng 3.23 Các trường của ChatContext1
+[253] Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động1
+[254] Bảng 3.25 Chuyển trạng thái công bố khóa học1
+[255] Bảng 3.26 Một số API đại diện của hệ thống1
+[256] Bảng 3.27 Các nhóm cấu hình đang sử dụng1
+[257] Bảng 4.1 Bảng các rủi ro1
+[258] Bảng 4.2 Bảng kịch bản kiểm thử1
+[259] Bảng 4.3 Bảng các trường hợp kiểm thử1
+[260] Bảng 4.4 Bảng kết quả kiểm thử1
+[261] Danh mục hình
+[262] Hình 1.1 Sơ đồ use case các chức năng cốt lõi của NextCode1
+[263] Hình 1.2 Sơ đồ use case của khách truy cập và học viên1
+[264] Hình 1.3 Sơ đồ use case của giảng viên1
+[265] Hình 1.4 Sơ đồ use case của quản trị viên1
+[266] Hình 1.5 Use case bổ sung về chatbot và quản lý mã giảm giá1
+[267] Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode1
+[268] Hình 3.1 Kiến trúc tổng quan của NextCode1
+[269] Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode1
+[270] Hình 3.3 Sơ đồ lớp tài khoản và cấu trúc nội dung khóa họcContent not found
+[271] Hình 3.4 Sơ đồ lớp đăng ký học, tiến độ và chứng chỉContent not found
+[272] Hình 3.5 Sơ đồ lớp đơn hàng, giao dịch và bản chụp chính sáchContent not found
+[273] Hình 3.6 Sơ đồ lớp chương trình giảm giá, mã phát hành và lượt sử dụngContent not found
+[274] Hình 3.7 Sơ đồ lớp tương tác và kiểm duyệt nội dungContent not found
+[275] Hình 3.8 Sơ đồ cấu trúc ngữ cảnh tham chiếu của chatbotContent not found
+[276] Hình 3.9 Luồng đăng ký tài khoản và xác minh OTP1
+[277] Hình 3.10 Giao diện đăng ký tài khoản1
+[278] Hình 3.11 Luồng đăng nhập và làm mới phiên1
+[279] Hình 3.12 Giao diện đăng nhập tài khoản1
+[280] Hình 3.13 Luồng tra cứu và đăng ký khóa miễn phí1
+[281] Hình 3.14 Giao diện danh sách và bộ lọc khóa học1
+[282] Hình 3.15 Giao diện chi tiết khóa học1
+[283] Hình 3.16 Luồng biên soạn và xét duyệt khóa học1
+[284] Hình 3.17 Giao diện danh sách khóa học được phân công1
+[285] Hình 3.18 Giao diện biên soạn nội dung khóa học1
+[286] Hình 3.19 Luồng thanh toán Pro, sử dụng mã và cấp quyền học1
+[287] Hình 3.20 Giao diện lựa chọn mã khi thanh toán khóa Pro1
+[288] Hình 3.21 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ1
+[289] Hình 3.22 Giao diện tra cứu chứng chỉ1
+[290] Hình 3.23 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến1
+[291] Hình 3.24 Luồng phát hành, giữ, sử dụng và trả lượt mã1
+[292] Hình 3.25 Giao diện quản lý chương trình giảm giá1
+[293] Hình 3.26 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng1
+[294] Hình 3.27 Giao diện chatbot với khách truy cập1
+[295] Hình 4.1 Danh sách chương trình ở khung nhìn 390 px sau khi kiểm thử lại1
+[296] Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt1
+[297] CAM KẾT KẾT QUẢ
+[298] Tôi là Nguyễn Công Chức, mã số sinh viên B2303800, sinh viên khóa 49 ngành Kỹ thuật phần mềm, Khoa Công nghệ phần mềm. Tôi thực hiện đề tài Xây dựng website đăng ký và học tập trực tuyến các khóa học lập trình cho trung tâm đào tạo dưới sự hướng dẫn của ThS. Phan Huy Cường.
+[299] Tôi chịu trách nhiệm về tính trung thực của nội dung trình bày, kết quả thực hiện và các thông tin được sử dụng trong luận văn. Các nguồn tài liệu, phần mềm và nội dung tham khảo được ghi nhận theo quy định.
+[300] Những kết quả được trình bày là kết quả có căn cứ từ sản phẩm và quá trình kiểm tra. Các nội dung chưa thực hiện hoặc chưa được đánh giá trong điều kiện thực tế được phân biệt với chức năng đã có.
+[301] Tôi cam kết kiểm tra và chịu trách nhiệm đối với bản luận văn được nộp chính thức.
+[302] Cần Thơ, ngày … tháng … năm …
+[303] Sinh viên thực hiện
+[304] Nguyễn Công Chức
+[306] TÓM LƯỢC
+[307] Đề tài xây dựng NextCode, một website phục vụ đăng ký và học các khóa lập trình trực tuyến cho trung tâm đào tạo. Hệ thống hướng đến việc liên kết giới thiệu khóa học, đăng ký, thanh toán, học tập và ghi nhận hoàn thành trong một quy trình thống nhất.
+[308] Học viên có thể tìm kiếm khóa học, đăng ký khóa miễn phí hoặc thanh toán khóa Pro, học qua video và tài liệu, làm câu hỏi trắc nghiệm, trao đổi tại bài học và theo dõi tiến độ. Khi hoàn thành nội dung theo điều kiện của hệ thống, học viên được cấp chứng chỉ có mã tra cứu. Phía trung tâm có chức năng phân công giảng viên, biên soạn và xét duyệt khóa học, quản lý tài khoản, theo dõi học viên, kiểm tra đơn hàng và xử lý báo cáo vi phạm.
+[309] Phần giao diện sử dụng Vue 3, Vuetify và Tailwind CSS. Phần xử lý sử dụng NestJS và TypeScript, kết nối MongoDB qua Mongoose. Hệ thống tích hợp gửi mã xác thực qua email và thanh toán bằng mã QR thông qua payOS.
+[310] Đề tài chưa triển khai lớp học trực tiếp theo lịch, chấm bài lập trình tự động và ứng dụng di động riêng. Các giới hạn về lưu trữ nội dung, đối soát và vận hành thực tế cần được tiếp tục kiểm tra trước khi sử dụng rộng rãi.
+[311] Từ khóa: học lập trình trực tuyến, quản lý khóa học, theo dõi tiến độ, thanh toán QR, NextCode.
+[313] ABSTRACT
+[314] This thesis develops NextCode, a website for a training center to offer and manage online programming courses. It connects course discovery, enrollment, payment, learning activities, and completion records in one workflow.
+[315] Students can search for courses, enroll in free courses or purchase Pro courses, study video and reading materials, answer quizzes, join lesson discussions, and track their progress. The system issues a certificate with a verification code after the required course activities are completed. Management functions cover instructor assignment, content preparation, course approval, user administration, student monitoring, order tracking, and moderation reports.
+[316] The frontend uses Vue 3, Vuetify, and Tailwind CSS. The backend uses NestJS and TypeScript, with MongoDB accessed through Mongoose. Email verification and QR payments through payOS support account registration and paid enrollment.
+[317] Live classes, automated programming assessment, and a separate mobile application are outside the current scope. Content storage, payment reconciliation, and operational conditions require further evaluation before broader use.
+[318] Keywords: online programming education, course management, learning progress, QR payment, NextCode.
+[320] PHẦN I GIỚI THIỆU
+[322] 1 Đặt vấn đề
+[323] Học lập trình là một quá trình tích lũy kiến thức và vận dụng kiến thức đó qua từng bài học. Người mới bắt đầu cần được hướng dẫn từ những nội dung cơ bản trước khi tiếp cận các nội dung phức tạp hơn. Với hình thức học trực tuyến, video và tài liệu giúp người học chủ động lựa chọn thời gian, xem lại bài giảng và tiếp tục học theo khả năng của mình. Để việc học có định hướng, các nội dung này cần được sắp xếp thành khóa học với trình tự và yêu cầu hoàn thành rõ ràng.
+[324] Đối với một trung tâm đào tạo, cung cấp khóa học trực tuyến còn gắn với nhiều công việc ngoài biên soạn bài giảng. Trung tâm cần giới thiệu khóa học, tiếp nhận đăng ký, xác nhận học phí và cấp quyền học cho từng học viên. Trong quá trình học, giảng viên cần giải đáp thắc mắc, còn trung tâm cần theo dõi kết quả và ghi nhận những học viên đã hoàn thành khóa học. Các công việc này có quan hệ với nhau và cùng sử dụng thông tin về học viên, khóa học và quá trình tham gia.
+[325] Nếu thông tin đăng ký, giao dịch và kết quả học tập được quản lý riêng bằng bảng tính, tin nhắn hoặc các đường dẫn chia sẻ, người phụ trách phải đối chiếu lại ở nhiều nơi. Chẳng hạn, sau khi học viên thanh toán, trung tâm cần xác định giao dịch thuộc khóa học nào và cập nhật quyền truy cập tương ứng. Khi học viên yêu cầu xác nhận hoàn thành, trung tâm cũng cần có căn cứ về những bài đã học và kết quả kiểm tra. Vì vậy, bài toán đặt ra là xây dựng một hệ thống liên kết được các công việc này, đồng thời cho phép mỗi người thực hiện đúng nhiệm vụ của mình.
+[326] Từ yêu cầu trên, đề tài Xây dựng website đăng ký và học tập trực tuyến các khóa học lập trình cho trung tâm đào tạo được thực hiện với sản phẩm mang tên NextCode. Website hỗ trợ học viên tìm hiểu khóa học, đăng ký tham gia, thanh toán đối với khóa có thu phí và học theo nội dung đã biên soạn. Đồng thời, hệ thống cung cấp khu vực làm việc cho giảng viên và quản trị viên để tổ chức nội dung, quản lý việc cung cấp khóa học và theo dõi quá trình học tập. Qua đó, đề tài hướng đến việc xây dựng một quy trình thống nhất từ khi giới thiệu khóa học đến khi ghi nhận kết quả của học viên.
+[328] 2 Lịch sử giải quyết vấn đề
+[330] 2.1 Các nền tảng học tập đã có

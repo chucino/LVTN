@@ -1,0 +1,5 @@
+API authorization: guest 401, student 403, admin allowed
+API validation, finite code creation, student checkout pricing passed
+Recipient combobox: browse 26 students, pagination, debounce/stale-response protection, keyboard selection, assigned code saved. Soft deletion: cancel/confirm, trash lists and safe restore passed.
+Browser: admin login, lists/detail/forms at desktop/tablet/mobile, create code, pause campaign passed
+Browser: student sees DB coupon, applies it, and preview does not reserve a slot

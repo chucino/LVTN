@@ -827,7 +827,7 @@ function submit() {
                         ? 'Đang tải tài liệu lên…'
                         : form.fileUrl
                           ? 'Đổi file tài liệu khác'
-                          : 'Tải file tài liệu (.pdf, .docx, .txt, .md)'
+                          : 'Tải file tài liệu'
                     }}
                   </span>
                 </button>

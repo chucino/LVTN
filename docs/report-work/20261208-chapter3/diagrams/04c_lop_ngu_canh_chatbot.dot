@@ -1,0 +1,11 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+graph [ranksep="0.55",nodesep="0.40"];
+ChatContext [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>ChatContext</B></TD></TR><HR/><TR><TD ALIGN="LEFT">(interface / chat_contexts)<BR ALIGN="LEFT"/>_id: string<BR ALIGN="LEFT"/>kind, query: string<BR ALIGN="LEFT"/>expiresAt: Date (TTL 24 giờ)<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+ChatCourseRef [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>ChatCourseRef</B></TD></TR><HR/><TR><TD ALIGN="LEFT">id, title: string<BR ALIGN="LEFT"/>instructorName?: string<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+ChatListingContext [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>ChatListingContext</B></TD></TR><HR/><TR><TD ALIGN="LEFT">kind, query, seenIds<BR ALIGN="LEFT"/>courseType?, courseIds?<BR ALIGN="LEFT"/>instructorName?<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+ChatContext -> ChatCourseRef [label="refs", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", dir="both", arrowtail="diamond", arrowhead="none"];
+ChatContext -> ChatListingContext [label="listing", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..1", dir="both", arrowtail="diamond", arrowhead="none"];
+}

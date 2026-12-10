@@ -1,0 +1,39 @@
+{
+  "report": {
+    "id": "1NKXpL3-P13_nG2N4zechIwbwInq2ZoX5",
+    "title": "LUANVAN.docx",
+    "mime_type": null,
+    "size": "7655717",
+    "url": null,
+    "file_or_folder": null,
+    "created_time": null,
+    "modified_time": "2026-12-10T13:47:04.678Z",
+    "parent_ids": null,
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "md5_checksum": "a678c95a049b130b7dbc4863101db5e4"
+  },
+  "evidence": {
+    "id": "1pYMh87RMcbBtsMjtkNYJVtT1F83LD21y",
+    "title": "Bang_chung_Chuong4_20261210.zip",
+    "mime_type": null,
+    "size": "2978346",
+    "url": null,
+    "file_or_folder": null,
+    "created_time": null,
+    "modified_time": null,
+    "parent_ids": null,
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": null,
+    "permissions": null,
+    "source_visibility_status": "access_not_verified",
+    "md5_checksum": "94ffc9afddbd617752c7a25c53c4d902"
+  },
+  "verified_against_local_md5": true
+}

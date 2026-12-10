@@ -1,0 +1,23 @@
+{
+  "chapter1": {
+    "before_words": 11571,
+    "after_words": 11345,
+    "reduction_percent": 2.0
+  },
+  "chapter2": {
+    "before_words": 7215,
+    "after_words": 4340,
+    "reduction_percent": 39.8
+  },
+  "changed_body_elements": 111,
+  "removed_redundant_paragraphs": 12,
+  "outside_scope_elements_identical": true,
+  "paragraph_and_run_formatting_preserved": true,
+  "figures_tables_equations_sections_preserved": true,
+  "citations_preserved": true,
+  "source_md5": "5433a0e5b0d57997ae2d01f08c722a8c",
+  "changed_parts": [
+    "word/footnotes.xml",
+    "word/document.xml"
+  ]
+}

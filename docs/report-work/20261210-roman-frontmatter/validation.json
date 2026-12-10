@@ -1,0 +1,12 @@
+{
+  "all_body_text_preserved": true,
+  "all_table_xml_preserved": true,
+  "all_equation_xml_preserved": true,
+  "all_original_media_and_other_parts_preserved": true,
+  "number_format": "lowerRoman",
+  "number_start": "LỜI CẢM ƠN = i",
+  "last_numbered_section": "ABSTRACT",
+  "cover_and_after_abstract_blank_footer": true,
+  "source_sha256": "293969f068402a39b37cf0732c9a97b6eac59a00b9b9cfd0c80494daee8eaa06",
+  "final_sha256": "ccb2354074eb8b7f81ee9bb9f9c3dd33b70bb61d4d5096785eeb1d3d7aabe0f9"
+}

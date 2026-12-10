@@ -162,8 +162,7 @@ function openActionModal(
       report,
       action,
       title: 'Xử lý vi phạm và áp dụng hình phạt',
-      description:
-        'Hệ thống xóa mềm bình luận, ghi nhận vi phạm và tự động áp dụng mức phạt tương ứng với tổng số lần vi phạm tích lũy của tài khoản.',
+      description: '',
     };
   } else if (action === 'ESCALATE') {
     activeModal.value = {
@@ -637,7 +636,10 @@ onMounted(() => {
           </button>
         </div>
 
-        <p class="mt-2 text-xs leading-5 text-muted">
+        <p
+          v-if="activeModal.description"
+          class="mt-2 text-xs leading-5 text-muted"
+        >
           {{ activeModal.description }}
         </p>
 
@@ -672,7 +674,7 @@ onMounted(() => {
 
         <div class="mt-4">
           <label class="block text-xs font-semibold text-ink">
-            Ghi chú xử lý, nội dung gửi tới người liên quan (tùy chọn)
+            Ghi chú xử lý, nội dung gửi tới người liên quan
           </label>
           <textarea
             v-model="moderationNote"

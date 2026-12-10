@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-08",
+  "timezone": "UTC+7",
+  "git_head": "e0c38ef237dafd346303fcc0091f4d9bf3450ea3",
+  "server": {
+    "tests": 165,
+    "files": 19,
+    "passed": 165,
+    "failed": 0,
+    "skipped": 0,
+    "json": "final-server-tests.json"
+  },
+  "client": {
+    "tests": 26,
+    "files": 5,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "json": "client-tests.json"
+  },
+  "browser": {
+    "checkpoints": 5,
+    "script_assertion_checkpoints_passed": 5,
+    "assessed_passed": 4,
+    "assessed_failed": 1,
+    "json": "browser-qa/results.json",
+    "vitest_count_included": false,
+    "layout_finding": {
+      "checkpoint": "HT04",
+      "requested_width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 548,
+      "innerWidth": 548,
+      "reference": "browser-layout-review/layout-metrics.json",
+      "note": "Original assertion scrollWidth <= innerWidth passes while content exceeds clientWidth."
+    }
+  },
+  "builds": {
+    "server_exit_code": 0,
+    "client_exit_code": 0,
+    "note": "Nest build và vue-tsc -b && vite build đã kết thúc thành công trong phiên này; không tính là test case."
+  },
+  "environment": {
+    "node": "v22.20.0",
+    "os": "Windows_NT 10.0.26200",
+    "arch": "x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCpu": 12,
+    "memoryGiB": "7.77",
+    "@nestjs/core": "12.1.2",
+    "mongoose": "9.11.1",
+    "vitest": "4.1.11",
+    "typescript": "6.0.3",
+    "vue": "3.5.43",
+    "vite": "8.3.2",
+    "vue-tsc": "3.3.12",
+    "mongodb": "8.2.1"
+  },
+  "selected_cases": 62,
+  "source_sha256": {
+    "client/package.json": "80bde341696c289e2501369d17243d64f5022b7f8e2ba5332e7166458173ef80",
+    "client/src/composables/useClientPagination.test.ts": "9b111e1fac85dabd03f87cd36167d3c81b78fc574b90cfd7599b6e6b5edc06b0",
+    "client/src/composables/useStudentOrders.test.ts": "78d035c36ed8bae53d68a69dac2b61f4ade1ff5b1062d8b039261f19b00c0c92",
+    "client/src/lib/student-orders.test.ts": "0ccc8262901045a71535f7167af0c1a529d495b2f2273ae018d47d604ba1eb90",
+    "client/src/services/http.test.ts": "e5eabd865bab062d7daaccbe3a464a424192d26a7ab8cefca98c109a4a9bf3e9",
+    "client/src/stores/auth.store.test.ts": "2202ad6f3f1cc36c2ed5edc0dcbb8be2eb9ec653d05dcf0d163f95297c77ff39",
+    "client/vitest.config.ts": "17bd8861db299b3a16fe25f98f4c8a296a16e04de810d974b709e7b38058f2fc",
+    "package.json": "e343328bb566975f7173ef25116ebaad98f2ba99ce109c84999a74f1d77b6cd3",
+    "scripts/qa-coupons.mjs": "857dff758393b59388e90d169993b82cc20caebc090213ffce9c24d7a0ace612",
+    "src/modules/auth/auth.refresh.spec.ts": "d6ccc79c8371a38053699f1f20dc8518958fe879e913198606539dea761adfdf",
+    "src/modules/auth/auth.service.spec.ts": "c9fa06ffe454de18401c3406a22df9d1b1ed7a6c03fee2188086044198fc9b61",
+    "src/modules/chat/chat.answer.spec.ts": "22ea3c36da24c61ca77cd67c02c00e314c764485fdcc7cd96935366db8799112",
+    "src/modules/chat/chat.catalog.spec.ts": "ba763006a85be3eb9beb6a22a89ffc1ea0d31fbaeb331d66de5cd7511183ba17",
+    "src/modules/chat/chat.policy.spec.ts": "a267f8791a98f13db1d3c2f3c0ffc39d126ad3df2e8f319a91c2880f2ed87c97",
+    "src/modules/chat/chat.provider.spec.ts": "54fe328a241c851e966aaae7b6061e8168573d47f06cf6ee2aa023064c497222",
+    "src/modules/chat/chat.read.service.spec.ts": "9ab79836d58f1fa3d1ed77bd4fad96e1525a1cc54415699f69fdd81a8d6cde7b",
+    "src/modules/chat/chat.related.spec.ts": "f91446a0a9a3d26c7af9d56b0e80ff57e487b41549439a67606328270da9d2ff",
+    "src/modules/chat/chat.roles.spec.ts": "b0bfa4d8919c597f983bdb7f63118474573786955c9ce90dc321b9dcdfaaa4a8",
+    "src/modules/chat/chat.stream.spec.ts": "191d56e56c7122f0cff7b49cdac89351a883d3596c108067db291f42f0fc6aa7",
+    "src/modules/coupons/coupons.integration.spec.ts": "32cd5ce24a8f3bf10cd2a6b112166155c5fe0e63b8ef7454a56acb1eda720fda",
+    "src/modules/courses/course-manage.service.spec.ts": "f7d2e8f7c602c7d255fdd87310ddbc62474b5103c087d2ff6454c5323105122d",
+    "src/modules/courses/courses.service.spec.ts": "685dc7ec56bf67065fd2f941cbce73d78bb9d8fa89272ba21ad321f81929eace",
+    "src/modules/enrollments/enrollments.service.spec.ts": "f688323532363f037b893be542fd420b296395e33063783f0066c9742b00cce5",
+    "src/modules/orders/orders.history.spec.ts": "60e8b5912d0ec1deb9d3aa98036f905e6b11730569d0f16e924fbc3d3d9ec5f6",
+    "src/modules/orders/orders.service.spec.ts": "823c570b04c541cf4619e6392bfade634b445d26a9c2ff6299d8c2b613a74802",
+    "src/modules/questions/questions.service.spec.ts": "2de0044577534a8b06f046c86164b74f3a78793dc56df1eff59b453b15f7cd8f",
+    "src/modules/reviews/reviews.service.spec.ts": "c3e275ec548d02d3398d198396bf860b5b811b737d077c0d0b2dab81f2b313a7",
+    "src/modules/uploads/uploads.service.spec.ts": "ed74668fc17934bdefd3f750af5188fdc498f632edd565993f5a8912bcf2aa7d",
+    "vitest.config.ts": "e4b6f1282e831399a41c82dabdb60e0cd38a37eb6057a186c75163664e8c6231"
+  }
+}

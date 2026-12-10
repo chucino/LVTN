@@ -1,0 +1,22 @@
+{
+  "representative_total": 83,
+  "passed": 83,
+  "failed_in_selected_cases": 0,
+  "extended_session_checks_failed": 2,
+  "automated_passed": 203,
+  "updated_cases": [
+    "KT49",
+    "KT75"
+  ],
+  "updated_body_paragraphs": [
+    1635,
+    1636,
+    1637,
+    1638,
+    1639,
+    1641
+  ],
+  "source_md5": "a678c95a049b130b7dbc4863101db5e4",
+  "application_source_modified": false,
+  "outside_chapter4_preserved": true
+}

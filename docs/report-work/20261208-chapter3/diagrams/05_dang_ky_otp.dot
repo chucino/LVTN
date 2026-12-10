@@ -1,0 +1,32 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Người dùng\nNhập thông tin đăng ký", shape="box", style="rounded"];
+b [label="Máy chủ\nChuẩn hóa email, kiểm tra dữ liệu", shape="box", style="rounded"];
+c [label="Được phép\nđăng ký?", shape="diamond"];
+x [label="Giao diện\nHiển thị lỗi / yêu cầu đăng nhập", shape="box", style="rounded"];
+d [label="Máy chủ\nBăm mật khẩu, lưu tài khoản PENDING", shape="box", style="rounded"];
+e [label="Máy chủ + SMTP\nLưu bản băm OTP, gửi email", shape="box", style="rounded"];
+f [label="Người dùng\nNhập OTP đăng ký", shape="box", style="rounded"];
+g [label="OTP đúng, còn hạn\nvà chưa dùng?", shape="diamond"];
+h [label="Máy chủ\nGhi nhận sai; giới hạn số lần / gửi lại", shape="box", style="rounded"];
+i [label="Máy chủ\nĐánh dấu OTP đã dùng; tài khoản ACTIVE", shape="box", style="rounded"];
+j [label="Giao diện\nThông báo xác minh thành công", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> c [label=""];
+c -> x [label="Không"];
+x -> z [label=""];
+c -> d [label="Có"];
+d -> e [label=""];
+e -> f [label=""];
+f -> g [label=""];
+g -> h [label="Không"];
+h -> f [label="Thử lại khi được phép"];
+g -> i [label="Có"];
+i -> j [label=""];
+j -> z [label=""];
+}

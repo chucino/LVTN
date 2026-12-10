@@ -1,4 +1,4 @@
-import type { Evidence } from './chat.policy.js';
+import type { CourseView, Evidence } from './chat.policy.js';
 export interface AnswerContent {
   intro: string;
   items: { id: string; title: string; detail: string }[];
@@ -9,7 +9,24 @@ export function formatAnswer(
   evidence: Evidence[],
   intent = '',
   role = 'STUDENT',
+  view: CourseView = 'summary',
 ): AnswerContent {
+  const courseCount = evidence[0]?.courseCount;
+  if (courseCount !== undefined) {
+    const scope: Record<string, string> = {
+      my_courses: 'đã đăng ký',
+      my_teaching: 'được phân công giảng dạy',
+      manage_courses: 'trong phạm vi quản trị',
+      pending_courses: 'đang chờ duyệt',
+      instructor_courses: 'đã xuất bản của giảng viên này',
+      courses: 'trong danh mục công khai',
+    };
+    return {
+      intro: `Có ${courseCount} khóa học ${scope[intent] ?? ''} phù hợp với yêu cầu của bạn.`,
+      items: [],
+      closing: '',
+    };
+  }
   if (
     intent === 'greeting' ||
     intent === 'about' ||
@@ -28,13 +45,23 @@ export function formatAnswer(
             : 'Bạn có thể hỏi “giới thiệu một số khóa học” để bắt đầu.',
     };
   const labels: Record<string, string> = {
+    my_courses:
+      view === 'detail'
+        ? 'Đây là tiến độ của khóa bạn đã đăng ký:'
+        : 'Đây là các khóa học bạn đã đăng ký:',
     instructor_courses:
       'Đây là các khóa học đã xuất bản của giảng viên bạn đang tìm hiểu:',
-    my_teaching: 'Đây là các khóa học bạn được phân công giảng dạy:',
+    my_teaching:
+      view === 'detail'
+        ? 'Đây là thông tin về khóa bạn phụ trách:'
+        : 'Đây là các khóa học bạn được phân công giảng dạy:',
     teaching_students:
       'Đây là số liệu học viên trong phạm vi khóa học bạn phụ trách:',
     pending_courses: 'Đây là các khóa học đang chờ duyệt:',
-    manage_courses: 'Đây là các khóa học trong phạm vi quản trị:',
+    manage_courses:
+      view === 'detail'
+        ? 'Đây là thông tin quản trị của khóa bạn hỏi:'
+        : 'Đây là các khóa học trong phạm vi quản trị:',
     system_stats: 'Đây là thống kê tổng quan hiện tại:',
     moderation_summary:
       'Đây là tổng hợp báo cáo trong phạm vi bạn có quyền xem:',
@@ -81,29 +108,32 @@ export function formatAnswer(
               : `Bạn đã hoàn thành ${progress}% khóa học. Bài được phép học tiếp: “${card!.subtitle}”.`;
       return { id: e.id, title: card?.title ?? '', detail };
     }),
-    closing: [
-      'my_teaching',
-      'teaching_students',
-      'pending_courses',
-      'manage_courses',
-    ].includes(intent)
-      ? 'Mỗi lượt hiển thị tối đa 3 khóa. Bạn có thể hỏi “xem thêm” để xem các khóa khác trong phạm vi của mình, hoặc mở liên kết để xem chi tiết.'
-      : labels[intent] && intent !== 'instructor_courses'
-        ? 'Bạn có thể mở liên kết tương ứng để xem chi tiết. Các thao tác thay đổi được thực hiện trực tiếp trong trang quản lý theo quyền của bạn.'
-        : ['courses', 'recommend', 'instructor_courses'].includes(intent)
-          ? 'Bạn có thể hỏi “xem thêm” để xem các khóa khác, hoặc hỏi “khóa đầu tiên dạy những gì?” để tìm hiểu chi tiết.'
-          : intent === 'course_details'
-            ? 'Chọn “Xem chi tiết” để mở trang khóa học. Bạn có thể hỏi thêm về một khóa bằng tên của khóa đó.'
-            : learning
-              ? evidence.every((e) => e.card?.progressPercent === 100)
-                ? 'Bạn có thể chọn “Ôn tập” ở khóa muốn xem lại.'
-                : evidence.every((e) => e.card?.progressPercent !== 100)
-                  ? 'Chọn “Học tiếp” ở khóa bạn muốn tiếp tục. Mình sẽ dẫn bạn đến bài được phép học.'
-                  : 'Chọn “Học tiếp” để mở bài được phép học, hoặc “Ôn tập” để xem lại khóa đã hoàn thành.'
-              : courses
-                ? 'Chọn “Xem chi tiết” để tìm hiểu khóa học. Bạn cũng có thể nhập tên một khóa để mình tra cứu cụ thể hơn.'
-                : evidence.some((e) => e.card)
-                  ? 'Bạn có thể mở mục tương ứng bên dưới để xem chi tiết trong hồ sơ của mình.'
-                  : 'Nếu cần hướng dẫn cụ thể hơn, bạn có thể hỏi tiếp về chức năng mình đang sử dụng trong NextCode.',
+    closing:
+      view === 'summary' &&
+      [
+        'my_courses',
+        'my_teaching',
+        'teaching_students',
+        'pending_courses',
+        'manage_courses',
+      ].includes(intent)
+        ? 'Mỗi lượt hiển thị tối đa 3 khóa. Bạn có thể hỏi “xem thêm” để xem các khóa khác trong phạm vi của mình, hoặc mở liên kết để xem chi tiết.'
+        : labels[intent] && intent !== 'instructor_courses'
+          ? 'Bạn có thể mở liên kết tương ứng để xem chi tiết. Các thao tác thay đổi được thực hiện trực tiếp trong trang quản lý theo quyền của bạn.'
+          : ['courses', 'recommend', 'instructor_courses'].includes(intent)
+            ? 'Bạn có thể hỏi “xem thêm” để xem các khóa khác, hoặc hỏi “khóa đầu tiên dạy những gì?” để tìm hiểu chi tiết.'
+            : intent === 'course_details'
+              ? 'Chọn “Xem chi tiết” để mở trang khóa học. Bạn có thể hỏi thêm về một khóa bằng tên của khóa đó.'
+              : learning
+                ? evidence.every((e) => e.card?.progressPercent === 100)
+                  ? 'Bạn có thể chọn “Ôn tập” ở khóa muốn xem lại.'
+                  : evidence.every((e) => e.card?.progressPercent !== 100)
+                    ? 'Chọn “Học tiếp” ở khóa bạn muốn tiếp tục. Mình sẽ dẫn bạn đến bài được phép học.'
+                    : 'Chọn “Học tiếp” để mở bài được phép học, hoặc “Ôn tập” để xem lại khóa đã hoàn thành.'
+                : courses
+                  ? 'Chọn “Xem chi tiết” để tìm hiểu khóa học. Bạn cũng có thể nhập tên một khóa để mình tra cứu cụ thể hơn.'
+                  : evidence.some((e) => e.card)
+                    ? 'Bạn có thể mở mục tương ứng bên dưới để xem chi tiết trong hồ sơ của mình.'
+                    : 'Nếu cần hướng dẫn cụ thể hơn, bạn có thể hỏi tiếp về chức năng mình đang sử dụng trong NextCode.',
   };
 }

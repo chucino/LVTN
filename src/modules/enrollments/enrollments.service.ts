@@ -157,7 +157,17 @@ export class EnrollmentsService {
       .exec();
 
     if (!existing) {
-      await this.initializeEnrollment(studentObjectId, courseObjectId, course);
+      await this.initializeEnrollment(
+        studentObjectId,
+        courseObjectId,
+        course,
+        true,
+      );
+    } else {
+      const orderedLessons = flattenOrderedLessons(course);
+      if (orderedLessons.length > 0) {
+        await this.ensureInitialLessonProgress(existing._id, orderedLessons);
+      }
     }
 
     return this.getCourseLearning(studentId, courseId);
@@ -1024,10 +1034,64 @@ export class EnrollmentsService {
     };
   }
 
+  private isDuplicateKeyError(error: unknown): boolean {
+    if (!error || typeof error !== 'object') return false;
+    const err = error as {
+      code?: number;
+      writeErrors?: Array<{ code?: number }>;
+    };
+    if (err.code === 11000) return true;
+    if (
+      Array.isArray(err.writeErrors) &&
+      err.writeErrors.length > 0 &&
+      err.writeErrors.every((item) => item?.code === 11000)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  private async ensureInitialLessonProgress(
+    enrollmentId: Types.ObjectId,
+    orderedLessons: OrderedLessonEntry[],
+  ): Promise<void> {
+    const existingRows = await this.lessonProgressModel
+      .find({ enrollmentId })
+      .exec();
+    const existingLessonIds = new Set(
+      existingRows.map((row) => row.lessonId.toString()),
+    );
+
+    const missingDocs = orderedLessons
+      .map((entry, index) => ({
+        enrollmentId,
+        lessonId: entry.lesson._id,
+        status: index === 0 ? LessonStatus.UNLOCKED : LessonStatus.LOCKED,
+        lastPositionSec: 0,
+        watchedSeconds: 0,
+        watchedFully: false,
+        quizPassed: false,
+      }))
+      .filter((doc) => !existingLessonIds.has(doc.lessonId.toString()));
+
+    if (missingDocs.length === 0) return;
+
+    try {
+      await this.lessonProgressModel.insertMany(missingDocs, {
+        ordered: false,
+      });
+    } catch (error) {
+      if (!this.isDuplicateKeyError(error)) {
+        throw error;
+      }
+    }
+  }
+
   private async initializeEnrollment(
     studentObjectId: Types.ObjectId,
     courseObjectId: Types.ObjectId,
     course: Course,
+    idempotent = false,
   ): Promise<EnrollmentDocument> {
     const orderedLessons = flattenOrderedLessons(course);
     if (orderedLessons.length === 0) {
@@ -1037,27 +1101,37 @@ export class EnrollmentsService {
     }
 
     const firstLessonId = orderedLessons[0]!.lesson._id;
-    const enrollment = await this.enrollmentModel.create({
-      studentId: studentObjectId,
-      courseId: courseObjectId,
-      enrolledAt: new Date(),
-      progressPercent: 0,
-      status: EnrollmentStatus.LEARNING,
-      completedAt: null,
-      lastLessonId: firstLessonId,
-    });
+    let enrollment: EnrollmentDocument;
+    try {
+      enrollment = await this.enrollmentModel.create({
+        studentId: studentObjectId,
+        courseId: courseObjectId,
+        enrolledAt: new Date(),
+        progressPercent: 0,
+        status: EnrollmentStatus.LEARNING,
+        completedAt: null,
+        lastLessonId: firstLessonId,
+      });
+    } catch (error) {
+      if (!this.isDuplicateKeyError(error)) {
+        throw error;
+      }
+      if (!idempotent) {
+        throw new ConflictException('Bạn đã đăng ký khóa học này trước đó');
+      }
+      const existing = await this.enrollmentModel
+        .findOne({
+          studentId: studentObjectId,
+          courseId: courseObjectId,
+        })
+        .exec();
+      if (!existing) {
+        throw error;
+      }
+      enrollment = existing;
+    }
 
-    const progressDocs = orderedLessons.map((entry, index) => ({
-      enrollmentId: enrollment._id,
-      lessonId: entry.lesson._id,
-      status: index === 0 ? LessonStatus.UNLOCKED : LessonStatus.LOCKED,
-      lastPositionSec: 0,
-      watchedSeconds: 0,
-      watchedFully: false,
-      quizPassed: false,
-    }));
-
-    await this.lessonProgressModel.insertMany(progressDocs);
+    await this.ensureInitialLessonProgress(enrollment._id, orderedLessons);
     return enrollment;
   }
 

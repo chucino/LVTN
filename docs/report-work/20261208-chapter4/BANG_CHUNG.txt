@@ -1,0 +1,23 @@
+BẰNG CHỨNG KIỂM THỬ NEXTCODE – 08/12/2026 (UTC+7)
+
+final-server-tests.json: lần chạy cuối, 165/165 phép kiểm tra đạt, 19 tệp; đã bật COUPON_DB_TESTS=1.
+client-tests.json: 26/26 đạt, 5 tệp; đây là unit test/composable/adapter, không phải 26 thao tác trình duyệt.
+browser-qa/results.json và browser-qa-run.log: 5 mốc qua assertion gốc của kịch bản HTTP + trình duyệt với MongoDB tạm, không cộng vào 191 phép kiểm tra Vitest. Đối chiếu bổ sung phát hiện HT04 chưa đạt đầy đủ: clientWidth=390 nhưng scrollWidth=548 ở danh sách. Kết quả đánh giá là 4 mốc đạt, 1 mốc chưa đạt đầy đủ; không dùng log assertion để che sai lệch này.
+selected-cases.json: 62 ca trình bày chi tiết, ánh xạ bằng source, test_index và test_title; không phải 62 ca chạy bổ sung.
+test-catalog.json/csv: danh mục đủ 191 kết quả, mỗi mục đúng một assertionResult.
+final-coverage/coverage-summary.json: báo cáo gốc V8; có cả client/src/services/chat.api.ts do bộ kiểm tra SSE nhập tệp đó.
+coverage-server-filtered.json: lấy riêng 111 tệp thuộc thư mục src của máy chủ, loại spec/seeds, cộng bộ đếm và tính lại tỷ lệ. Không dùng số tổng có lẫn client làm độ bao phủ máy chủ.
+run-evidence.json: môi trường, mã Git, SHA-256 của các tệp kiểm thử và cấu hình, kết quả dựng đã quan sát.
+source-tests/: đúng nội dung các tệp kiểm thử/config tại lần chạy, không chứa .env hoặc khóa thật.
+
+Chạy lại tại thư mục dự án với Node và MongoDB local đã chuẩn bị:
+PowerShell: $env:COUPON_DB_TESTS='1'; $env:MONGODB_URI='mongodb://127.0.0.1:27017/nextcode_qa_unused'
+npm run test:cov -- --coverage.include=src/**/*.ts --coverage.exclude=src/**/*.spec.ts --coverage.exclude=src/seeds/** --coverage.reporter=json-summary
+node node_modules/vitest/vitest.mjs run --config client/vitest.config.ts
+npm run build
+npm --prefix client run build
+Kịch bản trình duyệt trong dự án: node scripts/qa-coupons.mjs. Bản chạy cho đợt báo cáo chỉ đổi đường dẫn import và đầu ra, giữ nguyên assertion.
+
+MongoDB tích hợp tạo tên nextcode_coupon_test_<thời gian>_<pid>, còn kịch bản web tạo nextcode_coupon_test_ui_<thời gian>_<pid>; có kiểm tra tên trước khi dọn. Không dùng cơ sở dữ liệu ứng dụng. payOS của bài tích hợp/web là stub; cấp Enrollment của bài tích hợp là mock. Không kết luận có giao dịch ngân hàng thật. Gửi SMTP thật, chất lượng Gemini/OpenAI thật, toàn luồng học/chứng chỉ trên trình duyệt, hiệu năng và nghiệm thu người dùng chưa được kiểm chứng trong đợt này.
+
+ĐO LẠI BỐ CỤC: browser-layout-review/layout-metrics.json và layout-validation.json ghi nhận 13 trạng thái chụp. Chỉ list-390 có scrollWidth=548 > clientWidth=390; innerWidth=548 nên assertion gốc vẫn qua. Hai lần chụp list-390 đều có chiều rộng ảnh 548 px. Kịch bản qa-layout-review.mjs chỉ thêm đọc các chỉ số và đổi đầu ra, không sửa giao diện hay assertion chức năng. Không cộng 13 phép đo này vào 191 ca Vitest.

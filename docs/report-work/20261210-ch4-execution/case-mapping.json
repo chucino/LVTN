@@ -1,0 +1,666 @@
+[
+  {
+    "id": "KT01",
+    "scenario": "TS_01",
+    "old": 1,
+    "new": null,
+    "req": "UC01",
+    "title": "Kiểm thử đăng ký khi mật khẩu xác nhận không khớp."
+  },
+  {
+    "id": "KT02",
+    "scenario": "TS_02",
+    "old": 2,
+    "new": null,
+    "req": "UC01",
+    "title": "Kiểm thử đăng ký bằng email đã được sử dụng."
+  },
+  {
+    "id": "KT03",
+    "scenario": "TS_03",
+    "old": 3,
+    "new": null,
+    "req": "UC01",
+    "title": "Kiểm thử đăng ký hợp lệ và yêu cầu gửi mã xác thực."
+  },
+  {
+    "id": "KT04",
+    "scenario": "TS_04",
+    "old": 4,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử cấp lại mã phiên khi mã làm mới hợp lệ."
+  },
+  {
+    "id": "KT05",
+    "scenario": "TS_05",
+    "old": 5,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử làm mới phiên bằng mã có phần bí mật sai."
+  },
+  {
+    "id": "KT06",
+    "scenario": "TS_06",
+    "old": 6,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử sử dụng lại mã làm mới đã bị thu hồi."
+  },
+  {
+    "id": "KT07",
+    "scenario": "TS_07",
+    "old": 7,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử làm mới phiên của tài khoản bị khóa và thu hồi phiên khi đăng xuất."
+  },
+  {
+    "id": "KT08",
+    "scenario": "TS_08",
+    "old": 8,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử bảo vệ mã làm mới phiên khi lưu trữ."
+  },
+  {
+    "id": "KT09",
+    "scenario": "TS_09",
+    "old": 9,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử làm mới phiên khi nhiều yêu cầu cùng hết hiệu lực."
+  },
+  {
+    "id": "KT10",
+    "scenario": "TS_10",
+    "old": 10,
+    "new": null,
+    "req": "UC02",
+    "title": "Kiểm thử khôi phục phiên thất bại khi khởi động giao diện."
+  },
+  {
+    "id": "KT11",
+    "scenario": "TS_11",
+    "old": 11,
+    "new": null,
+    "req": "UC23",
+    "title": "Kiểm thử quản trị viên tự hạ quyền của mình."
+  },
+  {
+    "id": "KT12",
+    "scenario": "TS_12",
+    "old": 12,
+    "new": null,
+    "req": "UC23",
+    "title": "Kiểm thử đổi vai trò và thu hồi mã làm mới phiên cũ."
+  },
+  {
+    "id": "KT13",
+    "scenario": "TS_13",
+    "old": 13,
+    "new": null,
+    "req": "UC06",
+    "title": "Kiểm thử lọc, sắp xếp và phân trang khóa học công khai."
+  },
+  {
+    "id": "KT14",
+    "scenario": "TS_14",
+    "old": 14,
+    "new": null,
+    "req": "UC06",
+    "title": "Kiểm thử bảo vệ nội dung học và thông tin riêng trong chi tiết khóa công khai."
+  },
+  {
+    "id": "KT15",
+    "scenario": "TS_15",
+    "old": 15,
+    "new": null,
+    "req": "UC06",
+    "title": "Kiểm thử xem chi tiết bằng mã khóa học không hợp lệ hoặc chưa công bố."
+  },
+  {
+    "id": "KT16",
+    "scenario": "TS_16",
+    "old": 16,
+    "new": null,
+    "req": "UC17",
+    "title": "Kiểm thử giảng viên truy cập khóa học không được phân công."
+  },
+  {
+    "id": "KT17",
+    "scenario": "TS_17",
+    "old": 17,
+    "new": null,
+    "req": "UC18",
+    "title": "Kiểm thử điều kiện nội dung trước khi gửi duyệt khóa học."
+  },
+  {
+    "id": "KT18",
+    "scenario": "TS_18",
+    "old": 18,
+    "new": null,
+    "req": "UC18",
+    "title": "Kiểm thử sắp xếp thứ tự chương."
+  },
+  {
+    "id": "KT19",
+    "scenario": "TS_19",
+    "old": 18,
+    "new": null,
+    "req": "UC18",
+    "title": "Kiểm thử đáp án trắc nghiệm ngoài danh sách lựa chọn."
+  },
+  {
+    "id": "KT20",
+    "scenario": "TS_20",
+    "old": 19,
+    "new": null,
+    "req": "UC19",
+    "title": "Kiểm thử gửi duyệt khóa nháp và giới hạn chỉnh sửa khi chờ duyệt."
+  },
+  {
+    "id": "KT21",
+    "scenario": "TS_21",
+    "old": 20,
+    "new": null,
+    "req": "UC19",
+    "title": "Kiểm thử các thao tác xét duyệt và chuyển trạng thái khóa học."
+  },
+  {
+    "id": "KT22",
+    "scenario": "TS_22",
+    "old": 21,
+    "new": null,
+    "req": "UC08",
+    "title": "Kiểm thử đăng ký khóa miễn phí và mở bài học đầu tiên."
+  },
+  {
+    "id": "KT23",
+    "scenario": "TS_23",
+    "old": 22,
+    "new": null,
+    "req": "UC08",
+    "title": "Kiểm thử đăng ký trực tiếp khóa Pro khi chưa thanh toán."
+  },
+  {
+    "id": "KT24",
+    "scenario": "TS_24",
+    "old": 23,
+    "new": null,
+    "req": "UC11, UC12, UC13",
+    "title": "Kiểm thử học tuần tự, hoàn thành trắc nghiệm và ghi nhận chứng chỉ."
+  },
+  {
+    "id": "KT25",
+    "scenario": "TS_25",
+    "old": 24,
+    "new": null,
+    "req": "UC20",
+    "title": "Kiểm thử quyền theo dõi học viên của khóa học."
+  },
+  {
+    "id": "KT26",
+    "scenario": "TS_26",
+    "old": 25,
+    "new": null,
+    "req": "UC11",
+    "title": "Kiểm thử xem thử bài học của giảng viên mà không lưu tiến độ."
+  },
+  {
+    "id": "KT27",
+    "scenario": "TS_27",
+    "old": 26,
+    "new": null,
+    "req": "UC15",
+    "title": "Kiểm thử bình luận ở bài chưa mở hoặc khi đang bị cấm bình luận."
+  },
+  {
+    "id": "KT28",
+    "scenario": "TS_28",
+    "old": 27,
+    "new": null,
+    "req": "UC15",
+    "title": "Kiểm thử giữ mạch trao đổi khi bình luận gốc bị ẩn."
+  },
+  {
+    "id": "KT29",
+    "scenario": "TS_29",
+    "old": 28,
+    "new": null,
+    "req": "UC16",
+    "title": "Kiểm thử chuyển báo cáo vi phạm đến đúng cấp xử lý."
+  },
+  {
+    "id": "KT30",
+    "scenario": "TS_30",
+    "old": 29,
+    "new": null,
+    "req": "UC21",
+    "title": "Kiểm thử xử lý bình luận vi phạm có nhiều báo cáo trùng."
+  },
+  {
+    "id": "KT31",
+    "scenario": "TS_31",
+    "old": 30,
+    "new": null,
+    "req": "UC21",
+    "title": "Kiểm thử thời hạn cấm bình luận và khóa tài khoản do vi phạm nghiêm trọng."
+  },
+  {
+    "id": "KT32",
+    "scenario": "TS_32",
+    "old": 31,
+    "new": null,
+    "req": "UC14",
+    "title": "Kiểm thử quyền đánh giá và chỉnh sửa đánh giá khi khóa học thêm bài."
+  },
+  {
+    "id": "KT33",
+    "scenario": "TS_33",
+    "old": 32,
+    "new": null,
+    "req": "UC14, UC21",
+    "title": "Kiểm thử nhận xét khi bị cấm bình luận và điểm trung bình sau khi ẩn đánh giá."
+  },
+  {
+    "id": "KT34",
+    "scenario": "TS_34",
+    "old": 33,
+    "new": null,
+    "req": "UC09, UC10",
+    "title": "Kiểm thử chữ ký xác thực thông báo thanh toán."
+  },
+  {
+    "id": "KT35",
+    "scenario": "TS_35",
+    "old": 34,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử tính giá thanh toán và chặn mua khóa đã sở hữu."
+  },
+  {
+    "id": "KT36",
+    "scenario": "TS_36",
+    "old": 35,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử hoàn tất đơn qua thông báo thanh toán và giới hạn thanh toán giả lập."
+  },
+  {
+    "id": "KT37",
+    "scenario": "TS_37",
+    "old": 36,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử phân trang lịch sử đơn và số liệu tổng hợp theo tài khoản."
+  },
+  {
+    "id": "KT38",
+    "scenario": "TS_38",
+    "old": 37,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử giới hạn lịch sử giao dịch theo tài khoản đã đăng nhập."
+  },
+  {
+    "id": "KT39",
+    "scenario": "TS_39",
+    "old": 38,
+    "new": null,
+    "req": "UC22",
+    "title": "Kiểm thử bộ lọc và đếm đơn hủy, hết hạn phía quản trị."
+  },
+  {
+    "id": "KT40",
+    "scenario": "TS_40",
+    "old": 39,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử phản hồi lịch sử đến muộn."
+  },
+  {
+    "id": "KT41",
+    "scenario": "TS_41",
+    "old": 39,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử thao tác được gợi ý theo trạng thái đơn và quyền học."
+  },
+  {
+    "id": "KT42",
+    "scenario": "TS_42",
+    "old": 40,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử nhiều người cùng giữ lượt cuối của mã giảm giá."
+  },
+  {
+    "id": "KT43",
+    "scenario": "TS_43",
+    "old": 41,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử giới hạn mỗi người khi dùng nhiều mã cùng chương trình."
+  },
+  {
+    "id": "KT44",
+    "scenario": "TS_44",
+    "old": 42,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử hạn mức riêng của từng mã giảm giá."
+  },
+  {
+    "id": "KT45",
+    "scenario": "TS_45",
+    "old": 43,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử xem trước giá, giới hạn giảm và tái sử dụng đơn chờ."
+  },
+  {
+    "id": "KT46",
+    "scenario": "TS_46",
+    "old": 44,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử trả lượt mã khi tạo liên kết thanh toán thất bại."
+  },
+  {
+    "id": "KT47",
+    "scenario": "TS_47",
+    "old": 45,
+    "new": null,
+    "req": "UC09, UC10",
+    "title": "Kiểm thử trả lượt mã khi hủy đơn hoặc đơn hết hạn."
+  },
+  {
+    "id": "KT48",
+    "scenario": "TS_48",
+    "old": 46,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử đổi mã giảm giá trên đơn chờ."
+  },
+  {
+    "id": "KT49",
+    "scenario": "TS_49",
+    "old": 47,
+    "new": null,
+    "req": "UC10",
+    "title": "Kiểm thử thông báo thanh toán trùng khi cấp quyền học."
+  },
+  {
+    "id": "KT50",
+    "scenario": "TS_50",
+    "old": 48,
+    "new": null,
+    "req": "UC10, UC22",
+    "title": "Kiểm thử thanh toán đến muộn sau khi đơn đã hủy và trả lượt mã."
+  },
+  {
+    "id": "KT51",
+    "scenario": "TS_51",
+    "old": 49,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử tạm dừng chương trình sau khi đơn đã giữ lượt mã."
+  },
+  {
+    "id": "KT52",
+    "scenario": "TS_52",
+    "old": 50,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử xóa và khôi phục mã giảm giá đã có lịch sử sử dụng."
+  },
+  {
+    "id": "KT53",
+    "scenario": "TS_53",
+    "old": 51,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử xóa chương trình khi còn đơn chờ đã giữ lượt."
+  },
+  {
+    "id": "KT54",
+    "scenario": "TS_54",
+    "old": 52,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử khôi phục chương trình có mã đã bị xóa riêng."
+  },
+  {
+    "id": "KT55",
+    "scenario": "TS_55",
+    "old": 53,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử dữ liệu cũ chưa có thông tin xóa và trả lượt của mã đã xóa."
+  },
+  {
+    "id": "KT56",
+    "scenario": "TS_56",
+    "old": 54,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử thời hạn, phạm vi áp dụng và người nhận mã giảm giá."
+  },
+  {
+    "id": "KT57",
+    "scenario": "TS_57",
+    "old": 55,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử xác thực và vai trò hiện hành khi truy vấn chatbot."
+  },
+  {
+    "id": "KT58",
+    "scenario": "TS_58",
+    "old": 56,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử giới hạn dữ liệu chatbot theo vai trò và chủ tài khoản."
+  },
+  {
+    "id": "KT59",
+    "scenario": "TS_59",
+    "old": 57,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử tính hợp lệ của dẫn chứng chatbot."
+  },
+  {
+    "id": "KT60",
+    "scenario": "TS_60",
+    "old": 57,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử chặn yêu cầu chatbot vượt phạm vi."
+  },
+  {
+    "id": "KT61",
+    "scenario": "TS_61",
+    "old": 57,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử đối chiếu chủ đề và truy xuất khóa học liên quan."
+  },
+  {
+    "id": "KT62",
+    "scenario": "TS_62",
+    "old": 58,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử chuyển dịch vụ AI dự phòng và hủy yêu cầu."
+  },
+  {
+    "id": "KT63",
+    "scenario": "TS_63",
+    "old": 59,
+    "new": null,
+    "req": "UC24",
+    "title": "Kiểm thử tiếp nhận câu trả lời chatbot truyền theo luồng."
+  },
+  {
+    "id": "KT64",
+    "scenario": "TS_64",
+    "old": 60,
+    "new": null,
+    "req": "NFR",
+    "title": "Kiểm thử định dạng, quyền tải ảnh và xóa tệp an toàn."
+  },
+  {
+    "id": "KT65",
+    "scenario": "TS_65",
+    "old": 61,
+    "new": null,
+    "req": "NFR",
+    "title": "Kiểm thử phân trang danh sách phía giao diện."
+  },
+  {
+    "id": "KT66",
+    "scenario": "TS_66",
+    "old": 62,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử quyền truy cập chức năng quản lý mã giảm giá qua HTTP."
+  },
+  {
+    "id": "KT67",
+    "scenario": "TS_67",
+    "old": 63,
+    "new": null,
+    "req": "UC09, UC25",
+    "title": "Kiểm thử dữ liệu chương trình, phát hành mã và xem trước thanh toán qua HTTP."
+  },
+  {
+    "id": "KT68",
+    "scenario": "TS_68",
+    "old": 64,
+    "new": null,
+    "req": "UC25",
+    "title": "Kiểm thử chọn người nhận mã và thao tác thùng rác trên trình duyệt."
+  },
+  {
+    "id": "KT69",
+    "scenario": "TS_69",
+    "old": 65,
+    "new": null,
+    "req": "UC25, NFR",
+    "title": "Kiểm thử giao diện quản trị mã giảm giá trên trình duyệt ở ba độ rộng màn hình."
+  },
+  {
+    "id": "KT70",
+    "scenario": "TS_70",
+    "old": 66,
+    "new": null,
+    "req": "UC09",
+    "title": "Kiểm thử áp dụng mã và bố cục trang thanh toán trên trình duyệt."
+  },
+  {
+    "id": "KT71",
+    "scenario": "TS_71",
+    "old": null,
+    "new": "M01",
+    "req": "UC01",
+    "title": "Kiểm thử xác minh email và giới hạn mã OTP."
+  },
+  {
+    "id": "KT72",
+    "scenario": "TS_72",
+    "old": null,
+    "new": "M02",
+    "req": "UC02",
+    "title": "Kiểm thử đăng nhập và trạng thái tài khoản qua HTTP."
+  },
+  {
+    "id": "KT73",
+    "scenario": "TS_73",
+    "old": null,
+    "new": "M03",
+    "req": "UC03",
+    "title": "Kiểm thử khôi phục mật khẩu và thu hồi phiên cũ."
+  },
+  {
+    "id": "KT74",
+    "scenario": "TS_74",
+    "old": null,
+    "new": "M04",
+    "req": "UC04",
+    "title": "Kiểm thử cập nhật hồ sơ cá nhân theo quyền."
+  },
+  {
+    "id": "KT75",
+    "scenario": "TS_75",
+    "old": null,
+    "new": "M05",
+    "req": "UC04",
+    "title": "Kiểm thử đổi mật khẩu và thu hồi các phiên đăng nhập cũ."
+  },
+  {
+    "id": "KT76",
+    "scenario": "TS_76",
+    "old": null,
+    "new": "M06",
+    "req": "UC05",
+    "title": "Kiểm thử thông báo và đánh dấu đã đọc theo tài khoản."
+  },
+  {
+    "id": "KT77",
+    "scenario": "TS_77",
+    "old": null,
+    "new": "M07",
+    "req": "UC07",
+    "title": "Kiểm thử tra cứu chứng chỉ công khai."
+  },
+  {
+    "id": "KT78",
+    "scenario": "TS_78",
+    "old": null,
+    "new": "M08",
+    "req": "UC13",
+    "title": "Kiểm thử lưu, xem và tải chứng chỉ hoàn thành."
+  },
+  {
+    "id": "KT79",
+    "scenario": "TS_79",
+    "old": null,
+    "new": "M09",
+    "req": "UC11, UC12",
+    "title": "Kiểm thử hoàn thành bài đọc và bài đọc có trắc nghiệm."
+  },
+  {
+    "id": "KT80",
+    "scenario": "TS_80",
+    "old": null,
+    "new": "M10",
+    "req": "UC15",
+    "title": "Kiểm thử đặt câu hỏi, phản hồi và lượt thích."
+  },
+  {
+    "id": "KT81",
+    "scenario": "TS_81",
+    "old": null,
+    "new": "M11",
+    "req": "UC17",
+    "title": "Kiểm thử tạo khóa học và phân công giảng viên."
+  },
+  {
+    "id": "KT82",
+    "scenario": "TS_82",
+    "old": null,
+    "new": "M12",
+    "req": "UC22",
+    "title": "Kiểm thử xác nhận thanh toán thủ công theo trạng thái đơn."
+  },
+  {
+    "id": "KT83",
+    "scenario": "TS_83",
+    "old": null,
+    "new": "M13",
+    "req": "UC23",
+    "title": "Kiểm thử tạo, khóa, mở khóa và đổi quyền tài khoản quản lý."
+  }
+]

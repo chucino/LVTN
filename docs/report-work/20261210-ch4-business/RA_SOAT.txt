@@ -1,0 +1,95 @@
+RÀ SOÁT PHẦN KIỂM THỬ NEXTCODE — 10/12/2026
+
+Báo cáo được tổ chức lại thành 21 nhóm nghiệp vụ, 38 trường hợp đại diện, liên kết đủ 25 Use Case. Số lượng được xác định theo các mục tiêu riêng biệt trong dự án, không lấy 40 của tài liệu tham khảo làm chỉ tiêu.
+73 trường hợp cũ được gộp hoặc diễn đạt lại trong các nghiệp vụ tương ứng; 10 trường hợp thuần kỹ thuật giữ ở hồ sơ hồi quy. Không xóa kiểm thử tự động hoặc sửa chương trình.
+Từng trường hợp cũ và quyết định: xem audit-83.json. Mã mới, bước, kết quả và điều kiện: cases.json. Bằng chứng theo mã mới: case-evidence-map.json.
+203 kiểm thử tự động đạt được thống kê riêng với 38 trường hợp đại diện. Kiểm thử quy tắc có mô phỏng không được xem là toàn bộ luồng đã chạy qua trình duyệt.
+Hai sai lệch mở rộng về phiên vẫn có kết quả không đạt, được giữ trong execution-summary.json và mục 4.5; không tính là đạt hoặc loại bỏ bằng chứng khi rút gọn.
+Hồ sơ không bổ sung khả năng sửa email: chức năng hồ sơ hiện chỉ cho sửa những trường đã được hỗ trợ. Cấm 24 giờ/7 ngày được xác minh qua thời hạn lưu và phản hồi, không chờ đủ 7 ngày. Bài một câu phải đúng; bài nhiều câu cần >=70%.
+Các kiểm tra B01/B02 lần đầu gặp giới hạn đăng nhập do chạy chung quá nhiều tình huống. Lần chạy riêng vẫn giữ nguyên giới hạn của ứng dụng và đã đạt; xem additional/results.json. Không sửa nguồn để bỏ qua hạn chế.
+Tài liệu tham khảo chỉ được dùng để tham khảo tổ chức và văn phong. Bản sao báo cáo trước sửa nằm tại source.docx trong thư mục làm việc, không đưa vào ZIP bằng chứng.
+
+ĐỐI CHIẾU 83 TRƯỜNG HỢP CŨ:
+KT01 — Kiểm thử đăng ký khi mật khẩu xác nhận không khớp. → KT02. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT02 — Kiểm thử đăng ký bằng email đã được sử dụng. → KT02. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT03 — Kiểm thử đăng ký hợp lệ và yêu cầu gửi mã xác thực. → KT01. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT04 — Kiểm thử cấp lại mã phiên khi mã làm mới hợp lệ. → KT03. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT05 — Kiểm thử làm mới phiên bằng mã có phần bí mật sai. → Hồ sơ kỹ thuật. Biến thể kiểm tra bí mật mã làm mới, giữ ở kiểm thử bảo mật thành phần.
+KT06 — Kiểm thử sử dụng lại mã làm mới đã bị thu hồi. → Hồ sơ kỹ thuật. Phát hiện tái sử dụng mã làm mới và xử lý phiên được lưu riêng, gồm các sai lệch còn tồn tại.
+KT07 — Kiểm thử làm mới phiên của tài khoản bị khóa và thu hồi phiên khi đăng xuất. → KT03. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT08 — Kiểm thử bảo vệ mã làm mới phiên khi lưu trữ. → Hồ sơ kỹ thuật. Cách lưu bản băm là chi tiết triển khai bảo mật, không phải một luồng thao tác độc lập.
+KT09 — Kiểm thử làm mới phiên khi nhiều yêu cầu cùng hết hiệu lực. → Hồ sơ kỹ thuật. Gom yêu cầu làm mới đồng thời là chi tiết xử lý mạng phía giao diện.
+KT10 — Kiểm thử khôi phục phiên thất bại khi khởi động giao diện. → KT03. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT11 — Kiểm thử quản trị viên tự hạ quyền của mình. → KT33. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT12 — Kiểm thử đổi vai trò và thu hồi mã làm mới phiên cũ. → KT33. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT13 — Kiểm thử lọc, sắp xếp và phân trang khóa học công khai. → KT08. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT14 — Kiểm thử bảo vệ nội dung học và thông tin riêng trong chi tiết khóa công khai. → KT09. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT15 — Kiểm thử xem chi tiết bằng mã khóa học không hợp lệ hoặc chưa công bố. → KT09. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT16 — Kiểm thử giảng viên truy cập khóa học không được phân công. → KT27. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT17 — Kiểm thử điều kiện nội dung trước khi gửi duyệt khóa học. → KT27. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT18 — Kiểm thử sắp xếp thứ tự chương. → KT26. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT19 — Kiểm thử đáp án trắc nghiệm ngoài danh sách lựa chọn. → KT27. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT20 — Kiểm thử gửi duyệt khóa nháp và giới hạn chỉnh sửa khi chờ duyệt. → KT28. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT21 — Kiểm thử các thao tác xét duyệt và chuyển trạng thái khóa học. → KT28. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT22 — Kiểm thử đăng ký khóa miễn phí và mở bài học đầu tiên. → KT10. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT23 — Kiểm thử đăng ký trực tiếp khóa Pro khi chưa thanh toán. → KT11. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT24 — Kiểm thử học tuần tự, hoàn thành trắc nghiệm và ghi nhận chứng chỉ. → KT14, KT15, KT17. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT25 — Kiểm thử quyền theo dõi học viên của khóa học. → KT29. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT26 — Kiểm thử xem thử bài học của giảng viên mà không lưu tiến độ. → KT27. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT27 — Kiểm thử bình luận ở bài chưa mở hoặc khi đang bị cấm bình luận. → KT21. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT28 — Kiểm thử giữ mạch trao đổi khi bình luận gốc bị ẩn. → KT20. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT29 — Kiểm thử chuyển báo cáo vi phạm đến đúng cấp xử lý. → KT22. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT30 — Kiểm thử xử lý bình luận vi phạm có nhiều báo cáo trùng. → KT23. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT31 — Kiểm thử thời hạn cấm bình luận và khóa tài khoản do vi phạm nghiêm trọng. → KT24. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT32 — Kiểm thử quyền đánh giá và chỉnh sửa đánh giá khi khóa học thêm bài. → KT18, KT19. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT33 — Kiểm thử nhận xét khi bị cấm bình luận và điểm trung bình sau khi ẩn đánh giá. → KT19, KT23. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT34 — Kiểm thử chữ ký xác thực thông báo thanh toán. → KT12. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT35 — Kiểm thử tính giá thanh toán và chặn mua khóa đã sở hữu. → KT11, KT12. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT36 — Kiểm thử hoàn tất đơn qua thông báo thanh toán và giới hạn thanh toán giả lập. → KT12. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT37 — Kiểm thử phân trang lịch sử đơn và số liệu tổng hợp theo tài khoản. → KT30. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT38 — Kiểm thử giới hạn lịch sử giao dịch theo tài khoản đã đăng nhập. → KT30. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT39 — Kiểm thử bộ lọc và đếm đơn hủy, hết hạn phía quản trị. → KT31. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT40 — Kiểm thử phản hồi lịch sử đến muộn. → Hồ sơ kỹ thuật. Phản hồi lịch sử đến muộn là kiểm tra kỹ thuật của danh sách, được giữ trong hồi quy.
+KT41 — Kiểm thử thao tác được gợi ý theo trạng thái đơn và quyền học. → KT30. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT42 — Kiểm thử nhiều người cùng giữ lượt cuối của mã giảm giá. → KT35. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT43 — Kiểm thử giới hạn mỗi người khi dùng nhiều mã cùng chương trình. → KT35. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT44 — Kiểm thử hạn mức riêng của từng mã giảm giá. → KT35. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT45 — Kiểm thử xem trước giá, giới hạn giảm và tái sử dụng đơn chờ. → KT11, KT35. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT46 — Kiểm thử trả lượt mã khi tạo liên kết thanh toán thất bại. → KT13. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT47 — Kiểm thử trả lượt mã khi hủy đơn hoặc đơn hết hạn. → KT13. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT48 — Kiểm thử đổi mã giảm giá trên đơn chờ. → KT11. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT49 — Kiểm thử thông báo thanh toán trùng khi cấp quyền học. → KT12. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT50 — Kiểm thử thanh toán đến muộn sau khi đơn đã hủy và trả lượt mã. → KT13, KT31. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT51 — Kiểm thử tạm dừng chương trình sau khi đơn đã giữ lượt mã. → KT34. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT52 — Kiểm thử xóa và khôi phục mã giảm giá đã có lịch sử sử dụng. → KT36. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT53 — Kiểm thử xóa chương trình khi còn đơn chờ đã giữ lượt. → KT36. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT54 — Kiểm thử khôi phục chương trình có mã đã bị xóa riêng. → KT36. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT55 — Kiểm thử dữ liệu cũ chưa có thông tin xóa và trả lượt của mã đã xóa. → Hồ sơ kỹ thuật. Tương thích dữ liệu cũ và trường xóa mềm được giữ trong hồ sơ hồi quy dữ liệu.
+KT56 — Kiểm thử thời hạn, phạm vi áp dụng và người nhận mã giảm giá. → KT35. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT57 — Kiểm thử xác thực và vai trò hiện hành khi truy vấn chatbot. → KT38. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT58 — Kiểm thử giới hạn dữ liệu chatbot theo vai trò và chủ tài khoản. → KT38. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT59 — Kiểm thử tính hợp lệ của dẫn chứng chatbot. → KT37. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT60 — Kiểm thử chặn yêu cầu chatbot vượt phạm vi. → KT38. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT61 — Kiểm thử đối chiếu chủ đề và truy xuất khóa học liên quan. → KT37. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT62 — Kiểm thử chuyển dịch vụ AI dự phòng và hủy yêu cầu. → Hồ sơ kỹ thuật. Chuyển dịch vụ AI dự phòng và hủy yêu cầu là kiểm tra kỹ thuật; AI thật chưa đánh giá.
+KT63 — Kiểm thử tiếp nhận câu trả lời chatbot truyền theo luồng. → Hồ sơ kỹ thuật. Giải mã luồng dữ liệu chatbot là kiểm tra giao tiếp, không tách thành nghiệp vụ riêng.
+KT64 — Kiểm thử định dạng, quyền tải ảnh và xóa tệp an toàn. → KT05, KT26. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT65 — Kiểm thử phân trang danh sách phía giao diện. → Hồ sơ kỹ thuật. Phân trang giao diện là kiểm tra thành phần dùng chung, tránh lặp với nghiệp vụ tra cứu.
+KT66 — Kiểm thử quyền truy cập chức năng quản lý mã giảm giá qua HTTP. → KT34. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT67 — Kiểm thử dữ liệu chương trình, phát hành mã và xem trước thanh toán qua HTTP. → KT34, KT35. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT68 — Kiểm thử chọn người nhận mã và thao tác thùng rác trên trình duyệt. → KT34, KT36. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT69 — Kiểm thử giao diện quản trị mã giảm giá trên trình duyệt ở ba độ rộng màn hình. → Hồ sơ kỹ thuật. Bố cục nhiều độ rộng màn hình được giữ làm bằng chứng giao diện, không tính một nghiệp vụ riêng.
+KT70 — Kiểm thử áp dụng mã và bố cục trang thanh toán trên trình duyệt. → KT11. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT71 — Kiểm thử xác minh email và giới hạn mã OTP. → KT01, KT02. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT72 — Kiểm thử đăng nhập và trạng thái tài khoản qua HTTP. → KT03. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT73 — Kiểm thử khôi phục mật khẩu và thu hồi phiên cũ. → KT04. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT74 — Kiểm thử cập nhật hồ sơ cá nhân theo quyền. → KT05. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT75 — Kiểm thử đổi mật khẩu và thu hồi các phiên đăng nhập cũ. → KT06. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT76 — Kiểm thử thông báo và đánh dấu đã đọc theo tài khoản. → KT07. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT77 — Kiểm thử tra cứu chứng chỉ công khai. → KT17. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT78 — Kiểm thử lưu, xem và tải chứng chỉ hoàn thành. → KT17. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT79 — Kiểm thử hoàn thành bài đọc và bài đọc có trắc nghiệm. → KT15, KT16. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT80 — Kiểm thử đặt câu hỏi, phản hồi và lượt thích. → KT20, KT21. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT81 — Kiểm thử tạo khóa học và phân công giảng viên. → KT25. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT82 — Kiểm thử xác nhận thanh toán thủ công theo trạng thái đơn. → KT31. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.
+KT83 — Kiểm thử tạo, khóa, mở khóa và đổi quyền tài khoản quản lý. → KT32, KT33. Giữ điều kiện và kết quả cần thiết trong luồng nghiệp vụ tương ứng; không giữ ca nhỏ lẻ riêng.

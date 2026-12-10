@@ -1,0 +1,225 @@
+[827] AbortController hỗ trợ dừng lượt khi người dùng hủy hoặc kết nối đóng. Máy chủ đặt giới hạn thời gian cho lượt xử lý và cho lời gọi provider; heartbeat giúp duy trì hoạt động của kết nối. Các giới hạn tần suất và lượt đang chạy giảm yêu cầu chồng lặp trong phạm vi tiến trình. Đây là cơ chế điều khiển luồng hiện có, chưa phải bằng chứng về khả năng chịu tải của một triển khai nhiều máy chủ.
+[829] 2.11.4 Phân quyền, bằng chứng và ngữ cảnh hội thoại
+[830] Trong chatbot của ứng dụng có dữ liệu riêng, nội dung câu hỏi không phải bằng chứng danh tính. NextCode cho phép khách hỏi thông tin công khai; nếu có Bearer token thì token phải hợp lệ. Khi đọc dữ liệu riêng, máy chủ lấy vai trò hiện tại và trạng thái hoạt động từ cơ sở dữ liệu, đồng thời kiểm tra phạm vi tài khoản hoặc khóa phụ trách. Công cụ chỉ đọc không có hành động đăng ký, thanh toán hay sửa dữ liệu nghiệp vụ.
+[831] Ngữ cảnh giúp giải nghĩa những câu tiếp nối như “khóa đầu tiên” và “xem thêm”. NextCode lưu mã, tên khóa đã trả và dữ liệu phân trang trong chat_contexts, tách theo tài khoản, vai trò và mã hội thoại; khách có định danh cookie do máy chủ ký. Ngữ cảnh có thời hạn 24 giờ và không chứa toàn bộ lịch sử prompt, câu trả lời hay bản sao tiến độ. Mỗi lượt vẫn đọc lại dữ liệu; tham chiếu cũ không được dùng thay kiểm tra quyền.
+[832] Mô hình phụ thuộc dịch vụ ngoài nên câu trả lời có thể chậm, lỗi hoặc không chọn được bằng chứng phù hợp. Hệ thống cần trả trạng thái rõ ràng và giữ khả năng dùng các chức năng thông thường khi không tra cứu được bằng AI. Việc đánh giá chatbot phải xét tính đúng của nội dung, nguồn, ranh giới quyền và phản ứng trước yêu cầu không hợp lệ; không suy ra độ chính xác tuyệt đối từ một số câu hỏi đã thử.
+[834] 2.12 Tổng kết chương
+[835] Bảng 2.1 tóm tắt vai trò của các nhóm công nghệ trong NextCode. Các nhóm này phối hợp để thực hiện những yêu cầu đã phân tích ở Chương 1.
+[837] Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode
+[838 TABLE]
+Nhóm | Công nghệ | Vai trò
+Ngôn ngữ | TypeScript | Mô tả kiểu dữ liệu và xây dựng mã nguồn của giao diện, máy chủ.
+Giao diện | Vue 3, Vue Router, Pinia | Xây dựng thành phần, điều hướng và dùng chung trạng thái xác thực.
+Trình bày | Vuetify, Tailwind CSS | Tailwind CSS định dạng bố cục; Vuetify được đăng ký và nạp CSS khi khởi tạo giao diện.
+Dựng giao diện | Vite, vue-tsc | Phục vụ phát triển, kiểm tra kiểu và tạo bản dựng giao diện.
+Gọi API từ giao diện | Axios, Fetch API | Axios gọi API nghiệp vụ; Fetch API đọc phản hồi SSE của chatbot.
+Xử lý máy chủ | Node.js, NestJS | Chạy ứng dụng, tổ chức API và thực hiện quy tắc nghiệp vụ.
+Lưu trữ | MongoDB, Mongoose | Lưu dữ liệu, mô tả cấu trúc và thực hiện các truy vấn.
+Xác thực | JWT, Argon2 | Kiểm tra mã truy cập, băm và đối chiếu các giá trị xác thực.
+Email | Nodemailer, SMTP | Gửi mã xác minh đăng ký và đặt lại mật khẩu.
+Thanh toán | payOS | Tạo thông tin thanh toán, nhận và tra cứu kết quả giao dịch.
+Kiểm thử, tài liệu API | Vitest, Swagger | Chạy kiểm thử tự động và cung cấp tài liệu API.
+Chatbot | LangChain, LangGraph, Zod | Kết nối mô hình, tổ chức các bước tra cứu và kiểm tra cấu trúc dữ liệu.
+Luồng phản hồi | SSE, Fetch API, AbortController | Truyền trạng thái, nội dung đã kiểm chứng và hỗ trợ dừng yêu cầu.
+[839] Các công nghệ trên phối hợp để đáp ứng yêu cầu của NextCode: giao diện tiếp nhận thao tác, máy chủ kiểm tra và xử lý, cơ sở dữ liệu giữ kết quả, còn các dịch vụ ngoài hỗ trợ email, thanh toán và tra cứu AI. Kiến thức về lượt giảm giá, truy xuất nguồn dữ liệu và luồng sự kiện bổ sung cơ sở cho hai phân hệ mới. Phần thiết kế và cài đặt giải pháp cần thể hiện cách áp dụng cụ thể và phân biệt các chức năng đã có với giới hạn còn lại.
+[841] CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP
+[842] Chương này trình bày cách thiết kế và cài đặt NextCode theo các yêu cầu ở Chương 1 và công nghệ ở Chương 2. Nội dung đi từ kiến trúc, trách nhiệm của các thành phần đến cấu trúc dữ liệu, giao diện và các luồng nghiệp vụ chính. Chương cũng làm rõ phần tích hợp mã giảm giá và chatbot, cùng điều kiện cấu hình để chạy hệ thống.
+[844] 3.1 Kiến trúc tổng quan của hệ thống
+[846] 3.1.1 Các thành phần và sự liên kết
+[847] NextCode được tổ chức thành phần giao diện và phần máy chủ. Giao diện Vue chạy trong trình duyệt, cung cấp các trang xem khóa học, học tập và quản lý. Máy chủ NestJS tiếp nhận yêu cầu qua API, kiểm tra dữ liệu, kiểm tra quyền và thực hiện nghiệp vụ. MongoDB lưu thông tin để các bước của một quy trình có thể sử dụng lại dữ liệu đã ghi nhận.
+[850] Hình 3.1 Kiến trúc tổng quan của NextCode
+[851] Ngoài MongoDB, máy chủ kết nối SMTP để gửi OTP và payOS để tạo, đối soát thanh toán. Module chatbot kết nối dịch vụ mô hình AI theo cấu hình, sử dụng LangChain và LangGraph để điều phối tra cứu. Hình ảnh, video và tài liệu tải lên nằm trong thư mục public của máy chủ; cơ sở dữ liệu lưu đường dẫn và thông tin mô tả tệp.
+[852] Trình duyệt gọi API tại /api/v1 để lấy hoặc thay đổi dữ liệu nghiệp vụ. API công khai chỉ trả khóa đã duyệt. Khi tạo đơn Pro, máy chủ đọc giá của khóa, kiểm tra chính sách mã giảm giá trong cơ sở dữ liệu và xác định số tiền trước khi liên hệ payOS. Riêng chatbot nhận yêu cầu POST và trả các sự kiện SSE qua cùng máy chủ; trình duyệt đọc luồng bằng Fetch API.
+[853] Các quyết định về quyền học, giá thanh toán, hạn mức mã và dữ liệu chatbot được kiểm tra tại máy chủ. Việc ẩn nút hoặc chặn tuyến đường trên giao diện chỉ hỗ trợ thao tác. Học liệu được cung cấp bằng đường dẫn tĩnh như mô tả tại mục 3.5.7. Các module nghiệp vụ cùng chạy trong một ứng dụng NestJS; kiến trúc hiện tại không tách thành các dịch vụ triển khai độc lập.
+[855] 3.1.2 Tổ chức mã nguồn
+[856] Phần giao diện nằm trong client, còn mã nguồn máy chủ nằm tại src ở thư mục gốc. Bảng 3.1 trình bày trách nhiệm của các nhóm thư mục chính.
+[858] Bảng 3.1 Tổ chức mã nguồn của NextCode
+[859 TABLE]
+Vị trí | Nội dung và trách nhiệm
+client/src/pages, layouts | Các trang và bố cục công khai, tài khoản, học tập, quản lý.
+client/src/components | Các thành phần thẻ khóa, trình phát, tài liệu, trắc nghiệm, chứng chỉ, chatbot và hộp thoại.
+client/src/services, stores | Gọi API và quản lý trạng thái xác thực dùng chung.
+client/src/composables | Các hàm xử lý dùng lại cho danh sách và biên soạn khóa học.
+src/modules | Các module nghiệp vụ, gồm xác thực, người dùng, khóa học, học tập, chứng chỉ, đơn hàng, mã giảm giá, hỏi đáp, đánh giá và chatbot.
+src/common | Guard, decorator, hằng số, xử lý phản hồi và ngoại lệ dùng chung.
+src/database | Thiết lập kết nối Mongoose với MongoDB.
+public | Các tệp nội dung được máy chủ công bố qua /public/.
+[860] Ở máy chủ, controller nhận yêu cầu, service xử lý nghiệp vụ và model Mongoose làm việc với dữ liệu. Ở giao diện, trang ghép các thành phần hiển thị và sử dụng dịch vụ gọi API. Pinia giữ trạng thái xác thực dùng chung, còn dữ liệu riêng của màn hình được quản lý tại trang hoặc hàm xử lý liên quan.
+[862] 3.2 Cài đặt các thành phần hệ thống
+[863] Các công nghệ ở Chương 2 được phối hợp theo trách nhiệm cụ thể trong NextCode. Giao diện điều phối thao tác, máy chủ quyết định nghiệp vụ, MongoDB lưu kết quả, còn SMTP, payOS và dịch vụ mô hình AI cung cấp khả năng tích hợp. Hình 3.2 thể hiện cách xử lý bên trong ứng dụng, không biểu diễn các dịch vụ triển khai độc lập.
+[866] Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode
+[868] 3.2.1 Giao diện web và quản lý trạng thái
+[869] Vue 3 và TypeScript tổ chức các trang công khai, xác thực, phòng học và quản lý. Vue Router chuyển trang và kiểm tra điều kiện điều hướng theo tài khoản; Pinia giữ trạng thái xác thực dùng chung. Tailwind CSS và CSS riêng định dạng các thành phần Vue; Vuetify được đăng ký và nạp CSS nền khi khởi tạo. Các trang gọi API lấy kết quả sau thao tác; dữ liệu cục bộ chưa được coi là kết quả đã lưu.
+[870] Axios xử lý các yêu cầu JSON, gắn mã truy cập và phối hợp làm mới phiên. Chatbot dùng Fetch API để gửi POST /api/v1/chat/stream và đọc từng khung SSE từ response.body; AbortController dừng việc nhận khi người dùng hủy. Hộp chat hiển thị tiến trình, nội dung, nguồn và các thẻ điều hướng, đồng thời ẩn ở những trang xác thực.
+[872] 3.2.2 Máy chủ nghiệp vụ và kiểm soát truy cập
+[873] NestJS chia ứng dụng thành các module tài khoản, khóa học, đăng ký học, chứng chỉ, đơn hàng, mã giảm giá, hỏi đáp, đánh giá, tải tệp và chatbot. Controller khai báo API; DTO và ValidationPipe kiểm tra đầu vào; guard xác thực và vai trò kiểm tra quyền chung; service tiếp tục kiểm tra chủ sở hữu, khóa được phân công và trạng thái bản ghi.
+[874] Ví dụ, quyền INSTRUCTOR chưa đủ để sửa mọi khóa: service phải đối chiếu instructorId của khóa với người thực hiện. Với chatbot, danh tính và vai trò đang có hiệu lực được đọc lại từ users, không lấy quyền từ nội dung câu hỏi. Vai trò ACCOUNTANT có một số API đơn hàng và tổng hợp tài chính, nhưng chưa có khu vực giao diện kế toán độc lập hoàn chỉnh.
+[876] 3.2.3 Truy cập dữ liệu và lưu trữ học liệu
+[877] Mongoose ánh xạ schema và model đến MongoDB. Nội dung chương, bài và câu hỏi được lưu lồng trong Course; tiến độ và dữ liệu giao dịch được lưu riêng để truy vấn theo người dùng và trạng thái. Chỉ mục duy nhất bảo vệ các cặp đăng ký, chứng chỉ, mã giao dịch và các vị trí lượt mã. ChatContextService dùng kết nối MongoDB trực tiếp để lưu ngữ cảnh hội thoại có chỉ mục TTL.
+[878] Module tải tệp lưu học liệu trong public, còn MongoDB giữ đường dẫn. Việc truy cập API bài học chịu điều kiện đăng ký và tiến độ; đường dẫn tệp vẫn được công bố theo cấu hình tĩnh hiện tại. Đây là hai phạm vi kiểm soát khác nhau và chưa có cơ chế đường dẫn video ký hết hạn.
+[880] 3.2.4 Tích hợp email, thanh toán và chatbot
+[881] Dịch vụ email dùng Nodemailer qua SMTP để gửi OTP đăng ký và đặt lại mật khẩu. Module đơn hàng gọi payOS để tạo liên kết, đồng bộ hoặc hủy thanh toán và xác minh webhook bằng khóa kiểm tra. CouponsService kiểm tra chính sách và giữ lượt mã trước khi yêu cầu tạo thanh toán.
+[882] ChatService sử dụng đồ thị LangGraph gồm scope, retrieve và verify. Công cụ lookup_nextcode chỉ đọc dữ liệu nghiệp vụ theo quyền; ChatProvider kết nối Gemini hoặc OpenAI theo cấu hình qua thư viện LangChain. Máy chủ kiểm tra lại bằng chứng rồi định dạng câu trả lời. Kiến thức hướng dẫn được truy xuất theo từ khóa từ nội dung đã khai báo trong chương trình; phiên bản này không triển khai cơ sở dữ liệu vector hoặc huấn luyện mô hình riêng.
+[884] 3.3 Thiết kế lớp và cơ sở dữ liệu
+[885] Thiết kế được trình bày từ các lớp nghiệp vụ và quan hệ giữa chúng đến cấu trúc dữ liệu lưu trữ. Các sơ đồ được chia theo nhóm để đọc rõ tên lớp, thuộc tính tiêu biểu và bội số; những lớp xuất hiện lại ở nhiều hình biểu diễn cùng một lớp của hệ thống. Các bảng ở phần sau mô tả chi tiết trường dữ liệu theo mã nguồn hiện tại.
+[887] 3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu
+[890] 3.3.2 Tài khoản người dùng
+[891] Lưu chung tài khoản của học viên, giảng viên, quản trị viên và kế toán. Vai trò và trạng thái được lưu trên từng tài khoản, không tách thành các tập hợp người dùng riêng.
+[892] Tập hợp lưu trữ: users. Model trong chương trình: User.
+[894] Bảng 3.2 Các thuộc tính của User
+[895 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | fullName | Chuỗi | — | Họ tên người sử dụng.
+2 | email | Chuỗi | Duy nhất | Địa chỉ email, được chuẩn hóa chữ thường và không trùng.
+3 | passwordHash | Chuỗi | — | Bản băm mật khẩu; mặc định không được chọn khi truy vấn thông thường.
+4 | dateOfBirth | Thời gian | — | Ngày sinh, có thể chưa được cung cấp.
+5 | occupation | Chuỗi | — | Nghề nghiệp của người dùng.
+6 | role | Chuỗi | — | STUDENT, INSTRUCTOR, ACCOUNTANT hoặc ADMIN.
+7 | avatar | Chuỗi | — | Đường dẫn ảnh đại diện.
+8 | status | Chuỗi | — | PENDING, ACTIVE hoặc LOCKED.
+9 | interestedCategories | Danh sách | — | Lĩnh vực quan tâm, chấp nhận mã danh mục hoặc nhãn chuỗi.
+10 | violationCount | Số | — | Số vi phạm đã được xác nhận, mặc định bằng 0.
+11 | commentBannedUntil | Thời gian | — | Thời điểm hết hạn cấm bình luận, có thể để trống.
+12 | violationHistory | Danh sách | Nhúng | Lịch sử xử lý, gồm mã báo cáo, nội dung, khóa học, lý do, biện pháp, người và thời gian xử lý.
+[897] 3.3.3 Mã xác minh qua email
+[898] Phục vụ xác minh đăng ký và đặt lại mật khẩu. Mã được đối chiếu bằng bản băm, cùng với mục đích, thời hạn và số lần nhập sai.
+[899] Tập hợp lưu trữ: otps. Model trong chương trình: Otp.
+[901] Bảng 3.3 Các thuộc tính của Otp
+[902 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | email | Chuỗi | — | Email nhận mã xác minh.
+2 | codeHash | Chuỗi | — | Bản băm của mã OTP.
+3 | purpose | Chuỗi | — | REGISTER hoặc RESET_PASSWORD.
+4 | expiresAt | Thời gian | — | Thời điểm hết hiệu lực.
+5 | failedAttempts | Số | — | Số lần nhập sai đã ghi nhận.
+6 | lastSentAt | Thời gian | — | Thời điểm gửi mã gần nhất, phục vụ điều kiện gửi lại.
+7 | isUsed | Đúng hoặc sai | — | Cho biết mã đã được sử dụng hay chưa.
+[904] 3.3.4 Mã làm mới phiên
+[905] Liên kết mã làm mới với tài khoản. Mỗi lần làm mới hợp lệ thu hồi bản ghi cũ và tạo mã mới.
+[906] Tập hợp lưu trữ: refreshtokens. Model trong chương trình: RefreshToken.
+[908] Bảng 3.4 Các thuộc tính của RefreshToken
+[909 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | userId | Mã tham chiếu | — | Tài khoản được cấp mã.
+2 | tokenHash | Chuỗi | — | Bản băm mã làm mới ngẫu nhiên.
+3 | expiresAt | Thời gian | — | Thời điểm hết hiệu lực của mã.
+4 | isRevoked | Đúng hoặc sai | — | Cho biết mã đã bị thu hồi.
+[911] 3.3.5 Danh mục khóa học
+[912] Lưu tên nhóm nội dung để phân loại và lọc khóa học.
+[913] Tập hợp lưu trữ: categories. Model trong chương trình: Category.
+[915] Bảng 3.5 Các thuộc tính của Category
+[916 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | name | Chuỗi | Duy nhất; Bắt buộc | Tên danh mục, bắt buộc và không trùng.
+[918] 3.3.6 Khóa học
+[919] Đây là tài liệu trung tâm của nội dung học tập. Cấu trúc chương, bài học và câu hỏi được lưu lồng trong trường chapters.
+[920] Tập hợp lưu trữ: courses. Model trong chương trình: Course.
+[922] Bảng 3.6 Các thuộc tính của Course
+[923 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | title | Chuỗi | Bắt buộc | Tên khóa học, bắt buộc.
+2 | description | Chuỗi | Bắt buộc | Mô tả khóa học, bắt buộc.
+3 | type | Chuỗi | — | FREE cho khóa miễn phí hoặc PRO cho khóa có phí.
+4 | level | Chuỗi | — | Trình độ trong danh sách giá trị được chương trình quy định.
+5 | targetAudience | Chuỗi | — | Đối tượng phù hợp với khóa học.
+6 | learningOutcomes | Danh sách chuỗi | — | Những nội dung học viên đạt được sau khóa học.
+7 | requirements | Chuỗi | — | Điều kiện cần chuẩn bị trước khi học.
+8 | price | Số | — | Học phí gốc, không âm.
+9 | discountPrice | Số hoặc trống | Có thể trống | Học phí ưu đãi của khóa học.
+10 | status | Chuỗi | — | DRAFT, PENDING, APPROVED hoặc HIDDEN.
+11 | instructorId | Mã tham chiếu | — | Giảng viên được phân công phụ trách.
+12 | categoryId | Mã tham chiếu hoặc trống | Có thể trống | Danh mục của khóa học.
+13 | avgRating | Số | — | Điểm đánh giá trung bình từ 0 đến 5.
+14 | totalChapters | Số | — | Tổng số chương được tính từ nội dung.
+15 | totalLessons | Số | — | Tổng số bài học được tính từ nội dung.
+16 | totalDuration | Số | — | Tổng thời lượng video theo giây.
+17 | thumbnail | Chuỗi | — | Đường dẫn ảnh đại diện khóa học.
+18 | rejectReason | Chuỗi | — | Lý do từ chối khi trả khóa về nháp.
+19 | chapters | Danh sách tài liệu | Nhúng | Các chương, được lưu lồng trong khóa học.
+[925] 3.3.7 Cấu trúc chương trong khóa học
+[926] Mỗi chương có mã riêng và nằm trong danh sách chapters của một khóa học. Đây là tài liệu con, không phải một tập hợp riêng trong MongoDB.
+[928] Bảng 3.7 Các thuộc tính của Chapter
+[929 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | title | Chuỗi | — | Tên chương.
+2 | order | Số | — | Thứ tự chương, bắt đầu từ 1.
+3 | lessons | Danh sách tài liệu | Nhúng | Các bài học của chương.
+[931] 3.3.8 Cấu trúc bài học trong chương
+[932] Bài học là đơn vị được theo dõi tiến độ. Đường dẫn video hoặc tài liệu được lưu tại bài học, còn nội dung tệp nằm trên nơi lưu trữ tương ứng.
+[934] Bảng 3.8 Các thuộc tính của Lesson
+[935 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | title | Chuỗi | — | Tên bài học.
+2 | order | Số | — | Thứ tự bài trong chương, bắt đầu từ 1.
+3 | videoUrl | Chuỗi | — | Đường dẫn video, có thể không có với bài đọc.
+4 | duration | Số | — | Thời lượng video theo giây, không âm.
+5 | content | Chuỗi | — | Nội dung văn bản của bài học.
+6 | fileUrl | Chuỗi | — | Đường dẫn tài liệu đính kèm.
+7 | fileName | Chuỗi | — | Tên tài liệu hiển thị cho người học.
+8 | note | Chuỗi | — | Ghi chép do người biên soạn cung cấp cho bài học.
+9 | summary | Chuỗi | — | Nội dung tóm tắt của bài học.
+10 | quizQuestions | Danh sách tài liệu | Nhúng | Các câu hỏi trắc nghiệm của bài học.
+11 | hasQuiz | Đúng hoặc sai | — | Thông tin về việc có trắc nghiệm của bài học.
+[937] 3.3.9 Cấu trúc câu hỏi trắc nghiệm
+[938] Câu hỏi được lưu trong quizQuestions của bài học. Đáp án đúng được dùng tại máy chủ khi chấm và không có trong dữ liệu câu hỏi trước khi học viên nộp bài.
+[940] Bảng 3.9 Các thuộc tính của QuizQuestion
+[941 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | content | Chuỗi | — | Nội dung câu hỏi.
+2 | options | Danh sách chuỗi | — | Các phương án trả lời.
+3 | correctOption | Số | — | Chỉ số phương án đúng, bắt đầu từ 0.
+4 | explanation | Chuỗi | — | Giải thích đáp án dùng trong kết quả chấm.
+[943] 3.3.10 Đăng ký học
+[944] Liên kết một học viên với một khóa học và lưu kết quả tổng hợp của quá trình học. Cặp studentId và courseId có chỉ mục duy nhất.
+[945] Tập hợp lưu trữ: enrollments. Model trong chương trình: Enrollment.
+[947] Bảng 3.10 Các thuộc tính của Enrollment
+[948 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | studentId | Mã tham chiếu | — | Học viên đăng ký.
+2 | courseId | Mã tham chiếu | — | Khóa học được đăng ký.
+3 | enrolledAt | Thời gian | — | Thời điểm đăng ký học.
+4 | progressPercent | Số | — | Tỷ lệ bài đã hoàn thành, từ 0 đến 100.
+5 | status | Chuỗi | — | LEARNING hoặc COMPLETED.
+6 | completedAt | Thời gian | — | Thời điểm hoàn thành, để trống khi chưa hoàn thành.
+7 | lastLessonId | Mã bài học hoặc trống | Có thể trống | Bài được ghi nhận để tiếp tục học.
+[950] 3.3.11 Tiến độ từng bài học
+[951] Một bản ghi đăng ký có nhiều bản ghi tiến độ bài học. Cặp enrollmentId và lessonId có chỉ mục duy nhất.
+[952] Tập hợp lưu trữ: lesson_progresses. Model trong chương trình: LessonProgress.
+[954] Bảng 3.11 Các thuộc tính của LessonProgress
+[955 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | enrollmentId | Mã tham chiếu | — | Bản ghi đăng ký học.
+2 | lessonId | Mã bài học | — | Mã bài nằm trong cấu trúc khóa học.
+3 | status | Chuỗi | — | LOCKED, UNLOCKED hoặc COMPLETED.
+4 | lastPositionSec | Số | — | Vị trí video ghi nhận gần nhất theo giây.
+5 | watchedSeconds | Số | — | Thời gian xem đã được ghi nhận theo giây.
+6 | watchedFully | Đúng hoặc sai | — | Đã đạt điều kiện thời gian xem hoặc xác nhận đọc bài.
+7 | quizPassed | Đúng hoặc sai | — | Đã đạt trắc nghiệm; bài không có trắc nghiệm được xử lý theo điều kiện hoàn thành tương ứng.
+[957] 3.3.12 Kết quả trả lời câu hỏi
+[958] Mỗi phương án nộp cho một câu hỏi tạo một bản ghi kết quả. Dữ liệu được lưu theo câu hỏi và thời điểm trả lời, không có tập hợp riêng cho toàn bộ một lần làm bài.
+[959] Tập hợp lưu trữ: quiz_attempts. Model trong chương trình: QuizAttempt.
+[961] Bảng 3.12 Các thuộc tính của QuizAttempt
+[962 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | studentId | Mã tham chiếu | — | Học viên nộp câu trả lời.
+2 | questionId | Mã câu hỏi | — | Câu hỏi được lưu lồng trong khóa học.
+3 | selectedOption | Số | — | Chỉ số phương án được chọn.
+4 | isCorrect | Đúng hoặc sai | — | Kết quả đối chiếu với đáp án đúng.
+5 | attemptedAt | Thời gian | — | Thời điểm nộp câu trả lời.
+[964] 3.3.13 Chứng chỉ hoàn thành
+[965] Mỗi cặp học viên và khóa học có tối đa một bản ghi chứng chỉ. Mã chứng chỉ được dùng để tra cứu công khai.
+[966] Tập hợp lưu trữ: certificates. Model trong chương trình: Certificate.
+[968] Bảng 3.13 Các thuộc tính của Certificate
+[969 TABLE]
+STT | Tên trường | Kiểu dữ liệu | Ghi chú | Mô tả
+1 | certificateCode | Chuỗi | Duy nhất | Mã chứng chỉ, không trùng và được chuẩn hóa chữ hoa.
+2 | studentId | Mã tham chiếu | — | Học viên được cấp chứng chỉ.
+3 | courseId | Mã tham chiếu | — | Khóa học đã hoàn thành.
+4 | issuedAt | Thời gian | — | Thời điểm cấp chứng chỉ.
+5 | qrCode | Chuỗi | — | Đường dẫn tra cứu theo mã chứng chỉ.
+6 | fileUrl | Chuỗi hoặc trống | Có thể trống | Trường dự phòng đường dẫn tệp; khi cấp mới hiện được gán trống.
+7 | status | Chuỗi | — | VALID hoặc REVOKED; khi cấp mới là VALID.
+[971] 3.3.14 Đơn hàng mua khóa học
+[972] Lưu thông tin mua một khóa học Pro, số tiền đã tính và dữ liệu hướng dẫn thanh toán. Giá tại thời điểm mua được lưu trong đơn hàng.
+[973] Tập hợp lưu trữ: orders. Model trong chương trình: Order.
+[975] Bảng 3.14 Các thuộc tính của Order

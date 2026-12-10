@@ -1,0 +1,92 @@
+[
+  {
+    "name": "01_lop_tai_khoan_noi_dung",
+    "title": "Lớp tài khoản và nội dung",
+    "nodes": 8,
+    "edges": 7
+  },
+  {
+    "name": "02_lop_hoc_tap",
+    "title": "Lớp học tập và chứng chỉ",
+    "nodes": 8,
+    "edges": 8
+  },
+  {
+    "name": "03_lop_thanh_toan_khuyen_mai",
+    "title": "Lớp thanh toán và khuyến mãi",
+    "nodes": 5,
+    "edges": 4
+  },
+  {
+    "name": "04_lop_cong_dong_chatbot",
+    "title": "Lớp cộng đồng và ngữ cảnh chatbot",
+    "nodes": 6,
+    "edges": 7
+  },
+  {
+    "name": "04b_lop_khuyen_mai",
+    "title": "Lớp chương trình, mã và lượt sử dụng",
+    "nodes": 5,
+    "edges": 6
+  },
+  {
+    "name": "04c_lop_ngu_canh_chatbot",
+    "title": "Lớp ngữ cảnh tham chiếu chatbot",
+    "nodes": 3,
+    "edges": 2
+  },
+  {
+    "name": "05_dang_ky_otp",
+    "title": "Đăng ký và xác minh OTP",
+    "nodes": 13,
+    "edges": 14
+  },
+  {
+    "name": "06_dang_nhap_phien",
+    "title": "Đăng nhập và làm mới phiên",
+    "nodes": 14,
+    "edges": 16
+  },
+  {
+    "name": "07_tra_cuu_dang_ky_mien_phi",
+    "title": "Tra cứu và đăng ký khóa miễn phí",
+    "nodes": 11,
+    "edges": 12
+  },
+  {
+    "name": "08_bien_soan_xet_duyet",
+    "title": "Biên soạn và xét duyệt khóa học",
+    "nodes": 13,
+    "edges": 15
+  },
+  {
+    "name": "09_thanh_toan_pro",
+    "title": "Thanh toán Pro và xử lý lượt mã",
+    "nodes": 16,
+    "edges": 19
+  },
+  {
+    "name": "10_hoc_tap_chung_chi",
+    "title": "Học tuần tự, trắc nghiệm và cấp chứng chỉ",
+    "nodes": 14,
+    "edges": 18
+  },
+  {
+    "name": "11_bao_cao_kiem_duyet",
+    "title": "Báo cáo nội dung và kiểm duyệt hai tuyến",
+    "nodes": 14,
+    "edges": 16
+  },
+  {
+    "name": "12_quan_ly_ma_giam_gia",
+    "title": "Chính sách, phát hành và vòng đời mã",
+    "nodes": 13,
+    "edges": 14
+  },
+  {
+    "name": "13_chatbot",
+    "title": "Chatbot tra cứu và kiểm chứng bằng chứng",
+    "nodes": 17,
+    "edges": 20
+  }
+]

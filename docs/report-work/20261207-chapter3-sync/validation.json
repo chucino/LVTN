@@ -1,0 +1,46 @@
+{
+  "scope": "Chapter 3 and navigation only",
+  "earlier_parts_unchanged": true,
+  "chapter4_unchanged": true,
+  "changed_existing_parts": [
+    "word/document.xml",
+    "word/_rels/document.xml.rels"
+  ],
+  "new_image_parts": 16,
+  "pageref_verified": 297,
+  "bookmark_targets_verified": 471,
+  "figures_chapter3": 19,
+  "tables_chapter3": 26,
+  "source_sha256": "76144fbd5e404196adf66949cd0ffbbba3b1cffb475595983bc5d0ef49bfc823",
+  "final_sha256": "49c80cac5ed5c0fc1e4c2f092e375be6c1c08845ef7ec2061afba1529b3c7aee",
+  "rendered_pages": 150,
+  "reference_selection": {
+    "primary": "Architecture, component responsibilities, data design and selected main processing flows",
+    "secondary": "Retain separate illustrative interface section; avoid repeating interface results and importing unrelated MVC/recommendation features"
+  },
+  "builds": "Backend and frontend production builds passed for isolated interface screenshots; no new application test pass count claimed",
+  "screenshots": "Current source builds with disposable illustrative data; no external AI or payment calls",
+  "visual_review": "All 150 final pages inspected through 38 review sheets; final corrections on pages 88 and 126 inspected separately; other 148 pages verified pixel-identical. No new clipping, overlaps or missing glyphs observed.",
+  "code_evidence": {
+    "src/modules/chat/chat.service.ts": "4264b1f5e757c886791ae1353e1421fc3da7a5682749d17bdfd886d3caca37f3",
+    "src/modules/chat/chat.context.ts": "dbbe5eb7efd74b627db0942379fa2f64765c84ecba8a066c9aafcb698e4480cf",
+    "src/modules/chat/chat.controller.ts": "42ba06d258dacd0ea6af157af955c25d0f5745eccd6835e2631d7c208932fa8d",
+    "src/modules/chat/chat.identity.guard.ts": "55de0ae3c76fb4060a6dce8c2c0b7da16695d051da7041faf77e26147caf0079",
+    "src/modules/chat/chat.provider.ts": "762260cf9ab786410c3a0022d1c432f5ec7a6b125c71af475d67c5241953e0f3",
+    "src/modules/chat/chat.read.service.ts": "ad29c10043afaf0147956d9be5c962da4627ec16ec3d4ced887e322d4fc05840",
+    "src/modules/chat/chat.staff.service.ts": "96ef3a7ebba854f3d808fc6c95259eef93d53d15e4831778b1861aa5ff4ee123",
+    "src/modules/chat/chat.access.ts": "45a0e5d60ce7711c184fae1362e9b6c00c220f9277ef66519606d508f4860481",
+    "src/modules/coupons/coupons.service.ts": "71dde4eba7b8c9f799ecd4e36b178f392042bebc81d33cbc2ddc8b586cfd0677",
+    "src/modules/coupons/coupons.controller.ts": "d369d7444838fcf7097bb96dc37badcdab291e99f8374825381bd8c6466a6e72",
+    "src/modules/coupons/schemas/coupon-campaign.schema.ts": "866b1e552323bd7e5f40f28a5dde0288b4d131d59beca3df5ba4a8f4c9ab67ea",
+    "src/modules/coupons/schemas/coupon-code.schema.ts": "310315b559e240298d85f6b6e84a4a03110db7784c91f663d924ce45b30227a0",
+    "src/modules/coupons/schemas/coupon-redemption.schema.ts": "1cf145b8f21758e9d0f3880abff6f2da47a6b2deb686a9b0b95f565b04644748",
+    "src/modules/orders/orders.service.ts": "e36db667f189130d62b39e897eea6f24177d7478feffb6a0f155da3e298ce21e",
+    "src/modules/orders/schemas/order.schema.ts": "2d53e89957f80a0247773c6c4806bc8c79c7c85e5395f63566016ab6f7e50723",
+    "src/modules/auth/auth.service.ts": "0f092e16714648bb095377ed2558f1747fd03d222decf9a6c951c24c5365722c",
+    "client/src/components/certificate/CertificateCardView.vue": "608ec86c1cd23b4e7af4df180f2dda09e5f59e364461070ee4557a667ac88680",
+    "client/src/components/chat/AiChatWidget.vue": "bd7c3a9d4f084394154a24dacf2498dd7406c179abfc10bb4bba72f0b5b3f8b2",
+    "client/src/pages/manage/ManageCouponsPage.vue": "a0e99f85fcd78eb2c5ecb460bfdac5842014795eee5e9e8bd0d9aa076f373067",
+    "client/src/router/index.ts": "651822a34ef572da877e294d9bb1c31d29d926c136cd3da762ce41d5dc3e8e92"
+  }
+}

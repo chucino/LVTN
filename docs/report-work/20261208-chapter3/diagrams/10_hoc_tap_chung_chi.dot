@@ -1,0 +1,37 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Học viên\nMở bài trong phòng học", shape="box", style="rounded"];
+b [label="Đã đăng ký\nvà bài được mở?", shape="diamond"];
+x [label="Máy chủ\nTừ chối bài bị khóa / ngoài quyền", shape="box", style="rounded"];
+c [label="Học viên\nXem video hoặc xác nhận đọc bài", shape="box", style="rounded"];
+d [label="Đạt 60% video\nhoặc điều kiện bài đọc?", shape="diamond"];
+e [label="Bài có trắc nghiệm?", shape="diamond"];
+f [label="Học viên / máy chủ\nNộp đủ đáp án; chấm, lưu QuizAttempt", shape="box", style="rounded"];
+g [label="1 câu: đúng 100%\n≥ 2 câu: đúng ≥ 70%?", shape="diamond"];
+h [label="Máy chủ\nCOMPLETED bài; mở bài kế; tính tiến độ", shape="box", style="rounded"];
+i [label="Hoàn thành mọi bài\nvà tổng bài > 0?", shape="diamond"];
+j [label="Máy chủ\nEnrollment COMPLETED; cấp chứng chỉ nếu chưa có", shape="box", style="rounded"];
+k [label="Giao diện\nXem / tải PDF; tra cứu mã công khai", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> x [label="Không"];
+x -> z [label=""];
+b -> c [label="Có"];
+c -> d [label=""];
+d -> c [label="Chưa"];
+d -> e [label="Có"];
+e -> h [label="Không"];
+e -> f [label="Có"];
+f -> g [label=""];
+g -> f [label="Chưa đạt"];
+g -> h [label="Đạt"];
+h -> i [label=""];
+i -> a [label="Chưa"];
+i -> j [label="Có"];
+j -> k [label=""];
+k -> z [label=""];
+}

@@ -1,0 +1,28 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Khách / học viên\nTìm kiếm, lọc và mở chi tiết khóa", shape="box", style="rounded"];
+b [label="Máy chủ\nTrả khóa công khai APPROVED", shape="box", style="rounded"];
+c [label="Người dùng\nChọn đăng ký khóa miễn phí", shape="box", style="rounded"];
+d [label="Đã đăng nhập\nvà là học viên?", shape="diamond"];
+x [label="Giao diện\nYêu cầu đăng nhập đúng vai trò", shape="box", style="rounded"];
+e [label="Khóa FREE, đã duyệt\nvà được đăng ký?", shape="diamond"];
+y [label="Máy chủ\nTừ chối hoặc trả bản đăng ký đã có", shape="box", style="rounded"];
+f [label="Máy chủ\nTạo Enrollment; chuẩn bị tiến độ bài", shape="box", style="rounded"];
+g [label="Giao diện\nMở phòng học, tiếp tục bài được phép", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label=""];
+d -> x [label="Không"];
+x -> z [label=""];
+d -> e [label="Có"];
+e -> y [label="Không / đã có"];
+y -> z [label=""];
+e -> f [label="Có, chưa có"];
+f -> g [label=""];
+g -> z [label=""];
+}

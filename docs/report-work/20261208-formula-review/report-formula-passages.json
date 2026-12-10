@@ -1,0 +1,177 @@
+[
+  {
+    "i": 322,
+    "section": "1 Đặt vấn đề",
+    "text": "Nếu thông tin đăng ký, giao dịch và kết quả học tập được quản lý riêng bằng bảng tính, tin nhắn hoặc các đường dẫn chia sẻ, người phụ trách phải đối chiếu lại ở nhiều nơi. Chẳng hạn, sau khi học viên thanh toán, trung tâm cần xác định giao dịch thuộc khóa học nào và cập nhật quyền truy cập tương ứng. Khi học viên yêu cầu xác nhận hoàn thành, trung tâm cũng cần có căn cứ về những bài đã học và kết quả kiểm tra. Vì vậy, bài toán đặt ra là xây dựng một hệ thống liên kết được các công việc này, đồng thời cho phép mỗi người thực hiện đúng nhiệm vụ của mình."
+  },
+  {
+    "i": 360,
+    "section": "4.2 Phạm vi nghiên cứu",
+    "text": "Phạm vi chatbot là tra cứu và hướng dẫn sử dụng NextCode, không phải giảng viên AI trả lời kiến thức lập trình nói chung. Việc truy xuất hướng dẫn hiện dựa trên từ khóa trong nội dung đã duyệt, chưa dùng embedding hoặc cơ sở dữ liệu vector. Đề tài chưa huấn luyện lại mô hình, chưa lưu toàn bộ lịch sử hội thoại để người dùng tra cứu và chưa triển khai hoàn tiền tự động cho các giao dịch cần đối soát."
+  },
+  {
+    "i": 372,
+    "section": "5.2 Công nghệ và công cụ sử dụng",
+    "text": "Phần máy chủ được xây dựng bằng NestJS trên môi trường Node.js. Mã nguồn được chia theo các nhóm công việc như tài khoản, khóa học, đăng ký học, đơn hàng, mã giảm giá, chatbot và chứng chỉ. MongoDB lưu dữ liệu; Mongoose hỗ trợ mô tả schema và thao tác các model nghiệp vụ. Một số dữ liệu phục vụ chatbot được truy cập qua kết nối MongoDB do Mongoose cung cấp."
+  },
+  {
+    "i": 404,
+    "section": "1.1.2 Nội dung khóa học và hình thức tham gia",
+    "text": "Một khóa học gồm phần giới thiệu và phần nội dung học tập. Phần giới thiệu cung cấp tên, mô tả, trình độ, giảng viên và thông tin học phí. Các thông tin như danh mục, đối tượng phù hợp, kiến thức đầu vào và kết quả học tập mong đợi có thể được bổ sung để người học lựa chọn. Phần nội dung được chia thành chương và bài theo thứ tự do người biên soạn xác định."
+  },
+  {
+    "i": 629,
+    "section": "1.4.3 Học tuần tự và ghi nhận hoàn thành",
+    "text": "Với bài có video, quy tắc hiện tại yêu cầu xem ít nhất 60% thời lượng để đạt điều kiện xem. Nếu bài không có trắc nghiệm, đạt điều kiện xem là căn cứ hoàn thành bài. Với bài đọc không có video, học viên thực hiện thao tác xác nhận hoàn thành phần đọc. Đây là quy tắc ghi nhận hoạt động học trong chương trình, chưa phải phép đo độc lập về mức độ nắm vững kiến thức."
+  },
+  {
+    "i": 630,
+    "section": "1.4.3 Học tuần tự và ghi nhận hoàn thành",
+    "text": "Với bài có trắc nghiệm, học viên cần đạt yêu cầu kiểm tra để hoàn thành. Bài chỉ có một câu yêu cầu trả lời đúng câu đó. Bài có từ hai câu yêu cầu tỷ lệ trả lời đúng ít nhất 70%. Máy chủ chấm theo câu trả lời hợp lệ; bài chưa đạt có thể được làm lại. Đối với bài có video, phần trắc nghiệm chỉ được mở khi học viên đạt điều kiện xem."
+  },
+  {
+    "i": 645,
+    "section": "1.4.5 Quản lý và sử dụng mã giảm giá",
+    "text": "Chương trình giảm giá lưu chính sách chung như loại giảm theo phần trăm hoặc số tiền, mức giảm, trần giảm, giá trị đơn tối thiểu, khóa được áp dụng, thời hạn và giới hạn mỗi học viên. Mỗi chương trình có các mã con với giới hạn lượt riêng; hệ thống không đặt giới hạn lượt tổng cho toàn chương trình. Giới hạn mỗi học viên được tính trên toàn chương trình, kể cả khi người đó dùng các mã con khác nhau."
+  },
+  {
+    "i": 675,
+    "section": "1.6.3 Tính đúng đắn và khả năng phục hồi",
+    "text": "Khi nhiều người cùng dùng mã giảm giá, hệ thống cần ngăn vượt giới hạn lượt và giới hạn theo học viên. Webhook gửi lặp không được dùng thêm lượt. Thanh toán đến sau khi lượt đã được trả phải được phân biệt với thanh toán còn đủ điều kiện xử lý tự động. Với chatbot, không có nguồn phù hợp hoặc lỗi provider phải được hiển thị đúng tình trạng, không thay bằng dữ liệu giả."
+  },
+  {
+    "i": 688,
+    "section": "1.7 Phân tích và lựa chọn hướng giải quyết",
+    "text": "Kết hợp trang giới thiệu, bảng tính, nơi chia sẻ video và nhân sự kiểm tra chuyển khoản giúp bắt đầu với ít công việc phát triển. Tuy nhiên, người phụ trách phải tự nối thông tin giữa các nguồn để biết học viên đã trả tiền, được học bài nào và đã hoàn thành hay chưa. Những điều kiện mở bài, kiểm tra trắc nghiệm và tra cứu chứng chỉ cần thêm thao tác hoặc công cụ để quản lý."
+  },
+  {
+    "i": 703,
+    "section": "2.1.1 Mô hình máy khách và máy chủ",
+    "text": "Việc phân chia trách nhiệm giúp xác định nơi xử lý từng công việc. Giao diện có thể kiểm tra một ô nhập liệu để người dùng sửa ngay, nhưng quyết định chấp nhận dữ liệu vẫn thuộc máy chủ. Tương tự, việc ẩn một nút trên màn hình chỉ hỗ trợ cách sử dụng. Máy chủ vẫn cần kiểm tra quyền đối với yêu cầu thực sự được gửi đến."
+  },
+  {
+    "i": 723,
+    "section": "2.3.1 Vue 3",
+    "text": "Vue là công nghệ xây dựng giao diện dựa trên HTML, CSS và JavaScript. Vue cho phép chia giao diện thành các thành phần, mỗi thành phần phụ trách một phần hiển thị và tương tác. Cơ chế phản ứng của Vue theo dõi dữ liệu được sử dụng trên giao diện và cập nhật phần hiển thị liên quan khi dữ liệu thay đổi."
+  },
+  {
+    "i": 760,
+    "section": "2.4.2 NestJS và cách tổ chức chương trình",
+    "text": "NestJS là khung phát triển ứng dụng máy chủ trong hệ sinh thái Node.js. Chương trình được chia thành các module theo chức năng. Bên trong module, controller tiếp nhận yêu cầu còn service thực hiện công việc xử lý. NestJS hỗ trợ cơ chế cung cấp phụ thuộc, nghĩa là khung chương trình tạo và truyền các đối tượng cần thiết cho thành phần sử dụng chúng."
+  },
+  {
+    "i": 761,
+    "section": "2.4.2 NestJS và cách tổ chức chương trình",
+    "text": "NextCode phân chia máy chủ thành các module như xác thực, người dùng, khóa học, đăng ký học, đơn hàng và chứng chỉ. Một yêu cầu sửa khóa học được controller tương ứng tiếp nhận rồi chuyển cho service. Service kiểm tra điều kiện nghiệp vụ và sử dụng lớp truy cập dữ liệu để lấy hoặc cập nhật thông tin. Kết quả sau đó được trả về giao diện qua API."
+  },
+  {
+    "i": 762,
+    "section": "2.4.2 NestJS và cách tổ chức chương trình",
+    "text": "Sự phân chia này giúp giữ trách nhiệm rõ ràng trong mã nguồn. Controller mô tả đầu vào và đường dẫn của thao tác. Service quyết định có chấp nhận thao tác hay không và cần thay đổi dữ liệu nào. Các model Mongoose thực hiện công việc với MongoDB. Phần hiển thị được Vue xử lý tại trình duyệt, còn máy chủ NestJS chủ yếu trả dữ liệu cho các API."
+  },
+  {
+    "i": 829,
+    "section": "2.10 Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng",
+    "text": "2.10 Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng"
+  },
+  {
+    "i": 832,
+    "section": "2.10.1 Chính sách giảm giá và bản chụp tại thời điểm giao dịch",
+    "text": "Một chính sách giảm giá cần xác định điều kiện được hưởng ưu đãi và cách tính mức giảm. Việc tách chương trình khỏi chuỗi mã giúp nhiều mã cùng sử dụng một chính sách, trong khi từng mã có thời hạn hoặc giới hạn lượt riêng. Số tiền giảm có thể tính theo tỷ lệ phần trăm hoặc số tiền cố định, sau đó kiểm tra trần giảm và giá trị đơn tối thiểu."
+  },
+  {
+    "i": 846,
+    "section": "2.11.1 Mô hình ngôn ngữ và truy xuất nguồn dữ liệu",
+    "text": "Mô hình ngôn ngữ lớn xử lý yêu cầu viết bằng ngôn ngữ tự nhiên nhưng không tự có quyền đọc dữ liệu cập nhật của ứng dụng. Cách tiếp cận RAG kết hợp truy xuất nguồn bên ngoài với xử lý của mô hình để câu trả lời có ngữ cảnh từ tài liệu hoặc dữ liệu liên quan. Truy xuất có thể dựa trên từ khóa; embedding và tìm kiếm vector là một lựa chọn triển khai, không phải điều kiện bắt buộc của mọi cách truy xuất."
+  },
+  {
+    "i": 847,
+    "section": "2.11.1 Mô hình ngôn ngữ và truy xuất nguồn dữ liệu",
+    "text": "Chatbot NextCode dùng tìm kiếm từ khóa trên các hướng dẫn được duyệt và các truy vấn dữ liệu nghiệp vụ có giới hạn. Danh mục và chi tiết chỉ dùng khóa đã công bố; tiến độ, đơn và chứng chỉ lấy theo danh tính tài khoản. Hệ thống chưa triển khai embedding, kho vector, huấn luyện lại mô hình hoặc mô hình đánh giá độ phù hợp học tập cá nhân. Gợi ý thay thế chủ đề dựa trên bảng quan hệ được định nghĩa và metadata của khóa có thật."
+  },
+  {
+    "i": 908,
+    "section": "3.2.2 Máy chủ nghiệp vụ và kiểm soát truy cập",
+    "text": "NestJS chia ứng dụng thành các module tài khoản, khóa học, đăng ký học, chứng chỉ, đơn hàng, mã giảm giá, hỏi đáp, đánh giá, tải tệp và chatbot. Controller khai báo API; DTO và ValidationPipe kiểm tra đầu vào; guard xác thực và vai trò kiểm tra quyền chung; service tiếp tục kiểm tra chủ sở hữu, khóa được phân công và trạng thái bản ghi."
+  },
+  {
+    "i": 917,
+    "section": "3.2.4 Tích hợp email, thanh toán và chatbot",
+    "text": "ChatService sử dụng đồ thị LangGraph gồm scope, retrieve và verify. Công cụ lookup_nextcode chỉ đọc dữ liệu nghiệp vụ theo quyền; ChatProvider kết nối Gemini hoặc OpenAI theo cấu hình qua thư viện LangChain. Máy chủ kiểm tra lại bằng chứng rồi định dạng câu trả lời. Kiến thức hướng dẫn được truy xuất theo từ khóa từ nội dung đã khai báo trong chương trình; phiên bản này không triển khai cơ sở dữ liệu vector hoặc huấn luyện mô hình riêng."
+  },
+  {
+    "i": 1069,
+    "section": "3.3.20 Bảng coupon_campaigns",
+    "text": "CouponCampaign lưu chính sách dùng chung cho các mã phát hành. Tập hợp lưu trữ là coupon_campaigns. Các trường thời gian tạo, cập nhật được Mongoose ghi tự động. Chương trình có giới hạn lượt theo từng người, còn hạn mức tổng được đặt ở từng mã con, không có trường tổng lượt chung cho toàn chương trình."
+  },
+  {
+    "i": 1112,
+    "section": "3.4.1 Đăng ký tài khoản và xác minh email",
+    "text": "Trang đăng ký thu thập thông tin tài khoản và gửi yêu cầu tạo tài khoản chờ xác minh. Sau bước này, người dùng nhập OTP nhận qua email. Quy trình đặt lại mật khẩu cũng có màn hình nhập email và xác minh, nhưng sử dụng mục đích OTP khác với đăng ký. Việc chia thành từng bước giúp người dùng biết mình đang cung cấp thông tin hay đang xác nhận địa chỉ email."
+  },
+  {
+    "i": 1170,
+    "section": "3.4.4 Biên soạn, xét duyệt và công bố khóa học",
+    "text": "Màn hình biên soạn chia nội dung thành các thẻ như thông tin, nội dung và trạng thái duyệt. Trong phần nội dung, chương và bài được đặt theo thứ tự. Các nút thêm, sửa, xóa và đổi vị trí nằm cạnh đối tượng cần thao tác. Câu hỏi trắc nghiệm được gắn với từng bài để người biên soạn kiểm tra được mối liên hệ giữa bài học và phần đánh giá cuối bài."
+  },
+  {
+    "i": 1183,
+    "section": "3.4.5 Mua khóa Pro và thanh toán có áp dụng mã",
+    "text": "Khi mua khóa Pro, máy chủ kiểm tra khóa đã duyệt, giá và quyền sở hữu. Học viên chọn mã được gợi ý hoặc nhập mã; việc xem trước chỉ kiểm tra và tính giá, chưa giữ lượt. Khi tạo đơn, máy chủ lưu giá gốc, giá ưu đãi, số tiền giảm, finalAmount và bản chụp chính sách couponSnapshot, đồng thời giữ lượt mã nếu có. Đơn chờ còn phù hợp có thể được sử dụng lại; thay đổi lựa chọn mã phải xử lý đơn chờ cũ trước."
+  },
+  {
+    "i": 1201,
+    "section": "3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "text": "Với video có thời lượng, chương trình ghi nhận vị trí gần nhất và số giây đã xem. Máy chủ giới hạn các giá trị trong phạm vi thời lượng, đồng thời giữ số giây xem không giảm so với kết quả đã ghi nhận. Điều kiện thời gian xem trong mã hiện tại là đạt tối thiểu 60 phần trăm thời lượng. Trường watchedFully biểu thị đã đạt điều kiện này, dù tên trường có thể gợi cách hiểu đã xem toàn bộ video. Bài đọc không có thời lượng video được xử lý theo thao tác xác nhận đọc của giao diện."
+  },
+  {
+    "i": 1202,
+    "section": "3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "text": "Bài không có trắc nghiệm được hoàn thành khi đạt điều kiện nội dung tương ứng. Bài có trắc nghiệm còn cần kết quả đạt. Khi nộp bài, service kiểm tra đủ câu trả lời, không lặp mã câu hỏi và phương án nằm trong danh sách lựa chọn. Từng câu được chấm bằng đáp án tại máy chủ và lưu vào QuizAttempt. Một câu hỏi yêu cầu trả lời đúng; từ hai câu trở lên yêu cầu tỷ lệ đúng ít nhất 70 phần trăm."
+  },
+  {
+    "i": 1203,
+    "section": "3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "text": "Khi một bài hoàn thành, chương trình chuyển trạng thái bài sang COMPLETED và mở bài tiếp theo nếu còn. Tỷ lệ tiến độ khóa được tính bằng số bài đã hoàn thành chia tổng số bài rồi làm tròn thành phần trăm. Khi tất cả bài đã hoàn thành và tổng số bài lớn hơn 0, Enrollment được ghi nhận COMPLETED cùng thời gian hoàn thành. Quy tắc này dùng số bài hoàn thành, không dùng trực tiếp tỷ lệ tổng thời gian xem video để tính tiến độ khóa."
+  },
+  {
+    "i": 1208,
+    "section": "3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "text": "Số giây xem được giao diện gửi và máy chủ kiểm tra giới hạn; điều kiện 60% không phải cơ chế chứng minh người dùng đã xem video một cách liên tục. Việc xem thử của giảng viên hoặc quản trị viên không tạo kết quả học và chứng chỉ cho học viên."
+  },
+  {
+    "i": 1252,
+    "section": "3.4.9 Tra cứu bằng chatbot và kiểm chứng nguồn",
+    "text": "Bước scope xác định yêu cầu có nằm trong phạm vi NextCode và chỉ đọc dữ liệu hay không. Yêu cầu thay đổi dữ liệu, tiết lộ dữ liệu người khác hoặc trộn nội dung ngoài phạm vi bị từ chối. Bước retrieve cho mô hình gọi lookup_nextcode với tham số Zod quy định; service kiểm tra loại tra cứu, vai trò, chủ sở hữu và khóa được phân công rồi mới đọc dữ liệu. Nội dung hướng dẫn được tìm theo từ khóa từ nguồn khai báo trong chat.knowledge.ts."
+  },
+  {
+    "i": 1308,
+    "section": "4.1.2 Phạm vi kiểm thử",
+    "text": "Đợt kiểm thử ngày 08/12/2026 tập trung vào các chức năng chính và những tình huống có thể làm sai quyền truy cập, tiến độ học tập hoặc dữ liệu đơn hàng. Việc kiểm tra kết hợp kiểm thử tự động ở từng thành phần, kiểm tra nghiệp vụ với cơ sở dữ liệu cục bộ và thao tác trên trình duyệt. Khả năng tạo bản dựng và độ bao phủ mã nguồn máy chủ cũng được ghi nhận để hỗ trợ đánh giá."
+  },
+  {
+    "i": 1322,
+    "section": "4.2.1 Các chức năng được kiểm thử",
+    "text": "•Gửi và sửa đánh giá khóa học theo điều kiện hoàn thành; cập nhật điểm trung bình khi ẩn đánh giá vi phạm (UC14)."
+  },
+  {
+    "i": 1340,
+    "section": "4.2.2 Cách tiếp cận",
+    "text": "–Thực hiện kiểm thử tự động, kiểm tra với cơ sở dữ liệu và thao tác trên trình duyệt. Kiểm tra khả năng tạo bản dựng và thu thập độ bao phủ mã nguồn theo phạm vi đã xác định."
+  },
+  {
+    "i": 1358,
+    "section": "4.2.5 Sản phẩm bàn giao của kiểm thử",
+    "text": "•Bằng chứng gồm kết quả kiểm thử tự động, nhật ký, ảnh chụp, số đo bố cục và báo cáo độ bao phủ mã nguồn; lưu kèm thông tin phiên bản để đối chiếu."
+  },
+  {
+    "i": 1369,
+    "section": "4.2.6 Môi trường kiểm thử",
+    "text": "–Vitest 4.1.11 dùng cho kiểm thử tự động và đo độ bao phủ mã nguồn. Các thao tác giao diện được kiểm tra bằng trình duyệt Chrome/Chromium tự động ở độ rộng 1.440, 768 và 390 px theo từng màn hình."
+  },
+  {
+    "i": 1411,
+    "section": "4.5 Đánh giá kết quả kiểm thử",
+    "text": "Xét trên toàn bộ đơn vị đếm của đợt kiểm thử, cả 191/191 trường hợp kiểm thử tự động Vitest trong 24 tệp đều đạt (tỷ lệ 100%), bao gồm 165 trường hợp ở bộ chạy thư mục gốc (trong đó có 15 trường hợp tích hợp trên MongoDB cục bộ cho luồng mã giảm giá–đơn hàng) và 26 trường hợp ở bộ kiểm thử giao diện client. Hai lệnh biên dịch và đóng gói độc lập là npm run build (máy chủ NestJS) và npm --prefix client run build (vue-tsc -b và vite build) đều kết thúc thành công với mã thoát 0. Phép đo độ bao phủ mã nguồn bằng bộ đếm V8 lọc riêng 111 tệp TypeScript thuộc thư mục src của máy chủ (loại trừ tệp kiểm thử, hạt giống dữ liệu và tệp client dùng chung ở ca SSE) ghi nhận 2.491/4.339 dòng mã (57,41%), 2.541/4.493 câu lệnh (56,55%), 375/748 hàm (50,13%) và 1.700/3.280 nhánh rẽ (51,83%). Các chỉ số này xác nhận các quy tắc nghiệp vụ cốt lõi về xác thực, xoay vòng phiên, xét duyệt khóa học, học tuần tự, kiểm duyệt hai tuyến, tính tiền, hạn mức mã giảm giá và kiểm soát phạm vi chatbot vận hành đúng thiết kế trong phạm vi đã chạy, song tỷ lệ bao phủ không đồng nghĩa khẳng định toàn bộ mã nguồn không còn lỗi."
+  }
+]

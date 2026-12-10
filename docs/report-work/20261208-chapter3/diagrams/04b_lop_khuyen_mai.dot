@@ -1,0 +1,17 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+graph [ranksep="0.55",nodesep="0.40"];
+CouponCampaign [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>CouponCampaign</B></TD></TR><HR/><TR><TD ALIGN="LEFT">perUserLimit: number<BR ALIGN="LEFT"/>policyLocked: boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>User</B></TD></TR><HR/><TR><TD ALIGN="LEFT">_id: ObjectId<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Order [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Order</B></TD></TR><HR/><TR><TD ALIGN="LEFT">campaignId, couponId<BR ALIGN="LEFT"/>couponSnapshot: object?<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+CouponCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>CouponCode</B></TD></TR><HR/><TR><TD ALIGN="LEFT">campaignId: ObjectId<BR ALIGN="LEFT"/>assignedUserId: ObjectId?<BR ALIGN="LEFT"/>usageLimit: number<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+CouponRedemption [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>CouponRedemption</B></TD></TR><HR/><TR><TD ALIGN="LEFT">campaignId, couponId<BR ALIGN="LEFT"/>userId, orderId<BR ALIGN="LEFT"/>couponSlot, userSlot<BR ALIGN="LEFT"/>status: RedemptionStatus<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+CouponCampaign -> CouponCode [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+CouponCampaign -> CouponRedemption [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+CouponCode -> CouponRedemption [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+Order -> CouponRedemption [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..1", arrowhead="none"];
+User -> CouponRedemption [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+User -> CouponCode [label="chỉ định", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="0..1", headlabel="0..*", arrowhead="none"];
+}

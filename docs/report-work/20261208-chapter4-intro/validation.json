@@ -1,0 +1,15 @@
+{
+  "source_sha256": "5f984614397762578718ac884b7d88ff945352f49584540290a95e921ff39419",
+  "output_sha256": "7ade31218274ab7692d678d7c0653b7aa91d8bde0e7d748f812f53dbc3cba8b4",
+  "changed_package_parts": [
+    "word/document.xml"
+  ],
+  "outside_scope_identical": true,
+  "formatting_and_structure_identical": true,
+  "all_headings_unchanged": true,
+  "case_tables_unchanged": true,
+  "relevant_code_changed_since_evidence": [],
+  "before_chars": 13436,
+  "after_chars": 10220,
+  "changed_passages": 68
+}

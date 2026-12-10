@@ -1,0 +1,1424 @@
+[
+  {
+    "id": "KT01",
+    "scenario": "TS_01",
+    "use_cases": "UC01",
+    "title": "Đăng ký và xác minh tài khoản hợp lệ.",
+    "old_ids": [
+      "KT03",
+      "KT71"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "title": "nên tạo người dùng pending, tạo OTP và gửi email khi đăng ký hợp lệ",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "M01",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT02",
+    "scenario": "TS_01",
+    "use_cases": "UC01",
+    "title": "Từ chối đăng ký hoặc xác minh không hợp lệ.",
+    "old_ids": [
+      "KT01",
+      "KT02",
+      "KT71"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "title": "nên throw BadRequestException nếu password và confirmPassword không khớp khi đăng ký",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "title": "nên throw ConflictException nếu email đã tồn tại và đã được kích hoạt (status ACTIVE)",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "M01",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT03",
+    "scenario": "TS_02",
+    "use_cases": "UC02",
+    "title": "Đăng nhập, tiếp tục phiên và đăng xuất.",
+    "old_ids": [
+      "KT04",
+      "KT07",
+      "KT10",
+      "KT72"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "title": "verifies one indexed record without scanning other sessions",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "title": "checks account status before granting access",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/auth/auth.refresh.spec.ts",
+        "title": "logs out through the indexed lookup and revokes only the matching record",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "client/src/stores/auth.store.test.ts",
+        "title": "finishes boot as a guest on refresh rejection instead of waiting indefinitely",
+        "status": "passed",
+        "file": "client.json"
+      },
+      {
+        "checkpoint": "M02",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT04",
+    "scenario": "TS_03",
+    "use_cases": "UC03",
+    "title": "Khôi phục mật khẩu bằng mã xác minh.",
+    "old_ids": [
+      "KT73"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "checkpoint": "M03",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT05",
+    "scenario": "TS_04",
+    "use_cases": "UC04",
+    "title": "Cập nhật hồ sơ và ảnh đại diện.",
+    "old_ids": [
+      "KT64",
+      "KT74"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "detects JPEG, PNG and WEBP magic bytes accurately",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "detects MP4 and WEBM video magic bytes accurately",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "accepts a valid PNG image and returns its /public/images/courses URL, then deletes it safely",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "accepts a valid MP4 video in public/videos and deletes it safely",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "rejects and deletes a spoofed file whose magic bytes are not an image or video",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "ignores external URLs or path traversal attempts in deleteLocalFile",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-upload",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "checkpoint": "M04",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "extended/results.json",
+        "checkpoint": "B04-profile-avatar",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT06",
+    "scenario": "TS_04",
+    "use_cases": "UC04",
+    "title": "Đổi mật khẩu và kết thúc các phiên cũ.",
+    "old_ids": [
+      "KT75"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "checkpoint": "M05",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "extended/results.json",
+        "checkpoint": "KT75-browser",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT07",
+    "scenario": "TS_05",
+    "use_cases": "UC05",
+    "title": "Xem và đánh dấu đã đọc thông báo.",
+    "old_ids": [
+      "KT76"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "checkpoint": "M06",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT08",
+    "scenario": "TS_06",
+    "use_cases": "UC06",
+    "title": "Tìm kiếm, lọc và sắp xếp khóa học.",
+    "old_ids": [
+      "KT13"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "title": "filters approved courses and applies effective-price sort and database pagination",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "title": "rejects an inverted price range",
+        "status": "passed",
+        "file": "server.json"
+      }
+    ]
+  },
+  {
+    "id": "KT09",
+    "scenario": "TS_06",
+    "use_cases": "UC06",
+    "title": "Xem chi tiết khóa học theo quyền truy cập.",
+    "old_ids": [
+      "KT14",
+      "KT15"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "title": "returns only approved public detail fields and excludes lesson secrets and private instructor data",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/courses.service.spec.ts",
+        "title": "returns 404 for malformed or non-approved course ids",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B01-authoring-and-publication",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT10",
+    "scenario": "TS_07",
+    "use_cases": "UC08",
+    "title": "Đăng ký và bắt đầu khóa miễn phí.",
+    "old_ids": [
+      "KT22"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "cho phép học viên đăng ký khóa học FREE ngay lập tức và chỉ mở bài đầu tiên",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "extended/results.json",
+        "checkpoint": "M09",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT11",
+    "scenario": "TS_08",
+    "use_cases": "UC09, UC10",
+    "title": "Đặt mua khóa Pro và áp dụng mã giảm giá.",
+    "old_ids": [
+      "KT23",
+      "KT35",
+      "KT45",
+      "KT48",
+      "KT70"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "chặn đăng ký trực tiếp khóa học PRO khi chưa qua luồng thanh toán",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "tính toán đúng giá khóa học Pro từ DB và áp dụng mã giảm giá NEXTCODE10 / TEST2K",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "chặn tạo đơn hàng nếu học viên đã sở hữu khóa học",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "keeps preview read-only, honors price caps, then reuses one pending order and reservation",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-price",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "switching codes releases the old hold and reserves the new code",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-switch",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": 5,
+        "status": "passed",
+        "note": "Earlier HTTP/browser evidence; retained with its original run."
+      }
+    ]
+  },
+  {
+    "id": "KT12",
+    "scenario": "TS_08",
+    "use_cases": "UC09, UC10",
+    "title": "Xác nhận thanh toán và cấp quyền học một lần.",
+    "old_ids": [
+      "KT34",
+      "KT35",
+      "KT36",
+      "KT49"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "tính chữ ký tạo link thanh toán và xác thực chữ ký Webhook payOS chuẩn HMAC-SHA256",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "tính toán đúng giá khóa học Pro từ DB và áp dụng mã giảm giá NEXTCODE10 / TEST2K",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "chặn tạo đơn hàng nếu học viên đã sở hữu khóa học",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "xử lý Webhook payOS thành công, cập nhật trạng thái COMPLETED và mở khóa học Pro",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.service.spec.ts",
+        "title": "từ chối giả lập thanh toán khi PAYMENT_SIMULATION_ENABLED=false hoặc NODE_ENV=production",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-underpay",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "duplicate payments use the slot once and cannot be released afterwards",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-duplicate-race",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT13",
+    "scenario": "TS_08",
+    "use_cases": "UC09, UC10",
+    "title": "Hủy, hết hạn và tiếp nhận thanh toán đến muộn.",
+    "old_ids": [
+      "KT46",
+      "KT47",
+      "KT50"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "a failed QR request returns the coupon slot and closes the saved order",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "cancel and expiration return slots even without a student opening the order again",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "late payment after a returned hold is flagged for review without granting enrollment",
+        "status": "passed",
+        "file": "server.json"
+      }
+    ]
+  },
+  {
+    "id": "KT14",
+    "scenario": "TS_09",
+    "use_cases": "UC11, UC12",
+    "title": "Học video theo thứ tự và ngưỡng 60%.",
+    "old_ids": [
+      "KT24"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-video",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT15",
+    "scenario": "TS_09",
+    "use_cases": "UC11, UC12",
+    "title": "Làm trắc nghiệm và ghi nhận kết quả học.",
+    "old_ids": [
+      "KT24",
+      "KT79"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-video",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "checkpoint": "M09",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "boundary/results.json",
+        "checkpoint": "B05-quiz-70",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT16",
+    "scenario": "TS_09",
+    "use_cases": "UC11, UC12",
+    "title": "Xác nhận bài đọc và mở bài tiếp theo.",
+    "old_ids": [
+      "KT79"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "checkpoint": "M09",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT17",
+    "scenario": "TS_10",
+    "use_cases": "UC07, UC13",
+    "title": "Nhận, xem, tra cứu và tải chứng chỉ.",
+    "old_ids": [
+      "KT24",
+      "KT77",
+      "KT78"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "kiểm soát học tuần tự, làm trắc nghiệm 1 câu (100%) & nhiều câu (>=70%), và cấp chứng chỉ khi hoàn thành",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-video",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "checkpoint": "M07",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "checkpoint": "M08",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "extended/results.json",
+        "checkpoint": "M09",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT18",
+    "scenario": "TS_11",
+    "use_cases": "UC14",
+    "title": "Gửi và cập nhật đánh giá khóa học.",
+    "old_ids": [
+      "KT32"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "title": "chặn học viên chưa hoàn thành 100% khóa học gửi đánh giá",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "title": "cho phép học viên hoàn thành 100% gửi đánh giá, giữ quyền sửa kể cả khi khóa học thêm bài mới và ưu tiên đánh giá có chữ lên đầu",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "extended/results.json",
+        "checkpoint": "B03-reviews",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT19",
+    "scenario": "TS_11",
+    "use_cases": "UC14",
+    "title": "Giới hạn đánh giá theo điều kiện học và bình luận.",
+    "old_ids": [
+      "KT32",
+      "KT33"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "title": "chặn học viên chưa hoàn thành 100% khóa học gửi đánh giá",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "title": "cho phép học viên hoàn thành 100% gửi đánh giá, giữ quyền sửa kể cả khi khóa học thêm bài mới và ưu tiên đánh giá có chữ lên đầu",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "title": "chặn viết nhận xét chữ khi đang bị cấm bình luận (#035), và khi xóa mềm đánh giá vi phạm thì tự động trừ khỏi điểm trung bình khóa học",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "extended/results.json",
+        "checkpoint": "B03-reviews",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT20",
+    "scenario": "TS_12",
+    "use_cases": "UC15",
+    "title": "Trao đổi và phản hồi tại bài học.",
+    "old_ids": [
+      "KT28",
+      "KT80"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "keeps a hidden root comment as a placeholder when it still has visible replies",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "fully hides a hidden root comment that has no visible replies",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "M10",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT21",
+    "scenario": "TS_12",
+    "use_cases": "UC15",
+    "title": "Ngăn bình luận khi chưa được phép.",
+    "old_ids": [
+      "KT27",
+      "KT80"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "forbids commenting when lesson is still LOCKED for student",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "blocks commenting while the account is banned from commenting",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "M10",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B02-moderation-actions",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT22",
+    "scenario": "TS_13",
+    "use_cases": "UC16, UC21",
+    "title": "Báo cáo nội dung và chuyển đúng cấp xử lý.",
+    "old_ids": [
+      "KT29"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "creates a PENDING report when the target is a student",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "auto-escalates a report to ESCALATED when the target student already has >= 3 violations",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B02-moderation-actions",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT23",
+    "scenario": "TS_13",
+    "use_cases": "UC16, UC21",
+    "title": "Bỏ qua hoặc ẩn nội dung vi phạm và gửi thông báo.",
+    "old_ids": [
+      "KT30",
+      "KT33"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "instructor deletes (soft hides) a student comment, adds +1 violation once and resolves all duplicate reports",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "does not add another violation when the comment was already recorded",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/reviews/reviews.service.spec.ts",
+        "title": "chặn viết nhận xét chữ khi đang bị cấm bình luận (#035), và khi xóa mềm đánh giá vi phạm thì tự động trừ khỏi điểm trung bình khóa học",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B02-moderation-actions",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT24",
+    "scenario": "TS_13",
+    "use_cases": "UC16, UC21",
+    "title": "Áp dụng hình thức xử lý tài khoản vi phạm.",
+    "old_ids": [
+      "KT31"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "admin applies a 24h comment ban at the 4th violation, stacking on the existing ban",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/questions/questions.service.spec.ts",
+        "title": "admin locks the account immediately for a severe violation",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B02-moderation-actions",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT25",
+    "scenario": "TS_14",
+    "use_cases": "UC17",
+    "title": "Tạo khóa học và phân công giảng viên.",
+    "old_ids": [
+      "KT81"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "checkpoint": "M11",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B01-authoring-and-publication",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT26",
+    "scenario": "TS_15",
+    "use_cases": "UC18",
+    "title": "Biên soạn chương, bài học và học liệu.",
+    "old_ids": [
+      "KT18",
+      "KT64"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "reorders chapters and assigns continuous order values",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "rejects quiz answers outside the zero-based options range",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "detects JPEG, PNG and WEBP magic bytes accurately",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "detects MP4 and WEBM video magic bytes accurately",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "accepts a valid PNG image and returns its /public/images/courses URL, then deletes it safely",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "accepts a valid MP4 video in public/videos and deletes it safely",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "rejects and deletes a spoofed file whose magic bytes are not an image or video",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/uploads/uploads.service.spec.ts",
+        "title": "ignores external URLs or path traversal attempts in deleteLocalFile",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-upload",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B01-authoring-and-publication",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT27",
+    "scenario": "TS_15",
+    "use_cases": "UC18",
+    "title": "Kiểm soát quyền và tính hợp lệ khi biên soạn.",
+    "old_ids": [
+      "KT16",
+      "KT17",
+      "KT19",
+      "KT26"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "blocks instructors from accessing another instructor course in the service",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "reports readiness blockers and non-blocking PRO lesson warnings (allowing lessons without video)",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "reorders chapters and assigns continuous order values",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "rejects quiz answers outside the zero-based options range",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "Chế độ Xem như học viên (Preview Mode): Giảng viên và Admin mở khóa toàn bộ bài giảng và làm thử trắc nghiệm không lưu DB",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B01-authoring-and-publication",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT28",
+    "scenario": "TS_16",
+    "use_cases": "UC19",
+    "title": "Gửi duyệt, xét duyệt và quản lý công bố khóa.",
+    "old_ids": [
+      "KT20",
+      "KT21"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "allows valid DRAFT to PENDING transition with a conditional status update",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "blocks instructor edits while the course is PENDING",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "supports withdraw, reject, approve, hide, and re-approve transitions",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/courses/course-manage.service.spec.ts",
+        "title": "rejects invalid status transitions with 409",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "additional/results.json",
+        "checkpoint": "B01-authoring-and-publication",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT29",
+    "scenario": "TS_17",
+    "use_cases": "UC20",
+    "title": "Theo dõi học viên và tiến độ theo khóa.",
+    "old_ids": [
+      "KT25"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/enrollments/enrollments.service.spec.ts",
+        "title": "Quản lý học viên: Giảng viên chỉ xem được khóa của mình, Admin xem được tất cả",
+        "status": "passed",
+        "file": "server.json"
+      }
+    ]
+  },
+  {
+    "id": "KT30",
+    "scenario": "TS_18",
+    "use_cases": "UC10, UC22",
+    "title": "Xem lịch sử đơn hàng và giao dịch cá nhân.",
+    "old_ids": [
+      "KT37",
+      "KT38",
+      "KT41"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.history.spec.ts",
+        "title": "paginates past 50 and clamps the page while retaining unfiltered scoped totals",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/orders/orders.history.spec.ts",
+        "title": "keeps successful transactions scoped to the authenticated student, even with a foreign order ID",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "client/src/composables/useStudentOrders.test.ts",
+        "title": "discards stale responses after a new page request",
+        "status": "passed",
+        "file": "client.json"
+      },
+      {
+        "source": "client/src/lib/student-orders.test.ts",
+        "title": "offers payment only for an active pending order",
+        "status": "passed",
+        "file": "client.json"
+      },
+      {
+        "source": "client/src/lib/student-orders.test.ts",
+        "title": "keeps access for a previously purchased course even on a cancelled duplicate order",
+        "status": "passed",
+        "file": "client.json"
+      }
+    ]
+  },
+  {
+    "id": "KT31",
+    "scenario": "TS_18",
+    "use_cases": "UC10, UC22",
+    "title": "Quản lý đơn và xác nhận thanh toán thủ công.",
+    "old_ids": [
+      "KT39",
+      "KT50",
+      "KT82"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/orders/orders.history.spec.ts",
+        "title": "matches the admin cancelled filter with the cancelled/expired summary group",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "late payment after a returned hold is flagged for review without granting enrollment",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "M12",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT32",
+    "scenario": "TS_19",
+    "use_cases": "UC23",
+    "title": "Tạo tài khoản từ khu vực quản lý.",
+    "old_ids": [
+      "KT83"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "checkpoint": "M13",
+        "file": "extended/results.json",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "id": "KT33",
+    "scenario": "TS_19",
+    "use_cases": "UC23",
+    "title": "Khóa, mở khóa và thay đổi quyền tài khoản.",
+    "old_ids": [
+      "KT11",
+      "KT12",
+      "KT83"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "title": "nên throw BadRequestException nếu Admin tự hạ quyền ADMIN của chính mình",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "M13",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "source": "src/modules/auth/auth.service.spec.ts",
+        "title": "nên phân quyền thành công và thu hồi refresh token của user được phân quyền",
+        "status": "passed",
+        "file": "server.json"
+      }
+    ]
+  },
+  {
+    "id": "KT34",
+    "scenario": "TS_20",
+    "use_cases": "UC25",
+    "title": "Tạo chương trình và phát hành mã giảm giá.",
+    "old_ids": [
+      "KT51",
+      "KT66",
+      "KT67",
+      "KT68"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "pausing blocks new use; an already reserved order retains its saved policy",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": 1,
+        "status": "passed",
+        "note": "Earlier HTTP/browser evidence; retained with its original run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": 2,
+        "status": "passed",
+        "note": "Earlier HTTP/browser evidence; retained with its original run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": 3,
+        "status": "passed",
+        "note": "Earlier HTTP/browser evidence; retained with its original run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": "HT01",
+        "status": "passed",
+        "note": "Earlier browser run; not relabeled as a new run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": "HT02",
+        "status": "passed",
+        "note": "Earlier browser run; not relabeled as a new run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": "HT03",
+        "status": "passed",
+        "note": "Earlier browser run; not relabeled as a new run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": "HT04",
+        "status": "passed",
+        "note": "Earlier browser run; not relabeled as a new run."
+      }
+    ]
+  },
+  {
+    "id": "KT35",
+    "scenario": "TS_20",
+    "use_cases": "UC25",
+    "title": "Áp dụng điều kiện và hạn mức mã giảm giá.",
+    "old_ids": [
+      "KT42",
+      "KT43",
+      "KT44",
+      "KT45",
+      "KT56",
+      "KT67"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "only one of 12 concurrent shoppers can reserve the last coupon slot",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "enforces the user limit across two sibling codes under concurrency",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "reserves independently per code without an overall campaign quota",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "keeps preview read-only, honors price caps, then reuses one pending order and reservation",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "checkpoint": "EX-price",
+        "file": "extended/results.json",
+        "status": "passed"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "validates dates, course scope, sale conditions, and recipient; hides private codes",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": 2,
+        "status": "passed",
+        "note": "Earlier HTTP/browser evidence; retained with its original run."
+      }
+    ]
+  },
+  {
+    "id": "KT36",
+    "scenario": "TS_20",
+    "use_cases": "UC25",
+    "title": "Đưa mã vào thùng rác và khôi phục an toàn.",
+    "old_ids": [
+      "KT52",
+      "KT53",
+      "KT54",
+      "KT68"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "soft-deletes a used code without losing the order, recipient or redemption history",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "deleting a campaign blocks new use and generation but preserves an already reserved payment",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/coupons/coupons.integration.spec.ts",
+        "title": "keeps individually deleted children deleted when their parent is restored",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": 3,
+        "status": "passed",
+        "note": "Earlier HTTP/browser evidence; retained with its original run."
+      },
+      {
+        "file": "../20261210-ch4-execution/browser/results.json",
+        "checkpoint": "HT03",
+        "status": "passed",
+        "note": "Earlier browser run; not relabeled as a new run."
+      }
+    ]
+  },
+  {
+    "id": "KT37",
+    "scenario": "TS_21",
+    "use_cases": "UC24",
+    "title": "Tra cứu bằng chatbot và đối chiếu nguồn.",
+    "old_ids": [
+      "KT59",
+      "KT61"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "title": "rejects forged and duplicate evidence IDs",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "title": "blocks injection and other-user instructions",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.related.spec.ts",
+        "title": "does not match Java against JavaScript",
+        "status": "passed",
+        "file": "server.json"
+      }
+    ]
+  },
+  {
+    "id": "KT38",
+    "scenario": "TS_21",
+    "use_cases": "UC24",
+    "title": "Giới hạn quyền truy vấn và yêu cầu chatbot.",
+    "old_ids": [
+      "KT57",
+      "KT58",
+      "KT60"
+    ],
+    "assessment": "Đạt",
+    "evidence": [
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "rejects invalid bearer credentials instead of falling back to guest",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "takes account role freshly from DB, not claimed JWT role",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest my_courses",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest continue",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest orders",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest certificates",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest my_teaching",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest system_stats",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies student and accountant administrative course data",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "allows assigned teaching queries but no global financial data to instructors",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "denies guest private DB reads before opening any collection",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.roles.spec.ts",
+        "title": "ANDs requested course IDs with the current instructor ownership",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.read.service.spec.ts",
+        "title": "scopes orders to actor and only reads",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "title": "rejects forged and duplicate evidence IDs",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.policy.spec.ts",
+        "title": "blocks injection and other-user instructions",
+        "status": "passed",
+        "file": "server.json"
+      },
+      {
+        "source": "src/modules/chat/chat.related.spec.ts",
+        "title": "does not match Java against JavaScript",
+        "status": "passed",
+        "file": "server.json"
+      }
+    ]
+  }
+]

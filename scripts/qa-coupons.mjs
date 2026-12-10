@@ -389,7 +389,13 @@ try {
     });
     await sleep(150);
     assert.ok(
-      await page.eval(() => document.documentElement.scrollWidth <= innerWidth),
+      await page.eval(
+        (w) =>
+          document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth &&
+          document.documentElement.clientWidth <= w,
+        width,
+      ),
       `List overflows at ${width}`,
     );
     await page.screenshot({
@@ -459,7 +465,13 @@ try {
     });
     await sleep(150);
     assert.ok(
-      await page.eval(() => document.documentElement.scrollWidth <= innerWidth),
+      await page.eval(
+        (w) =>
+          document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth &&
+          document.documentElement.clientWidth <= w,
+        width,
+      ),
       `Detail overflows at ${width}`,
     );
     await page.screenshot({
@@ -546,7 +558,13 @@ try {
       fullPage: true,
     });
     assert.ok(
-      await page.eval(() => document.documentElement.scrollWidth <= innerWidth),
+      await page.eval(
+        (w) =>
+          document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth &&
+          document.documentElement.clientWidth <= w,
+        width,
+      ),
       `Recipient picker overflows at ${width}`,
     );
   }
@@ -853,7 +871,13 @@ try {
     });
     await sleep(400);
     assert.ok(
-      await page.eval(() => document.documentElement.scrollWidth <= innerWidth),
+      await page.eval(
+        (w) =>
+          document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth &&
+          document.documentElement.clientWidth <= w,
+        width,
+      ),
       `Checkout overflows at ${width}`,
     );
     await page.screenshot({

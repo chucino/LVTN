@@ -1,0 +1,15 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+graph [ranksep="0.55",nodesep="0.40"];
+User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>User</B></TD></TR><HR/><TR><TD ALIGN="LEFT">_id: ObjectId<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Course [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Course</B></TD></TR><HR/><TR><TD ALIGN="LEFT">_id: ObjectId<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+Order [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>Order</B></TD></TR><HR/><TR><TD ALIGN="LEFT">studentId, courseId<BR ALIGN="LEFT"/>finalAmount: number<BR ALIGN="LEFT"/>status: OrderStatus<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+PaymentTransaction [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>PaymentTransaction</B></TD></TR><HR/><TR><TD ALIGN="LEFT">orderId: ObjectId<BR ALIGN="LEFT"/>reference: string (unique)<BR ALIGN="LEFT"/>amount: number<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+CouponSnapshot [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD><B>CouponSnapshot</B></TD></TR><HR/><TR><TD ALIGN="LEFT">campaignName, code: string<BR ALIGN="LEFT"/>discountType, discountValue<BR ALIGN="LEFT"/>[giá trị nhúng trong Order]<BR ALIGN="LEFT"/></TD></TR></TABLE>>, shape="plain", fontsize="12"];
+User -> Order [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+Course -> Order [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+Order -> PaymentTransaction [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..*", arrowhead="none"];
+Order -> CouponSnapshot [label="", fontsize="10", labeldistance="0.8", labelangle="30", taillabel="1", headlabel="0..1", dir="both", arrowtail="diamond", arrowhead="none"];
+}

@@ -1,0 +1,264 @@
+[448 TABLE]
+Mã | Chức năng | Mục đích
+UC01 | Đăng ký tài khoản và xác thực email | Tạo tài khoản học viên và xác nhận người đăng ký sử dụng được địa chỉ email đã cung cấp.
+UC02 | Đăng nhập, duy trì phiên và đăng xuất | Xác thực người sử dụng và cho phép truy cập các chức năng thuộc quyền hạn của tài khoản.
+UC03 | Khôi phục mật khẩu | Cho phép người dùng đặt lại mật khẩu thông qua email của tài khoản.
+UC04 | Quản lý hồ sơ cá nhân và đổi mật khẩu | Cập nhật thông tin cá nhân và thay đổi mật khẩu khi đang đăng nhập.
+UC05 | Xem và đánh dấu đã đọc thông báo | Giúp người dùng theo dõi các thông tin gửi đến tài khoản, nhất là nhắc nhở và kết quả xử lý báo cáo.
+UC06 | Tìm kiếm, lọc và xem chi tiết khóa học | Cung cấp thông tin để người dùng tìm hiểu và lựa chọn khóa học lập trình.
+UC07 | Tra cứu chứng chỉ công khai | Kiểm tra thông tin chứng chỉ hoàn thành do NextCode đã ghi nhận.
+UC08 | Đăng ký khóa học miễn phí | Ghi nhận học viên tham gia khóa miễn phí và khởi tạo tiến độ học tập.
+UC09 | Đặt mua khóa Pro và tạo yêu cầu thanh toán | Tạo đơn mua khóa có thu phí và cung cấp thông tin thanh toán đúng với số tiền của đơn.
+UC10 | Thanh toán và quản lý đơn hàng cá nhân | Theo dõi trạng thái đơn mua và cấp quyền học sau khi nhận kết quả thanh toán hợp lệ.
+UC11 | Học bài giảng và lưu tiến độ | Cung cấp nội dung học theo trình tự và lưu kết quả tham gia cho từng học viên.
+UC12 | Làm trắc nghiệm cuối bài | Kiểm tra kiến thức của bài học và xác định điều kiện hoàn thành đối với bài có trắc nghiệm.
+UC13 | Nhận, xem và tải chứng chỉ hoàn thành | Ghi nhận việc hoàn thành khóa học và cung cấp chứng chỉ có thể xem, in hoặc tra cứu.
+UC14 | Đánh giá và nhận xét khóa học | Thu thập đánh giá của người đã hoàn thành khóa và cung cấp thông tin tham khảo cho người tìm hiểu khóa học.
+UC15 | Thảo luận hỏi đáp tại bài giảng | Tổ chức câu hỏi và phản hồi ngay tại bài học để người tham gia theo dõi nội dung trao đổi.
+UC16 | Báo cáo bình luận hoặc đánh giá vi phạm | Tiếp nhận phản ánh về nội dung không phù hợp để người có trách nhiệm xem xét.
+UC17 | Tạo và quản lý thông tin khóa học | Khởi tạo khóa học, xác định học phí và phân công giảng viên chịu trách nhiệm nội dung.
+UC18 | Biên soạn chương, bài giảng và trắc nghiệm | Chuẩn bị và cập nhật nội dung dùng để cung cấp khóa học cho học viên.
+UC19 | Gửi duyệt và quản lý công bố khóa học | Kiểm soát việc chuyển khóa từ chuẩn bị nội dung sang cung cấp công khai cho học viên.
+UC20 | Theo dõi học viên và tiến độ theo khóa | Cung cấp thông tin về người tham gia và tình hình học tập trong từng khóa.
+UC21 | Xử lý báo cáo vi phạm | Xem xét phản ánh, xử lý nội dung vi phạm và thông báo kết quả cho người liên quan.
+UC22 | Quản lý đơn hàng và xác nhận thanh toán | Theo dõi đơn, giao dịch và số liệu doanh thu; xử lý xác nhận thủ công khi đã có căn cứ đối chiếu.
+UC23 | Quản lý người dùng và phân quyền | Quản lý tài khoản vận hành, phân công vai trò và kiểm soát trạng thái hoạt động của người dùng.
+UC24 | Tra cứu thông tin bằng chatbot | Tra cứu thông tin công khai và dữ liệu theo quyền bằng ngôn ngữ tự nhiên, có kiểm tra nguồn.
+UC25 | Quản lý chương trình và mã giảm giá | Quản lý chính sách, phát hành mã, trạng thái, xóa mềm và lịch sử áp dụng.
+[450] 1.2.6 Các trường hợp sử dụng bổ sung về chatbot và mã giảm giá
+[451] Hình 1.5 bổ sung hai trường hợp sử dụng mới vào nhóm chức năng cốt lõi ở các hình trước. UC24 phục vụ thông tin công khai cho khách và dữ liệu được phép theo tài khoản. UC25 thuộc quản trị viên. Học viên lựa chọn hoặc nhập mã trong UC09; hệ thống chỉ giữ lượt khi tạo đơn và đối chiếu khi xử lý thanh toán. Dịch vụ mô hình AI hỗ trợ UC24, còn kiểm tra quyền và dữ liệu vẫn do NextCode quyết định.
+[454] Hình 1.5 Use case bổ sung về chatbot và quản lý mã giảm giá
+[456] 1.3 Đặc tả các trường hợp sử dụng
+[457] Mỗi bảng đặc tả nêu tác nhân, mục đích, điều kiện thực hiện, luồng xử lý chính, những tình huống khác và kết quả. Luồng chính mô tả trường hợp thực hiện thành công. Những tình huống khác chỉ rõ cách xử lý khi dữ liệu hoặc điều kiện chưa phù hợp. Các bước được trình bày theo công việc người dùng nhìn thấy và kết quả hệ thống cần bảo đảm.
+[459] 1.3.1 Đăng ký tài khoản và xác thực email
+[461] Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email
+[462 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC01
+Tác nhân | Khách truy cập
+Mục đích | Tạo tài khoản học viên và xác nhận người đăng ký sử dụng được địa chỉ email đã cung cấp.
+Điều kiện | Người dùng có địa chỉ email và chưa có tài khoản đã kích hoạt bằng địa chỉ đó.
+Luồng chính | 1. Người dùng mở trang đăng ký, nhập họ tên, email, mật khẩu và xác nhận mật khẩu.
+2. Hệ thống kiểm tra dữ liệu và tình trạng email. Nếu hợp lệ, hệ thống tạo hoặc cập nhật tài khoản chờ xác thực.
+3. Hệ thống gửi mã xác thực dùng một lần đến email đã đăng ký.
+4. Người dùng nhập mã nhận được. Hệ thống kiểm tra mã, thời hạn và số lần nhập sai.
+5. Khi mã hợp lệ, hệ thống kích hoạt tài khoản học viên và xác thực phiên truy cập.
+Trường hợp khác | 1. Email đã có tài khoản hoạt động: yêu cầu sử dụng đăng nhập hoặc khôi phục mật khẩu.
+2. Dữ liệu thiếu hoặc mật khẩu không khớp: thông báo để người dùng sửa.
+3. Mã sai, hết hạn hoặc quá số lần thử: cho phép yêu cầu mã mới sau khoảng chờ.
+Kết quả | Tài khoản học viên được kích hoạt.
+[464] 1.3.2 Đăng nhập, duy trì phiên và đăng xuất
+[466] Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất
+[467 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC02
+Tác nhân | Người dùng có tài khoản
+Mục đích | Xác thực người sử dụng và cho phép truy cập các chức năng thuộc quyền hạn của tài khoản.
+Điều kiện | Tài khoản đã xác thực email và được phép hoạt động.
+Luồng chính | 1. Người dùng mở trang đăng nhập, nhập email và mật khẩu.
+2. Hệ thống kiểm tra thông tin và trạng thái tài khoản.
+3. Nếu hợp lệ, hệ thống tạo thông tin phiên truy cập và hiển thị các chức năng phù hợp với vai trò.
+4. Khi cần tiếp tục phiên, ứng dụng sử dụng thông tin làm mới phiên còn hợp lệ để xác thực lại.
+5. Khi người dùng đăng xuất, hệ thống thu hồi thông tin làm mới phiên tương ứng và xóa trạng thái đăng nhập trên trình duyệt.
+Trường hợp khác | 1. Email hoặc mật khẩu sai: từ chối đăng nhập và yêu cầu kiểm tra lại.
+2. Tài khoản chưa xác thực hoặc bị khóa: thông báo trạng thái và không cấp phiên truy cập.
+3. Phiên không thể làm mới: yêu cầu đăng nhập lại.
+Kết quả | Người dùng truy cập được chức năng theo quyền. Đăng xuất kết thúc phiên đang sử dụng và giữ lại dữ liệu học tập đã lưu.
+[469] 1.3.3 Khôi phục mật khẩu
+[471] Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu
+[472 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC03
+Tác nhân | Người dùng quên mật khẩu
+Mục đích | Cho phép người dùng đặt lại mật khẩu thông qua email của tài khoản.
+Điều kiện | Người dùng còn truy cập được email gắn với tài khoản.
+Luồng chính | 1. Người dùng chọn chức năng quên mật khẩu và nhập email.
+2. Hệ thống tiếp nhận yêu cầu. Với tài khoản đủ điều kiện, hệ thống gửi mã xác thực đến email.
+3. Người dùng nhập mã và mật khẩu mới cùng phần xác nhận mật khẩu.
+4. Hệ thống kiểm tra mã và dữ liệu mật khẩu, sau đó lưu mật khẩu mới và đánh dấu mã đã sử dụng.
+5. Hệ thống thu hồi thông tin làm mới phiên cũ. Người dùng đăng nhập lại bằng mật khẩu mới.
+Trường hợp khác | 1. Email không chính xác: hệ thống hiển thị thông báo lỗi khi địa chỉ email không đúng định dạng hoặc không hợp lệ.
+2. Mã sai, hết hạn, đã dùng hoặc vượt số lần thử: không thay đổi mật khẩu.
+3. Mật khẩu không đạt yêu cầu hoặc xác nhận không khớp: yêu cầu nhập lại.
+Kết quả | Tài khoản sử dụng mật khẩu mới.
+[474] 1.3.4 Quản lý hồ sơ cá nhân và đổi mật khẩu
+[476] Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân và đổi mật khẩu
+[477 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC04
+Tác nhân | Học viên, giảng viên, quản trị viên
+Mục đích | Cập nhật thông tin cá nhân và thay đổi mật khẩu khi đang đăng nhập.
+Điều kiện | Người dùng đã đăng nhập và thao tác trên hồ sơ của mình.
+Luồng chính | 1. Người dùng mở trang hồ sơ để xem thông tin hiện tại.
+2. Người dùng chỉnh sửa thông tin được phép như họ tên, ngày sinh, nghề nghiệp, lĩnh vực quan tâm hoặc ảnh đại diện.
+3. Hệ thống kiểm tra dữ liệu và lưu các thay đổi hợp lệ.
+4. Nếu đổi mật khẩu, người dùng nhập mật khẩu hiện tại, mật khẩu mới và phần xác nhận lại mật khẩu mới.
+5. Hệ thống xác minh mật khẩu hiện tại, cập nhật mật khẩu mới và thu hồi thông tin làm mới phiên cũ.
+Trường hợp khác | 1. Dữ liệu hoặc tệp ảnh không hợp lệ: thông báo lỗi và chưa lưu phần dữ liệu đó.
+2. Mật khẩu hiện tại sai hoặc xác nhận mật khẩu mới không khớp: từ chối đổi mật khẩu.
+3. Yêu cầu sửa thông tin ngoài phạm vi cá nhân như vai trò tài khoản: không được thực hiện bằng chức năng hồ sơ.
+Kết quả | Thông tin hợp lệ được cập nhật. Việc phân quyền vẫn do chức năng quản trị người dùng thực hiện.
+[479] 1.3.5 Xem và đánh dấu đã đọc thông báo
+[481] Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo
+[482 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC05
+Tác nhân | Học viên, giảng viên, quản trị viên
+Mục đích | Giúp người dùng theo dõi các thông tin gửi đến tài khoản, nhất là nhắc nhở và kết quả xử lý báo cáo.
+Điều kiện | Người dùng đã đăng nhập.
+Luồng chính | 1. Người dùng mở khu vực thông báo trên thanh điều hướng.
+2. Hệ thống lấy các thông báo thuộc tài khoản và số thông báo chưa đọc.
+3. Người dùng xem nội dung, thời điểm gửi và thông tin liên quan đến khóa học hoặc bài học nếu có.
+4. Người dùng chọn đánh dấu tất cả đã đọc. Hệ thống cập nhật các thông báo của tài khoản và hiển thị lại số chưa đọc.
+Trường hợp khác | 1. Chưa có thông báo: hiển thị trạng thái danh sách trống.
+
+Kết quả | Người dùng xem được thông báo của mình và trạng thái đã đọc được lưu. Không thay đổi thông báo của tài khoản khác.
+[484] 1.3.6 Tìm kiếm, lọc và xem chi tiết khóa học
+[486] Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học
+[487 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC06
+Tác nhân | Khách truy cập, học viên, giảng viên, quản trị viên
+Mục đích | Cung cấp thông tin để người dùng tìm hiểu và lựa chọn khóa học lập trình.
+Điều kiện | Khóa học được xét duyệt và đang công bố để xuất hiện trong danh sách công khai.
+Luồng chính | 1. Người dùng mở trang chủ hoặc danh sách khóa học.
+2. Người dùng nhập từ khóa, chọn điều kiện lọc hoặc cách sắp xếp.
+3. Hệ thống trả về danh sách phù hợp, kèm thông tin phân trang.
+4. Người dùng chọn một khóa để xem mô tả, giảng viên, loại khóa, học phí, nội dung chương và bài cùng các đánh giá được hiển thị.
+5. Từ trang chi tiết, người dùng có thể chuyển sang đăng nhập, đăng ký học hoặc mua khóa tùy tình trạng tài khoản và loại khóa.
+Trường hợp khác | 1. Không có kết quả phù hợp: thông báo để người dùng thay đổi điều kiện tìm kiếm.
+2. Khóa không tồn tại hoặc không còn công bố: không hiển thị như khóa đang mở đăng ký.
+Kết quả | Người dùng nhận được thông tin giới thiệu khóa học. Dữ liệu công khai không cung cấp toàn bộ nội dung dành cho người có quyền học.
+[489] 1.3.7 Tra cứu chứng chỉ công khai
+[491] Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai
+[492 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC07
+Tác nhân | Người có nhu cầu tra cứu
+Mục đích | Kiểm tra thông tin chứng chỉ hoàn thành do NextCode đã ghi nhận.
+Điều kiện | Người tra cứu có mã chứng chỉ hoặc đường dẫn tra cứu tương ứng.
+Luồng chính | 1. Người dùng mở trang tra cứu chứng chỉ, nhập mã hoặc truy cập đường dẫn có sẵn mã.
+2. Hệ thống chuẩn hóa mã được nhập và tìm chứng chỉ tương ứng.
+3. Nếu tìm thấy, hệ thống hiển thị thông tin người nhận, khóa học, thời điểm cấp và tình trạng chứng chỉ.
+Trường hợp khác | 1. Mã trống hoặc không tồn tại: thông báo để người dùng kiểm tra lại.
+2. Thông tin không thể tải do lỗi kết nối: cho phép thực hiện lại việc tra cứu.
+Kết quả | Người dùng biết thông tin chứng chỉ đã được lưu.
+[494] 1.3.8 Đăng ký khóa học miễn phí
+[496] Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí
+[497 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC08
+Tác nhân | Học viên
+Mục đích | Ghi nhận học viên tham gia khóa miễn phí và khởi tạo tiến độ học tập.
+Điều kiện | Học viên đã đăng nhập; khóa học miễn phí đang công bố và có bài học.
+Luồng chính | 1. Học viên mở trang chi tiết và chọn đăng ký học.
+2. Hệ thống kiểm tra khóa học, loại khóa và việc tham gia trước đó của học viên.
+3. Nếu đủ điều kiện, hệ thống tạo bản đăng ký gắn học viên với khóa học và khởi tạo tiến độ ban đầu.
+4. Hệ thống mở bài đầu tiên. Học viên có thể vào phòng học hoặc xem khóa trong danh sách của mình.
+Trường hợp khác | 1. Học viên đã tham gia: không tạo thêm bản đăng ký cho cùng khóa học.
+2. Khóa có thu phí: yêu cầu chuyển sang quy trình mua khóa.
+3. Khóa không công bố hoặc chưa có bài học: chưa cho bắt đầu học.
+Kết quả | Học viên được tham gia khóa miễn phí, với tiến độ riêng và bài đầu tiên có thể truy cập.
+[499] 1.3.9 Đặt mua khóa Pro và tạo yêu cầu thanh toán
+[501] Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán
+[502 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC09
+Tác nhân | Học viên
+Mục đích | Tạo đơn mua khóa có thu phí và cung cấp thông tin thanh toán đúng với số tiền của đơn.
+Điều kiện | Học viên đã đăng nhập; khóa Pro đang công bố và học viên chưa có quyền tham gia khóa đó.
+Luồng chính | 1. Học viên chọn mua khóa và xem thông tin học phí.
+2. Học viên chọn mã được gợi ý hoặc nhập mã; máy chủ kiểm tra hiệu lực, điều kiện khóa, người dùng và lượt còn lại để tính số tiền. Xem trước chưa giữ lượt.
+3. Học viên xác nhận đặt mua. Hệ thống lấy giá từ dữ liệu khóa học và kiểm tra các đơn đang chờ của cùng học viên, khóa học.
+4. Hệ thống sử dụng lại đơn chờ phù hợp hoặc tạo đơn mới, lưu chính sách và giữ lượt mã khi có; sau đó yêu cầu payOS tạo liên kết và QR. Đổi mã cần xử lý đơn chờ cũ trước khi tạo yêu cầu mới.
+5. Website hiển thị mã đơn, số tiền, nội dung chuyển khoản và thời hạn thanh toán.
+Trường hợp khác | 1. Mã giảm giá không hợp lệ: thông báo lý do và yêu cầu kiểm tra hoặc bỏ mã.
+2. Đã sở hữu khóa học: không tạo thêm đơn mua cho cùng quyền học.
+3. Không giữ được lượt hoặc không tạo xong yêu cầu thanh toán: thông báo lỗi, xử lý đóng đơn và trả lượt đang giữ theo điều kiện; chưa cấp quyền học.
+Kết quả | Có đơn chờ thanh toán gắn với đúng học viên và khóa học. Việc tạo đơn chưa đồng nghĩa đã thanh toán.
+[504] 1.3.10 Thanh toán và quản lý đơn hàng cá nhân
+[506] Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân
+[507 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC10
+Tác nhân | Học viên
+Mục đích | Theo dõi trạng thái đơn mua và cấp quyền học sau khi nhận kết quả thanh toán hợp lệ.
+Điều kiện | Học viên đã đăng nhập và có đơn hàng thuộc tài khoản của mình.
+Luồng chính | 1. Học viên mở đơn và thực hiện chuyển khoản theo mã QR hoặc thông tin thanh toán của đơn.
+2. Hệ thống tiếp nhận thông báo từ payOS hoặc chủ động kiểm tra lại trạng thái qua dịch vụ thanh toán.
+3. Hệ thống đối chiếu mã đơn, kết quả và số tiền. Với thông báo thanh toán gửi đến hệ thống, chữ ký xác thực cũng được kiểm tra.
+4. Khi kết quả hợp lệ, hệ thống lưu giao dịch, ghi nhận đơn hoàn tất và tạo quyền tham gia khóa học.
+5. Học viên xem hai danh sách riêng Đơn hàng và Lịch sử giao dịch, tìm kiếm, lọc khoảng ngày và phân trang; có thể mở chi tiết, đồng bộ hoặc hủy đơn chờ theo điều kiện.
+Trường hợp khác | 1. Chưa có kết quả xác nhận hoặc số tiền chưa đủ: chưa cấp quyền học; cho phép kiểm tra lại.
+2. Đơn hủy hoặc hết hạn: hiển thị đúng trạng thái. Tiền đến sau khi lượt mã đã được trả được ghi nhận để đối soát, chưa tự cấp quyền; đặt mua lại tạo đơn mới hoặc tiếp tục đơn chờ còn phù hợp.
+3. Yêu cầu xem đơn của người khác hoặc hủy đơn đã hoàn tất: bị từ chối.
+Kết quả | Trạng thái đơn phản ánh kết quả đã ghi nhận. Thanh toán đủ điều kiện dẫn đến quyền học; giao dịch cần đối soát được ghi rõ và việc kiểm tra lại không tạo quyền tham gia trùng.
+[509] 1.3.11 Học bài giảng và lưu tiến độ
+[511] Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ
+[512 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC11
+Tác nhân | Học viên; giảng viên và quản trị viên có chế độ xem thử
+Mục đích | Cung cấp nội dung học theo trình tự và lưu kết quả tham gia cho từng học viên.
+Điều kiện | Học viên có quyền tham gia khóa đang công bố; bài được chọn đã được mở.
+Luồng chính | 1. Học viên mở khóa đã tham gia và chọn bài được phép học.
+2. Hệ thống trả về video, bài đọc, tài liệu và những nội dung bổ sung của bài nếu có.
+3. Trong quá trình học, ứng dụng gửi thông tin tiến độ để lưu vị trí đang học và thời lượng đã xem.
+4. Bài có video cần đạt ít nhất 60% thời lượng xem được ghi nhận; bài đọc không có video sử dụng thao tác xác nhận hoàn thành. Nếu bài không có trắc nghiệm, đạt điều kiện nội dung thì hoàn thành. Nếu có trắc nghiệm, cần đạt thêm UC12: đúng câu duy nhất hoặc đạt ít nhất 70% số câu khi có từ hai câu trở lên.
+5. Hệ thống cập nhật tiến độ khóa và mở bài kế tiếp. Khi quay lại, học viên có thể tiếp tục nội dung đã học dở.
+Trường hợp khác | 1. Chưa tham gia khóa hoặc bài còn khóa: từ chối truy cập và nêu điều kiện cần thực hiện.
+2. Bài có trắc nghiệm: cần hoàn thành thêm UC12 trước khi bài được ghi nhận hoàn tất.
+3. Giảng viên xem thử trong khóa phụ trách và quản trị viên xem thử: không ghi thành tích hoặc cấp chứng chỉ như học viên cũng như không cần phải hoàn thành các điều kiện để qua bài giảng mới.
+Kết quả | Tiến độ được lưu riêng cho học viên. Hoàn thành một bài làm thay đổi tiến độ và quyền mở bài tiếp theo theo quy tắc của khóa học.
+[514] 1.3.12 Làm trắc nghiệm cuối bài
+[516] Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài
+[517 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC12
+Tác nhân | Học viên
+Mục đích | Kiểm tra kiến thức của bài học và xác định điều kiện hoàn thành đối với bài có trắc nghiệm.
+Điều kiện | Học viên có quyền học bài; bài có câu hỏi trắc nghiệm. Nếu có video, học viên đã đạt điều kiện xem.
+Luồng chính | 1. Học viên mở phần trắc nghiệm và chọn câu trả lời cho các câu hỏi.
+2. Học viên nộp bài. Hệ thống kiểm tra danh sách câu hỏi và lựa chọn trả lời.
+3. Máy chủ đối chiếu câu trả lời, lưu kết quả và xác định số câu đúng cùng mức đạt.
+4. Hệ thống hiển thị kết quả. Nếu đạt, hệ thống hoàn thành bài và cập nhật tiến độ khóa.
+5. Bài kế tiếp được mở khi còn bài. Nếu đây là phần cuối cần hoàn thành, hệ thống ghi nhận hoàn thành khóa.
+Trường hợp khác | 1. Thiếu câu trả lời, câu bị gửi trùng hoặc lựa chọn không hợp lệ: từ chối nộp và yêu cầu sửa.
+2. Chưa đạt điều kiện xem video: chưa cho làm trắc nghiệm.
+3. Kết quả chưa đạt: bài chưa hoàn thành và học viên có thể ôn lại, làm lại.
+Kết quả | Kết quả trắc nghiệm được lưu và mở bài giảng mới khi đạt đủ điều kiện.
+[519] 1.3.13 Nhận, xem và tải chứng chỉ hoàn thành
+[521] Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành
+[522 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC13
+Tác nhân | Học viên
+Mục đích | Ghi nhận hoàn thành khóa học và cung cấp chứng chỉ có thể xem, tải PDF hoặc tra cứu bằng mã.
+Điều kiện | Học viên đã hoàn thành toàn bộ bài học theo các điều kiện của khóa.
+Luồng chính | 1. Sau khi đủ điều kiện, hệ thống ghi nhận khóa đã hoàn thành.
+2. Hệ thống tạo chứng chỉ gắn với học viên và khóa học nếu chưa có chứng chỉ tương ứng.
+3. Học viên mở chứng chỉ từ kết quả hoàn thành hoặc danh sách chứng chỉ trong hồ sơ.
+4. Website hiển thị chứng chỉ, mã và liên kết tra cứu. Học viên tải PDF một trang theo chiều ngang do trình duyệt tạo từ dữ liệu chứng chỉ.
+Trường hợp khác | 1. Chưa hoàn thành khóa: chưa cấp chứng chỉ.
+2. Đã có chứng chỉ cho học viên và khóa học: sử dụng bản đã lưu, không tạo thêm chỉ vì truy cập lại.
+3. Người khác cần kiểm tra thông tin: sử dụng chức năng tra cứu công khai UC07.
+Kết quả | Học viên có chứng chỉ hoàn thành và mã tra cứu. Chứng chỉ ghi nhận kết quả trong phạm vi điều kiện của NextCode.
+[524] 1.3.14 Đánh giá và nhận xét khóa học
+[526] Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học
+[527 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC14
+Tác nhân | Học viên
+Mục đích | Thu thập đánh giá của người đã hoàn thành khóa và cung cấp thông tin tham khảo cho người tìm hiểu khóa học.
+Điều kiện | Học viên đã hoàn thành khóa hoặc đã có đánh giá được phép chỉnh sửa của chính mình.
+Luồng chính | 1. Học viên mở phần đánh giá khóa học.
+2. Học viên chọn từ 1 đến 5 sao và có thể nhập nhận xét.
+3. Hệ thống kiểm tra điều kiện đánh giá, tình trạng đánh giá cũ và quyền gửi nhận xét.
+4. Nếu hợp lệ, hệ thống tạo hoặc cập nhật đánh giá duy nhất của học viên đối với khóa.
+5. Hệ thống tính lại thống kê từ các đánh giá đang hiển thị và cập nhật thông tin khóa học.
+Trường hợp khác | 1. Học viên chưa hoàn thành khóa học thì không thể đánh giá khóa học đó.
+2. Đánh giá đã bị ẩn do vi phạm: không được sửa để đưa trở lại hiển thị.
+3. Học viên đang bị cấm bình luận không được gửi nhận xét bằng chữ; nếu vẫn đủ điều kiện thì có thể gửi điểm sao không kèm nhận xét.
+Kết quả | Đánh giá hợp lệ được lưu. Điểm tổng hợp chỉ sử dụng các đánh giá được hiển thị.
+[529] 1.3.15 Thảo luận hỏi đáp tại bài giảng
+[531] Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng

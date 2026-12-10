@@ -1,0 +1,215 @@
+[532 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC15
+Tác nhân | Học viên, giảng viên, quản trị viên
+Mục đích | Tổ chức câu hỏi và phản hồi ngay tại bài học để người tham gia theo dõi nội dung trao đổi.
+Điều kiện | Người dùng đã đăng nhập và có quyền tham gia khu vực hỏi đáp của bài.
+Luồng chính | 1. Người dùng mở phần hỏi đáp của bài học và xem các bình luận đang hiển thị.
+2. Người dùng nhập câu hỏi mới hoặc chọn phản hồi một bình luận.
+3. Hệ thống kiểm tra quyền truy cập, nội dung và tình trạng hạn chế bình luận rồi lưu phản hồi hợp lệ.
+4. Người tham gia có thể nhấn thích hoặc bỏ thích trên bình luận.
+5. Tác giả có thể xóa nội dung của mình; giảng viên phụ trách và quản trị viên thực hiện các thao tác quản lý trong phạm vi được phép.
+Trường hợp khác | 1. Học viên chưa tham gia khóa học hoặc bị hạn chế do vi phạm tiêu chuẩn cộng đồng của hệ thống thì không thể tham gia bình luận/hỏi đáp.
+2. Nội dung trống, phản hồi không thuộc bài hoặc người gửi đang bị hạn chế: từ chối thao tác.
+3. Đối với giảng viên khi tham gia hỏi đáp: đối với khóa học của bản thân giảng viên đó chỉ thì hiển thị tag tác giả; đối với khóa học của giảng viên khác sẽ hiển thị tag giảng viên đồng thời chỉ được tham gia khi khóa đang công bố và không có quyền điều phối như giảng viên phụ trách.
+Kết quả | Câu hỏi, phản hồi và lượt thích được gắn với đúng bài học. Người sử dụng theo dõi được trao đổi theo ngữ cảnh học tập.
+[534] 1.3.16 Báo cáo bình luận hoặc đánh giá vi phạm
+[536] Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm
+[537 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC16
+Tác nhân | Người dùng có quyền báo cáo nội dung
+Mục đích | Tiếp nhận phản ánh về nội dung không phù hợp để người có trách nhiệm xem xét.
+Điều kiện | Người dùng đã đăng nhập; nội dung được báo cáo tồn tại và thuộc phạm vi được phép báo cáo.
+Luồng chính | 1. Người dùng chọn báo cáo tại bình luận hoặc đánh giá khóa học.
+2. Người dùng chọn hoặc nhập lý do và gửi báo cáo.
+3. Hệ thống kiểm tra nội dung, quyền của người báo cáo và các báo cáo đã gửi.
+4. Báo cáo hợp lệ được lưu, gắn với nội dung, người viết và khóa học liên quan.
+5. Hệ thống đưa báo cáo đến phạm vi xử lý của giảng viên phụ trách hoặc quản trị viên theo quy tắc phân tuyến.
+Trường hợp khác | 1. Nội dung không tồn tại hoặc không còn đủ điều kiện báo cáo: thông báo và chưa tạo báo cáo.
+2. Người dùng gửi lặp báo cáo đang còn hiệu lực cho cùng nội dung: không tiếp nhận như một vụ việc độc lập mới.
+3. Người gửi không có quyền với nội dung: từ chối yêu cầu.
+Kết quả | Báo cáo được ghi nhận để xem xét trong UC21. Việc gửi báo cáo chưa tự động kết luận nội dung vi phạm.
+[539] 1.3.17 Tạo và quản lý thông tin khóa học
+[541] Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học
+[542 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC17
+Tác nhân | Quản trị viên
+Mục đích | Khởi tạo khóa học, xác định học phí và phân công giảng viên chịu trách nhiệm nội dung.
+Điều kiện | Quản trị viên đã đăng nhập; giảng viên được chọn có tài khoản đang hoạt động.
+Luồng chính | 1. Quản trị viên mở khu vực quản lý khóa học và chọn tạo khóa mới.
+2. Quản trị viên nhập tên, mô tả, loại miễn phí hoặc Pro, trình độ, học phí và các thông tin giới thiệu cần thiết.
+3. Quản trị viên chọn giảng viên phụ trách rồi gửi thông tin.
+4. Hệ thống kiểm tra dữ liệu và tạo khóa ở trạng thái nháp.
+5. Khi cần, quản trị viên sửa thông tin, đổi người phụ trách hoặc xóa khóa trong trạng thái được cho phép.
+Trường hợp khác | 1. Giá không phù hợp với loại khóa hoặc giảng viên không hợp lệ: chưa lưu và thông báo để sửa.
+2. Khóa đang công bố hoặc chờ duyệt: không được xóa bằng thao tác xóa khóa; chỉ khóa nháp hoặc đang ẩn mới đủ điều kiện.
+3. Giảng viên tự yêu cầu tạo khóa hoặc sửa thông tin nền: bị từ chối do không đúng quyền.
+Kết quả | Khóa học có thông tin ban đầu và người phụ trách. Nội dung mới tạo chưa xuất hiện trong danh sách công khai.
+[544] 1.3.18 Biên soạn chương, bài giảng và trắc nghiệm
+[546] Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm
+[547 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC18
+Tác nhân | Giảng viên được phân công, quản trị viên
+Mục đích | Chuẩn bị và cập nhật nội dung dùng để cung cấp khóa học cho học viên.
+Điều kiện | Người dùng đã đăng nhập và có quyền biên soạn khóa. Trạng thái khóa cho phép chỉnh sửa theo vai trò.
+Luồng chính | 1. Người biên soạn mở khóa học và xem cấu trúc chương, bài hiện có.
+2. Người biên soạn thêm, sửa, xóa hoặc sắp xếp chương và bài giảng.
+3. Người biên soạn cung cấp video, nội dung đọc, tài liệu, ghi chép hoặc tóm tắt theo nhu cầu của bài.
+4. Nếu có kiểm tra, người biên soạn tạo câu hỏi trắc nghiệm, các lựa chọn, đáp án đúng và phần giải thích.
+5. Hệ thống kiểm tra dữ liệu và lưu nội dung. Người phụ trách có thể xem thử cách bài học hiển thị trước khi gửi duyệt.
+Trường hợp khác | 1. Giảng viên không phụ trách khóa: không được sửa nội dung.
+2. Thứ tự chương, bài bị thiếu hoặc trùng, tệp không được hỗ trợ hay câu hỏi không hợp lệ: từ chối phần cập nhật.
+3. Giảng viên sửa nội dung khóa đã công bố: khóa được đưa về nháp để chuẩn bị xét duyệt lại.
+Kết quả | Nội dung được lưu theo đúng chương, bài và thứ tự. Chỉnh sửa của giảng viên tuân theo phạm vi phân công và quy trình công bố.
+[549] 1.3.19 Gửi duyệt và quản lý công bố khóa học
+[551] Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học
+[552 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC19
+Tác nhân | Giảng viên được phân công, quản trị viên
+Mục đích | Kiểm soát việc chuyển khóa từ chuẩn bị nội dung sang cung cấp công khai cho học viên.
+Điều kiện | Người dùng có quyền với khóa; trạng thái hiện tại phù hợp với thao tác được chọn.
+Luồng chính | 1. Người biên soạn hoàn thiện khóa nháp và chọn gửi duyệt.
+2. Hệ thống kiểm tra điều kiện bắt buộc. Nếu đạt, khóa chuyển sang chờ duyệt.
+3. Quản trị viên xem nội dung và chọn phê duyệt hoặc từ chối kèm lý do.
+4. Phê duyệt hợp lệ đưa khóa sang trạng thái công bố; từ chối đưa khóa về nháp để chỉnh sửa.
+5. Khi cần, người biên soạn thu hồi khóa đang chờ duyệt; quản trị viên ẩn khóa đang công bố hoặc cho hiển thị lại khóa đang ẩn sau kiểm tra.
+Trường hợp khác | 1. Chưa có đủ thông tin bắt buộc, chưa có chương hoặc chương chưa có bài: không cho gửi duyệt.
+2. Giảng viên yêu cầu phê duyệt hoặc ẩn khóa: từ chối do không đúng quyền.
+3. Trạng thái đã thay đổi hoặc lý do từ chối không hợp lệ: yêu cầu kiểm tra lại trước khi tiếp tục.
+Kết quả | Khóa học có trạng thái công bố rõ ràng. Chỉ khóa đã được duyệt và đang công bố mới xuất hiện trong danh sách công khai.
+[554] 1.3.20 Theo dõi học viên và tiến độ theo khóa
+[556] Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa
+[557 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC20
+Tác nhân | Giảng viên được phân công, quản trị viên
+Mục đích | Cung cấp thông tin về người tham gia và tình hình học tập trong từng khóa.
+Điều kiện | Người dùng đã đăng nhập và có quyền theo dõi khóa học.
+Luồng chính | 1. Người dùng mở danh sách học viên từ khóa học cần theo dõi.
+2. Hệ thống kiểm tra quyền và tìm các bản đăng ký của khóa.
+3. Người dùng tìm hoặc lọc danh sách theo những điều kiện được cung cấp.
+4. Hệ thống hiển thị học viên, thời điểm tham gia, tiến độ, trạng thái học và thông tin hoàn thành hoặc chứng chỉ nếu có.
+Trường hợp khác | 1. Giảng viên không phụ trách khóa không thể xem danh sách học viên.
+2. Khóa chưa có học viên hoặc không có kết quả theo bộ lọc: hiển thị danh sách trống.
+Kết quả | Người phụ trách theo dõi được học viên trong phạm vi của mình. Xem danh sách không tự thay đổi tiến độ hoặc kết quả học tập.
+[559] 1.3.21 Xử lý báo cáo vi phạm
+[561] Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm
+[562 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC21
+Tác nhân | Giảng viên phụ trách, quản trị viên
+Mục đích | Xem xét phản ánh, xử lý nội dung vi phạm và thông báo kết quả cho người liên quan.
+Điều kiện | Người xử lý đã đăng nhập; báo cáo còn chờ xử lý và thuộc thẩm quyền.
+Luồng chính | 1. Người xử lý mở danh sách báo cáo, xem nội dung bị phản ánh và thông tin liên quan.
+2. Giảng viên xử lý trong khóa phụ trách bằng cách bỏ qua, ẩn nội dung và nhắc nhở, hoặc chuyển lên quản trị viên.
+3. Quản trị viên xem xét các trường hợp thuộc thẩm quyền và có thể áp dụng hạn chế tài khoản theo quy tắc xử lý.
+4. Hệ thống lưu người xử lý, thời điểm, ghi chú và kết quả, đồng thời cập nhật những báo cáo đang mở cùng trỏ đến nội dung đó.
+5. Hệ thống gửi thông báo kết quả hoặc nhắc nhở cho các tài khoản liên quan. Nếu ẩn đánh giá, điểm tổng hợp khóa học được tính lại.
+Trường hợp khác | 1. Báo cáo đã xử lý hoặc không thuộc phạm vi: từ chối thao tác.
+2. Giảng viên không được áp dụng hình phạt tài khoản hoặc xử lý báo cáo đã chuyển cấp.
+3. Quản trị viên là tuyến cuối nên không chuyển cấp tiếp; không áp dụng hình phạt cho tài khoản quản trị viên.
+Kết quả | Báo cáo có kết quả được lưu và nội dung có trạng thái phù hợp. Việc hạn chế tài khoản chỉ thuộc quyền quản trị viên.
+[564] 1.3.22 Quản lý đơn hàng và xác nhận thanh toán
+[566] Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán
+[567 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC22
+Tác nhân | Quản trị viên; payOS phối hợp
+Mục đích | Theo dõi đơn, giao dịch và số liệu doanh thu; xử lý xác nhận thủ công khi đã có căn cứ đối chiếu.
+Điều kiện | Quản trị viên đã đăng nhập. Xác nhận thủ công áp dụng cho đơn chờ hoặc hết hạn theo điều kiện của chức năng.
+Luồng chính | 1. Quản trị viên mở danh sách đơn hàng và sử dụng bộ lọc để tìm đơn cần kiểm tra.
+2. Hệ thống hiển thị thông tin đơn, học viên, khóa học, số tiền, trạng thái và giao dịch đã ghi nhận.
+3. Quản trị viên có thể yêu cầu đồng bộ lại trạng thái từ payOS.
+4. Nếu đã đối chiếu được khoản thanh toán nhưng cần xử lý thủ công, quản trị viên chọn xác nhận đơn.
+5. Hệ thống lưu giao dịch, phương thức và dữ liệu người xác nhận. Khi đủ điều kiện, đơn được hoàn tất và cấp quyền học; nếu lượt mã đã được trả, hệ thống giữ lý do cần đối soát và chưa tự cấp quyền.
+Trường hợp khác | 1. Chưa có căn cứ thanh toán phù hợp: không thực hiện xác nhận thủ công.
+2. Đơn đã hoàn tất: không tạo thêm quyền học; đơn đã hủy không được xác nhận theo luồng thủ công này.
+Kết quả | Đơn được theo dõi và có căn cứ xử lý.
+[569] 1.3.23 Quản lý người dùng và phân quyền
+[571] Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền
+[572 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC23
+Tác nhân | Quản trị viên
+Mục đích | Quản lý tài khoản vận hành, phân công vai trò và kiểm soát trạng thái hoạt động của người dùng.
+Điều kiện | Quản trị viên đã đăng nhập và tài khoản đích tồn tại đối với thao tác cập nhật.
+Luồng chính | 1. Quản trị viên mở danh sách người dùng, tìm theo thông tin hoặc bộ lọc.
+2. Khi cần tạo tài khoản, quản trị viên nhập thông tin, mật khẩu và vai trò được phân công. Hệ thống kiểm tra email và tạo tài khoản hoạt động.
+3. Với tài khoản có sẵn, quản trị viên xem thông tin và chọn thay đổi vai trò hoặc khóa, mở khóa.
+4. Hệ thống kiểm tra quyền, ràng buộc và dữ liệu trước khi cập nhật.
+5. Khi vai trò thay đổi hoặc tài khoản bị khóa, hệ thống thu hồi thông tin làm mới phiên liên quan.
+Trường hợp khác | 1. Email đã tồn tại hoặc dữ liệu không hợp lệ: chưa tạo tài khoản mới.
+2. Quản trị viên không được phép tự thay đổi quyền hạn hoặc khóa chính tài khoản mà mình đang đăng nhập.
+3. Người dùng không có quyền quản trị: hệ thống từ chối truy cập và không cho phép sử dụng các chức năng dành riêng cho quản trị viên. 
+Kết quả | Tài khoản được tạo hoặc cập nhật theo phân công. Người dùng không tự thay đổi vai trò thông qua hồ sơ cá nhân.
+[574] 1.3.24 Tra cứu thông tin bằng chatbot
+[576] Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot
+[577 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC24
+Tác nhân | Khách truy cập; người đã đăng nhập theo quyền tài khoản; dịch vụ mô hình AI phối hợp.
+Mục đích | Tra cứu thông tin NextCode, khóa học và dữ liệu được phép bằng ngôn ngữ tự nhiên, kèm nguồn hoặc liên kết phù hợp.
+Điều kiện | Chức năng tra cứu dữ liệu cần mô hình có cấu hình AI hợp lệ; dữ liệu riêng yêu cầu tài khoản hoạt động và quyền tương ứng.
+Luồng chính | 1. Người dùng mở cửa sổ chatbot, nhập câu hỏi và gửi.
+2. Máy chủ xác định khách hoặc xác thực tài khoản, kiểm tra phạm vi yêu cầu.
+3. Hệ thống truy xuất hướng dẫn đã duyệt hoặc dữ liệu công khai, cá nhân hay tổng hợp theo quyền.
+4. Hệ thống kiểm chứng bằng chứng và đọc lại dữ liệu cần thiết trước khi trả kết quả.
+5. Giao diện hiển thị trạng thái xử lý, nội dung, nguồn và liên kết điều hướng khi có; người dùng có thể hỏi tiếp theo ngữ cảnh.
+Trường hợp khác | 1. Khách hỏi dữ liệu riêng: yêu cầu đăng nhập; token được gửi nhưng không hợp lệ bị từ chối, không chuyển thành khách.
+2. Yêu cầu thay đổi dữ liệu, lấy thông tin ngoài quyền hoặc ngoài phạm vi: từ chối.
+3. Không có kết quả hoặc không xác định được khóa: thông báo đúng trạng thái, có thể đề nghị làm rõ hoặc gợi ý khóa liên quan có thật.
+4. Lỗi, quá thời gian hoặc người dùng dừng: kết thúc với trạng thái tương ứng; chỉ chuyển provider dự phòng trong trường hợp được phép.
+Kết quả | Người dùng nhận thông tin có căn cứ trong phạm vi quyền. Tra cứu không thay đổi dữ liệu học tập, đơn hàng hay quản trị.
+[579] 1.3.25 Quản lý chương trình và mã giảm giá
+[581] Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá
+[582 TABLE]
+Nội dung | Đặc tả
+Mã trường hợp | UC25
+Tác nhân | Quản trị viên.
+Mục đích | Quản lý chính sách giảm giá, phát hành mã và theo dõi lượt áp dụng gắn với đơn hàng.
+Điều kiện | Quản trị viên đã đăng nhập; chương trình hoặc mã cần cập nhật tồn tại và đáp ứng điều kiện của thao tác.
+Luồng chính | 1. Quản trị viên tạo chương trình, khai báo loại và mức giảm, thời hạn, phạm vi khóa, điều kiện giá trị đơn và giới hạn theo học viên.
+2. Hệ thống kiểm tra chính sách; quản trị viên tạo mã con dùng chung, mã không công khai hoặc gán mã riêng cho học viên. Có thể sinh hàng loạt và tải danh sách CSV.
+3. Hệ thống khóa chính sách khi phát hành mã; quản trị viên kích hoạt, tạm dừng hoặc kết thúc chương trình, bật hoặc tắt mã.
+4. Quản trị viên xem số lượt giữ, đã dùng của từng mã và lịch sử áp dụng trong chương trình.
+5. Khi cần, quản trị viên xóa mềm hoặc khôi phục chương trình, mã và kiểm tra trạng thái trước khi sử dụng lại.
+Trường hợp khác | 1. Mã trùng, thời hạn sai, mức giảm không hợp lệ hoặc người nhận không phù hợp: từ chối và thông báo lỗi.
+2. Chương trình đã phát hành mã: không cho sửa chính sách đã khóa; cần chính sách khác thì tạo chương trình mới.
+3. Chương trình đã xóa: không tạo mã hoặc nhận lượt mới; phải khôi phục chương trình trước khi khôi phục mã con.
+4. Xóa mềm không xóa lịch sử, không đặt lại lượt đã dùng và không hủy điều kiện đã chốt của đơn đang giữ lượt.
+Kết quả | Chương trình và mã được quản lý theo quyền quản trị. Lịch sử lượt được giữ để đối chiếu; học viên áp mã trong UC09.
+[584] 1.4 Quy trình nghiệp vụ và các quy tắc xử lý
+[586] 1.4.1 Từ chuẩn bị khóa học đến cung cấp cho học viên
+[587] Quy trình bắt đầu khi quản trị viên tạo thông tin khóa học và phân công giảng viên. Giảng viên xây dựng chương, bài và các tài liệu cần thiết, sau đó gửi duyệt. Hệ thống kiểm tra các điều kiện bắt buộc trước khi tiếp nhận yêu cầu. Quản trị viên xem nội dung để phê duyệt hoặc trả về nháp kèm lý do.
+[588] Khóa có bốn trạng thái chính: nháp, chờ duyệt, đã duyệt và đang ẩn. Gửi duyệt chuyển từ nháp sang chờ duyệt. Thu hồi hoặc từ chối đưa khóa chờ duyệt về nháp. Phê duyệt cho phép công bố, còn ẩn làm ngừng công bố khóa đã duyệt. Việc hiển thị lại khóa đang ẩn thuộc quyền quản trị viên và vẫn cần kiểm tra điều kiện sẵn sàng.
+[589] Điều kiện bắt buộc gồm thông tin tên, mô tả, trình độ và học phí hợp lệ; khóa phải có chương và mỗi chương phải có bài. Khi bài sử dụng video, thời lượng cần hợp lệ. Khóa Pro sử dụng video tải lên theo quy tắc biên soạn hiện tại. Những thông tin được phép để trống không được mô tả thành điều kiện công bố. Ghi chép và tóm tắt còn thiếu ở khóa Pro được ghi nhận là cảnh báo, không phải lỗi bắt buộc.
+[590] Giảng viên được sửa nội dung khóa nháp hoặc đã công bố trong phạm vi phân công. Nếu giảng viên chỉnh sửa nội dung khóa đã công bố, chương trình đưa khóa về nháp. Do việc học phụ thuộc vào trạng thái công bố, trung tâm cần sắp xếp thời điểm chỉnh sửa và xét duyệt để hạn chế gián đoạn truy cập của học viên.
+[592] 1.4.2 Đăng ký và xác nhận quyền học
+[593] Với khóa miễn phí, bản đăng ký hợp lệ là căn cứ cho phép học. Với khóa Pro, hệ thống tạo đơn chờ, lấy thông tin thanh toán và chờ kết quả xác nhận. Sau khi xác nhận, hệ thống lưu giao dịch, hoàn tất đơn và tạo bản đăng ký học. Một học viên chỉ có một bản đăng ký cho cùng khóa; yêu cầu kiểm tra lại giao dịch không được tạo thêm quyền học trùng.
+[594] Giá và mã giảm giá được xử lý từ dữ liệu trên máy chủ. Đơn hàng lưu giá, số tiền giảm cùng bản chụp chính sách tại thời điểm tạo để làm căn cứ đối chiếu. Xem trước số tiền chưa giữ lượt mã; lượt chỉ được giữ khi tạo đơn. Học viên không được tự quyết định tổng tiền bằng dữ liệu gửi từ trình duyệt.
+[595] Thông báo từ payOS được kiểm tra tính hợp lệ và đối chiếu với đơn cùng số tiền cần trả. Nếu số tiền nhận chưa đủ, hệ thống chưa cấp quyền học. Hệ thống còn có cách chủ động lấy lại trạng thái thanh toán. Việc người dùng quay về trang thanh toán hoặc gặp lỗi kết nối không được xem là bằng chứng đã thanh toán.
+[596] Đơn có các trạng thái chờ thanh toán, hoàn tất, đã hủy và hết hạn. Thời hạn chờ có giá trị mặc định 15 phút. Ngoài kiểm tra khi truy vấn hoặc đồng bộ đơn, máy chủ chạy tác vụ mỗi phút để đối chiếu và xử lý tối đa 100 đơn chờ quá hạn trong một đợt; lượt giữ mã được trả theo trạng thái đơn. Đơn có cảnh báo cần đối soát không được xem như đã tự động cấp quyền học. Xác nhận thủ công lưu phương thức, người và thời điểm xác nhận; dữ liệu giả lập phải được phân biệt khi xem doanh thu.
+[598] 1.4.3 Học tuần tự và ghi nhận hoàn thành
+[599] Khi bắt đầu một khóa, hệ thống mở bài đầu tiên và lưu tiến độ riêng cho học viên. Bài kế tiếp được mở khi bài trước đã hoàn thành. Học viên có thể quay lại bài đã học để xem lại nội dung. Việc thay đổi địa chỉ trang trên trình duyệt không thay thế được kiểm tra quyền truy cập ở máy chủ.
+[600] Với bài có video, quy tắc hiện tại yêu cầu xem ít nhất 60% thời lượng để đạt điều kiện xem. Nếu bài không có trắc nghiệm, đạt điều kiện xem là căn cứ hoàn thành bài. Với bài đọc không có video, học viên thực hiện thao tác xác nhận hoàn thành phần đọc. Đây là quy tắc ghi nhận hoạt động học trong chương trình, chưa phải phép đo độc lập về mức độ nắm vững kiến thức.
+[601] Với bài có trắc nghiệm, học viên cần đạt yêu cầu kiểm tra để hoàn thành. Bài chỉ có một câu yêu cầu trả lời đúng câu đó. Bài có từ hai câu yêu cầu tỷ lệ trả lời đúng ít nhất 70%. Máy chủ chấm theo câu trả lời hợp lệ; bài chưa đạt có thể được làm lại. Đối với bài có video, phần trắc nghiệm chỉ được mở khi học viên đạt điều kiện xem.
+[602] Tiến độ khóa được tính từ số bài đã hoàn thành trên tổng số bài. Khi toàn bộ bài hoàn thành và khóa có nội dung, hệ thống ghi nhận kết quả và cấp chứng chỉ gắn với học viên, khóa học. Chứng chỉ đã có được sử dụng lại. Giao diện hỗ trợ xem, sao chép liên kết tra cứu và tải PDF một trang theo chiều ngang; tệp PDF được tạo ở trình duyệt, không phải tệp chứng chỉ do máy chủ tạo sẵn. Chế độ xem thử không làm phát sinh chứng chỉ học viên.
+[604] 1.4.4 Hỏi đáp, đánh giá và xử lý phản ánh
+[605] Hỏi đáp được gắn với từng bài để người học và giảng viên trao đổi đúng nội dung. Học viên cần tham gia khóa và bài đã được mở. Giảng viên phụ trách có quyền điều phối trong khóa mình dạy. Với khóa của giảng viên khác đang công bố, giảng viên có thể tham gia trao đổi nhưng không nhận quyền quản lý nội dung của khóa đó.
+[606] Đánh giá khóa học được gắn với từng học viên và mỗi người có một đánh giá cho một khóa. Tạo đánh giá mới yêu cầu đã hoàn thành khóa. Nếu học viên đã có đánh giá trước khi khóa bổ sung bài mới, chương trình vẫn giữ quyền sửa đánh giá hợp lệ theo quy tắc hiện tại. Đánh giá đã bị ẩn do vi phạm không được sửa để tự đưa trở lại hiển thị. Điểm tổng hợp chỉ tính từ những đánh giá đang được hiển thị.
+[607] Báo cáo nội dung được xử lý theo hai tuyến. Giảng viên xem xét trong khóa phụ trách, có thể giữ nội dung, ẩn và nhắc nhở hoặc chuyển lên quản trị viên. Báo cáo về nội dung của giảng viên phụ trách và báo cáo của tài khoản đã tích lũy từ 3 lần vi phạm được chuyển lên quản trị viên theo quy tắc phân tuyến. Quản trị viên xử lý tuyến cuối và có thể áp dụng hạn chế tài khoản. Các báo cáo đang mở cùng trỏ đến một nội dung được cập nhật theo nhóm để tránh cộng lặp cùng một vi phạm; kết quả được lưu và thông báo cho người liên quan.
+[608] Tình trạng cấm bình luận ngăn việc gửi nội dung nhận xét bằng chữ; học viên đủ điều kiện vẫn có thể gửi đánh giá chỉ gồm điểm sao theo quy tắc phía máy chủ. Các mức hạn chế được phân biệt với quyết định ẩn một nội dung cụ thể.
+[610] Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm
+[611 TABLE]
+Số lần hoặc mức độ vi phạm | Hình thức xử lý
+Từ 1 đến 3 lần | Nhắc nhở.
+Từ 4 đến 6 lần | Hạn chế bình luận 24 giờ.
+Từ 7 đến 10 lần | Hạn chế bình luận 7 ngày và cảnh cáo.
+Trên 10 lần hoặc vi phạm đặc biệt nghiêm trọng | Khóa tài khoản theo quyết định xử lý của quản trị viên.
+[612] Các mức trong Bảng 1.28 được áp dụng khi quản trị viên chọn biện pháp hạn chế tài khoản. Người xử lý vẫn phải xem xét báo cáo và mức độ vi phạm. Chatbot không có công cụ kết luận vi phạm, ẩn nội dung hoặc áp dụng hình phạt; kiểm duyệt nội dung vẫn do người có thẩm quyền thực hiện.
+[614] 1.4.5 Quản lý và sử dụng mã giảm giá
+[615] Chương trình giảm giá lưu chính sách chung như loại giảm theo phần trăm hoặc số tiền, mức giảm, trần giảm, giá trị đơn tối thiểu, khóa được áp dụng, thời hạn và giới hạn mỗi học viên. Mỗi chương trình có các mã con với giới hạn lượt riêng; hệ thống không đặt giới hạn lượt tổng cho toàn chương trình. Giới hạn mỗi học viên được tính trên toàn chương trình, kể cả khi người đó dùng các mã con khác nhau.

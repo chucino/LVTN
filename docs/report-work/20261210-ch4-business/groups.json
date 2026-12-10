@@ -1,0 +1,128 @@
+[
+  {
+    "id": "TS_01",
+    "req": "UC01",
+    "title": "Đăng ký và xác minh tài khoản",
+    "count": 2
+  },
+  {
+    "id": "TS_02",
+    "req": "UC02",
+    "title": "Đăng nhập, duy trì phiên và đăng xuất",
+    "count": 1
+  },
+  {
+    "id": "TS_03",
+    "req": "UC03",
+    "title": "Khôi phục mật khẩu",
+    "count": 1
+  },
+  {
+    "id": "TS_04",
+    "req": "UC04",
+    "title": "Hồ sơ cá nhân và đổi mật khẩu",
+    "count": 2
+  },
+  {
+    "id": "TS_05",
+    "req": "UC05",
+    "title": "Thông báo cá nhân",
+    "count": 1
+  },
+  {
+    "id": "TS_06",
+    "req": "UC06",
+    "title": "Tìm kiếm và xem khóa học",
+    "count": 2
+  },
+  {
+    "id": "TS_07",
+    "req": "UC08",
+    "title": "Đăng ký khóa miễn phí",
+    "count": 1
+  },
+  {
+    "id": "TS_08",
+    "req": "UC09, UC10",
+    "title": "Mua khóa Pro và thanh toán",
+    "count": 3
+  },
+  {
+    "id": "TS_09",
+    "req": "UC11, UC12",
+    "title": "Học tuần tự và ghi nhận kết quả",
+    "count": 3
+  },
+  {
+    "id": "TS_10",
+    "req": "UC07, UC13",
+    "title": "Chứng chỉ hoàn thành",
+    "count": 1
+  },
+  {
+    "id": "TS_11",
+    "req": "UC14",
+    "title": "Đánh giá khóa học",
+    "count": 2
+  },
+  {
+    "id": "TS_12",
+    "req": "UC15",
+    "title": "Hỏi đáp tại bài học",
+    "count": 2
+  },
+  {
+    "id": "TS_13",
+    "req": "UC16, UC21",
+    "title": "Báo cáo và xử lý vi phạm",
+    "count": 3
+  },
+  {
+    "id": "TS_14",
+    "req": "UC17",
+    "title": "Tạo khóa học và phân công",
+    "count": 1
+  },
+  {
+    "id": "TS_15",
+    "req": "UC18",
+    "title": "Biên soạn nội dung khóa học",
+    "count": 2
+  },
+  {
+    "id": "TS_16",
+    "req": "UC19",
+    "title": "Xét duyệt và công bố khóa học",
+    "count": 1
+  },
+  {
+    "id": "TS_17",
+    "req": "UC20",
+    "title": "Theo dõi học viên",
+    "count": 1
+  },
+  {
+    "id": "TS_18",
+    "req": "UC10, UC22",
+    "title": "Lịch sử giao dịch và quản lý đơn",
+    "count": 2
+  },
+  {
+    "id": "TS_19",
+    "req": "UC23",
+    "title": "Quản lý người dùng",
+    "count": 2
+  },
+  {
+    "id": "TS_20",
+    "req": "UC25",
+    "title": "Quản lý mã giảm giá",
+    "count": 3
+  },
+  {
+    "id": "TS_21",
+    "req": "UC24",
+    "title": "Tra cứu bằng chatbot",
+    "count": 2
+  }
+]

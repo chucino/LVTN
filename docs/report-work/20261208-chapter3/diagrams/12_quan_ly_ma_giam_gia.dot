@@ -1,0 +1,32 @@
+digraph G {
+graph [bgcolor="white", pad="0.12", ranksep="0.18", nodesep="0.24", splines=spline, outputorder=edgesfirst];
+node [fontname="Times New Roman", fontsize=13, color="black", penwidth=1.0, margin="0.10,0.07"];
+edge [fontname="Times New Roman", fontsize=11, arrowsize=0.65, color="black"];
+s [label="", shape="circle", width="0.18", height="0.18", style="filled", fillcolor="black", fixedsize="true"];
+a [label="Quản trị viên\nTạo chính sách, thời gian, perUserLimit", shape="box", style="rounded"];
+b [label="Máy chủ\nKiểm tra và lưu CouponCampaign", shape="box", style="rounded"];
+c [label="Quản trị viên\nPhát hành mã và usageLimit từng mã", shape="box", style="rounded"];
+d [label="Máy chủ\nKhóa chính sách; lưu CouponCode", shape="box", style="rounded"];
+e [label="Học viên / máy chủ\nXem trước mã theo quyền và hạn mức", shape="box", style="rounded"];
+f [label="Tạo đơn và chèn\nslot đồng thời thành công?", shape="diamond"];
+x [label="Máy chủ\nTừ chối khi không còn slot phù hợp", shape="box", style="rounded"];
+g [label="Máy chủ\nCouponRedemption RESERVED, active = true", shape="box", style="rounded"];
+h [label="Kết quả đơn hàng?", shape="diamond"];
+i [label="Máy chủ\nUSED; tiếp tục chiếm slot", shape="box", style="rounded"];
+j [label="Máy chủ\nRELEASED; active = false, giữ lịch sử", shape="box", style="rounded"];
+z [label="", shape="doublecircle", width="0.23", height="0.23", style="filled", fillcolor="black", fixedsize="true"];
+s -> a [label=""];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label=""];
+d -> e [label=""];
+e -> f [label=""];
+f -> x [label="Không"];
+x -> z [label=""];
+f -> g [label="Có"];
+g -> h [label=""];
+h -> i [label="Thanh toán đủ điều kiện"];
+h -> j [label="Hủy / hết hạn / lỗi tạo thanh toán"];
+i -> z [label=""];
+j -> z [label=""];
+}

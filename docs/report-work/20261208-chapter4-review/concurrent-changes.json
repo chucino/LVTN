@@ -1,0 +1,4485 @@
+[
+  {
+    "tag": "insert",
+    "old_range": [
+      2,
+      2
+    ],
+    "new_range": [
+      2,
+      3
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      48,
+      49
+    ],
+    "new_range": [
+      49,
+      50
+    ],
+    "old": [
+      "1.2.6 Các trường hợp sử dụng bổ sung về chatbot và mã giảm giá34"
+    ],
+    "new": [
+      "1.2.6 Các trường hợp sử dụng bổ sung về chatbot và mã giảm giá1"
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      73,
+      75
+    ],
+    "new_range": [
+      74,
+      76
+    ],
+    "old": [
+      "1.3.24 Tra cứu thông tin bằng chatbot59",
+      "1.3.25 Quản lý chương trình và mã giảm giá60"
+    ],
+    "new": [
+      "1.3.24 Tra cứu thông tin bằng chatbot1",
+      "1.3.25 Quản lý chương trình và mã giảm giá1"
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      80,
+      82
+    ],
+    "new_range": [
+      81,
+      83
+    ],
+    "old": [
+      "1.4.5 Quản lý và sử dụng mã giảm giá63",
+      "1.4.6 Tra cứu bằng chatbot và kiểm soát phạm vi64"
+    ],
+    "new": [
+      "1.4.5 Quản lý và sử dụng mã giảm giá1",
+      "1.4.6 Tra cứu bằng chatbot và kiểm soát phạm vi1"
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      121,
+      130
+    ],
+    "new_range": [
+      122,
+      131
+    ],
+    "old": [
+      "2.10 Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng81",
+      "2.10.1 Chính sách giảm giá và bản chụp tại thời điểm giao dịch81",
+      "2.10.2 Giữ lượt, tính nguyên tử và xử lý lặp81",
+      "2.10.3 Xóa mềm và bảo toàn lịch sử82",
+      "2.11 Cơ sở xây dựng chatbot tra cứu có kiểm soát82",
+      "2.11.1 Mô hình ngôn ngữ và truy xuất nguồn dữ liệu82",
+      "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc83",
+      "2.11.3 Truyền phản hồi bằng Server-Sent Events83",
+      "2.11.4 Phân quyền, bằng chứng và ngữ cảnh hội thoại84"
+    ],
+    "new": [
+      "2.10 Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng1",
+      "2.10.1 Chính sách giảm giá và bản chụp tại thời điểm giao dịch1",
+      "2.10.2 Giữ lượt, tính nguyên tử và xử lý lặp1",
+      "2.10.3 Xóa mềm và bảo toàn lịch sử1",
+      "2.11 Cơ sở xây dựng chatbot tra cứu có kiểm soát1",
+      "2.11.1 Mô hình ngôn ngữ và truy xuất nguồn dữ liệu1",
+      "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc1",
+      "2.11.3 Truyền phản hồi bằng Server-Sent Events1",
+      "2.11.4 Phân quyền, bằng chứng và ngữ cảnh hội thoại1"
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      135,
+      196
+    ],
+    "new_range": [
+      136,
+      198
+    ],
+    "old": [
+      "3.2 Cài đặt các thành phần hệ thống88",
+      "3.2.1 Giao diện web và quản lý trạng thái88",
+      "3.2.2 Máy chủ nghiệp vụ và kiểm soát truy cập89",
+      "3.2.3 Truy cập dữ liệu và lưu trữ học liệu89",
+      "3.2.4 Tích hợp email, thanh toán và chatbot89",
+      "3.3 Thiết kế lớp và cơ sở dữ liệu90",
+      "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu90",
+      "3.3.2 Tài khoản người dùng97",
+      "3.3.3 Mã xác minh qua email97",
+      "3.3.4 Mã làm mới phiên98",
+      "3.3.5 Danh mục khóa học98",
+      "3.3.6 Khóa học99",
+      "3.3.7 Cấu trúc chương trong khóa học100",
+      "3.3.8 Cấu trúc bài học trong chương100",
+      "3.3.9 Cấu trúc câu hỏi trắc nghiệm101",
+      "3.3.10 Đăng ký học101",
+      "3.3.11 Tiến độ từng bài học102",
+      "3.3.12 Kết quả trả lời câu hỏi102",
+      "3.3.13 Chứng chỉ hoàn thành103",
+      "3.3.14 Đơn hàng mua khóa học103",
+      "3.3.15 Giao dịch thanh toán104",
+      "3.3.16 Hỏi đáp tại bài học105",
+      "3.3.17 Đánh giá khóa học106",
+      "3.3.18 Báo cáo vi phạm107",
+      "3.3.19 Thông báo trong hệ thống108",
+      "3.3.20 Chương trình giảm giá108",
+      "3.3.21 Mã giảm giá được phát hành109",
+      "3.3.22 Lượt giữ và sử dụng mã110",
+      "3.3.23 Ngữ cảnh tra cứu của chatbot111",
+      "3.4 Các luồng xử lý chính112",
+      "3.4.1 Đăng ký tài khoản và xác minh email112",
+      "3.4.2 Đăng nhập, làm mới phiên và kiểm soát truy cập114",
+      "3.4.3 Tra cứu khóa học và đăng ký học miễn phí116",
+      "3.4.4 Biên soạn, xét duyệt và công bố khóa học119",
+      "3.4.5 Mua khóa Pro và thanh toán có áp dụng mã123",
+      "3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ126",
+      "3.4.7 Hỏi đáp, đánh giá và xử lý báo cáo vi phạm130",
+      "3.4.8 Quản lý chương trình, phát hành và giữ lượt mã giảm giá132",
+      "3.4.9 Tra cứu bằng chatbot và kiểm chứng nguồn135",
+      "3.4.10 Tải học liệu và các API phối hợp138",
+      "3.5 Cấu hình và chạy hệ thống140",
+      "3.5.1 Cấu hình môi trường140",
+      "3.5.2 Chạy chương trình trong môi trường phát triển141",
+      "3.5.3 Phân phối bản dựng và kết nối dịch vụ141",
+      "3.6 Tổng kết chương142",
+      "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ143",
+      "4.1 Giới thiệu143",
+      "4.1.1 Mục tiêu kiểm thử143",
+      "4.1.2 Phạm vi kiểm thử143",
+      "4.2 Chi tiết kế hoạch kiểm thử144",
+      "4.2.1 Các chức năng được kiểm thử144",
+      "4.2.2 Cách tiếp cận145",
+      "4.2.3 Tiêu chí kiểm thử thành công / thất bại146",
+      "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại146",
+      "4.2.5 Sản phẩm bàn giao của kiểm thử146",
+      "4.2.6 Môi trường kiểm thử147",
+      "4.2.7 Tài nguyên148",
+      "4.2.8 Các rủi ro149",
+      "4.3 Kịch bản kiểm thử149",
+      "4.4 Các trường hợp kiểm thử154",
+      "4.5 Đánh giá kết quả kiểm thử172"
+    ],
+    "new": [
+      "3.2 Cài đặt các thành phần hệ thống1",
+      "3.2.1 Giao diện web và quản lý trạng thái1",
+      "3.2.2 Máy chủ nghiệp vụ và kiểm soát truy cập1",
+      "3.2.3 Truy cập dữ liệu và lưu trữ học liệu1",
+      "3.2.4 Tích hợp email, thanh toán và chatbot1",
+      "3.3 Thiết kế lớp và cơ sở dữ liệu1",
+      "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu1",
+      "3.3.2 Tài khoản người dùng1",
+      "3.3.3 Mã xác minh qua email1",
+      "3.3.4 Mã làm mới phiên1",
+      "3.3.5 Danh mục khóa học1",
+      "3.3.6 Khóa học1",
+      "3.3.7 Cấu trúc chương trong khóa học1",
+      "3.3.8 Cấu trúc bài học trong chương1",
+      "3.3.9 Cấu trúc câu hỏi trắc nghiệm1",
+      "3.3.10 Đăng ký học1",
+      "3.3.11 Tiến độ từng bài học1",
+      "3.3.12 Kết quả trả lời câu hỏi1",
+      "3.3.13 Chứng chỉ hoàn thành1",
+      "3.3.14 Đơn hàng mua khóa học1",
+      "3.3.15 Giao dịch thanh toán1",
+      "3.3.16 Hỏi đáp tại bài học1",
+      "3.3.17 Đánh giá khóa học1",
+      "3.3.18 Báo cáo vi phạm1",
+      "3.3.19 Thông báo trong hệ thống1",
+      "3.3.20 Chương trình giảm giá1",
+      "3.3.21 Mã giảm giá được phát hành1",
+      "3.3.22 Lượt giữ và sử dụng mã1",
+      "3.3.23 Ngữ cảnh tra cứu của chatbot1",
+      "3.4 Các luồng xử lý chính1",
+      "3.4.1 Đăng ký tài khoản và xác minh email1",
+      "3.4.2 Đăng nhập, làm mới phiên và kiểm soát truy cập1",
+      "3.4.3 Tra cứu khóa học và đăng ký học miễn phí1",
+      "3.4.4 Biên soạn, xét duyệt và công bố khóa học1",
+      "3.4.5 Mua khóa Pro và thanh toán có áp dụng mã1",
+      "3.4.6 Học tuần tự, làm trắc nghiệm và cấp chứng chỉ1",
+      "3.4.7 Hỏi đáp, đánh giá và xử lý báo cáo vi phạm1",
+      "3.4.8 Quản lý chương trình, phát hành và giữ lượt mã giảm giá1",
+      "3.4.9 Tra cứu bằng chatbot và kiểm chứng nguồn1",
+      "3.4.10 Tải học liệu và các API phối hợp1",
+      "3.5 Cấu hình và chạy hệ thống1",
+      "3.5.1 Cấu hình môi trường1",
+      "3.5.2 Chạy chương trình trong môi trường phát triển1",
+      "3.5.3 Phân phối bản dựng và kết nối dịch vụ1",
+      "3.6 Tổng kết chương1",
+      "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ1",
+      "4.1 Giới thiệu1",
+      "4.1.1 Mục tiêu kiểm thử1",
+      "4.1.2 Phạm vi kiểm thử1",
+      "4.2 Chi tiết kế hoạch kiểm thử1",
+      "4.2.1 Các chức năng được kiểm thử1",
+      "4.2.2 Cách tiếp cận1",
+      "4.2.3 Tiêu chí kiểm thử thành công / thất bại1",
+      "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại1",
+      "4.2.5 Sản phẩm bàn giao của kiểm thử1",
+      "4.2.6 Môi trường kiểm thử1",
+      "4.2.7 Tài nguyên1",
+      "4.2.8 Các rủi ro1",
+      "4.3 Kịch bản kiểm thử1",
+      "4.4 Các trường hợp kiểm thử1",
+      "4.5 Đánh giá kết quả kiểm thử1",
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      197,
+      197
+    ],
+    "new_range": [
+      199,
+      200
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      198,
+      258
+    ],
+    "new_range": [
+      201,
+      261
+    ],
+    "old": [
+      "Bảng 1.1 Các tác nhân và phạm vi sử dụng26",
+      "Bảng 1.2 Danh mục chức năng của NextCode33",
+      "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email36",
+      "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất37",
+      "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu38",
+      "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân và đổi mật khẩu39",
+      "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo40",
+      "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học41",
+      "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai42",
+      "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí43",
+      "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán44",
+      "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân45",
+      "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ46",
+      "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài47",
+      "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành48",
+      "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học49",
+      "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng50",
+      "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm51",
+      "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học52",
+      "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm53",
+      "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học54",
+      "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa55",
+      "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm56",
+      "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán57",
+      "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền58",
+      "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot59",
+      "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá60",
+      "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm63",
+      "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode85",
+      "Bảng 3.1 Tổ chức mã nguồn của NextCode87",
+      "Bảng 3.2 Các thuộc tính của User97",
+      "Bảng 3.3 Các thuộc tính của Otp98",
+      "Bảng 3.4 Các thuộc tính của RefreshToken98",
+      "Bảng 3.5 Các thuộc tính của Category98",
+      "Bảng 3.6 Các thuộc tính của Course99",
+      "Bảng 3.7 Các thuộc tính của Chapter100",
+      "Bảng 3.8 Các thuộc tính của Lesson100",
+      "Bảng 3.9 Các thuộc tính của QuizQuestion101",
+      "Bảng 3.10 Các thuộc tính của Enrollment101",
+      "Bảng 3.11 Các thuộc tính của LessonProgress102",
+      "Bảng 3.12 Các thuộc tính của QuizAttempt102",
+      "Bảng 3.13 Các thuộc tính của Certificate103",
+      "Bảng 3.14 Các thuộc tính của Order103",
+      "Bảng 3.15 Các thuộc tính của PaymentTransaction105",
+      "Bảng 3.16 Các thuộc tính của LessonComment105",
+      "Bảng 3.17 Các thuộc tính của CourseReview106",
+      "Bảng 3.18 Các thuộc tính của Report107",
+      "Bảng 3.19 Các thuộc tính của Notification108",
+      "Bảng 3.20 Các thuộc tính của CouponCampaign108",
+      "Bảng 3.21 Các thuộc tính của CouponCode109",
+      "Bảng 3.22 Các thuộc tính của CouponRedemption110",
+      "Bảng 3.23 Các trường của ChatContext111",
+      "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động112",
+      "Bảng 3.25 Chuyển trạng thái công bố khóa học121",
+      "Bảng 3.26 Một số API đại diện của hệ thống139",
+      "Bảng 3.27 Các nhóm cấu hình đang sử dụng140",
+      "Bảng 4.1 Bảng các rủi ro149",
+      "Bảng 4.2 Bảng kịch bản kiểm thử150",
+      "Bảng 4.3 Bảng các trường hợp kiểm thử154",
+      "Bảng 4.4 Bảng kết quả kiểm thử172"
+    ],
+    "new": [
+      "Bảng 1.1 Các tác nhân và phạm vi sử dụng1",
+      "Bảng 1.2 Danh mục chức năng của NextCode1",
+      "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email1",
+      "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất1",
+      "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu1",
+      "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân và đổi mật khẩu1",
+      "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo1",
+      "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học1",
+      "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai1",
+      "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí1",
+      "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán1",
+      "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân1",
+      "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ1",
+      "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài1",
+      "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành1",
+      "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học1",
+      "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng1",
+      "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm1",
+      "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học1",
+      "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm1",
+      "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học1",
+      "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa1",
+      "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm1",
+      "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán1",
+      "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền1",
+      "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot1",
+      "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá1",
+      "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm1",
+      "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode1",
+      "Bảng 3.1 Tổ chức mã nguồn của NextCode1",
+      "Bảng 3.2 Các thuộc tính của User1",
+      "Bảng 3.3 Các thuộc tính của Otp1",
+      "Bảng 3.4 Các thuộc tính của RefreshToken1",
+      "Bảng 3.5 Các thuộc tính của Category1",
+      "Bảng 3.6 Các thuộc tính của Course1",
+      "Bảng 3.7 Các thuộc tính của Chapter1",
+      "Bảng 3.8 Các thuộc tính của Lesson1",
+      "Bảng 3.9 Các thuộc tính của QuizQuestion1",
+      "Bảng 3.10 Các thuộc tính của Enrollment1",
+      "Bảng 3.11 Các thuộc tính của LessonProgress1",
+      "Bảng 3.12 Các thuộc tính của QuizAttempt1",
+      "Bảng 3.13 Các thuộc tính của Certificate1",
+      "Bảng 3.14 Các thuộc tính của Order1",
+      "Bảng 3.15 Các thuộc tính của PaymentTransaction1",
+      "Bảng 3.16 Các thuộc tính của LessonComment1",
+      "Bảng 3.17 Các thuộc tính của CourseReview1",
+      "Bảng 3.18 Các thuộc tính của Report1",
+      "Bảng 3.19 Các thuộc tính của Notification1",
+      "Bảng 3.20 Các thuộc tính của CouponCampaign1",
+      "Bảng 3.21 Các thuộc tính của CouponCode1",
+      "Bảng 3.22 Các thuộc tính của CouponRedemption1",
+      "Bảng 3.23 Các trường của ChatContext1",
+      "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động1",
+      "Bảng 3.25 Chuyển trạng thái công bố khóa học1",
+      "Bảng 3.26 Một số API đại diện của hệ thống1",
+      "Bảng 3.27 Các nhóm cấu hình đang sử dụng1",
+      "Bảng 4.1 Bảng các rủi ro1",
+      "Bảng 4.2 Bảng kịch bản kiểm thử1",
+      "Bảng 4.3 Bảng các trường hợp kiểm thử1",
+      "Bảng 4.4 Bảng kết quả kiểm thử1"
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      259,
+      294
+    ],
+    "new_range": [
+      262,
+      297
+    ],
+    "old": [
+      "Hình 1.1 Sơ đồ use case các chức năng cốt lõi của NextCode28",
+      "Hình 1.2 Sơ đồ use case của khách truy cập và học viên30",
+      "Hình 1.3 Sơ đồ use case của giảng viên31",
+      "Hình 1.4 Sơ đồ use case của quản trị viên32",
+      "Hình 1.5 Use case bổ sung về chatbot và quản lý mã giảm giá35",
+      "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode69",
+      "Hình 3.1 Kiến trúc tổng quan của NextCode86",
+      "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode88",
+      "Hình 3.3 Sơ đồ lớp tài khoản và cấu trúc nội dung khóa học91",
+      "Hình 3.4 Sơ đồ lớp đăng ký học, tiến độ và chứng chỉ92",
+      "Hình 3.5 Sơ đồ lớp đơn hàng, giao dịch và bản chụp chính sách93",
+      "Hình 3.6 Sơ đồ lớp chương trình giảm giá, mã phát hành và lượt sử dụng94",
+      "Hình 3.7 Sơ đồ lớp tương tác và kiểm duyệt nội dung95",
+      "Hình 3.8 Sơ đồ cấu trúc ngữ cảnh tham chiếu của chatbot96",
+      "Hình 3.9 Luồng đăng ký tài khoản và xác minh OTP113",
+      "Hình 3.10 Giao diện đăng ký tài khoản114",
+      "Hình 3.11 Luồng đăng nhập và làm mới phiên115",
+      "Hình 3.12 Giao diện đăng nhập tài khoản116",
+      "Hình 3.13 Luồng tra cứu và đăng ký khóa miễn phí117",
+      "Hình 3.14 Giao diện danh sách và bộ lọc khóa học118",
+      "Hình 3.15 Giao diện chi tiết khóa học119",
+      "Hình 3.16 Luồng biên soạn và xét duyệt khóa học120",
+      "Hình 3.17 Giao diện danh sách khóa học được phân công122",
+      "Hình 3.18 Giao diện biên soạn nội dung khóa học123",
+      "Hình 3.19 Luồng thanh toán Pro, sử dụng mã và cấp quyền học124",
+      "Hình 3.20 Giao diện lựa chọn mã khi thanh toán khóa Pro126",
+      "Hình 3.21 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ127",
+      "Hình 3.22 Giao diện tra cứu chứng chỉ130",
+      "Hình 3.23 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến131",
+      "Hình 3.24 Luồng phát hành, giữ, sử dụng và trả lượt mã133",
+      "Hình 3.25 Giao diện quản lý chương trình giảm giá135",
+      "Hình 3.26 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng136",
+      "Hình 3.27 Giao diện chatbot với khách truy cập138",
+      "Hình 4.1 Danh sách ở cấu hình 390 px nhưng nội dung rộng 548 px178",
+      "Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt179"
+    ],
+    "new": [
+      "Hình 1.1 Sơ đồ use case các chức năng cốt lõi của NextCode1",
+      "Hình 1.2 Sơ đồ use case của khách truy cập và học viên1",
+      "Hình 1.3 Sơ đồ use case của giảng viên1",
+      "Hình 1.4 Sơ đồ use case của quản trị viên1",
+      "Hình 1.5 Use case bổ sung về chatbot và quản lý mã giảm giá1",
+      "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode1",
+      "Hình 3.1 Kiến trúc tổng quan của NextCode1",
+      "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode1",
+      "Hình 3.3 Sơ đồ lớp tài khoản và cấu trúc nội dung khóa họcContent not found",
+      "Hình 3.4 Sơ đồ lớp đăng ký học, tiến độ và chứng chỉContent not found",
+      "Hình 3.5 Sơ đồ lớp đơn hàng, giao dịch và bản chụp chính sáchContent not found",
+      "Hình 3.6 Sơ đồ lớp chương trình giảm giá, mã phát hành và lượt sử dụngContent not found",
+      "Hình 3.7 Sơ đồ lớp tương tác và kiểm duyệt nội dungContent not found",
+      "Hình 3.8 Sơ đồ cấu trúc ngữ cảnh tham chiếu của chatbotContent not found",
+      "Hình 3.9 Luồng đăng ký tài khoản và xác minh OTP1",
+      "Hình 3.10 Giao diện đăng ký tài khoản1",
+      "Hình 3.11 Luồng đăng nhập và làm mới phiên1",
+      "Hình 3.12 Giao diện đăng nhập tài khoản1",
+      "Hình 3.13 Luồng tra cứu và đăng ký khóa miễn phí1",
+      "Hình 3.14 Giao diện danh sách và bộ lọc khóa học1",
+      "Hình 3.15 Giao diện chi tiết khóa học1",
+      "Hình 3.16 Luồng biên soạn và xét duyệt khóa học1",
+      "Hình 3.17 Giao diện danh sách khóa học được phân công1",
+      "Hình 3.18 Giao diện biên soạn nội dung khóa học1",
+      "Hình 3.19 Luồng thanh toán Pro, sử dụng mã và cấp quyền học1",
+      "Hình 3.20 Giao diện lựa chọn mã khi thanh toán khóa Pro1",
+      "Hình 3.21 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ1",
+      "Hình 3.22 Giao diện tra cứu chứng chỉ1",
+      "Hình 3.23 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến1",
+      "Hình 3.24 Luồng phát hành, giữ, sử dụng và trả lượt mã1",
+      "Hình 3.25 Giao diện quản lý chương trình giảm giá1",
+      "Hình 3.26 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng1",
+      "Hình 3.27 Giao diện chatbot với khách truy cập1",
+      "Hình 4.1 Danh sách ở cấu hình 390 px nhưng nội dung rộng 548 px1",
+      "Hình 4.2 Trang thanh toán với mã thử trong lần chạy HTTP và trình duyệt1"
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      302,
+      302
+    ],
+    "new_range": [
+      305,
+      306
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      308,
+      308
+    ],
+    "new_range": [
+      312,
+      313
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      314,
+      314
+    ],
+    "new_range": [
+      319,
+      320
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      315,
+      315
+    ],
+    "new_range": [
+      321,
+      322
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      320,
+      320
+    ],
+    "new_range": [
+      327,
+      328
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      321,
+      321
+    ],
+    "new_range": [
+      329,
+      330
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      326,
+      326
+    ],
+    "new_range": [
+      335,
+      336
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      329,
+      329
+    ],
+    "new_range": [
+      339,
+      340
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      330,
+      330
+    ],
+    "new_range": [
+      341,
+      342
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      332,
+      332
+    ],
+    "new_range": [
+      344,
+      345
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      339,
+      339
+    ],
+    "new_range": [
+      352,
+      353
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      340,
+      340
+    ],
+    "new_range": [
+      354,
+      355
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      343,
+      343
+    ],
+    "new_range": [
+      358,
+      359
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      348,
+      348
+    ],
+    "new_range": [
+      364,
+      365
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      349,
+      349
+    ],
+    "new_range": [
+      366,
+      367
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      354,
+      354
+    ],
+    "new_range": [
+      372,
+      373
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      358,
+      358
+    ],
+    "new_range": [
+      377,
+      378
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      362,
+      362
+    ],
+    "new_range": [
+      382,
+      383
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      370,
+      370
+    ],
+    "new_range": [
+      391,
+      392
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      371,
+      371
+    ],
+    "new_range": [
+      393,
+      394
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      373,
+      373
+    ],
+    "new_range": [
+      396,
+      397
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      374,
+      374
+    ],
+    "new_range": [
+      398,
+      399
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      380,
+      380
+    ],
+    "new_range": [
+      405,
+      406
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      384,
+      384
+    ],
+    "new_range": [
+      410,
+      411
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      386,
+      386
+    ],
+    "new_range": [
+      413,
+      414
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      388,
+      388
+    ],
+    "new_range": [
+      416,
+      417
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      389,
+      389
+    ],
+    "new_range": [
+      418,
+      419
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      392,
+      392
+    ],
+    "new_range": [
+      422,
+      423
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      393,
+      393
+    ],
+    "new_range": [
+      424,
+      425
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      397,
+      397
+    ],
+    "new_range": [
+      429,
+      430
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      398,
+      398
+    ],
+    "new_range": [
+      431,
+      432
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      401,
+      401
+    ],
+    "new_range": [
+      435,
+      436
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      402,
+      402
+    ],
+    "new_range": [
+      437,
+      438
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      405,
+      405
+    ],
+    "new_range": [
+      441,
+      442
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      406,
+      406
+    ],
+    "new_range": [
+      443,
+      444
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      408,
+      408
+    ],
+    "new_range": [
+      446,
+      447
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      410,
+      410
+    ],
+    "new_range": [
+      449,
+      450
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      413,
+      413
+    ],
+    "new_range": [
+      453,
+      454
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      414,
+      414
+    ],
+    "new_range": [
+      455,
+      456
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      416,
+      416
+    ],
+    "new_range": [
+      458,
+      459
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      417,
+      417
+    ],
+    "new_range": [
+      460,
+      461
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      419,
+      419
+    ],
+    "new_range": [
+      463,
+      464
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      420,
+      420
+    ],
+    "new_range": [
+      465,
+      466
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      422,
+      422
+    ],
+    "new_range": [
+      468,
+      469
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      423,
+      423
+    ],
+    "new_range": [
+      470,
+      471
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      425,
+      425
+    ],
+    "new_range": [
+      473,
+      474
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      426,
+      426
+    ],
+    "new_range": [
+      475,
+      476
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      428,
+      428
+    ],
+    "new_range": [
+      478,
+      479
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      429,
+      429
+    ],
+    "new_range": [
+      480,
+      481
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      431,
+      431
+    ],
+    "new_range": [
+      483,
+      484
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      432,
+      432
+    ],
+    "new_range": [
+      485,
+      486
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      434,
+      434
+    ],
+    "new_range": [
+      488,
+      489
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      435,
+      435
+    ],
+    "new_range": [
+      490,
+      491
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      437,
+      437
+    ],
+    "new_range": [
+      493,
+      494
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      438,
+      438
+    ],
+    "new_range": [
+      495,
+      496
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      440,
+      440
+    ],
+    "new_range": [
+      498,
+      499
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      441,
+      441
+    ],
+    "new_range": [
+      500,
+      501
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      443,
+      443
+    ],
+    "new_range": [
+      503,
+      504
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      444,
+      444
+    ],
+    "new_range": [
+      505,
+      506
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      446,
+      446
+    ],
+    "new_range": [
+      508,
+      509
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      447,
+      447
+    ],
+    "new_range": [
+      510,
+      511
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      449,
+      449
+    ],
+    "new_range": [
+      513,
+      514
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      450,
+      450
+    ],
+    "new_range": [
+      515,
+      516
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      452,
+      452
+    ],
+    "new_range": [
+      518,
+      519
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      453,
+      453
+    ],
+    "new_range": [
+      520,
+      521
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      455,
+      455
+    ],
+    "new_range": [
+      523,
+      524
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      456,
+      456
+    ],
+    "new_range": [
+      525,
+      526
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      458,
+      458
+    ],
+    "new_range": [
+      528,
+      529
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      459,
+      459
+    ],
+    "new_range": [
+      530,
+      531
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      461,
+      461
+    ],
+    "new_range": [
+      533,
+      534
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      462,
+      462
+    ],
+    "new_range": [
+      535,
+      536
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      464,
+      464
+    ],
+    "new_range": [
+      538,
+      539
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      465,
+      465
+    ],
+    "new_range": [
+      540,
+      541
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      467,
+      467
+    ],
+    "new_range": [
+      543,
+      544
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      468,
+      468
+    ],
+    "new_range": [
+      545,
+      546
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      470,
+      470
+    ],
+    "new_range": [
+      548,
+      549
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      471,
+      471
+    ],
+    "new_range": [
+      550,
+      551
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      473,
+      473
+    ],
+    "new_range": [
+      553,
+      554
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      474,
+      474
+    ],
+    "new_range": [
+      555,
+      556
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      476,
+      476
+    ],
+    "new_range": [
+      558,
+      559
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      477,
+      477
+    ],
+    "new_range": [
+      560,
+      561
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      479,
+      479
+    ],
+    "new_range": [
+      563,
+      564
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      480,
+      480
+    ],
+    "new_range": [
+      565,
+      566
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      482,
+      482
+    ],
+    "new_range": [
+      568,
+      569
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      483,
+      483
+    ],
+    "new_range": [
+      570,
+      571
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      485,
+      485
+    ],
+    "new_range": [
+      573,
+      574
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      486,
+      486
+    ],
+    "new_range": [
+      575,
+      576
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      488,
+      488
+    ],
+    "new_range": [
+      578,
+      579
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      489,
+      489
+    ],
+    "new_range": [
+      580,
+      581
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      491,
+      491
+    ],
+    "new_range": [
+      583,
+      584
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      492,
+      492
+    ],
+    "new_range": [
+      585,
+      586
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      497,
+      497
+    ],
+    "new_range": [
+      591,
+      592
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      502,
+      502
+    ],
+    "new_range": [
+      597,
+      598
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      507,
+      507
+    ],
+    "new_range": [
+      603,
+      604
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      512,
+      512
+    ],
+    "new_range": [
+      609,
+      610
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      515,
+      515
+    ],
+    "new_range": [
+      613,
+      614
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      520,
+      520
+    ],
+    "new_range": [
+      619,
+      620
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      525,
+      525
+    ],
+    "new_range": [
+      625,
+      626
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      530,
+      530
+    ],
+    "new_range": [
+      631,
+      632
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      532,
+      532
+    ],
+    "new_range": [
+      634,
+      635
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      535,
+      535
+    ],
+    "new_range": [
+      638,
+      639
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      538,
+      538
+    ],
+    "new_range": [
+      642,
+      643
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      542,
+      542
+    ],
+    "new_range": [
+      647,
+      648
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      545,
+      545
+    ],
+    "new_range": [
+      651,
+      652
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      548,
+      548
+    ],
+    "new_range": [
+      655,
+      656
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      553,
+      553
+    ],
+    "new_range": [
+      661,
+      662
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      555,
+      555
+    ],
+    "new_range": [
+      664,
+      665
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      557,
+      557
+    ],
+    "new_range": [
+      667,
+      668
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      558,
+      558
+    ],
+    "new_range": [
+      669,
+      670
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      563,
+      563
+    ],
+    "new_range": [
+      675,
+      676
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      564,
+      564
+    ],
+    "new_range": [
+      677,
+      678
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      569,
+      569
+    ],
+    "new_range": [
+      683,
+      684
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      573,
+      573
+    ],
+    "new_range": [
+      688,
+      689
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      574,
+      574
+    ],
+    "new_range": [
+      690,
+      691
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      578,
+      578
+    ],
+    "new_range": [
+      695,
+      696
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      582,
+      582
+    ],
+    "new_range": [
+      700,
+      701
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      586,
+      586
+    ],
+    "new_range": [
+      705,
+      706
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      591,
+      591
+    ],
+    "new_range": [
+      711,
+      712
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      595,
+      595
+    ],
+    "new_range": [
+      716,
+      717
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      599,
+      599
+    ],
+    "new_range": [
+      721,
+      722
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      600,
+      600
+    ],
+    "new_range": [
+      723,
+      724
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      603,
+      603
+    ],
+    "new_range": [
+      727,
+      728
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      607,
+      607
+    ],
+    "new_range": [
+      732,
+      733
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      611,
+      611
+    ],
+    "new_range": [
+      737,
+      738
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      612,
+      612
+    ],
+    "new_range": [
+      739,
+      740
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      616,
+      616
+    ],
+    "new_range": [
+      744,
+      745
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      622,
+      622
+    ],
+    "new_range": [
+      751,
+      752
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      623,
+      623
+    ],
+    "new_range": [
+      753,
+      754
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      628,
+      628
+    ],
+    "new_range": [
+      759,
+      760
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      632,
+      632
+    ],
+    "new_range": [
+      764,
+      765
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      635,
+      635
+    ],
+    "new_range": [
+      768,
+      769
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      639,
+      639
+    ],
+    "new_range": [
+      773,
+      774
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      640,
+      640
+    ],
+    "new_range": [
+      775,
+      776
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      644,
+      644
+    ],
+    "new_range": [
+      780,
+      781
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      648,
+      648
+    ],
+    "new_range": [
+      785,
+      786
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      649,
+      649
+    ],
+    "new_range": [
+      787,
+      788
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      653,
+      653
+    ],
+    "new_range": [
+      792,
+      793
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      657,
+      657
+    ],
+    "new_range": [
+      797,
+      798
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      658,
+      658
+    ],
+    "new_range": [
+      799,
+      800
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      661,
+      661
+    ],
+    "new_range": [
+      803,
+      804
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      665,
+      665
+    ],
+    "new_range": [
+      808,
+      809
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      667,
+      667
+    ],
+    "new_range": [
+      811,
+      812
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      668,
+      668
+    ],
+    "new_range": [
+      813,
+      814
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      672,
+      672
+    ],
+    "new_range": [
+      818,
+      819
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      676,
+      676
+    ],
+    "new_range": [
+      823,
+      824
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      680,
+      680
+    ],
+    "new_range": [
+      828,
+      829
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      684,
+      684
+    ],
+    "new_range": [
+      833,
+      834
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      686,
+      686
+    ],
+    "new_range": [
+      836,
+      837
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      689,
+      689
+    ],
+    "new_range": [
+      840,
+      841
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      691,
+      691
+    ],
+    "new_range": [
+      843,
+      844
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      692,
+      692
+    ],
+    "new_range": [
+      845,
+      846
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      694,
+      694
+    ],
+    "new_range": [
+      848,
+      849
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      699,
+      699
+    ],
+    "new_range": [
+      854,
+      855
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      701,
+      701
+    ],
+    "new_range": [
+      857,
+      858
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      704,
+      704
+    ],
+    "new_range": [
+      861,
+      862
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      707,
+      707
+    ],
+    "new_range": [
+      865,
+      866
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      708,
+      708
+    ],
+    "new_range": [
+      867,
+      868
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      711,
+      711
+    ],
+    "new_range": [
+      871,
+      872
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      714,
+      714
+    ],
+    "new_range": [
+      875,
+      876
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      717,
+      717
+    ],
+    "new_range": [
+      879,
+      880
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      720,
+      720
+    ],
+    "new_range": [
+      883,
+      884
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      722,
+      722
+    ],
+    "new_range": [
+      886,
+      887
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "replace",
+    "old_range": [
+      723,
+      724
+    ],
+    "new_range": [
+      888,
+      889
+    ],
+    "old": [
+      "Đường liền biểu diễn association giữa các tài liệu độc lập; hình thoi đặc ở phía chứa biểu "
+    ],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      728,
+      728
+    ],
+    "new_range": [
+      893,
+      894
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      730,
+      730
+    ],
+    "new_range": [
+      896,
+      897
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      733,
+      733
+    ],
+    "new_range": [
+      900,
+      901
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      735,
+      735
+    ],
+    "new_range": [
+      903,
+      904
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      738,
+      738
+    ],
+    "new_range": [
+      907,
+      908
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      740,
+      740
+    ],
+    "new_range": [
+      910,
+      911
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      743,
+      743
+    ],
+    "new_range": [
+      914,
+      915
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      745,
+      745
+    ],
+    "new_range": [
+      917,
+      918
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      748,
+      748
+    ],
+    "new_range": [
+      921,
+      922
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      750,
+      750
+    ],
+    "new_range": [
+      924,
+      925
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      752,
+      752
+    ],
+    "new_range": [
+      927,
+      928
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      754,
+      754
+    ],
+    "new_range": [
+      930,
+      931
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      756,
+      756
+    ],
+    "new_range": [
+      933,
+      934
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      758,
+      758
+    ],
+    "new_range": [
+      936,
+      937
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      760,
+      760
+    ],
+    "new_range": [
+      939,
+      940
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      762,
+      762
+    ],
+    "new_range": [
+      942,
+      943
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      765,
+      765
+    ],
+    "new_range": [
+      946,
+      947
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      767,
+      767
+    ],
+    "new_range": [
+      949,
+      950
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      770,
+      770
+    ],
+    "new_range": [
+      953,
+      954
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      772,
+      772
+    ],
+    "new_range": [
+      956,
+      957
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      775,
+      775
+    ],
+    "new_range": [
+      960,
+      961
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      777,
+      777
+    ],
+    "new_range": [
+      963,
+      964
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      780,
+      780
+    ],
+    "new_range": [
+      967,
+      968
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      782,
+      782
+    ],
+    "new_range": [
+      970,
+      971
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      785,
+      785
+    ],
+    "new_range": [
+      974,
+      975
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      787,
+      787
+    ],
+    "new_range": [
+      977,
+      978
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      790,
+      790
+    ],
+    "new_range": [
+      981,
+      982
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      792,
+      792
+    ],
+    "new_range": [
+      984,
+      985
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      795,
+      795
+    ],
+    "new_range": [
+      988,
+      989
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      797,
+      797
+    ],
+    "new_range": [
+      991,
+      992
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      800,
+      800
+    ],
+    "new_range": [
+      995,
+      996
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      802,
+      802
+    ],
+    "new_range": [
+      998,
+      999
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      805,
+      805
+    ],
+    "new_range": [
+      1002,
+      1003
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      807,
+      807
+    ],
+    "new_range": [
+      1005,
+      1006
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      810,
+      810
+    ],
+    "new_range": [
+      1009,
+      1010
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      812,
+      812
+    ],
+    "new_range": [
+      1012,
+      1013
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      814,
+      814
+    ],
+    "new_range": [
+      1015,
+      1016
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      816,
+      816
+    ],
+    "new_range": [
+      1018,
+      1019
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      818,
+      818
+    ],
+    "new_range": [
+      1021,
+      1022
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      820,
+      820
+    ],
+    "new_range": [
+      1024,
+      1025
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      822,
+      822
+    ],
+    "new_range": [
+      1027,
+      1028
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      824,
+      824
+    ],
+    "new_range": [
+      1030,
+      1031
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      826,
+      826
+    ],
+    "new_range": [
+      1033,
+      1034
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      829,
+      829
+    ],
+    "new_range": [
+      1037,
+      1038
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      831,
+      831
+    ],
+    "new_range": [
+      1040,
+      1041
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      834,
+      834
+    ],
+    "new_range": [
+      1044,
+      1045
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      836,
+      836
+    ],
+    "new_range": [
+      1047,
+      1048
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      841,
+      841
+    ],
+    "new_range": [
+      1053,
+      1054
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      843,
+      843
+    ],
+    "new_range": [
+      1056,
+      1057
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      845,
+      845
+    ],
+    "new_range": [
+      1059,
+      1060
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      851,
+      851
+    ],
+    "new_range": [
+      1066,
+      1067
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      852,
+      852
+    ],
+    "new_range": [
+      1068,
+      1069
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      854,
+      854
+    ],
+    "new_range": [
+      1071,
+      1072
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      859,
+      859
+    ],
+    "new_range": [
+      1077,
+      1078
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      862,
+      862
+    ],
+    "new_range": [
+      1081,
+      1082
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      863,
+      863
+    ],
+    "new_range": [
+      1083,
+      1084
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      865,
+      865
+    ],
+    "new_range": [
+      1086,
+      1087
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      869,
+      869
+    ],
+    "new_range": [
+      1091,
+      1092
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      875,
+      875
+    ],
+    "new_range": [
+      1098,
+      1099
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      878,
+      878
+    ],
+    "new_range": [
+      1102,
+      1103
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      880,
+      880
+    ],
+    "new_range": [
+      1105,
+      1106
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      882,
+      882
+    ],
+    "new_range": [
+      1108,
+      1109
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      891,
+      891
+    ],
+    "new_range": [
+      1118,
+      1119
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      892,
+      892
+    ],
+    "new_range": [
+      1120,
+      1121
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      894,
+      894
+    ],
+    "new_range": [
+      1123,
+      1124
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      909,
+      909
+    ],
+    "new_range": [
+      1139,
+      1140
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      910,
+      910
+    ],
+    "new_range": [
+      1141,
+      1142
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      912,
+      912
+    ],
+    "new_range": [
+      1144,
+      1145
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      919,
+      919
+    ],
+    "new_range": [
+      1152,
+      1153
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      921,
+      921
+    ],
+    "new_range": [
+      1155,
+      1156
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      929,
+      929
+    ],
+    "new_range": [
+      1164,
+      1165
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      930,
+      930
+    ],
+    "new_range": [
+      1166,
+      1167
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      932,
+      932
+    ],
+    "new_range": [
+      1169,
+      1170
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      942,
+      942
+    ],
+    "new_range": [
+      1180,
+      1181
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      944,
+      944
+    ],
+    "new_range": [
+      1183,
+      1184
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      948,
+      948
+    ],
+    "new_range": [
+      1188,
+      1189
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      951,
+      951
+    ],
+    "new_range": [
+      1192,
+      1193
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      952,
+      952
+    ],
+    "new_range": [
+      1194,
+      1195
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      954,
+      954
+    ],
+    "new_range": [
+      1197,
+      1198
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      957,
+      957
+    ],
+    "new_range": [
+      1201,
+      1202
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      961,
+      961
+    ],
+    "new_range": [
+      1206,
+      1207
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      964,
+      964
+    ],
+    "new_range": [
+      1210,
+      1211
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      966,
+      966
+    ],
+    "new_range": [
+      1213,
+      1214
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      967,
+      967
+    ],
+    "new_range": [
+      1215,
+      1216
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      968,
+      968
+    ],
+    "new_range": [
+      1217,
+      1218
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      974,
+      974
+    ],
+    "new_range": [
+      1224,
+      1225
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      977,
+      977
+    ],
+    "new_range": [
+      1228,
+      1229
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      978,
+      978
+    ],
+    "new_range": [
+      1230,
+      1231
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      996,
+      996
+    ],
+    "new_range": [
+      1249,
+      1250
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1007,
+      1007
+    ],
+    "new_range": [
+      1261,
+      1262
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1013,
+      1013
+    ],
+    "new_range": [
+      1268,
+      1269
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1016,
+      1016
+    ],
+    "new_range": [
+      1272,
+      1273
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1022,
+      1022
+    ],
+    "new_range": [
+      1279,
+      1280
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1032,
+      1032
+    ],
+    "new_range": [
+      1290,
+      1291
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1042,
+      1042
+    ],
+    "new_range": [
+      1301,
+      1302
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1043,
+      1043
+    ],
+    "new_range": [
+      1303,
+      1304
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1045,
+      1045
+    ],
+    "new_range": [
+      1306,
+      1307
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1047,
+      1047
+    ],
+    "new_range": [
+      1309,
+      1310
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1050,
+      1050
+    ],
+    "new_range": [
+      1313,
+      1314
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1052,
+      1052
+    ],
+    "new_range": [
+      1316,
+      1317
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1055,
+      1055
+    ],
+    "new_range": [
+      1320,
+      1321
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1057,
+      1057
+    ],
+    "new_range": [
+      1323,
+      1324
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1062,
+      1062
+    ],
+    "new_range": [
+      1329,
+      1330
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  },
+  {
+    "tag": "insert",
+    "old_range": [
+      1063,
+      1063
+    ],
+    "new_range": [
+      1331,
+      1332
+    ],
+    "old": [],
+    "new": [
+      ""
+    ]
+  }
+]

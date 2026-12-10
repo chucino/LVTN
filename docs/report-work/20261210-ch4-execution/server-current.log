@@ -1,0 +1,6 @@
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+[Nest] 29812  - 10/12/2026, 20.31.44    WARN [OrdersService] Từ chối webhook payOS do chữ ký không hợp lệ
+[Nest] 30144  - 10/12/2026, 20.31.45    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1aa9c159a2b2b7fb3f3944. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 30144  - 10/12/2026, 20.31.45    WARN [AuthService] Phát hiện nghi vấn rò rỉ token cho userId: 6b1aa9c159a2b2b7fb3f3946. Đã thu hồi toàn bộ token của người dùng.
+[Nest] 24908  - 10/12/2026, 20.31.47    WARN [OrdersService] Đơn DH5D3W7X: Đã nhận thanh toán nhưng lượt mã đã được trả. Admin cần đối soát giao dịch trước khi cấp quyền học.
+JSON report written to C:/Users/congchuc/OneDrive - zzz/LVTN/docs/report-work/20261210-ch4-execution/server-current.json

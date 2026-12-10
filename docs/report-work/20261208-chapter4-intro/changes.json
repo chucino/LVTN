@@ -1,0 +1,342 @@
+[
+  {
+    "location": "body/1219",
+    "before": "Hoạt động kiểm thử được thực hiện nhằm đối chiếu hành vi thực tế của hệ thống NextCode với các yêu cầu chức năng, yêu cầu phi chức năng và các luồng xử lý đã đặc tả ở Chương 1 và Chương 3. Các mục tiêu trọng tâm bao gồm:",
+    "after": "Kiểm thử nhằm xác định các chức năng của NextCode có đáp ứng yêu cầu và các luồng xử lý đã trình bày ở Chương 1, Chương 3 hay không. Các mục tiêu chính gồm:"
+  },
+  {
+    "location": "body/1220",
+    "before": "•Kiểm tra tính đúng đắn của các chức năng chính gồm xác thực và duy trì phiên, quản lý và xét duyệt khóa học, tra cứu công khai, đăng ký học và theo dõi tiến độ tuần tự, hỏi đáp và đánh giá khóa học, đơn hàng và mã giảm giá, cùng chatbot tra cứu theo ngữ cảnh.",
+    "after": "•Kiểm tra các chức năng xác thực, quản lý khóa học, học tập, trao đổi và đánh giá, thanh toán, mã giảm giá và tra cứu bằng chatbot theo yêu cầu đã đặc tả."
+  },
+  {
+    "location": "body/1221",
+    "before": "•Kiểm tra cơ chế phân quyền theo vai trò (khách, học viên, giảng viên, kế toán, quản trị viên), quyền sở hữu dữ liệu riêng và chặn truy cập trái phép ngay tại tầng dịch vụ cũng như bộ định tuyến HTTP.",
+    "after": "•Kiểm tra quyền truy cập của khách, học viên, giảng viên, kế toán và quản trị viên; bảo đảm dữ liệu riêng chỉ được truy cập trong phạm vi được phép."
+  },
+  {
+    "location": "body/1222",
+    "before": "•Kiểm tra khả năng xử lý các tình huống ngoại lệ như dữ liệu đầu vào sai, trạng thái chuyển đổi không hợp lệ, phản hồi đến sai thứ tự, webhook thanh toán lặp, tiền đến muộn sau khi trả lượt mã và tranh chấp lượt mã giảm giá cuối cùng.",
+    "after": "•Kiểm tra cách hệ thống xử lý dữ liệu sai, thao tác không hợp lệ, phản hồi hoặc thanh toán đến muộn, thông báo thanh toán lặp và nhiều yêu cầu cùng sử dụng lượt mã giảm giá cuối."
+  },
+  {
+    "location": "body/1223",
+    "before": "•Ghi nhận đầy đủ kết quả thực nhận, sai lệch phát hiện và bộ bằng chứng kiểm thử để làm cơ sở đối chiếu, khắc phục và đánh giá trung thực mức độ đáp ứng của đề tài.",
+    "after": "•Ghi nhận kết quả và sai lệch để đối chiếu, kiểm tra lại sau chỉnh sửa và đánh giá mức độ đáp ứng của hệ thống trong phạm vi đã thực hiện."
+  },
+  {
+    "location": "body/1226",
+    "before": "Đợt kiểm thử trình bày trong chương này được thực hiện vào ngày 08/12/2026 (múi giờ UTC+7) trên mã nguồn hiện hành của hệ thống NextCode. Phạm vi đã thực thi bao gồm ba lớp kiểm tra chính: (1) bộ kiểm thử tự động Vitest gồm 191 trường hợp trong 24 tệp mã kiểm thử (165 trường hợp thuộc bộ chạy thư mục gốc, trong đó có 15 trường hợp tích hợp trực tiếp trên cơ sở dữ liệu MongoDB cục bộ cho nghiệp vụ mã giảm giá–đơn hàng, và 26 trường hợp thuộc bộ kiểm thử giao diện client); (2) kịch bản kiểm thử bổ sung qua HTTP thật, giao diện dựng thật và trình duyệt Chromium ở chế độ headless gồm 5 mốc kiểm tra (HT01–HT05) cho luồng quản trị và áp dụng mã giảm giá; và (3) kiểm tra biên dịch bản dựng máy chủ và giao diện cùng đo độ bao phủ mã nguồn máy chủ theo bộ đếm V8.",
+    "after": "Đợt kiểm thử ngày 08/12/2026 tập trung vào các chức năng chính và những tình huống có thể làm sai quyền truy cập, tiến độ học tập hoặc dữ liệu đơn hàng. Việc kiểm tra kết hợp kiểm thử tự động ở từng thành phần, kiểm tra nghiệp vụ với cơ sở dữ liệu cục bộ và thao tác trên trình duyệt. Khả năng tạo bản dựng và độ bao phủ mã nguồn máy chủ cũng được ghi nhận để hỗ trợ đánh giá."
+  },
+  {
+    "location": "body/1227",
+    "before": "Để bảo đảm tính trung thực khoa học, phạm vi kiểm thử này không bao gồm việc gửi và nhận thư thực tế qua máy chủ SMTP bên ngoài, không thực hiện chuyển khoản thật qua ngân hàng/cổng payOS, không đánh giá chất lượng sinh câu trả lời từ mô hình AI thật (Gemini/OpenAI), chưa chạy kịch bản trình duyệt đầu cuối cho toàn bộ luồng học tập–cấp/tải chứng chỉ PDF hoặc tải tệp học liệu đầy đủ qua multipart HTTP, chưa kiểm thử bốn nhóm chức năng phụ trợ (UC03 khôi phục mật khẩu, UC04 hồ sơ cá nhân và đổi mật khẩu, UC05 thông báo, UC07 tra cứu chứng chỉ công khai), và chưa thực hiện kiểm thử chịu tải nhiều người dùng đồng thời hay kiểm thử trên thiết bị di động vật lý. Các hạng mục này được ghi nhận minh bạch ở trạng thái Chưa đánh giá.",
+    "after": "Phạm vi chưa đánh giá gồm gửi và nhận email thật, chuyển khoản qua ngân hàng hoặc payOS, chất lượng trả lời của mô hình AI thật, toàn bộ luồng học tập đến tạo/tải chứng chỉ trên trình duyệt và quy trình tải tệp học liệu hoàn chỉnh lên hệ thống. Các chức năng khôi phục mật khẩu, quản lý hồ sơ và đổi mật khẩu, thông báo, tra cứu chứng chỉ công khai cũng chưa được kiểm thử trong đợt này. Kiểm thử chịu tải nhiều người dùng và kiểm tra trên thiết bị di động thật chưa được thực hiện. Kết quả chỉ áp dụng cho những nội dung đã có bằng chứng, không mở rộng sang các phạm vi này."
+  },
+  {
+    "location": "body/1232",
+    "before": "Các nhóm chức năng của NextCode đưa vào phạm vi kiểm thử trong đợt này tương ứng với danh mục trường hợp sử dụng tại Bảng 1.2 (Chương 1) và các yêu cầu phi chức năng liên quan, bao gồm:",
+    "after": "Các chức năng được lựa chọn dựa trên danh mục trường hợp sử dụng tại Bảng 1.2 và các luồng xử lý chính của NextCode. Phạm vi kiểm tra của từng chức năng được thể hiện cụ thể trong các trường hợp kiểm thử:"
+  },
+  {
+    "location": "body/1233",
+    "before": "•Đăng ký tài khoản và gọi tạo/gửi mã xác thực OTP (UC01 – mức dịch vụ mô phỏng).",
+    "after": "•Đăng ký tài khoản và yêu cầu tạo, gửi mã xác thực OTP bằng thành phần mô phỏng (UC01)."
+  },
+  {
+    "location": "body/1234",
+    "before": "•Duy trì phiên, xoay vòng mã làm mới theo bộ chọn chỉ mục, chống tái sử dụng mã, đăng xuất và khôi phục phiên phía giao diện (UC02).",
+    "after": "•Duy trì và khôi phục phiên đăng nhập, thay mã làm mới phiên, ngăn sử dụng lại mã cũ và thu hồi mã khi đăng xuất (UC02)."
+  },
+  {
+    "location": "body/1235",
+    "before": "•Tìm kiếm, lọc, sắp xếp giá thực tế và xem chi tiết khóa học công khai (UC06).",
+    "after": "•Tìm kiếm, lọc, sắp xếp và xem thông tin khóa học công khai (UC06)."
+  },
+  {
+    "location": "body/1236",
+    "before": "•Đăng ký khóa học miễn phí và chặn đăng ký trực tiếp khóa Pro (UC08).",
+    "after": "•Đăng ký khóa miễn phí và ngăn đăng ký trực tiếp khóa Pro qua luồng miễn phí (UC08)."
+  },
+  {
+    "location": "body/1237",
+    "before": "•Đặt mua khóa Pro, tính giá tại máy chủ, xem trước và áp dụng mã giảm giá, xử lý tranh chấp lượt mã và hoàn tác khi lỗi tạo QR (UC09).",
+    "after": "•Tính tiền mua khóa Pro, xem trước và áp dụng mã giảm giá, giữ lượt mã và trả lượt khi tạo liên kết thanh toán thất bại (UC09)."
+  },
+  {
+    "location": "body/1238",
+    "before": "•Xác thực chữ ký webhook payOS, hoàn tất đơn hàng, xử lý webhook lặp, phát hiện thanh toán đến muộn cần đối soát và lịch sử đơn/giao dịch cá nhân (UC10).",
+    "after": "•Xác thực thông báo thanh toán thử, hoàn tất đơn, xử lý thông báo lặp, nhận diện thanh toán đến muộn và giới hạn lịch sử giao dịch theo tài khoản (UC10)."
+  },
+  {
+    "location": "body/1239",
+    "before": "•Học bài giảng tuần tự theo ngưỡng 60% thời lượng video, chế độ xem thử không lưu tiến độ, làm trắc nghiệm cuối bài và ghi nhận điều kiện cấp chứng chỉ (UC11, UC12, UC13 – mức dịch vụ với kho mô phỏng).",
+    "after": "•Học tuần tự, cập nhật tiến độ, làm trắc nghiệm, xem thử không lưu tiến độ và kiểm tra điều kiện cấp chứng chỉ bằng dữ liệu học tập mô phỏng (UC11, UC12, UC13)."
+  },
+  {
+    "location": "body/1240",
+    "before": "•Đánh giá khóa học sau khi hoàn thành 100%, giữ quyền chỉnh sửa và cập nhật điểm trung bình khi ẩn đánh giá vi phạm (UC14).",
+    "after": "•Gửi và sửa đánh giá khóa học theo điều kiện hoàn thành; cập nhật điểm trung bình khi ẩn đánh giá vi phạm (UC14)."
+  },
+  {
+    "location": "body/1241",
+    "before": "•Thảo luận hỏi đáp tại bài giảng, báo cáo bình luận vi phạm và quy trình kiểm duyệt hai tuyến giữa giảng viên và quản trị viên (UC15, UC16, UC21).",
+    "after": "•Bình luận tại bài học, báo cáo vi phạm và xử lý báo cáo theo quyền của giảng viên, quản trị viên (UC15, UC16, UC21)."
+  },
+  {
+    "location": "body/1242",
+    "before": "•Biên soạn chương/bài giảng/trắc nghiệm, phân công sở hữu khóa học và vòng đời gửi duyệt–công bố khóa học (UC17, UC18, UC19).",
+    "after": "•Biên soạn nội dung khóa học, kiểm tra quyền phụ trách và xét duyệt công bố khóa học (UC17, UC18, UC19)."
+  },
+  {
+    "location": "body/1243",
+    "before": "•Theo dõi danh sách học viên theo phạm vi khóa học phụ trách (UC20).",
+    "after": "•Theo dõi học viên theo phạm vi khóa học được phân công (UC20)."
+  },
+  {
+    "location": "body/1244",
+    "before": "•Quản lý đơn hàng phía quản trị và đối soát giao dịch đến muộn (UC22).",
+    "after": "•Tra cứu đơn hàng phía quản trị và ghi nhận giao dịch đến muộn cần đối soát (UC22)."
+  },
+  {
+    "location": "body/1245",
+    "before": "•Phân quyền tài khoản và thu hồi phiên khi thay đổi vai trò (UC23).",
+    "after": "•Thay đổi vai trò tài khoản và thu hồi mã làm mới phiên cũ của tài khoản được đổi quyền (UC23)."
+  },
+  {
+    "location": "body/1246",
+    "before": "•Chatbot tra cứu theo quyền người dùng, kiểm chứng bằng chứng, chuyển nhà cung cấp dự phòng và đọc luồng SSE (UC24 – không gọi mô hình AI thật).",
+    "after": "•Tra cứu bằng chatbot theo quyền người dùng, kiểm tra nguồn dẫn chứng, tiếp nhận câu trả lời theo luồng và chuyển dịch vụ AI dự phòng bằng thành phần mô phỏng (UC24)."
+  },
+  {
+    "location": "body/1247",
+    "before": "•Quản lý chương trình giảm giá, phát hành/chỉ định mã, xóa mềm–khôi phục an toàn và kiểm tra hiển thị giao diện quản trị (UC25 – tích hợp MongoDB thật và HTTP/trình duyệt).",
+    "after": "•Quản lý chương trình giảm giá, phát hành và chỉ định mã, đưa dữ liệu vào thùng rác, khôi phục và thao tác trên giao diện quản trị (UC25)."
+  },
+  {
+    "location": "body/1248",
+    "before": "•Yêu cầu phi chức năng về kiểm tra magic bytes tệp tải lên, phân trang phía giao diện và thích ứng bố cục đa kích thước màn hình (NFR).",
+    "after": "•Nhận dạng định dạng từ phần đầu tệp tải lên, phân trang danh sách và kiểm tra bố cục ở các kích thước màn hình đã chọn (NFR)."
+  },
+  {
+    "location": "body/1252",
+    "before": "–Nguyên nhân: kết quả kiểm thử chỉ có giá trị đối chiếu khi xác định rõ phiên bản mã nguồn, trạng thái dữ liệu ban đầu, mức kiểm thử (mô phỏng, tích hợp cơ sở dữ liệu thật hay trình duyệt) và ngăn hoàn toàn nguy cơ ảnh hưởng đến dữ liệu dùng chung hoặc gọi dịch vụ ngoài có tính phí.",
+    "after": "–Nguyên nhân: Kết quả chỉ có thể đối chiếu khi biết rõ yêu cầu, dữ liệu ban đầu và cách kiểm tra. Dùng chung dữ liệu đang vận hành hoặc kết nối ngoài dự kiến đến dịch vụ thật có thể làm sai kết quả và ảnh hưởng dữ liệu."
+  },
+  {
+    "location": "body/1253",
+    "before": "–Giải pháp: sử dụng bộ kiểm thử đơn vị tách biệt bằng Vitest cho từng module; cấu hình MONGODB_URI trỏ về MongoDB cục bộ với tên cơ sở dữ liệu tạm riêng theo thời điểm và mã tiến trình (nextcode_coupon_test_* cho tích hợp và nextcode_coupon_test_ui_* cho kịch bản web) rồi tự động dọn sạch sau khi chạy; thay thế SMTP, cổng payOS và mô hình AI bằng mock/stub trong kiểm thử.",
+    "after": "–Giải pháp: Chuẩn bị tài khoản, dữ liệu và cơ sở dữ liệu riêng cho kiểm thử. Mô phỏng các thành phần gửi thư, thanh toán và AI để kiểm tra quy tắc xử lý. Chỉ dọn dữ liệu tạm sau khi xác nhận đúng cơ sở dữ liệu thử."
+  },
+  {
+    "location": "body/1255",
+    "before": "–Lập kế hoạch kiểm thử, xác định rõ các nhóm chức năng thuộc phạm vi thực hiện và các phần nằm ngoài phạm vi đợt thử.",
+    "after": "–Xác định chức năng cần kiểm tra và các nội dung chưa thuộc phạm vi thực hiện."
+  },
+  {
+    "location": "body/1256",
+    "before": "–Xây dựng danh mục kịch bản kiểm thử liên kết trực tiếp với các mã yêu cầu (UC01–UC25 và NFR) đã đặc tả ở Chương 1.",
+    "after": "–Xây dựng kịch bản gắn với các yêu cầu thuộc phạm vi kiểm thử đã nêu ở Chương 1."
+  },
+  {
+    "location": "body/1257",
+    "before": "–Thiết kế dữ liệu thử, điều kiện tiên quyết, các bước thao tác và kết quả mong đợi cho từng trường hợp kiểm thử.",
+    "after": "–Chuẩn bị điều kiện ban đầu, dữ liệu, các bước thực hiện và kết quả mong đợi cho từng trường hợp."
+  },
+  {
+    "location": "body/1258",
+    "before": "–Thực thi lần lượt bộ kiểm thử Vitest (máy chủ, tích hợp MongoDB và giao diện), lệnh biên dịch bản dựng và kịch bản HTTP/Chromium headless; lưu toàn bộ nhật ký JSON, số liệu bao phủ V8 và ảnh chụp màn hình.",
+    "after": "–Thực hiện kiểm thử tự động, kiểm tra với cơ sở dữ liệu và thao tác trên trình duyệt. Kiểm tra khả năng tạo bản dựng và thu thập độ bao phủ mã nguồn theo phạm vi đã xác định."
+  },
+  {
+    "location": "body/1259",
+    "before": "–Đối chiếu kết quả thực nhận với kết quả mong đợi, rà soát lại ảnh chụp bố cục ở các kích thước màn hình và ghi nhận trung thực sai lệch phát hiện.",
+    "after": "–Đối chiếu kết quả thực nhận với mong đợi; kiểm tra dữ liệu và ảnh chụp giao diện, ghi lại các sai lệch."
+  },
+  {
+    "location": "body/1260",
+    "before": "–Tổng hợp số liệu, đóng gói bộ bằng chứng kèm mã băm SHA-256 của tệp kiểm thử và hoàn thiện báo cáo đánh giá.",
+    "after": "–Tổng hợp kết quả và lưu bằng chứng kèm thông tin nhận diện phiên bản kiểm thử để phục vụ đối chiếu, kiểm tra lại."
+  },
+  {
+    "location": "body/1264",
+    "before": "–Một trường hợp kiểm thử được đánh giá Đạt khi thực hiện đầy đủ các bước trong đúng điều kiện đã nêu, toàn bộ điều kiện kiểm chứng (assertion) đều đúng và không phát sinh lỗi ngoài dự kiến. Đối với các trường hợp từ chối nghiệp vụ hoặc chặn truy cập sai quyền, việc hệ thống trả về đúng mã/loại lỗi và giữ nguyên tính toàn vẹn dữ liệu được đánh giá Đạt.",
+    "after": "–Một trường hợp được đánh giá Đạt khi đã thực hiện đủ các bước, đúng điều kiện và kết quả phù hợp mong đợi. Với dữ liệu sai hoặc thao tác vượt quyền, hệ thống từ chối đúng yêu cầu cũng được đánh giá Đạt."
+  },
+  {
+    "location": "body/1265",
+    "before": "–Đối với kiểm thử giao diện trên trình duyệt, kết quả chỉ được ghi Đạt khi đồng thời vượt qua các kiểm tra tương tác, không phát sinh lỗi console và bảo đảm nội dung không tràn ngang vượt quá chiều rộng bố cục khung nhìn (scrollWidth ≤ clientWidth).",
+    "after": "–Đối với kiểm thử trên trình duyệt, thao tác phải cho kết quả đúng, không ghi nhận lỗi và không làm nội dung toàn trang tràn ngang khỏi khung bố cục."
+  },
+  {
+    "location": "body/1266",
+    "before": "•Tiêu chí thất bại: Một trường hợp bị đánh giá Không đạt khi kết quả thực nhận sai lệch so với kết quả mong đợi, vi phạm ràng buộc dữ liệu/phân quyền hoặc xuất hiện sai lệch hiển thị vượt ngưỡng quy định (dù điều kiện kiểm tra tự động ban đầu có thể chưa bắt kịp).",
+    "after": "•Tiêu chí thất bại: Trường hợp được đánh giá Không đạt khi kết quả khác mong đợi, sai quy tắc dữ liệu, phân quyền hoặc hiển thị. Sai lệch quan sát được vẫn phải ghi nhận dù kiểm tra tự động chưa phát hiện."
+  },
+  {
+    "location": "body/1267",
+    "before": "•Quy định về trạng thái Chưa đánh giá: Các chức năng chưa được chạy kiểm thử, hoặc các khía cạnh dịch vụ ngoài/điều kiện thực tế chỉ mới kiểm tra qua mock ở tầng dịch vụ, được ghi rõ là Chưa đánh giá và không tính vào số ca thành công hay thất bại.",
+    "after": "•Quy định về trạng thái Chưa đánh giá: Nội dung chưa thực hiện hoặc thiếu bằng chứng được ghi Chưa đánh giá, không tính là đạt hay không đạt. Kết quả từ thành phần mô phỏng chỉ xác nhận phần xử lý đã thử; hoạt động với dịch vụ thật vẫn chưa được đánh giá."
+  },
+  {
+    "location": "body/1270",
+    "before": "•Tiêu chí đình chỉ: Tạm dừng ngay nhóm kiểm thử liên quan nếu phát hiện cấu hình kết nối nhầm vào cơ sở dữ liệu ứng dụng dùng chung, có nguy cơ phát sinh yêu cầu đến cổng thanh toán/SMTP/API AI thật, hoặc xuất hiện lỗi nghiêm trọng làm sai lệch quyền truy cập và dữ liệu tài chính.",
+    "after": "•Tiêu chí đình chỉ: Tạm dừng các ca liên quan khi có nguy cơ ảnh hưởng dữ liệu dùng chung, kết nối ngoài dự kiến đến dịch vụ thật hoặc lỗi nghiêm trọng về phân quyền và dữ liệu tài chính."
+  },
+  {
+    "location": "body/1271",
+    "before": "•Yêu cầu đánh giá lại: Sau khi khắc phục mã nguồn cho bất kỳ lỗi hoặc sai lệch bố cục nào, cần khôi phục trạng thái dữ liệu ban đầu, thực thi lại trường hợp lỗi cùng các trường hợp dùng chung dữ liệu liên quan và cập nhật bằng chứng mới; tuyệt đối không tự ý đổi kết quả đánh giá thành Đạt nếu chưa có lần chạy kiểm chứng lại.",
+    "after": "•Yêu cầu đánh giá lại: Sau khi sửa lỗi, khôi phục điều kiện ban đầu và chạy lại ca lỗi cùng các ca liên quan. Chỉ cập nhật kết quả khi có bằng chứng kiểm tra lại."
+  },
+  {
+    "location": "body/1274",
+    "before": "•Kế hoạch kiểm thử và quy ước dữ liệu, môi trường kiểm thử.",
+    "after": "•Kế hoạch kiểm thử, môi trường thực hiện và quy ước dữ liệu thử."
+  },
+  {
+    "location": "body/1275",
+    "before": "•Bảng kịch bản kiểm thử ánh xạ mã yêu cầu (Bảng 4.2) và bảng chi tiết các trường hợp kiểm thử (Bảng 4.3).",
+    "after": "•Bảng kịch bản gắn với yêu cầu (Bảng 4.2) và các trường hợp kiểm thử chi tiết (Bảng 4.3)."
+  },
+  {
+    "location": "body/1276",
+    "before": "•Bộ bằng chứng thực thi ngày 08/12/2026 gồm tệp JSON kết quả gốc của hai bộ Vitest (191 ca), danh mục đối chiếu đầy đủ, báo cáo bao phủ V8 lọc riêng máy chủ, log 5 mốc HTTP/trình duyệt, 13 ảnh chụp giao diện, số đo bố cục bổ sung và mã băm SHA-256 các tệp nguồn kiểm thử.",
+    "after": "•Bằng chứng gồm kết quả kiểm thử tự động, nhật ký, ảnh chụp, số đo bố cục và báo cáo độ bao phủ mã nguồn; lưu kèm thông tin phiên bản để đối chiếu."
+  },
+  {
+    "location": "body/1277",
+    "before": "•Bảng tổng hợp kết quả kiểm thử (Bảng 4.4), ghi nhận sai lệch phát hiện và phân tích phạm vi cần kiểm thử tiếp.",
+    "after": "•Bảng tổng hợp kết quả (Bảng 4.4), các sai lệch đã phát hiện, kết quả kiểm tra lại và nội dung cần kiểm thử tiếp."
+  },
+  {
+    "location": "body/1282",
+    "before": "–Máy tính thực hiện: bộ xử lý Intel Core i5-11400H @ 2,70 GHz (12 bộ xử lý logic), bộ nhớ hệ thống nhận diện khoảng 7,77 GiB, hệ điều hành Windows 11 Home Single Language (phiên bản 10.0.26200, kiến trúc x64).",
+    "after": "–Máy tính dùng bộ xử lý Intel Core i5-11400H 2,70 GHz, bộ nhớ hệ thống nhận diện khoảng 7,77 GiB, chạy Windows 11 Home Single Language."
+  },
+  {
+    "location": "body/1283",
+    "before": "–Không sử dụng thiết bị di động vật lý trong đợt kiểm thử này; khả năng hiển thị trên màn hình nhỏ được kiểm tra bằng khung nhìn giả lập 390 px trên trình duyệt tự động.",
+    "after": "–Màn hình nhỏ được kiểm tra bằng khung nhìn 390 px trên trình duyệt; không sử dụng thiết bị di động thật trong đợt này."
+  },
+  {
+    "location": "body/1285",
+    "before": "–Môi trường chạy máy chủ: Node.js 22.20.0, NestJS 12.1.2, TypeScript 6.0.3, Mongoose 9.11.1.",
+    "after": "–Máy chủ sử dụng Node.js 22.20.0 và NestJS 12.1.2, với mã nguồn TypeScript."
+  },
+  {
+    "location": "body/1286",
+    "before": "–Môi trường giao diện và đóng gói: Vue 3.5.43, Vite 8.3.2, vue-tsc 3.3.12.",
+    "after": "–Giao diện sử dụng Vue 3.5.43; Vite được dùng để tạo bản dựng phục vụ kiểm thử."
+  },
+  {
+    "location": "body/1287",
+    "before": "–Cơ sở dữ liệu: MongoDB 8.2.1 chạy cục bộ tại 127.0.0.1:27017, khởi tạo cơ sở dữ liệu tạm cách ly riêng cho từng lần chạy tích hợp và trình duyệt.",
+    "after": "–MongoDB 8.2.1 chạy cục bộ; dữ liệu được đặt trong cơ sở dữ liệu kiểm thử riêng và tách khỏi dữ liệu ứng dụng."
+  },
+  {
+    "location": "body/1288",
+    "before": "–Công cụ kiểm thử: Vitest 4.1.11 kèm công cụ đo độ bao phủ V8; trình duyệt Chrome/Chromium chạy ở chế độ headless với các khung nhìn 1.440 px, 768 px và 390 px.",
+    "after": "–Vitest 4.1.11 dùng cho kiểm thử tự động và đo độ bao phủ mã nguồn. Các thao tác giao diện được kiểm tra bằng trình duyệt Chrome/Chromium tự động ở độ rộng 1.440, 768 và 390 px theo từng màn hình."
+  },
+  {
+    "location": "body/1289",
+    "before": "–Dịch vụ bên ngoài: không kết nối SMTP gửi thư thật, không gọi cổng payOS thật và không gọi API mô hình AI thật; toàn bộ tương tác ngoài phạm vi cục bộ được thay bằng mock/stub có ghi rõ theo từng nhóm kiểm thử.",
+    "after": "–Gửi thư, thanh toán payOS và phản hồi từ mô hình AI được mô phỏng trong các tình huống liên quan. Đợt thử không gửi thư, chuyển tiền hay gọi mô hình AI thật."
+  },
+  {
+    "location": "body/1292",
+    "before": "Quá trình kiểm thử sử dụng bộ công cụ kiểm thử tự động Vitest, kịch bản kiểm thử HTTP và trình duyệt Chromium của dự án, cơ sở dữ liệu MongoDB cục bộ cách ly và các tập dữ liệu thử được định nghĩa cố định trong mã kiểm thử. Nhằm thống nhất cách trình bày trong các bảng kịch bản và trường hợp kiểm thử, các ký hiệu tài khoản và dữ liệu thử được quy ước như sau:",
+    "after": "Tài nguyên kiểm thử gồm đặc tả yêu cầu, các luồng xử lý, mã nguồn, bộ kiểm thử tự động, dữ liệu mẫu và bằng chứng đã lưu. Tài khoản được chuẩn bị theo từng vai trò trong môi trường thử. Các ký hiệu dưới đây dùng để thống nhất cách đọc bảng kiểm thử; mỗi bộ dữ liệu có thể sử dụng những tài khoản riêng:"
+  },
+  {
+    "location": "body/1293",
+    "before": "•DK01: dữ liệu tài khoản đăng ký mới (test@example.com), dùng trong kiểm thử kiểm tra mật khẩu xác nhận, chặn trùng email đang hoạt động và gọi tạo/gửi OTP.",
+    "after": "•DK01: dữ liệu đăng ký tài khoản mới, dùng để kiểm tra mật khẩu xác nhận, email đã được sử dụng và yêu cầu gửi mã xác thực."
+  },
+  {
+    "location": "body/1294",
+    "before": "•HV01: tài khoản học viên chính (coupon-student@example.test trong tích hợp MongoDB, student-coupons@example.test trong kịch bản trình duyệt và đối tượng học viên mô phỏng), phục vụ các ca đăng ký học, học tuần tự, bình luận, đánh giá, đặt mua và áp dụng mã giảm giá.",
+    "after": "•HV01: học viên chính trong từng bộ dữ liệu thử, dùng cho đăng ký và học khóa, bình luận, đánh giá, đặt mua và áp dụng mã giảm giá."
+  },
+  {
+    "location": "body/1295",
+    "before": "•HV02: tài khoản học viên thứ hai (cùng nhóm 25 tài khoản learner.*@example.test cho hộp chọn người nhận và 12 tài khoản thử trong ca tranh chấp lượt mã), dùng để kiểm thử phân quyền, cách ly lịch sử giao dịch và cạnh tranh lượt mã cuối.",
+    "after": "•HV02: học viên khác với HV01, dùng để đối chiếu quyền truy cập và dữ liệu riêng. Những tình huống chọn người nhận hoặc cạnh tranh lượt mã có thêm các danh tính học viên thử theo yêu cầu của từng trường hợp."
+  },
+  {
+    "location": "body/1296",
+    "before": "•GV01, GV02: tài khoản giảng viên được phân công khóa học (GV01) và giảng viên không phụ trách khóa (GV02), dùng kiểm thử biên soạn nội dung, gửi duyệt, xem thử, theo dõi học viên và xử lý báo cáo vi phạm tuyến giảng viên.",
+    "after": "•GV01, GV02: giảng viên phụ trách khóa và giảng viên không phụ trách khóa, dùng để kiểm tra quyền biên soạn, gửi duyệt, xem thử, theo dõi học viên và xử lý báo cáo."
+  },
+  {
+    "location": "body/1297",
+    "before": "•KT01: tài khoản vai trò kế toán (ACCOUNTANT), dùng kiểm thử giới hạn phạm vi tra cứu số liệu theo vai trò trong chatbot.",
+    "after": "•KT01: danh tính kế toán trong bộ dữ liệu chatbot, dùng để kiểm tra giới hạn tra cứu theo vai trò."
+  },
+  {
+    "location": "body/1298",
+    "before": "•QT01: tài khoản quản trị viên (admin-coupons@example.test và đối tượng quản trị viên mô phỏng), phục vụ kiểm thử phân quyền, xét duyệt khóa, xử lý vi phạm tái diễn/nghiêm trọng, quản lý đơn hàng và chương trình giảm giá.",
+    "after": "•QT01: quản trị viên trong từng bộ dữ liệu thử, dùng cho phân quyền, xét duyệt khóa học, xử lý vi phạm, tra cứu đơn hàng và quản lý mã giảm giá."
+  },
+  {
+    "location": "body/1299",
+    "before": "•KH01, KH02: khóa miễn phí thử “Nền tảng HTML & CSS” (KH01, 3 bài video 300 giây) và khóa Pro thử (KH02, giá gốc 600.000đ, giá ưu đãi 500.000đ; cùng khóa “Lập trình NestJS và Vue” giá 500.000đ trong kịch bản trình duyệt).",
+    "after": "•KH01, KH02: KH01 là khóa miễn phí “Nền tảng HTML & CSS”, gồm ba bài video dài 300 giây. KH02 là khóa Pro có giá gốc 600.000đ, giá ưu đãi 500.000đ; kịch bản trình duyệt dùng khóa thử “Lập trình NestJS và Vue” có cùng mức giá ưu đãi."
+  },
+  {
+    "location": "body/1300",
+    "before": "•MG01, MG02: hai bộ mã giảm giá dùng ở hai nhóm kiểm thử độc lập: MG01 (NEXTCODE10, giảm 10%, trần 100.000đ, giá cuối 450.000đ trong tích hợp MongoDB) và MG02 (KHAIGIANG20, giảm 20%, trần 200.000đ, giá cuối 400.000đ trong kịch bản HTTP/trình duyệt).",
+    "after": "•MG01, MG02: MG01 là NEXTCODE10, giảm 10%, trần 100.000đ trong nhóm kiểm thử với cơ sở dữ liệu. MG02 là KHAIGIANG20, giảm 20%, trần 200.000đ trong kịch bản trình duyệt. Hai nhóm dùng dữ liệu riêng; hạn mức và trạng thái được chuẩn bị theo từng tình huống."
+  },
+  {
+    "location": "risk-table/row1/col0",
+    "before": "Nhầm cơ sở dữ liệu ứng dụng dùng chung hoặc phát sinh yêu cầu đến dịch vụ ngoài thật (SMTP, payOS, mô hình AI)",
+    "after": "Nhầm dữ liệu thử với dữ liệu đang sử dụng hoặc kết nối ngoài dự kiến đến dịch vụ thật."
+  },
+  {
+    "location": "risk-table/row1/col2",
+    "before": "Ép biến MONGODB_URI về MongoDB cục bộ và tạo tên cơ sở dữ liệu tạm riêng theo thời điểm và mã tiến trình (nextcode_coupon_test_* và nextcode_coupon_test_ui_*); kiểm tra tiền tố tên trước khi dọn. Dùng mock/stub cho gửi thư, tạo/đồng bộ liên kết payOS và nhà cung cấp AI để không tạo giao dịch hay chi phí thật.",
+    "after": "Dùng cơ sở dữ liệu kiểm thử tách biệt và kiểm tra đúng cơ sở dữ liệu trước khi dọn. Mô phỏng gửi thư, thanh toán và AI để không tạo giao dịch hoặc chi phí thật."
+  },
+  {
+    "location": "risk-table/row2/col0",
+    "before": "Kiểm thử đơn vị dùng mock/stub có thể bỏ sót lỗi ở truy vấn MongoDB, bộ lọc tuyến đường (guard) hoặc giao diện thực tế",
+    "after": "Kết quả kiểm tra một thành phần chưa phản ánh đầy đủ hoạt động của cả hệ thống."
+  },
+  {
+    "location": "risk-table/row2/col2",
+    "before": "Ghi rõ mức kiểm thử của từng ca (tầng dịch vụ mô phỏng, tích hợp MongoDB cục bộ hoặc HTTP/trình duyệt). Bổ sung 15 ca tích hợp trên MongoDB thật cho luồng mã giảm giá–đơn hàng và 5 mốc HTTP/Chromium; không suy rộng kết quả unit test thành nghiệm thu toàn luồng.",
+    "after": "Phân biệt kiểm thử bằng thành phần mô phỏng, kiểm tra với cơ sở dữ liệu và thao tác trên trình duyệt. Đối chiếu các kết quả trong đúng phạm vi, không xem kết quả từng thành phần là bằng chứng cho toàn bộ quy trình."
+  },
+  {
+    "location": "risk-table/row3/col0",
+    "before": "Sai lệch do yếu tố thời gian (hết hạn đơn, quá thời gian chờ AI) hoặc tranh chấp đồng thời trên lượt mã cuối",
+    "after": "Sai lệch do thời hạn xử lý hoặc nhiều yêu cầu cùng giữ lượt mã cuối."
+  },
+  {
+    "location": "risk-table/row3/col2",
+    "before": "Sử dụng mốc thời gian tương đối hoặc đồng hồ giả tại các ca timeout/hết hạn; kiểm tra tranh chấp lượt mã cuối bằng 12 yêu cầu giữ lượt song song trực tiếp trên MongoDB cục bộ có ràng buộc chỉ mục duy nhất. Phân biệt rõ kiểm thử tranh chấp này với thử tải HTTP nhiều người dùng.",
+    "after": "Chủ động chuẩn bị mốc thời gian cho tình huống hết hạn, quá thời gian chờ và kiểm tra nhiều yêu cầu cùng giữ lượt mã. Phân biệt kiểm tra tranh chấp dữ liệu với kiểm thử chịu tải nhiều người dùng."
+  },
+  {
+    "location": "risk-table/row4/col0",
+    "before": "Sai lệch hiển thị ở kích thước màn hình nhỏ bị bỏ sót khi điều kiện tự động so sánh chưa chặt",
+    "after": "Bỏ sót lỗi hiển thị trên màn hình nhỏ khi chỉ dựa vào kiểm tra tự động."
+  },
+  {
+    "location": "risk-table/row4/col2",
+    "before": "Không chỉ dựa vào trạng thái đạt của kịch bản ban đầu; kết hợp rà soát trực quan ảnh chụp màn hình và đo bổ sung đồng thời clientWidth, scrollWidth và innerWidth ở các khung nhìn 1.440 px, 768 px và 390 px, ghi nhận trung thực sai lệch phát hiện.",
+    "after": "Đối chiếu ảnh chụp với số đo chiều rộng nội dung và khung bố cục ở các kích thước đã chọn. Ghi nhận sai lệch và kiểm tra lại sau khi chỉnh sửa."
+  },
+  {
+    "location": "risk-table/row5/col0",
+    "before": "Diễn giải quá mức chỉ số bao phủ mã nguồn V8 hoặc ảnh chụp màn hình thành khẳng định hệ thống không còn lỗi",
+    "after": "Kết luận về chất lượng hệ thống vượt quá bằng chứng đã thu thập."
+  },
+  {
+    "location": "risk-table/row5/col2",
+    "before": "Tách riêng phạm vi đo bao phủ mã nguồn máy chủ (111 tệp TypeScript trong src/), phân biệt rõ tỷ lệ bao phủ với tỷ lệ ca đạt và tỷ lệ yêu cầu đã nghiệm thu; công bố minh bạch danh sách chức năng và điều kiện thực tế ở trạng thái Chưa đánh giá.",
+    "after": "Phân biệt số trường hợp đạt với độ bao phủ mã nguồn và mức đáp ứng yêu cầu. Chỉ kết luận trong phạm vi đã thực hiện, đồng thời nêu rõ các nội dung chưa được đánh giá."
+  }
+]

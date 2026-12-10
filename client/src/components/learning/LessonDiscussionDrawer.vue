@@ -1262,11 +1262,7 @@ onBeforeUnmount(() => {
             </div>
 
             <p class="mt-1.5 text-xs text-muted">
-              Chọn lý do báo cáo bình luận của
-              <strong class="font-semibold text-ink">
-                {{ reportingComment.author.fullName }}
-              </strong>
-              để đội ngũ quản trị kiểm duyệt:
+              Chọn lý do báo cáo bình luận:
             </p>
 
             <div class="mt-4 space-y-2">
@@ -1288,7 +1284,7 @@ onBeforeUnmount(() => {
 
             <div class="mt-3">
               <label class="block text-xs font-semibold text-ink">
-                Ghi chú bổ sung (không bắt buộc)
+                Ghi chú bổ sung:
               </label>
               <textarea
                 v-model="customReportReason"

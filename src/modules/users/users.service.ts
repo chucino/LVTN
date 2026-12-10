@@ -357,8 +357,13 @@ export class UsersService implements OnApplicationBootstrap {
     const newPasswordHash = await argon2.hash(dto.newPassword);
     await this.updatePassword(user.id, newPasswordHash);
 
+    // Thu hồi toàn bộ refresh token hiện có của user sau khi đổi mật khẩu (UC04)
+    await this.refreshTokenModel
+      ?.updateMany({ userId: user._id }, { isRevoked: true })
+      .exec();
+
     return {
-      message: 'Đổi mật khẩu thành công',
+      message: 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại bằng mật khẩu mới.',
     };
   }
 

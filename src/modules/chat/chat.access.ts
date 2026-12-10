@@ -32,6 +32,14 @@ export interface ChatActor {
   userId: string;
   role: string;
 }
+// The model interprets the request. Only the server maps an own-course lookup
+// to a scope, using the current account role.
+export function resolveCourseScope(kind: string, role: string) {
+  if (kind === 'my_courses' && role === 'ADMIN') return 'manage_courses';
+  if (['my_courses', 'manage_courses'].includes(kind) && role === 'INSTRUCTOR')
+    return 'my_teaching';
+  return kind;
+}
 export function assertChatAccess(kind: string, actor?: ChatActor) {
   if ((PUBLIC_CHAT_KINDS as readonly string[]).includes(kind)) return;
   if (!(CHAT_KINDS as readonly string[]).includes(kind))

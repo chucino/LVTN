@@ -1,0 +1,47 @@
+3.2.4 Tích hợp email
+
+Dịch vụ email sử dụng Nodemailer kết nối SMTP để gửi mã xác minh khi đăng ký tài khoản và đặt lại mật khẩu. Việc gửi thư được thực hiện tại máy chủ; mã người dùng nhập được chuyển về chức năng xác thực để kiểm tra trước khi hoàn tất yêu cầu.
+
+3.2.5 Tính giá thanh toán và áp dụng mã giảm giá
+
+Máy chủ xác định giá và kiểm tra mã giảm giá trước khi tạo yêu cầu thanh toán. Giá gốc được làm tròn đến đồng; giá ưu đãi chỉ được chọn khi có giá trị không âm và thấp hơn giá gốc đã làm tròn, sau đó cũng được làm tròn đến đồng. Giá làm căn cứ tính giảm, ký hiệu B, không thấp hơn 2.000 đồng theo quy tắc hiện tại của dự án.
+
+Trước khi tính giảm, hệ thống kiểm tra trạng thái, thời hạn, khóa học được áp dụng, giá trị đơn tối thiểu và quyền sử dụng mã. Lượt đã dùng và lượt đang giữ đều được xét khi kiểm tra hạn mức. Với mã giảm theo phần trăm, mức giảm ban đầu được tính như sau:
+
+D0 = round(B × r100)
+
+Trong đó, B là giá làm căn cứ tính giảm, r là tỷ lệ giảm phần trăm và D₀ là số tiền giảm ban đầu. Hàm round làm tròn đến số nguyên gần nhất. Với mã giảm theo số tiền cố định, D₀ lấy bằng mức tiền giảm được cấu hình.
+
+Khi chương trình có trần giảm M, số tiền giảm được áp dụng và số tiền thanh toán được xác định như sau:
+
+D = max(0, min(D0, M, B − 2.000))
+
+F = B − D
+
+Trong đó, M là mức giảm tối đa của chương trình, D là số tiền giảm được áp dụng và F là số tiền phải thanh toán, tính bằng đồng. Nếu không cấu hình trần giảm, bỏ M khỏi phép lấy giá trị nhỏ nhất. Giới hạn B − 2.000 bảo đảm số tiền còn lại không thấp hơn 2.000 đồng. Đây là quy tắc trong mã nguồn NextCode, không được hiểu là giới hạn chung của mọi giao dịch payOS.
+
+Nếu mức giảm sau giới hạn bằng 0, hệ thống từ chối áp dụng mã. Khi không dùng mã, số tiền thanh toán bằng B. Các biểu thức trên mô tả mã giảm giá thông thường; cơ chế điều chỉnh giá dành riêng cho môi trường kiểm thử được xử lý tách biệt.
+
+Xem trước giá chưa giữ lượt mã. Khi tạo đơn, hệ thống lưu các khoản tiền và bản chụp chính sách, giữ lượt mã rồi gửi số tiền thanh toán đến payOS để tạo liên kết và mã QR. Module thanh toán hỗ trợ đồng bộ, hủy liên kết và kiểm tra tính xác thực của thông báo giao dịch. Quyền học chỉ được cấp khi giao dịch đáp ứng điều kiện xử lý; luồng mua khóa học và xử lý lượt mã được trình bày tại mục 3.4.5 và 3.4.8.
+
+3.2.6 Chatbot và cơ chế tra cứu dữ liệu
+
+Chatbot hỗ trợ tra cứu thông tin và hướng dẫn sử dụng NextCode theo quyền của người dùng. Máy chủ kết nối Gemini hoặc OpenAI theo cấu hình qua LangChain; LangGraph tổ chức các bước xác định phạm vi, truy xuất dữ liệu và kiểm chứng nguồn. Công cụ tra cứu chỉ đọc thông tin nghiệp vụ, không tự đăng ký học, thanh toán hoặc thay đổi dữ liệu.
+
+Đối với hướng dẫn sử dụng, hệ thống đối chiếu câu hỏi với các tài liệu được định nghĩa sẵn trong chương trình. Câu hỏi được chuyển về chữ thường, bỏ dấu tiếng Việt, tách thành các từ và chỉ giữ từ dài hơn hai ký tự; các từ lặp được gộp lại. Điểm của mỗi tài liệu được biểu diễn như sau:
+
+Kd = t ∈ Ld1[t ∈ Q]
+
+Trong đó, Q là tập từ của câu hỏi sau khi xử lý; Ld là danh sách từ khóa của tài liệu d; Kd là điểm khớp của tài liệu. Ký hiệu 1[t ∈ Q] có giá trị 1 khi từ khóa t xuất hiện trong Q và bằng 0 trong trường hợp còn lại. Mỗi từ khóa khớp đóng góp một điểm; việc lặp lại một từ trong câu hỏi không làm tăng điểm.
+
+Hệ thống giữ tài liệu có ít nhất hai từ khóa khớp, sắp xếp theo điểm giảm dần và lấy tối đa hai tài liệu. Điểm này dùng để chọn nguồn hướng dẫn, không thể hiện xác suất câu trả lời đúng hoặc mức tương đồng ngữ nghĩa.
+
+Đối với tìm khóa học, hệ thống ưu tiên truy vấn trực tiếp theo yêu cầu và các điều kiện truy cập. Chỉ khi không có kết quả trực tiếp và nhận diện được chủ đề trong nhóm quan hệ định nghĩa sẵn, nhánh tìm kiếm hoặc gợi ý mới mở rộng sang các khóa liên quan. Trong nhánh này, điểm xếp hạng được tính như sau:
+
+S = 3Nt + Nb
+
+Trong đó, Nt là số từ khóa của nhóm chủ đề khớp tên khóa học; Nb là số từ khóa không khớp tên nhưng khớp mô tả hoặc kết quả học tập mong đợi. Một từ khóa chỉ được tính một lần: được cộng 3 điểm nếu khớp tên, hoặc 1 điểm nếu chỉ khớp phần nội dung mô tả. S là điểm dùng để sắp xếp các khóa ứng viên trong nhánh gợi ý liên quan.
+
+Các điều kiện về quyền truy cập, loại khóa và loại trừ kết quả vẫn được giữ khi mở rộng chủ đề. Hệ thống xét tối đa 150 khóa ứng viên, giữ các khóa có điểm lớn hơn 0 và lấy tối đa ba kết quả có điểm cao nhất; khi bằng điểm, mã khóa được dùng để sắp xếp ổn định. Trọng số 3 và 1 ưu tiên từ khóa trong tên khóa học. Đây là cấu hình hiện tại, chưa có đánh giá thực nghiệm để khẳng định là lựa chọn tối ưu.
+
+Hai công thức trên biểu diễn các quy tắc lựa chọn dữ liệu đang cài đặt trong NextCode, không phải công thức chấm điểm chung cho mọi phản hồi của mô hình AI. Phiên bản hiện tại chưa dùng vector nhúng hoặc cơ sở dữ liệu vector. Máy chủ đối chiếu nguồn trước khi định dạng và truyền phản hồi dần qua SSE; phần diễn đạt của mô hình vẫn có thể sai. Luồng tra cứu và kiểm chứng được trình bày tại mục 3.4.9.

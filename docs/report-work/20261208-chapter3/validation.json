@@ -1,0 +1,88 @@
+{
+  "original_content_before_3_3_preserved": true,
+  "content_after_chapter3_preserved": true,
+  "schema_tables_preserved": 22,
+  "missing_bookmarks": [],
+  "diagrams": {
+    "NextCode_Cac_luong_xu_ly.drawio": [
+      {
+        "page": "Đăng ký và xác minh OTP",
+        "editable_shapes": 13,
+        "editable_edges": 14
+      },
+      {
+        "page": "Đăng nhập và làm mới phiên",
+        "editable_shapes": 14,
+        "editable_edges": 16
+      },
+      {
+        "page": "Tra cứu và đăng ký khóa miễn phí",
+        "editable_shapes": 11,
+        "editable_edges": 12
+      },
+      {
+        "page": "Biên soạn và xét duyệt khóa học",
+        "editable_shapes": 13,
+        "editable_edges": 15
+      },
+      {
+        "page": "Thanh toán Pro và xử lý lượt mã",
+        "editable_shapes": 16,
+        "editable_edges": 19
+      },
+      {
+        "page": "Học tuần tự, trắc nghiệm và cấp chứng chỉ",
+        "editable_shapes": 14,
+        "editable_edges": 18
+      },
+      {
+        "page": "Báo cáo nội dung và kiểm duyệt hai tuyến",
+        "editable_shapes": 14,
+        "editable_edges": 16
+      },
+      {
+        "page": "Chính sách, phát hành và vòng đời mã",
+        "editable_shapes": 13,
+        "editable_edges": 14
+      },
+      {
+        "page": "Chatbot tra cứu và kiểm chứng bằng chứng",
+        "editable_shapes": 17,
+        "editable_edges": 20
+      }
+    ],
+    "NextCode_So_do_lop.drawio": [
+      {
+        "page": "Lớp tài khoản và nội dung",
+        "editable_shapes": 20,
+        "editable_edges": 7
+      },
+      {
+        "page": "Lớp học tập và chứng chỉ",
+        "editable_shapes": 24,
+        "editable_edges": 8
+      },
+      {
+        "page": "Lớp thanh toán và khuyến mãi",
+        "editable_shapes": 13,
+        "editable_edges": 4
+      },
+      {
+        "page": "Lớp cộng đồng và ngữ cảnh chatbot",
+        "editable_shapes": 20,
+        "editable_edges": 7
+      },
+      {
+        "page": "Lớp chương trình, mã và lượt sử dụng",
+        "editable_shapes": 17,
+        "editable_edges": 6
+      },
+      {
+        "page": "Lớp ngữ cảnh tham chiếu chatbot",
+        "editable_shapes": 7,
+        "editable_edges": 2
+      }
+    ]
+  },
+  "report_sha256": "4df217b44f89ba1b3009e92934f6faf04ed9b93b0477cf60b277edf21baf31a5"
+}

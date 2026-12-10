@@ -1,0 +1,5 @@
+[
+  "src/modules/chat/chat.policy.ts",
+  "src/modules/chat/chat.read.service.ts",
+  "src/modules/chat/chat.roles.spec.ts"
+]
