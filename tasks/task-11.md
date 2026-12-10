@@ -59,3 +59,45 @@
 - Backup: Đã sao lưu cả 7 tệp tại `backup/<relative-path>.20261210-ui-copy-cleanup.bak`.
 - Kết quả: Đã xóa/cập nhật đúng 7 nhóm chú thích và nhãn theo yêu cầu người dùng; giữ nguyên toàn bộ logic kiểm tra định dạng tệp và các luồng nghiệp vụ hiện có.
 - Kiểm tra: Quét toàn bộ `client/src` không còn chuỗi cũ; `npm --prefix client run build` (`vue-tsc -b && vite build`) đạt mã thoát 0; `npx vitest run --config client/vitest.config.ts` đạt 5/5 tệp (26/26 test).
+
+
+## [x] #107 - Nâng cấp hỗ trợ nhiều định dạng tài liệu/mã nguồn và cải thiện hiển thị Word, Markdown, Code
+- Ngày: 2026-12-11
+- Phạm vi: `src/main.ts`, `src/modules/uploads/uploads.service.ts`, `src/modules/uploads/uploads.controller.ts`, `src/modules/uploads/uploads.service.spec.ts`, `src/modules/courses/dto/manage-course.dto.ts`, `client/package.json`, `client/src/lib/document-files.ts`, `client/src/lib/document-files.test.ts`, `client/src/components/learning/LessonDocumentViewer.vue`, `client/src/components/manage/LessonEditorDialog.vue`
+- Backup: Đã sao lưu toàn bộ tệp chỉnh sửa tại `backup/<relative-path>.20261211-doc-viewer-upgrade.bak`.
+- Kết quả:
+  - Mở rộng 51 định dạng tệp tài liệu, bảng tính/slide/nén (`.pdf`, `.docx`, `.md`, `.txt`, `.csv`, `.xlsx`, `.pptx`, `.zip`) và mã nguồn/cấu hình (`.html`, `.css`, `.scss`, `.js`, `.ts`, `.jsx`, `.tsx`, `.vue`, `.c`, `.cpp`, `.h`, `.cs`, `.java`, `.py`, `.go`, `.rs`, `.php`, `.sql`, `.json`, `.xml`, `.yaml`, `.sh`, `.ps1`, `.dockerfile`...) đồng bộ giữa `UploadsService`, `CreateLessonDto` và `LessonEditorDialog`.
+  - Bổ sung header bảo mật (`X-Content-Type-Options: nosniff`, `Content-Type: text/plain; charset=utf-8`, `Content-Security-Policy: sandbox`) cho file văn bản/mã nguồn trong `/public/files/` nhằm chống Stored XSS khi mở trực tiếp file `.html`/`.xml`/`.js`.
+  - Nâng cấp `LessonDocumentViewer.vue`: dựng Word `.docx` chuẩn bố cục bằng `docx-preview` (tải động riêng chunk, có dự phòng `parseDocxArrayBuffer`); render Markdown `.md` chuẩn GFM có bảng và khối code bằng `marked` + `DOMPurify`; hiển thị bảng dữ liệu cho `.csv`; hiển thị mã nguồn có tô màu cú pháp (`highlight.js`), đánh số dòng, ngắt dòng và sao chép nhanh; hiển thị thẻ tệp đính kèm gọn gàng cho `.xlsx`, `.pptx`, `.zip`.
+- Kiểm tra: `npm run build` mã thoát 0; `npm test` đạt 20/20 tệp hoạt động (162 test, gồm 8/8 test `uploads.service.spec.ts`); `npm --prefix client run build` mã thoát 0 (không cảnh báo); `npx vitest run --config client/vitest.config.ts` đạt 6/6 tệp (29/29 test, gồm 3/3 test `document-files.test.ts`).
+
+
+## [x] #108 - Xử lý học tiếp khóa HIDDEN, tạm khóa khóa DRAFT/PENDING và đồng bộ tự động tiến độ học tập
+- Ngày: 2026-12-11
+- Phạm vi: `src/modules/enrollments/enrollments.service.ts`, `src/modules/enrollments/dto/enrollment-response.dto.ts`, `src/modules/enrollments/enrollments.service.spec.ts`, `src/modules/questions/questions.service.ts`, `client/src/types/learning.ts`, `client/src/lib/course-format.ts`, `client/src/pages/student/ProfilePage.vue`, `client/src/pages/student/CourseLearningPage.vue`
+- Backup: Đã sao lưu toàn bộ 8 tệp tại `backup/<relative-path>.20261211-hidden-progress-fix.bak`.
+- Kết quả:
+  - **Phương án A (HIDDEN / DRAFT / PENDING):** Cho phép học viên đã đăng ký (`Enrollment`) tiếp tục vào phòng học, làm trắc nghiệm và hỏi đáp khi khóa ở trạng thái `HIDDEN` (trong khi vẫn ẩn khỏi tìm kiếm công khai và chặn đăng ký/mua mới); khi khóa về `DRAFT`/`PENDING`, tạm chặn phòng học và hỏi đáp với thông báo rõ ràng *"Khóa học đang được cập nhật nội dung, vui lòng quay lại sau"*.
+  - **Giao diện học viên:** Trả thêm `courseStatus` trong `MyEnrolledCourseItemDto` và `CourseLearningOverviewDto`; ở `ProfilePage.vue`, gắn nhãn *"Tạm ẩn công khai"* (vẫn học tiếp được, tiêu đề dẫn thẳng vào phòng học) khi `HIDDEN`, gắn nhãn *"Đang cập nhật nội dung"* và vô hiệu hóa nút "Học tiếp" khi `DRAFT`/`PENDING`; sửa `getCourseErrorMessage` ưu tiên hiển thị thông báo thực tế từ backend; thêm nút *"Về khóa học của tôi"* tại `CourseLearningPage.vue`.
+  - **Đồng bộ tự động tiến độ:** Thêm `syncEnrollmentProgress()` tính động và đồng bộ `progressPercent = Math.round((completedLessons / totalLessons) * 100)` theo danh sách bài hiện có tại `getCourseLearning`, `getMyCourses`, `getEnrollmentStatus` và `getCourseStudentsForManager`, đồng thời bảo toàn trạng thái `COMPLETED` và chứng chỉ đã cấp khi khóa được bổ sung bài mới.
+- Kiểm tra: `npm run build` mã thoát 0; `npm test` đạt 20/20 tệp hoạt động (164 test, gồm 7/7 test `enrollments.service.spec.ts`); `npm --prefix client run build` mã thoát 0; `npx vitest run --config client/vitest.config.ts` đạt 6/6 tệp (29/29 test).
+
+
+## [x] #109 - Tinh chỉnh thông báo hoàn thành bài mới cập nhật và nút học bài mới
+- Ngày: 2026-12-11
+- Phạm vi: `client/src/pages/student/CourseLearningPage.vue`, `client/src/pages/student/ProfilePage.vue`
+- Backup: Đã sao lưu 2 tệp tại `backup/<relative-path>.20261211-recomplete-copy.bak`.
+- Kết quả:
+  - Phân biệt thông báo khi hoàn thành bài mới bổ sung của khóa đã có chứng chỉ (`wasCourseCompleted`) so với lần đầu nhận chứng chỉ tại cả nhánh học bài và nhánh nộp trắc nghiệm.
+  - Đổi nhãn nút trên thẻ khóa học ở `ProfilePage.vue` thành `"Học bài mới"` khi `status === 'COMPLETED' && progressPercent < 100`.
+- Kiểm tra: `npm --prefix client run build` mã thoát 0; `npx vitest run --config client/vitest.config.ts` đạt 6/6 tệp (29/29 test).
+
+
+## [x] #110 - Lưu bản chụp thông tin trên chứng chỉ và chặn xóa cứng khóa học đã phát sinh dữ liệu
+- Ngày: 2026-12-11
+- Phạm vi: `src/modules/certificates/schemas/certificate.schema.ts`, `src/modules/certificates/certificates.service.ts`, `src/modules/certificates/certificates.service.spec.ts`, `src/modules/courses/courses.module.ts`, `src/modules/courses/course-manage.service.ts`, `src/modules/courses/course-manage.service.spec.ts`
+- Backup: Đã sao lưu toàn bộ 5 tệp gốc tại `backup/<relative-path>.20261211-cert-snapshot-delete-guard.bak`.
+- Kết quả:
+  - Bổ sung 3 trường bản chụp (`courseTitle`, `instructorName`, `studentName`) vào `Certificate` và ghi ngay lúc cấp chứng chỉ (tự điền bổ sung cho chứng chỉ cũ nếu còn dữ liệu); ưu tiên đọc từ bản chụp khi xem/xác thực chứng chỉ để không bị rơi về `"Khóa học NextCode"` / `"Giảng viên NextCode"`.
+  - Đăng ký schema `Enrollment`, `Order`, `Certificate` vào `CoursesModule` và chặn xóa cứng trong `CourseManageService.deleteCourse` (`ConflictException`) nếu khóa đã có học viên đăng ký, đơn hàng hoặc chứng chỉ; giữ quyền xóa cứng cho khóa nháp/ẩn chưa phát sinh dữ liệu.
+- Kiểm tra: `npm run build` mã thoát 0; `npm test` đạt 21/21 tệp hoạt động (166 test, gồm `certificates.service.spec.ts` 1/1 và `course-manage.service.spec.ts` 16/16).

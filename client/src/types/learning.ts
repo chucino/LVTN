@@ -1,6 +1,7 @@
 import type { CourseType } from './course';
 
 export type EnrollmentStatus = 'LEARNING' | 'COMPLETED';
+export type EnrolledCourseStatus = 'DRAFT' | 'PENDING' | 'APPROVED' | 'HIDDEN';
 export type LessonStatus = 'LOCKED' | 'UNLOCKED' | 'COMPLETED';
 export type CertificateStatus = 'VALID' | 'REVOKED';
 
@@ -44,6 +45,7 @@ export interface MyEnrolledCourseItem {
   title: string;
   thumbnail: string | null;
   type: CourseType;
+  courseStatus: EnrolledCourseStatus;
   level: string;
   totalLessons: number;
   totalDuration: number;
@@ -85,6 +87,7 @@ export interface CourseLearningOverview {
   courseId: string;
   courseTitle: string;
   courseType: CourseType;
+  courseStatus?: EnrolledCourseStatus;
   status: EnrollmentStatus;
   progressPercent: number;
   completedLessons: number;

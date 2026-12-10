@@ -1,0 +1,350 @@
+[
+  {
+    "i": 233,
+    "kind": "heading punctuation",
+    "before": "1.2.3 ",
+    "after": "1.2.3. "
+  },
+  {
+    "i": 244,
+    "kind": "heading punctuation",
+    "before": "1.2.4 ",
+    "after": "1.2.4. "
+  },
+  {
+    "i": 441,
+    "kind": "heading punctuation",
+    "before": "1.3.18 ",
+    "after": "1.3.18. "
+  },
+  {
+    "i": 740,
+    "kind": "heading punctuation",
+    "before": "2.5.1 ",
+    "after": "2.5.1. "
+  },
+  {
+    "i": 875,
+    "kind": "heading punctuation",
+    "before": "2.12 ",
+    "after": "2.12. "
+  },
+  {
+    "i": 976,
+    "kind": "heading punctuation",
+    "before": "3.3.1 ",
+    "after": "3.3.1. "
+  },
+  {
+    "i": 1575,
+    "kind": "heading punctuation",
+    "before": "4.2.4 ",
+    "after": "4.2.4. "
+  },
+  {
+    "i": 1000,
+    "kind": "schema name in caption",
+    "before": "Các thuộc tính của Otps",
+    "after": "Các thuộc tính của Otp"
+  },
+  {
+    "i": 1234,
+    "kind": "cross-reference after moved section",
+    "before": "mục 3.4.11",
+    "after": "mục 3.4.3"
+  },
+  {
+    "i": 1261,
+    "kind": "figure numbering",
+    "before": "Hình 3.23",
+    "after": "Hình 3.8"
+  },
+  {
+    "i": 1265,
+    "kind": "figure numbering",
+    "before": "Hình 3.24",
+    "after": "Hình 3.9"
+  },
+  {
+    "i": 1278,
+    "kind": "figure numbering",
+    "before": "Hình 3.8",
+    "after": "Hình 3.10"
+  },
+  {
+    "i": 1286,
+    "kind": "figure numbering",
+    "before": "Hình 3.9",
+    "after": "Hình 3.11"
+  },
+  {
+    "i": 1293,
+    "kind": "figure numbering",
+    "before": "Hình 3.10",
+    "after": "Hình 3.12"
+  },
+  {
+    "i": 1304,
+    "kind": "figure numbering",
+    "before": "Hình 3.11",
+    "after": "Hình 3.13"
+  },
+  {
+    "i": 1321,
+    "kind": "figure numbering",
+    "before": "Hình 3.12",
+    "after": "Hình 3.14"
+  },
+  {
+    "i": 1328,
+    "kind": "figure numbering",
+    "before": "Hình 3.13",
+    "after": "Hình 3.15"
+  },
+  {
+    "i": 1339,
+    "kind": "figure numbering",
+    "before": "Hình 3.14",
+    "after": "Hình 3.16"
+  },
+  {
+    "i": 1351,
+    "kind": "figure numbering",
+    "before": "Hình 3.15",
+    "after": "Hình 3.17"
+  },
+  {
+    "i": 1362,
+    "kind": "figure numbering",
+    "before": "Hình 3.16",
+    "after": "Hình 3.18"
+  },
+  {
+    "i": 1380,
+    "kind": "figure numbering",
+    "before": "Hình 3.17",
+    "after": "Hình 3.19"
+  },
+  {
+    "i": 1391,
+    "kind": "figure numbering",
+    "before": "Hình 3.18",
+    "after": "Hình 3.20"
+  },
+  {
+    "i": 1412,
+    "kind": "figure numbering",
+    "before": "Hình 3.19",
+    "after": "Hình 3.21"
+  },
+  {
+    "i": 1427,
+    "kind": "figure numbering",
+    "before": "Hình 3.20",
+    "after": "Hình 3.22"
+  },
+  {
+    "i": 1438,
+    "kind": "figure numbering",
+    "before": "Hình 3.21",
+    "after": "Hình 3.23"
+  },
+  {
+    "i": 1455,
+    "kind": "figure numbering",
+    "before": "Hình 3.22",
+    "after": "Hình 3.24"
+  },
+  {
+    "kind": "navigation title",
+    "before": "1.2.3 Sơ đồ use case của giảng viên",
+    "after": "1.2.3. Sơ đồ use case của giảng viên"
+  },
+  {
+    "kind": "navigation title",
+    "before": "1.2.4 Sơ đồ use case của quản trị viên",
+    "after": "1.2.4. Sơ đồ use case của quản trị viên"
+  },
+  {
+    "kind": "navigation title",
+    "before": "1.3.18 Biên soạn chương, bài giảng và trắc nghiệm",
+    "after": "1.3.18. Biên soạn chương, bài giảng và trắc nghiệm"
+  },
+  {
+    "kind": "navigation title",
+    "before": "2.5.1 Mô hình dữ liệu MongoDB",
+    "after": "2.5.1. Mô hình dữ liệu MongoDB"
+  },
+  {
+    "kind": "navigation title",
+    "before": "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc",
+    "after": "2.11.2. LangChain, LangGraph và dữ liệu có cấu trúc"
+  },
+  {
+    "kind": "navigation title",
+    "before": "2.12 Tổng kết chương",
+    "after": "2.12. Tổng kết chương"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu",
+    "after": "3.3.1. Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+    "after": "3.4.4. Tra cứu khóa học và đăng ký học miễn phí"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+    "after": "3.4.5. Biên soạn, xét duyệt và công bố khóa học"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã",
+    "after": "3.4.6. Mua khóa Pro và thanh toán có áp dụng mã"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "after": "3.4.7. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm",
+    "after": "3.4.8. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá",
+    "after": "3.4.9. Quản lý chương trình, phát hành và giữ lượt mã giảm giá"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn",
+    "after": "3.4.10. Tra cứu bằng chatbot và kiểm chứng nguồn"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.10. Tải học liệu và các API phối hợp",
+    "after": "3.4.11. Tải học liệu và các API phối hợp"
+  },
+  {
+    "kind": "navigation title",
+    "before": "3.4.11. Khôi phục và thay đổi mật khẩu",
+    "after": "3.4.3. Khôi phục và thay đổi mật khẩu"
+  },
+  {
+    "kind": "navigation title",
+    "before": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại",
+    "after": "4.2.4. Tiêu chí đình chỉ, yêu cầu đánh giá lại"
+  },
+  {
+    "kind": "remove orphan TOC entry",
+    "before": "2.4. Sử dụng chatbot tra cứu"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Bảng 3.3 Các thuộc tính của Otps",
+    "after": "Bảng 3.3 Các thuộc tính của Otp"
+  },
+  {
+    "kind": "repair caption bookmark",
+    "before": "_Toc247779826",
+    "after": "Bảng 4.2 Bảng kịch bản kiểm thử"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí",
+    "after": "Hình 3.10 Luồng tra cứu và đăng ký khóa miễn phí"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học",
+    "after": "Hình 3.11 Giao diện danh sách và bộ lọc khóa học"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.10 Giao diện chi tiết khóa học",
+    "after": "Hình 3.12 Giao diện chi tiết khóa học"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học",
+    "after": "Hình 3.13 Luồng biên soạn và xét duyệt khóa học"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.12 Giao diện danh sách khóa học được phân công",
+    "after": "Hình 3.14 Giao diện danh sách khóa học được phân công"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.13 Giao diện biên soạn nội dung khóa học",
+    "after": "Hình 3.15 Giao diện biên soạn nội dung khóa học"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học",
+    "after": "Hình 3.16 Luồng thanh toán Pro, sử dụng mã và cấp quyền học"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro",
+    "after": "Hình 3.17 Giao diện lựa chọn mã khi thanh toán khóa Pro"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ",
+    "after": "Hình 3.18 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.17 Giao diện tra cứu chứng chỉ",
+    "after": "Hình 3.19 Giao diện tra cứu chứng chỉ"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến",
+    "after": "Hình 3.20 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã",
+    "after": "Hình 3.21 Luồng phát hành, giữ, sử dụng và trả lượt mã"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.20 Giao diện quản lý chương trình giảm giá",
+    "after": "Hình 3.22 Giao diện quản lý chương trình giảm giá"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng",
+    "after": "Hình 3.23 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.22 Giao diện chatbot với khách truy cập",
+    "after": "Hình 3.24 Giao diện chatbot với khách truy cập"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.23 Luồng khôi phục mật khẩu",
+    "after": "Hình 3.8 Luồng khôi phục mật khẩu"
+  },
+  {
+    "kind": "navigation title",
+    "before": "Hình 3.24 Luồng đổi mật khẩu khi đang đăng nhập",
+    "after": "Hình 3.9 Luồng đổi mật khẩu khi đang đăng nhập"
+  },
+  {
+    "kind": "navigation row order",
+    "rows": 195
+  },
+  {
+    "kind": "navigation row order",
+    "rows": 29
+  }
+]

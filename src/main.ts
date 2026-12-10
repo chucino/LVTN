@@ -1,4 +1,5 @@
-import { join } from 'node:path';
+import { extname, join, sep } from 'node:path';
+import type { Response } from 'express';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe, Logger } from '@nestjs/common';
@@ -37,8 +38,21 @@ async function bootstrap() {
   );
 
   // Phục vụ tài nguyên tĩnh (ảnh, video và file) từ thư mục public/
+  // Chống Stored XSS cho file tải lên (đặc biệt .html/.xml/.js trong public/files/)
+  const publicFilesDir = join(process.cwd(), 'public', 'files') + sep;
+  const binaryDownloadableExts = new Set(['.pdf', '.docx', '.xlsx', '.pptx', '.zip']);
   app.useStaticAssets(join(process.cwd(), 'public'), {
     prefix: '/public/',
+    setHeaders: (res: Response, filePath: string) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      if (filePath.startsWith(publicFilesDir)) {
+        const ext = extname(filePath).toLowerCase();
+        if (!binaryDownloadableExts.has(ext)) {
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+          res.setHeader('Content-Security-Policy', 'sandbox');
+        }
+      }
+    },
   });
 
   // Đọc cookie từ request (cho refresh token HttpOnly)

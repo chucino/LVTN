@@ -13,6 +13,7 @@ describe('UploadsService', () => {
   const service = new UploadsService();
   const coursesImageDir = join(process.cwd(), 'public', 'images', 'courses');
   const videosDir = join(process.cwd(), 'public', 'videos');
+  const filesDir = join(process.cwd(), 'public', 'files');
 
   it('detects JPEG, PNG and WEBP magic bytes accurately', () => {
     const jpegBytes = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10]);
@@ -144,5 +145,99 @@ describe('UploadsService', () => {
       service.deleteLocalFile('/public/images/courses/../../package.json'),
     ).resolves.toBeUndefined();
     expect(existsSync(join(process.cwd(), 'package.json'))).toBe(true);
+  });
+
+  it('accepts code, markdown, csv and zip documents and deletes them safely', async () => {
+    await mkdir(filesDir, { recursive: true });
+
+    const cppName = `test-code-${Date.now()}.cpp`;
+    const cppPath = join(filesDir, cppName);
+    const cppContent = Buffer.from('#include <iostream>\nint main() { return 0; }\n', 'utf-8');
+    await writeFile(cppPath, cppContent);
+
+    const cppRes = await service.finalizeUploadedDocument({
+      filename: cppName,
+      originalname: 'hello.cpp',
+      path: cppPath,
+      size: cppContent.length,
+      mimetype: 'text/plain',
+    } as Express.Multer.File);
+
+    expect(cppRes.url).toBe(`/public/files/${cppName}`);
+    expect(cppRes.extractedText).toContain('#include <iostream>');
+    await service.deleteLocalFile(cppRes.url);
+    expect(existsSync(cppPath)).toBe(false);
+
+    const htmlName = `test-web-${Date.now()}.html`;
+    const htmlPath = join(filesDir, htmlName);
+    const htmlContent = Buffer.from('<h1>Hello NextCode</h1>', 'utf-8');
+    await writeFile(htmlPath, htmlContent);
+
+    const htmlRes = await service.finalizeUploadedDocument({
+      filename: htmlName,
+      originalname: 'index.html',
+      path: htmlPath,
+      size: htmlContent.length,
+      mimetype: 'text/html',
+    } as Express.Multer.File);
+
+    expect(htmlRes.url).toBe(`/public/files/${htmlName}`);
+    expect(htmlRes.extractedText).toBe('<h1>Hello NextCode</h1>');
+    await service.deleteLocalFile(htmlRes.url);
+    expect(existsSync(htmlPath)).toBe(false);
+
+    const zipName = `test-bundle-${Date.now()}.zip`;
+    const zipPath = join(filesDir, zipName);
+    const zipHeader = Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x14, 0x00]);
+    await writeFile(zipPath, zipHeader);
+
+    const zipRes = await service.finalizeUploadedDocument({
+      filename: zipName,
+      originalname: 'starter.zip',
+      path: zipPath,
+      size: zipHeader.length,
+      mimetype: 'application/zip',
+    } as Express.Multer.File);
+
+    expect(zipRes.mimeType).toBe('application/zip');
+    expect(zipRes.extractedText).toBeNull();
+    await service.deleteLocalFile(zipRes.url);
+    expect(existsSync(zipPath)).toBe(false);
+  });
+
+  it('rejects binary-spoofed code files and spoofed zip archives', async () => {
+    await mkdir(filesDir, { recursive: true });
+
+    const fakeCppName = `test-spoofed-${Date.now()}.cpp`;
+    const fakeCppPath = join(filesDir, fakeCppName);
+    const binaryBuf = Buffer.from([0x4d, 0x5a, 0x90, 0x00, 0x03, 0x00]);
+    await writeFile(fakeCppPath, binaryBuf);
+
+    await expect(
+      service.finalizeUploadedDocument({
+        filename: fakeCppName,
+        originalname: 'evil.cpp',
+        path: fakeCppPath,
+        size: binaryBuf.length,
+        mimetype: 'text/plain',
+      } as Express.Multer.File),
+    ).rejects.toThrow(BadRequestException);
+    expect(existsSync(fakeCppPath)).toBe(false);
+
+    const fakeZipName = `test-spoofed-${Date.now()}.zip`;
+    const fakeZipPath = join(filesDir, fakeZipName);
+    const textBuf = Buffer.from('not-a-zip-archive', 'utf-8');
+    await writeFile(fakeZipPath, textBuf);
+
+    await expect(
+      service.finalizeUploadedDocument({
+        filename: fakeZipName,
+        originalname: 'fake.zip',
+        path: fakeZipPath,
+        size: textBuf.length,
+        mimetype: 'application/zip',
+      } as Express.Multer.File),
+    ).rejects.toThrow(BadRequestException);
+    expect(existsSync(fakeZipPath)).toBe(false);
   });
 });

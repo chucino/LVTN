@@ -9,6 +9,15 @@ import { CourseManageService } from './course-manage.service.js';
 import { RolesGuard } from '../../common/guards/roles.guard.js';
 import { UsersModule } from '../users/users.module.js';
 import { UploadsModule } from '../uploads/uploads.module.js';
+import {
+  Enrollment,
+  EnrollmentSchema,
+} from '../enrollments/schemas/enrollment.schema.js';
+import { Order, OrderSchema } from '../orders/schemas/order.schema.js';
+import {
+  Certificate,
+  CertificateSchema,
+} from '../certificates/schemas/certificate.schema.js';
 
 @Module({
   imports: [
@@ -17,6 +26,9 @@ import { UploadsModule } from '../uploads/uploads.module.js';
     MongooseModule.forFeature([
       { name: Category.name, schema: CategorySchema },
       { name: Course.name, schema: CourseSchema },
+      { name: Enrollment.name, schema: EnrollmentSchema },
+      { name: Order.name, schema: OrderSchema },
+      { name: Certificate.name, schema: CertificateSchema },
     ]),
   ],
   controllers: [CoursesController, CourseManageController],

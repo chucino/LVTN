@@ -1,0 +1,32 @@
+CHỈNH SỬA CHƯƠNG 3 — NGÀY 11/12/2026
+
+Phạm vi được người dùng cho phép: điều chỉnh mục 3.4 và sơ đồ; bổ sung khôi phục/đổi mật khẩu; rà soát văn phong Chương 3, giữ nguyên mục 3.3; chỉ sửa báo cáo.
+
+Bản nền cuối cùng: source.docx, tải lại từ Drive sau khi phát hiện tài liệu được lưu lại. MD5 da8c12f471635e6ba4aea8dde6f4d7b2. Bản nền trước lần lưu này giữ tại source-before-drive-update.docx. Các thay đổi định dạng của bản mới được giữ lại; không dùng bản cũ ghi đè lên chúng.
+
+Nội dung điều chỉnh:
+- Sửa 58 đoạn ở các mục 3.1, 3.2, 3.4 và 3.5; giữ nguyên các đoạn đã phù hợp. Thay tên hàm, đối tượng và biểu thức nội bộ bằng ý nghĩa chức năng. Giữ các đường dẫn trong bảng tổ chức mã nguồn, bảng API, biến cấu hình và lệnh chạy vì đây là thông tin cần đối chiếu khi triển khai.
+- Thay 9 sơ đồ hoạt động tại mục 3.4, dùng cùng kiểu phân làn, ký hiệu hành động, quyết định, bắt đầu/kết thúc và phông chữ của báo cáo. Sửa trách nhiệm giao diện/máy chủ, gửi lại OTP, điều kiện thanh toán, học theo loại nội dung, tuyến kiểm duyệt và kiểm chứng nguồn chatbot.
+- Thêm mục 3.4.11; Hình 3.23 khôi phục mật khẩu và Hình 3.24 đổi mật khẩu khi đăng nhập. Phân biệt rõ thu hồi mã làm mới với hiệu lực còn lại của mã truy cập.
+- Đồng bộ tối thiểu UC22: tác nhân quản trị viên và kế toán, cùng cách gọi vai trò trong luồng. Căn cứ: quyền ở API và tuyến quản lý đơn hàng hiện có. Không thay đổi các Use Case khác.
+- Thêm mục lục/danh mục hình và cập nhật số trang theo bản dàn trang cuối.
+
+Căn cứ chính:
+- docs/report-work/20261210-section34-audit/KET_QUA_DOI_CHIEU.txt: đối chiếu nghiệp vụ và vị trí mã nguồn từng luồng.
+- src/modules/auth/auth.service.ts: đăng ký, cấp/làm mới phiên, khôi phục mật khẩu.
+- src/modules/users/users.service.ts và users.controller.ts; client/src/pages/ProfilePage.vue: đổi mật khẩu và xóa trạng thái hiện tại.
+- src/common/guards/jwt-auth.guard.ts: kiểm tra chữ ký/thời hạn mã truy cập.
+- src/modules/enrollments/enrollments.service.ts và giao diện phòng học: ngưỡng video, trắc nghiệm, hoàn thành và chứng chỉ.
+- src/modules/orders/orders.service.ts, orders.controller.ts: ghi nhận thanh toán, thiếu tiền, đối soát, chống trùng và vai trò quản lý.
+- Các phần quản lý khóa, hỏi đáp, đánh giá, mã giảm giá, chatbot và tải tệp được nêu trong hồ sơ đối chiếu mục 3.4.
+
+Kiểm tra bảo toàn:
+- Mục 3.3 giữ nguyên toàn bộ cấu trúc XML, nội dung và hình của bản nền cuối.
+- Chương 4 và mọi nội dung từ Chương 4 đến hết tài liệu giữ nguyên XML; không thay kết quả hay số liệu kiểm thử.
+- Giữ các thuộc tính bảng, lưới cột, cấu hình phân đoạn, kiểu chữ và định dạng chung. Các ảnh giao diện giữ nguyên byte của bản nền.
+- Ngoài Chương 3 chỉ sửa nội dung vai trò UC22, thêm điều hướng và cập nhật số trang.
+- Phần khác của gói DOCX giữ nguyên; chỉ document.xml, quan hệ ảnh và 9 ảnh hoạt động được thay, thêm 2 ảnh mới.
+- Đã xuất PDF kiểm tra 154 trang. Hồ sơ kiểm tra, số trang, checksum tại final-qa/verification.json. Bản xem dàn trang tại final-qa/LUANVAN.pdf.
+- Không chỉnh sửa mã nguồn ứng dụng; không thực thi kiểm thử mới và không bổ sung kết quả kiểm thử.
+
+Tệp LUANVAN.docx là bản dùng để cập nhật đúng ID báo cáo hiện tại trên Drive. Các script và sơ đồ tại thư mục này chỉ là hồ sơ chỉnh sửa báo cáo, không phải thay đổi phần mềm NextCode.

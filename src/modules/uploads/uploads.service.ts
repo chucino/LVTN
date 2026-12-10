@@ -28,7 +28,97 @@ const ALLOWED_VIDEO_MIMES = new Set([
   'video/webm',
 ]);
 
-const ALLOWED_DOCUMENT_EXTENSIONS = new Set(['.pdf', '.docx', '.txt', '.md']);
+export const DOCUMENT_EXTENSION_LIST = [
+  '.pdf',
+  '.docx',
+  '.txt',
+  '.md',
+  '.csv',
+  '.xlsx',
+  '.pptx',
+  '.zip',
+  '.html',
+  '.htm',
+  '.css',
+  '.scss',
+  '.sass',
+  '.less',
+  '.js',
+  '.mjs',
+  '.cjs',
+  '.ts',
+  '.mts',
+  '.jsx',
+  '.tsx',
+  '.vue',
+  '.svelte',
+  '.c',
+  '.h',
+  '.cpp',
+  '.cc',
+  '.cxx',
+  '.hpp',
+  '.cs',
+  '.java',
+  '.kt',
+  '.py',
+  '.go',
+  '.rs',
+  '.php',
+  '.rb',
+  '.swift',
+  '.dart',
+  '.r',
+  '.sql',
+  '.json',
+  '.xml',
+  '.yaml',
+  '.yml',
+  '.toml',
+  '.ini',
+  '.sh',
+  '.bash',
+  '.ps1',
+  '.dockerfile',
+] as const;
+
+export const ALLOWED_DOCUMENT_EXTENSIONS = new Set<string>(
+  DOCUMENT_EXTENSION_LIST,
+);
+
+const ZIP_BASED_DOCUMENT_EXTENSIONS = new Set<string>([
+  '.docx',
+  '.xlsx',
+  '.pptx',
+  '.zip',
+]);
+
+const DOCUMENT_EXTENSION_PATTERN_PART = DOCUMENT_EXTENSION_LIST.map((ext) =>
+  ext.slice(1),
+).join('|');
+
+export const LOCAL_LESSON_FILE_URL_PATTERN = new RegExp(
+  `^\\/public\\/files\\/[a-zA-Z0-9_-]+\\.(?:${DOCUMENT_EXTENSION_PATTERN_PART})$`,
+);
+
+const DOCUMENT_MIME_BY_EXTENSION: Record<string, string> = {
+  '.pdf': 'application/pdf',
+  '.docx':
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.xlsx':
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.pptx':
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.zip': 'application/zip',
+  '.txt': 'text/plain',
+  '.md': 'text/markdown',
+  '.csv': 'text/csv',
+  '.json': 'application/json',
+  '.xml': 'application/xml',
+  '.html': 'text/html',
+  '.htm': 'text/html',
+  '.css': 'text/css',
+};
 
 const EXTENSION_BY_MIME: Record<string, string> = {
   'image/jpeg': '.jpg',
@@ -39,12 +129,18 @@ const EXTENSION_BY_MIME: Record<string, string> = {
   'application/pdf': '.pdf',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
     '.docx',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+    '.pptx',
+  'application/zip': '.zip',
   'text/plain': '.txt',
   'text/markdown': '.md',
+  'text/csv': '.csv',
 };
 
-const LOCAL_PUBLIC_FILE_PATTERN =
-  /^\/public\/(?:images\/(?:courses|avatars)|videos|files)\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|mp4|webm|pdf|docx|txt|md|zip)$/;
+const LOCAL_PUBLIC_FILE_PATTERN = new RegExp(
+  `^\\/public\\/(?:images\\/(?:courses|avatars)\\/[a-zA-Z0-9_-]+\\.(?:jpg|jpeg|png|webp)|videos\\/[a-zA-Z0-9_-]+\\.(?:mp4|webm)|files\\/[a-zA-Z0-9_-]+\\.(?:${DOCUMENT_EXTENSION_PATTERN_PART}))$`,
+);
 
 export function detectImageMimeFromBytes(
   buffer: Uint8Array,
@@ -285,7 +381,7 @@ export function createDocumentMulterOptions(): MulterOptions {
       if (!ALLOWED_DOCUMENT_EXTENSIONS.has(ext)) {
         callback(
           new BadRequestException(
-            'Chỉ chấp nhận file tài liệu định dạng PDF, DOCX, TXT hoặc MD',
+            'Định dạng file không được hỗ trợ. Hỗ trợ PDF, DOCX, MD, TXT, CSV, file mã nguồn (HTML, CSS, JS, TS, C/C++, Python, Java, SQL, JSON...) và XLSX, PPTX, ZIP.',
           ),
           false,
         );
@@ -388,12 +484,15 @@ export class UploadsService {
     if (!ALLOWED_DOCUMENT_EXTENSIONS.has(ext)) {
       await this.safeUnlink(file.path);
       throw new BadRequestException(
-        'Định dạng file tài liệu không được hỗ trợ (chỉ nhận PDF, DOCX, TXT, MD)',
+        'Định dạng file tài liệu không được hỗ trợ.',
       );
     }
 
     let extractedText: string | null = null;
-    let mimeType = file.mimetype || 'application/octet-stream';
+    let mimeType =
+      DOCUMENT_MIME_BY_EXTENSION[ext] ||
+      file.mimetype ||
+      'application/octet-stream';
 
     if (ext === '.pdf') {
       const header = await this.readHeaderBytes(file.path, 5);
@@ -407,10 +506,12 @@ export class UploadsService {
         header[4] === 0x2d; // -
       if (!isPdf) {
         await this.safeUnlink(file.path);
-        throw new BadRequestException('Nội dung file không phải là tài liệu PDF hợp lệ');
+        throw new BadRequestException(
+          'Nội dung file không phải là tài liệu PDF hợp lệ',
+        );
       }
       mimeType = 'application/pdf';
-    } else if (ext === '.docx') {
+    } else if (ZIP_BASED_DOCUMENT_EXTENSIONS.has(ext)) {
       const fileBuffer = await readFile(file.path);
       const isZip =
         fileBuffer.length >= 4 &&
@@ -420,19 +521,28 @@ export class UploadsService {
         fileBuffer[3] === 0x04;
       if (!isZip) {
         await this.safeUnlink(file.path);
-        throw new BadRequestException('Nội dung file không phải là tài liệu Word (.docx) hợp lệ');
+        throw new BadRequestException(
+          `Nội dung file không phải là định dạng ${ext.toUpperCase()} hợp lệ`,
+        );
       }
-      extractedText = extractTextFromDocxBuffer(fileBuffer);
-      mimeType =
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-    } else if (ext === '.txt' || ext === '.md') {
+      if (ext === '.docx') {
+        extractedText = extractTextFromDocxBuffer(fileBuffer);
+      }
+      mimeType = DOCUMENT_MIME_BY_EXTENSION[ext] ?? 'application/zip';
+    } else {
       const fileBuffer = await readFile(file.path);
       if (fileBuffer.includes(0x00)) {
         await this.safeUnlink(file.path);
-        throw new BadRequestException('File văn bản (.txt/.md) chứa dữ liệu nhị phân không hợp lệ');
+        throw new BadRequestException(
+          `File văn bản/mã nguồn (${ext}) chứa dữ liệu nhị phân không hợp lệ`,
+        );
       }
-      extractedText = fileBuffer.toString('utf8').replace(/\r\n/g, '\n').trim().slice(0, 50000);
-      mimeType = ext === '.md' ? 'text/markdown' : 'text/plain';
+      extractedText = fileBuffer
+        .toString('utf8')
+        .replace(/\r\n/g, '\n')
+        .trim()
+        .slice(0, 50000);
+      mimeType = DOCUMENT_MIME_BY_EXTENSION[ext] ?? 'text/plain';
     }
 
     let decodedOriginalName = file.originalname;

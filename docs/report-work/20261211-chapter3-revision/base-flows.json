@@ -1,0 +1,5445 @@
+[
+  {
+    "index": 0,
+    "file": "01_dang_ky_otp",
+    "lanes": [
+      "Khách / Người dùng",
+      "Giao diện",
+      "Máy chủ & SMTP"
+    ],
+    "width": 280,
+    "height": 740,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Mở trang đăng ký và",
+          "nhập thông tin tài khoản"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 1,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Gửi yêu cầu đăng ký",
+          "(POST /auth/register)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 2,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Chuẩn hóa email, kiểm tra",
+          "dữ liệu và tồn tại"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 2,
+        "y": 184,
+        "kind": "decision",
+        "lines": [
+          "Được phép",
+          "đăng ký?"
+        ],
+        "w": 156,
+        "h": 58,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 1,
+        "y": 184,
+        "kind": "action",
+        "lines": [
+          "Hiển thị lỗi hoặc",
+          "yêu cầu đăng nhập"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 2,
+        "y": 278,
+        "kind": "action",
+        "lines": [
+          "Băm mật khẩu (Argon2);",
+          "lưu/cập nhật PENDING"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 2,
+        "y": 358,
+        "kind": "action",
+        "lines": [
+          "Tạo OTP 6 số, lưu bản băm",
+          "và gửi email qua SMTP"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_otp",
+        "lane": 0,
+        "y": 358,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 0,
+        "y": 440,
+        "kind": "action",
+        "lines": [
+          "Nhập mã OTP đăng ký",
+          "nhận qua email"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 1,
+        "y": 440,
+        "kind": "action",
+        "lines": [
+          "Gửi mã xác minh OTP",
+          "hoặc yêu cầu gửi lại"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 2,
+        "y": 440,
+        "kind": "decision",
+        "lines": [
+          "OTP hợp lệ, đúng mục đích,",
+          "còn hạn và chưa dùng?"
+        ],
+        "w": 232,
+        "h": 74,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 2,
+        "y": 544,
+        "kind": "action",
+        "lines": [
+          "Ghi nhận sai; kiểm tra",
+          "giới hạn thử / gửi lại"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 1,
+        "y": 544,
+        "kind": "decision",
+        "lines": [
+          "Còn lượt thử",
+          "hoặc gửi lại?"
+        ],
+        "w": 164,
+        "h": 60,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 2,
+        "y": 634,
+        "kind": "action",
+        "lines": [
+          "Đánh dấu OTP đã dùng;",
+          "chuyển tài khoản ACTIVE"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a11",
+        "lane": 1,
+        "y": 634,
+        "kind": "action",
+        "lines": [
+          "Thông báo xác minh",
+          "thành công và mở phiên"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 1,
+        "y": 692,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 1,
+        "y": 722,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "a3",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a4",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 292,
+        "via_y": null,
+        "waypoints": [
+          [
+            292,
+            184
+          ],
+          [
+            292,
+            692
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a5",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "a6",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "m_otp",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_otp",
+        "dst": "a7",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "a8",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "d2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a9",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "d3",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "m_otp",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "[Có]",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          214,
+          534
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "left",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            420,
+            588
+          ],
+          [
+            292,
+            588
+          ],
+          [
+            292,
+            692
+          ]
+        ],
+        "label_pos": [
+          370,
+          580
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a10",
+        "src_anchor": "right",
+        "dst_anchor": "right",
+        "label": "[Có]",
+        "via_x": 826,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          802,
+          428
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "a11",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a11",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "file": "02_dang_nhap_phien",
+    "lanes": [
+      "Người dùng",
+      "Giao diện & Trình duyệt",
+      "Máy chủ"
+    ],
+    "width": 280,
+    "height": 795,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Nhập email, mật khẩu",
+          "và bấm đăng nhập"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 2,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Kiểm tra trạng thái ACTIVE",
+          "và đối chiếu Argon2"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 2,
+        "y": 180,
+        "kind": "decision",
+        "lines": [
+          "Tài khoản hợp lệ",
+          "và đúng mật khẩu?"
+        ],
+        "w": 196,
+        "h": 64,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 1,
+        "y": 180,
+        "kind": "action",
+        "lines": [
+          "Hiển thị lỗi đăng nhập"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 2,
+        "y": 268,
+        "kind": "action",
+        "lines": [
+          "Cấp JWT; tạo và lưu băm",
+          "Refresh Token (_id.secret)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "fork1",
+        "lane": 1,
+        "y": 326,
+        "kind": "fork",
+        "lines": [],
+        "w": 216,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5a",
+        "lane": 1,
+        "y": 382,
+        "kind": "action",
+        "lines": [
+          "Giữ JWT",
+          "trong bộ nhớ"
+        ],
+        "w": 110,
+        "h": 52,
+        "dx": -59,
+        "span_lanes": null
+      },
+      {
+        "id": "a5b",
+        "lane": 1,
+        "y": 382,
+        "kind": "action",
+        "lines": [
+          "Lưu cookie",
+          "HttpOnly"
+        ],
+        "w": 106,
+        "h": 52,
+        "dx": 59,
+        "span_lanes": null
+      },
+      {
+        "id": "join1",
+        "lane": 1,
+        "y": 438,
+        "kind": "join",
+        "lines": [],
+        "w": 216,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 1,
+        "y": 514,
+        "kind": "action",
+        "lines": [
+          "Gửi yêu cầu API nghiệp vụ",
+          "kèm Bearer JWT"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 1,
+        "y": 600,
+        "kind": "decision",
+        "lines": [
+          "JWT hết hạn",
+          "cần làm mới?"
+        ],
+        "w": 164,
+        "h": 58,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 1,
+        "y": 688,
+        "kind": "action",
+        "lines": [
+          "Axios gộp 1 yêu cầu",
+          "POST /auth/refresh"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 2,
+        "y": 688,
+        "kind": "decision",
+        "lines": [
+          "Refresh token hợp lệ,",
+          "chưa bị thu hồi?"
+        ],
+        "w": 214,
+        "h": 68,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 2,
+        "y": 598,
+        "kind": "action",
+        "lines": [
+          "Thu hồi mã cũ, cấp cặp mới;",
+          "thử lại API ban đầu 1 lần"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 2,
+        "y": 514,
+        "kind": "action",
+        "lines": [
+          "Kiểm tra Guard vai trò",
+          "và quyền trên dữ liệu"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 2,
+        "y": 766,
+        "kind": "action",
+        "lines": [
+          "Từ chối; nếu tái dùng mã:",
+          "thu hồi toàn bộ phiên"
+        ],
+        "w": 234,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 0,
+        "y": 688,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 0,
+        "y": 754,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a3",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": 140,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "fork1",
+        "src_anchor": "left",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 298,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "fork1",
+        "dst": "a5a",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "fork1",
+        "dst": "a5b",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5a",
+        "dst": "join1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5b",
+        "dst": "join1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "join1",
+        "dst": "a6",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a9",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            544,
+            600
+          ],
+          [
+            544,
+            514
+          ]
+        ],
+        "label_pos": [
+          524,
+          590
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a7",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "d3",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a8",
+        "src_anchor": "top",
+        "dst_anchor": "bottom",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          6,
+          -6
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "a9",
+        "src_anchor": "top",
+        "dst_anchor": "bottom",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "m_end",
+        "src_anchor": "right",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            826,
+            514
+          ],
+          [
+            826,
+            466
+          ],
+          [
+            262,
+            466
+          ],
+          [
+            262,
+            688
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a10",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            244,
+            766
+          ],
+          [
+            244,
+            688
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "file": "03_tra_cuu_dang_ky_mien_phi",
+    "lanes": [
+      "Khách / Học viên",
+      "Giao diện",
+      "Máy chủ"
+    ],
+    "width": 280,
+    "height": 675,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Tìm kiếm, chọn bộ lọc",
+          "và sắp xếp khóa học"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 2,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Lọc danh sách khóa học",
+          "đã công bố (APPROVED)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 1,
+        "y": 166,
+        "kind": "action",
+        "lines": [
+          "Hiển thị danh sách",
+          "thẻ khóa học"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 0,
+        "y": 238,
+        "kind": "action",
+        "lines": [
+          "Chọn khóa học để",
+          "xem trang chi tiết"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 2,
+        "y": 238,
+        "kind": "action",
+        "lines": [
+          "Trả mô tả, cấu trúc chương,",
+          "bài học và đánh giá"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 1,
+        "y": 326,
+        "kind": "decision",
+        "lines": [
+          "Chọn đăng ký",
+          "khóa miễn phí?"
+        ],
+        "w": 164,
+        "h": 58,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 0,
+        "y": 326,
+        "kind": "action",
+        "lines": [
+          "Xem giới thiệu, lộ trình",
+          "và đánh giá khóa học"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 2,
+        "y": 326,
+        "kind": "action",
+        "lines": [
+          "Từ chối (Pro sang đơn hàng)",
+          "hoặc giữ bản đăng ký cũ"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 1,
+        "y": 428,
+        "kind": "decision",
+        "lines": [
+          "Đã đăng nhập và",
+          "vai trò STUDENT?"
+        ],
+        "w": 186,
+        "h": 62,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 0,
+        "y": 428,
+        "kind": "action",
+        "lines": [
+          "Chuyển đăng nhập hoặc",
+          "báo không đúng vai trò"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 2,
+        "y": 428,
+        "kind": "decision",
+        "lines": [
+          "Khóa FREE, APPROVED",
+          "và chưa đăng ký?"
+        ],
+        "w": 216,
+        "h": 68,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 2,
+        "y": 530,
+        "kind": "action",
+        "lines": [
+          "Tạo Enrollment, LessonProgress;",
+          "mở khóa bài đầu tiên"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 1,
+        "y": 530,
+        "kind": "action",
+        "lines": [
+          "Mở phòng học trực tuyến",
+          "tại bài đầu tiên"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 1,
+        "y": 600,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 1,
+        "y": 646,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "a3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 128,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "a4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 202,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "a5",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 282,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a6",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            326
+          ],
+          [
+            16,
+            600
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a7",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            140,
+            600
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "d3",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a8",
+        "src_anchor": "top",
+        "dst_anchor": "bottom",
+        "label": "[Không / đã có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          6,
+          -6
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "m_end",
+        "src_anchor": "right",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": 826,
+        "via_y": null,
+        "waypoints": [
+          [
+            826,
+            326
+          ],
+          [
+            826,
+            600
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a9",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "a10",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "file": "04_bien_soan_xet_duyet",
+    "lanes": [
+      "Giảng viên phụ trách",
+      "Máy chủ",
+      "Quản trị viên"
+    ],
+    "width": 280,
+    "height": 740,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 2,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 2,
+        "y": 86,
+        "kind": "action",
+        "lines": [
+          "Tạo khóa nền (DRAFT),",
+          "định giá và phân công GV"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_edit",
+        "lane": 0,
+        "y": 144,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 0,
+        "y": 208,
+        "kind": "action",
+        "lines": [
+          "Biên soạn chương, bài học,",
+          "tài liệu và câu trắc nghiệm"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 1,
+        "y": 208,
+        "kind": "action",
+        "lines": [
+          "Lưu nội dung; tính lại tổng",
+          "chương, bài và thời lượng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 0,
+        "y": 294,
+        "kind": "action",
+        "lines": [
+          "Gửi yêu cầu xét duyệt",
+          "khóa học DRAFT"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 1,
+        "y": 294,
+        "kind": "action",
+        "lines": [
+          "Kiểm tra quyền, trạng thái",
+          "và điều kiện sẵn sàng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 1,
+        "y": 382,
+        "kind": "decision",
+        "lines": [
+          "Đủ điều kiện",
+          "gửi duyệt?"
+        ],
+        "w": 164,
+        "h": 58,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 0,
+        "y": 382,
+        "kind": "action",
+        "lines": [
+          "Xem thông báo thiếu sót",
+          "và chỉnh sửa bổ sung"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 1,
+        "y": 470,
+        "kind": "action",
+        "lines": [
+          "Chuyển trạng thái",
+          "DRAFT → PENDING"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 2,
+        "y": 470,
+        "kind": "action",
+        "lines": [
+          "Xem nội dung khóa học",
+          "và quyết định xét duyệt"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 2,
+        "y": 562,
+        "kind": "decision",
+        "lines": [
+          "Kết quả duyệt và",
+          "kiểm tra readiness?"
+        ],
+        "w": 206,
+        "h": 66,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 1,
+        "y": 562,
+        "kind": "action",
+        "lines": [
+          "Lưu lý do từ chối;",
+          "chuyển PENDING → DRAFT"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 2,
+        "y": 654,
+        "kind": "action",
+        "lines": [
+          "Chuyển PENDING → APPROVED",
+          "và công bố công khai"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 2,
+        "y": 716,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "m_edit",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 120,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_edit",
+        "dst": "a2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "a3",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "a4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 250,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "a5",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a6",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "m_edit",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a7",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "a8",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a9",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Từ chối]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "m_edit",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            562
+          ],
+          [
+            16,
+            144
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a8",
+        "src_anchor": "right",
+        "dst_anchor": "right",
+        "label": "[Chưa đạt]",
+        "via_x": 826,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          800,
+          548
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a10",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Duyệt, đạt]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "file": "05_thanh_toan_pro",
+    "lanes": [
+      "Học viên",
+      "Máy chủ NextCode",
+      "Cổng payOS"
+    ],
+    "width": 285,
+    "height": 880,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 86,
+        "kind": "action",
+        "lines": [
+          "Chọn khóa Pro; nhập hoặc",
+          "chọn mã giảm giá"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 1,
+        "y": 86,
+        "kind": "action",
+        "lines": [
+          "Xem trước giá, kiểm tra mã",
+          "(chưa giữ lượt)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 0,
+        "y": 162,
+        "kind": "action",
+        "lines": [
+          "Xác nhận tạo đơn hàng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 1,
+        "y": 200,
+        "kind": "decision",
+        "lines": [
+          "Khóa APPROVED, giá",
+          "và giữ lượt mã đạt?"
+        ],
+        "w": 214,
+        "h": 66,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 0,
+        "y": 246,
+        "kind": "action",
+        "lines": [
+          "Hiển thị lỗi từ chối",
+          "(trả lượt nếu lỗi)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 1,
+        "y": 294,
+        "kind": "action",
+        "lines": [
+          "Lưu đơn PENDING, snapshot;",
+          "yêu cầu tạo thanh toán"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 2,
+        "y": 294,
+        "kind": "action",
+        "lines": [
+          "Tạo liên kết thanh toán",
+          "và mã VietQR"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 1,
+        "y": 382,
+        "kind": "decision",
+        "lines": [
+          "Tạo liên kết và",
+          "QR thành công?"
+        ],
+        "w": 186,
+        "h": 60,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a_fail",
+        "lane": 0,
+        "y": 382,
+        "kind": "action",
+        "lines": [
+          "Thông báo tạo QR lỗi;",
+          "máy chủ đóng đơn, trả lượt"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 0,
+        "y": 466,
+        "kind": "action",
+        "lines": [
+          "Quét mã VietQR và",
+          "chuyển khoản ngân hàng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 2,
+        "y": 466,
+        "kind": "action",
+        "lines": [
+          "Gửi Webhook (HMAC-SHA256)",
+          "hoặc trả kết quả đồng bộ"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 1,
+        "y": 548,
+        "kind": "decision",
+        "lines": [
+          "Xác minh chữ ký và",
+          "khớp số tiền?"
+        ],
+        "w": 196,
+        "h": 62,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 0,
+        "y": 548,
+        "kind": "action",
+        "lines": [
+          "Đơn hủy / hết hạn 15 phút:",
+          "đóng đơn, trả lượt RELEASED"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 1,
+        "y": 636,
+        "kind": "action",
+        "lines": [
+          "Lưu PaymentTransaction",
+          "theo reference duy nhất"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d4",
+        "lane": 1,
+        "y": 718,
+        "kind": "decision",
+        "lines": [
+          "Không dùng mã hoặc",
+          "consume lượt đạt?"
+        ],
+        "w": 210,
+        "h": 64,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a11",
+        "lane": 0,
+        "y": 718,
+        "kind": "action",
+        "lines": [
+          "Ghi paymentReviewReason",
+          "để đối soát; chưa cấp quyền"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a12",
+        "lane": 1,
+        "y": 804,
+        "kind": "action",
+        "lines": [
+          "Đánh dấu USED; đơn COMPLETED",
+          "và cấp quyền Enrollment"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 0,
+        "y": 804,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 0,
+        "y": 854,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "a3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 124,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "d1",
+        "src_anchor": "right",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 154,
+        "waypoints": [
+          [
+            427.5,
+            162
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a4",
+        "src_anchor": "left",
+        "dst_anchor": "top",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            142.5,
+            200
+          ]
+        ],
+        "label_pos": [
+          272,
+          192
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            246
+          ],
+          [
+            16,
+            804
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a5",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "a6",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 338,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a_fail",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a_fail",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            382
+          ],
+          [
+            16,
+            804
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a7",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": 424,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "a8",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "d3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 506,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a9",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Hủy / hết hạn]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          284,
+          540
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            548
+          ],
+          [
+            16,
+            804
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a10",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "d4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d4",
+        "dst": "a11",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Lượt đã trả]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          284,
+          710
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a11",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d4",
+        "dst": "a12",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a12",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "file": "06_hoc_tap_chung_chi",
+    "lanes": [
+      "Học viên",
+      "Giao diện phòng học",
+      "Máy chủ"
+    ],
+    "width": 280,
+    "height": 855,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 86,
+        "kind": "action",
+        "lines": [
+          "Mở một bài học",
+          "trong danh sách chương"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 2,
+        "y": 114,
+        "kind": "decision",
+        "lines": [
+          "Có Enrollment và",
+          "bài đã mở?"
+        ],
+        "w": 190,
+        "h": 62,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 1,
+        "y": 168,
+        "kind": "action",
+        "lines": [
+          "Thông báo bài bị khóa",
+          "hoặc ngoài quyền"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 2,
+        "y": 198,
+        "kind": "action",
+        "lines": [
+          "Trả nội dung bài học",
+          "(ẩn đáp án nếu chưa đạt)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_read",
+        "lane": 0,
+        "y": 250,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 0,
+        "y": 314,
+        "kind": "action",
+        "lines": [
+          "Xem video hoặc đọc",
+          "nội dung / tài liệu bài"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 2,
+        "y": 314,
+        "kind": "decision",
+        "lines": [
+          "Đạt ≥ 60% video",
+          "hoặc đã đọc bài?"
+        ],
+        "w": 196,
+        "h": 64,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 2,
+        "y": 408,
+        "kind": "decision",
+        "lines": [
+          "Bài có câu hỏi",
+          "trắc nghiệm?"
+        ],
+        "w": 178,
+        "h": 60,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_quiz",
+        "lane": 0,
+        "y": 408,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 0,
+        "y": 474,
+        "kind": "action",
+        "lines": [
+          "Làm và nộp đủ đáp án",
+          "trắc nghiệm"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 2,
+        "y": 474,
+        "kind": "action",
+        "lines": [
+          "Chấm điểm tại máy chủ",
+          "và lưu QuizAttempt"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d4",
+        "lane": 2,
+        "y": 564,
+        "kind": "decision",
+        "lines": [
+          "1 câu: đúng 100%",
+          "≥ 2 câu: đúng ≥ 70%?"
+        ],
+        "w": 214,
+        "h": 66,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 1,
+        "y": 564,
+        "kind": "action",
+        "lines": [
+          "Hiển thị điểm và",
+          "cho phép làm lại"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_done",
+        "lane": 2,
+        "y": 636,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 2,
+        "y": 694,
+        "kind": "action",
+        "lines": [
+          "Đánh dấu bài COMPLETED,",
+          "mở bài kế và tính % tiến độ"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d5",
+        "lane": 1,
+        "y": 694,
+        "kind": "decision",
+        "lines": [
+          "Hoàn thành 100%",
+          "và tổng bài > 0?"
+        ],
+        "w": 194,
+        "h": 62,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 2,
+        "y": 778,
+        "kind": "action",
+        "lines": [
+          "Enrollment COMPLETED;",
+          "cấp Certificate (nếu chưa có)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 1,
+        "y": 778,
+        "kind": "action",
+        "lines": [
+          "Xem, tải PDF ngang và",
+          "tra cứu mã công khai"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 0,
+        "y": 778,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 0,
+        "y": 828,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "d1",
+        "src_anchor": "right",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            700,
+            86
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a2",
+        "src_anchor": "left",
+        "dst_anchor": "top",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            420,
+            114
+          ]
+        ],
+        "label_pos": [
+          520,
+          106
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": 292,
+        "via_y": null,
+        "waypoints": [
+          [
+            292,
+            168
+          ],
+          [
+            292,
+            738
+          ],
+          [
+            140,
+            738
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "m_read",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 232,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_read",
+        "dst": "a4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "d2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "m_read",
+        "src_anchor": "top",
+        "dst_anchor": "right",
+        "label": "[Chưa]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            700,
+            250
+          ]
+        ],
+        "label_pos": [
+          668,
+          242
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "d3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Đạt]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "m_done",
+        "src_anchor": "right",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": 826,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          800,
+          398
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "m_quiz",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_quiz",
+        "dst": "a5",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "a6",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "d4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d4",
+        "dst": "a7",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Chưa đạt]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "m_quiz",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            564
+          ],
+          [
+            16,
+            408
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d4",
+        "dst": "m_done",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Đạt]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_done",
+        "dst": "a8",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "d5",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d5",
+        "dst": "a1",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "[Chưa]",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            694
+          ],
+          [
+            16,
+            86
+          ]
+        ],
+        "label_pos": [
+          236,
+          686
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d5",
+        "dst": "a9",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": 738,
+        "waypoints": [
+          [
+            420,
+            738
+          ],
+          [
+            700,
+            738
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "a10",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "file": "07_bao_cao_kiem_duyet",
+    "lanes": [
+      "Người báo cáo",
+      "Máy chủ",
+      "Giảng viên",
+      "Quản trị viên"
+    ],
+    "width": 242,
+    "height": 840,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Gửi báo cáo bình luận",
+          "hoặc đánh giá vi phạm"
+        ],
+        "w": 202,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 1,
+        "y": 90,
+        "kind": "action",
+        "lines": [
+          "Kiểm tra quyền; lưu",
+          "Report trạng thái PENDING"
+        ],
+        "w": 204,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 1,
+        "y": 184,
+        "kind": "decision",
+        "lines": [
+          "Thuộc tuyến GV?",
+          "(khóa dạy, < 3 vi phạm)"
+        ],
+        "w": 210,
+        "h": 68,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 2,
+        "y": 260,
+        "kind": "action",
+        "lines": [
+          "Xem báo cáo thuộc",
+          "khóa được phân công"
+        ],
+        "w": 196,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 2,
+        "y": 348,
+        "kind": "decision",
+        "lines": [
+          "Quyết định",
+          "Tuyến 1?"
+        ],
+        "w": 156,
+        "h": 58,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 1,
+        "y": 348,
+        "kind": "action",
+        "lines": [
+          "Bác bỏ hoặc xóa/ẩn",
+          "nội dung và nhắc nhở"
+        ],
+        "w": 202,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 2,
+        "y": 434,
+        "kind": "action",
+        "lines": [
+          "Chuyển ESCALATED",
+          "lên quản trị viên"
+        ],
+        "w": 196,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_adm",
+        "lane": 3,
+        "y": 434,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 3,
+        "y": 502,
+        "kind": "action",
+        "lines": [
+          "Xem nội dung, lịch sử",
+          "và mức độ vi phạm"
+        ],
+        "w": 202,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 3,
+        "y": 588,
+        "kind": "decision",
+        "lines": [
+          "Xác nhận",
+          "vi phạm?"
+        ],
+        "w": 152,
+        "h": 56,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 2,
+        "y": 588,
+        "kind": "action",
+        "lines": [
+          "Máy chủ đánh dấu",
+          "DISMISSED (bác bỏ)"
+        ],
+        "w": 196,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 3,
+        "y": 668,
+        "kind": "action",
+        "lines": [
+          "Áp chế tài lũy tiến;",
+          "chống cộng lặp vi phạm"
+        ],
+        "w": 204,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_sync",
+        "lane": 1,
+        "y": 636,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "fork1",
+        "lane": 1,
+        "y": 686,
+        "kind": "fork",
+        "lines": [],
+        "w": 212,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9a",
+        "lane": 1,
+        "y": 738,
+        "kind": "action",
+        "lines": [
+          "Cập nhật nhóm",
+          "Report cùng gốc"
+        ],
+        "w": 106,
+        "h": 50,
+        "dx": -56,
+        "span_lanes": null
+      },
+      {
+        "id": "a9b",
+        "lane": 1,
+        "y": 738,
+        "kind": "action",
+        "lines": [
+          "Ghi lịch sử và",
+          "gửi thông báo"
+        ],
+        "w": 100,
+        "h": 50,
+        "dx": 56,
+        "span_lanes": null
+      },
+      {
+        "id": "join1",
+        "lane": 1,
+        "y": 788,
+        "kind": "join",
+        "lines": [],
+        "w": 212,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 1,
+        "y": 820,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "m_adm",
+        "src_anchor": "right",
+        "dst_anchor": "top",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            847,
+            184
+          ]
+        ],
+        "label_pos": [
+          604,
+          176
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": 226,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          6,
+          -4
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a4",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Bác bỏ / nhắc nhở]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": [
+          494,
+          336
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "m_sync",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a5",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Chuyển cấp]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "m_adm",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_adm",
+        "dst": "a6",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "d3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a7",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "m_sync",
+        "src_anchor": "bottom",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            605,
+            636
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a8",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "m_sync",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            496,
+            668
+          ],
+          [
+            496,
+            636
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_sync",
+        "dst": "fork1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "fork1",
+        "dst": "a9a",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "fork1",
+        "dst": "a9b",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9a",
+        "dst": "join1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9b",
+        "dst": "join1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "join1",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "file": "08_quan_ly_ma_giam_gia",
+    "lanes": [
+      "Quản trị viên (ADMIN)",
+      "Máy chủ",
+      "Học viên"
+    ],
+    "width": 285,
+    "height": 800,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 88,
+        "kind": "action",
+        "lines": [
+          "Tạo chương trình (chính sách,",
+          "thời hạn, perUserLimit)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 1,
+        "y": 88,
+        "kind": "action",
+        "lines": [
+          "Kiểm tra chính sách và",
+          "lưu CouponCampaign"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 0,
+        "y": 174,
+        "kind": "action",
+        "lines": [
+          "Phát hành mã con (đơn/lô)",
+          "và đặt usageLimit từng mã"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 1,
+        "y": 174,
+        "kind": "action",
+        "lines": [
+          "Khóa chính sách (policyLocked);",
+          "lưu CouponCode"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 2,
+        "y": 260,
+        "kind": "action",
+        "lines": [
+          "Nhập hoặc chọn mã khi",
+          "xem trước đơn khóa Pro"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 1,
+        "y": 260,
+        "kind": "action",
+        "lines": [
+          "Chuẩn hóa mã, kiểm tra hiệu lực,",
+          "khóa áp dụng và hạn mức"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 2,
+        "y": 344,
+        "kind": "action",
+        "lines": [
+          "Xác nhận tạo đơn hàng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 1,
+        "y": 344,
+        "kind": "action",
+        "lines": [
+          "Tìm couponSlot, userSlot trống;",
+          "chèn CouponRedemption"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 1,
+        "y": 434,
+        "kind": "decision",
+        "lines": [
+          "Giữ lượt đồng thời",
+          "thành công?"
+        ],
+        "w": 194,
+        "h": 62,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 2,
+        "y": 434,
+        "kind": "action",
+        "lines": [
+          "Nhận thông báo từ chối",
+          "do hết lượt / vượt hạn mức"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 1,
+        "y": 522,
+        "kind": "action",
+        "lines": [
+          "Ghi nhận RESERVED",
+          "(active = true) theo đơn"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 1,
+        "y": 608,
+        "kind": "decision",
+        "lines": [
+          "Kết quả thanh toán",
+          "đơn hàng?"
+        ],
+        "w": 194,
+        "h": 62,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a11",
+        "lane": 1,
+        "y": 696,
+        "kind": "action",
+        "lines": [
+          "Chuyển USED;",
+          "tiếp tục chiếm slot"
+        ],
+        "w": 128,
+        "h": 58,
+        "dx": -69,
+        "span_lanes": null
+      },
+      {
+        "id": "a12",
+        "lane": 1,
+        "y": 696,
+        "kind": "action",
+        "lines": [
+          "Chuyển RELEASED;",
+          "trả slot, giữ lịch sử"
+        ],
+        "w": 128,
+        "h": 58,
+        "dx": 69,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 1,
+        "y": 750,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 1,
+        "y": 782,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "a3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 130,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "a4",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "a5",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 216,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "a6",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "a7",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": 302,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "a8",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a9",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "m_end",
+        "src_anchor": "right",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": 838,
+        "via_y": null,
+        "waypoints": [
+          [
+            838,
+            434
+          ],
+          [
+            838,
+            750
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a10",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a11",
+        "src_anchor": "left",
+        "dst_anchor": "top",
+        "label": "[Thanh toán đạt]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            358.5,
+            608
+          ]
+        ],
+        "label_pos": [
+          288,
+          598
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a11",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            358.5,
+            750
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a12",
+        "src_anchor": "right",
+        "dst_anchor": "top",
+        "label": "[Hủy / hết hạn]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            496.5,
+            608
+          ]
+        ],
+        "label_pos": [
+          562,
+          598
+        ],
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a12",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            496.5,
+            750
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "file": "09_chatbot",
+    "lanes": [
+      "Người dùng",
+      "Máy chủ & Guard",
+      "Đồ thị LangGraph & AI"
+    ],
+    "width": 280,
+    "height": 825,
+    "nodes": [
+      {
+        "id": "start",
+        "lane": 0,
+        "y": 26,
+        "kind": "start",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a1",
+        "lane": 0,
+        "y": 88,
+        "kind": "action",
+        "lines": [
+          "Gửi prompt và conversationId",
+          "(POST /api/v1/chat/stream)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a2",
+        "lane": 1,
+        "y": 88,
+        "kind": "action",
+        "lines": [
+          "Xác minh Bearer/cookie, ACTIVE,",
+          "vai trò và giới hạn tốc độ"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d1",
+        "lane": 1,
+        "y": 178,
+        "kind": "decision",
+        "lines": [
+          "Danh tính và",
+          "phiên hợp lệ?"
+        ],
+        "w": 172,
+        "h": 60,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a3",
+        "lane": 0,
+        "y": 178,
+        "kind": "action",
+        "lines": [
+          "Nhận lỗi từ chối yêu cầu",
+          "(Bearer sai không thành khách)"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d2",
+        "lane": 1,
+        "y": 272,
+        "kind": "decision",
+        "lines": [
+          "Câu chào / giới thiệu",
+          "xử lý trực tiếp?"
+        ],
+        "w": 206,
+        "h": 64,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a4",
+        "lane": 0,
+        "y": 272,
+        "kind": "action",
+        "lines": [
+          "Nhận nội dung cố định",
+          "kèm nguồn hệ thống"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a5",
+        "lane": 2,
+        "y": 272,
+        "kind": "action",
+        "lines": [
+          "Bước scope: kiểm tra phạm vi",
+          "NextCode và chỉ đọc"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d3",
+        "lane": 2,
+        "y": 362,
+        "kind": "decision",
+        "lines": [
+          "Trong phạm vi",
+          "và được phép?"
+        ],
+        "w": 176,
+        "h": 60,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a6",
+        "lane": 1,
+        "y": 362,
+        "kind": "action",
+        "lines": [
+          "Từ chối yêu cầu ngoài phạm vi",
+          "hoặc thay đổi dữ liệu"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a7",
+        "lane": 2,
+        "y": 450,
+        "kind": "action",
+        "lines": [
+          "Bước retrieve: gọi lookup_nextcode;",
+          "kiểm tra quyền trước khi đọc"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a8",
+        "lane": 2,
+        "y": 534,
+        "kind": "action",
+        "lines": [
+          "Bước verify: chọn mã bằng chứng",
+          "từ kết quả đã truy xuất"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a9",
+        "lane": 1,
+        "y": 534,
+        "kind": "action",
+        "lines": [
+          "Đọc lại dữ liệu thực tế,",
+          "đối chiếu quyền và bằng chứng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "d4",
+        "lane": 1,
+        "y": 624,
+        "kind": "decision",
+        "lines": [
+          "Bằng chứng",
+          "còn hợp lệ?"
+        ],
+        "w": 166,
+        "h": 60,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a10",
+        "lane": 2,
+        "y": 624,
+        "kind": "action",
+        "lines": [
+          "Trả kết quả thiếu nguồn",
+          "phù hợp để máy chủ báo"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a11",
+        "lane": 1,
+        "y": 710,
+        "kind": "action",
+        "lines": [
+          "formatAnswer; phát SSE kèm nguồn,",
+          "thẻ liên kết; lưu ngữ cảnh 24h"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "a12",
+        "lane": 0,
+        "y": 710,
+        "kind": "action",
+        "lines": [
+          "Hiển thị câu trả lời, nguồn",
+          "và thẻ điều hướng"
+        ],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "m_end",
+        "lane": 0,
+        "y": 766,
+        "kind": "merge",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      },
+      {
+        "id": "end",
+        "lane": 0,
+        "y": 800,
+        "kind": "end",
+        "lines": [],
+        "w": null,
+        "h": null,
+        "dx": 0.0,
+        "span_lanes": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "start",
+        "dst": "a1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a1",
+        "dst": "a2",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a2",
+        "dst": "d1",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "a3",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a3",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            178
+          ],
+          [
+            16,
+            766
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d1",
+        "dst": "d2",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a4",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a4",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 16,
+        "via_y": null,
+        "waypoints": [
+          [
+            16,
+            272
+          ],
+          [
+            16,
+            766
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d2",
+        "dst": "a5",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a5",
+        "dst": "d3",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a6",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a6",
+        "dst": "m_end",
+        "src_anchor": "left",
+        "dst_anchor": "left",
+        "label": "",
+        "via_x": 290,
+        "via_y": null,
+        "waypoints": [
+          [
+            290,
+            362
+          ],
+          [
+            290,
+            446
+          ],
+          [
+            16,
+            446
+          ],
+          [
+            16,
+            766
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d3",
+        "dst": "a7",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a7",
+        "dst": "a8",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a8",
+        "dst": "a9",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a9",
+        "dst": "d4",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d4",
+        "dst": "a10",
+        "src_anchor": "right",
+        "dst_anchor": "left",
+        "label": "[Không]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a10",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": [
+          [
+            700,
+            766
+          ]
+        ],
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "d4",
+        "dst": "a11",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "[Có]",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a11",
+        "dst": "a12",
+        "src_anchor": "left",
+        "dst_anchor": "right",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "a12",
+        "dst": "m_end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "src": "m_end",
+        "dst": "end",
+        "src_anchor": "bottom",
+        "dst_anchor": "top",
+        "label": "",
+        "via_x": null,
+        "via_y": null,
+        "waypoints": null,
+        "label_pos": null,
+        "label_offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

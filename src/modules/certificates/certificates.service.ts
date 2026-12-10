@@ -63,8 +63,39 @@ export class CertificatesService {
       .exec();
 
     if (existing) {
+      if (
+        !existing.courseTitle ||
+        !existing.instructorName ||
+        !existing.studentName
+      ) {
+        const snapshot = await this.resolveCertificateSnapshot(
+          studentObjectId,
+          courseObjectId,
+        );
+        let updated = false;
+        if (!existing.courseTitle && snapshot.courseTitle) {
+          existing.courseTitle = snapshot.courseTitle;
+          updated = true;
+        }
+        if (!existing.instructorName && snapshot.instructorName) {
+          existing.instructorName = snapshot.instructorName;
+          updated = true;
+        }
+        if (!existing.studentName && snapshot.studentName) {
+          existing.studentName = snapshot.studentName;
+          updated = true;
+        }
+        if (updated) {
+          await existing.save();
+        }
+      }
       return this.serializeCertificate(existing);
     }
+
+    const snapshot = await this.resolveCertificateSnapshot(
+      studentObjectId,
+      courseObjectId,
+    );
 
     let certificateCode = generateCertificateCode();
     for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -79,6 +110,9 @@ export class CertificatesService {
       certificateCode,
       studentId: studentObjectId,
       courseId: courseObjectId,
+      courseTitle: snapshot.courseTitle,
+      instructorName: snapshot.instructorName,
+      studentName: snapshot.studentName,
       issuedAt: new Date(),
       qrCode: `/certificates/verify/${certificateCode}`,
       fileUrl: null,
@@ -121,16 +155,21 @@ export class CertificatesService {
     };
   }
 
-  private async serializeCertificate(
-    cert: CertificateDocument,
-  ): Promise<CertificateResponseDto> {
+  private async resolveCertificateSnapshot(
+    studentId: Types.ObjectId,
+    courseId: Types.ObjectId,
+  ): Promise<{
+    courseTitle: string | null;
+    instructorName: string | null;
+    studentName: string | null;
+  }> {
     const [student, course] = await Promise.all([
       this.userModel
-        .findById(cert.studentId, { fullName: 1 })
+        .findById(studentId, { fullName: 1 })
         .lean()
         .exec(),
       this.courseModel
-        .findById(cert.courseId, { title: 1, instructorId: 1 })
+        .findById(courseId, { title: 1, instructorId: 1 })
         .lean()
         .exec(),
     ]);
@@ -143,12 +182,37 @@ export class CertificatesService {
       : null;
 
     return {
+      courseTitle: course?.title?.trim() || null,
+      instructorName: instructor?.fullName?.trim() || null,
+      studentName: student?.fullName?.trim() || null,
+    };
+  }
+
+  private async serializeCertificate(
+    cert: CertificateDocument,
+  ): Promise<CertificateResponseDto> {
+    const hasFullSnapshot = Boolean(
+      cert.courseTitle && cert.instructorName && cert.studentName,
+    );
+
+    const fallbackSnapshot = hasFullSnapshot
+      ? null
+      : await this.resolveCertificateSnapshot(cert.studentId, cert.courseId);
+
+    return {
       id: cert._id.toString(),
       certificateCode: cert.certificateCode,
       courseId: cert.courseId.toString(),
-      courseTitle: course?.title ?? 'Khóa học NextCode',
-      instructorName: instructor?.fullName ?? 'Giảng viên NextCode',
-      studentName: student?.fullName ?? 'Học viên NextCode',
+      courseTitle:
+        cert.courseTitle || fallbackSnapshot?.courseTitle || 'Khóa học NextCode',
+      instructorName:
+        cert.instructorName ||
+        fallbackSnapshot?.instructorName ||
+        'Giảng viên NextCode',
+      studentName:
+        cert.studentName ||
+        fallbackSnapshot?.studentName ||
+        'Học viên NextCode',
       issuedAt: cert.issuedAt.toISOString(),
       qrCode: cert.qrCode,
       fileUrl: cert.fileUrl ?? null,

@@ -210,10 +210,20 @@ export class EnrollmentsService {
       };
     }
 
-    const cert = await this.certificatesService.findByStudentAndCourse(
-      userId,
-      courseId,
-    );
+    const [course, cert, progressList] = await Promise.all([
+      this.courseModel.findById(enrollment.courseId).lean().exec(),
+      this.certificatesService.findByStudentAndCourse(userId, courseId),
+      this.lessonProgressModel
+        .find({ enrollmentId: enrollment._id })
+        .exec(),
+    ]);
+
+    if (course) {
+      const orderedLessons = flattenOrderedLessons(
+        course as Course & { _id: Types.ObjectId },
+      );
+      await this.syncEnrollmentProgress(enrollment, orderedLessons, progressList);
+    }
 
     return {
       enrolled: true,
@@ -255,7 +265,7 @@ export class EnrollmentsService {
         .exec();
       if (!course) continue;
 
-      const [instructor, cert] = await Promise.all([
+      const [instructor, cert, progressList] = await Promise.all([
         this.userModel
           .findById(course.instructorId, { fullName: 1 })
           .lean()
@@ -264,7 +274,19 @@ export class EnrollmentsService {
           studentId,
           enrollment.courseId,
         ),
+        this.lessonProgressModel
+          .find({ enrollmentId: enrollment._id })
+          .exec(),
       ]);
+
+      const orderedLessons = flattenOrderedLessons(
+        course as Course & { _id: Types.ObjectId },
+      );
+      const synced = await this.syncEnrollmentProgress(
+        enrollment,
+        orderedLessons,
+        progressList,
+      );
 
       items.push({
         enrollmentId: enrollment._id.toString(),
@@ -272,12 +294,13 @@ export class EnrollmentsService {
         title: course.title,
         thumbnail: course.thumbnail ?? null,
         type: course.type,
+        courseStatus: course.status,
         level: course.level,
-        totalLessons: course.totalLessons,
+        totalLessons: orderedLessons.length || course.totalLessons,
         totalDuration: course.totalDuration,
         instructorName: instructor?.fullName ?? 'Giảng viên NextCode',
         status: enrollment.status,
-        progressPercent: enrollment.progressPercent,
+        progressPercent: synced.progressPercent,
         lastLessonId: enrollment.lastLessonId
           ? enrollment.lastLessonId.toString()
           : null,
@@ -354,6 +377,7 @@ export class EnrollmentsService {
         courseId: course._id.toString(),
         courseTitle: course.title,
         courseType: course.type,
+        courseStatus: course.status,
         status: EnrollmentStatus.LEARNING,
         progressPercent: 100,
         completedLessons: orderedLessons.length,
@@ -420,6 +444,12 @@ export class EnrollmentsService {
       },
     );
 
+    const synced = await this.syncEnrollmentProgress(
+      enrollment,
+      orderedLessons,
+      Array.from(progressMap.values()),
+    );
+
     let certificate: CertificateResponseDto | null = null;
     if (enrollment.status === EnrollmentStatus.COMPLETED) {
       certificate = await this.certificatesService.issueForEnrollment(
@@ -428,18 +458,26 @@ export class EnrollmentsService {
       );
     }
 
+    const validLastLessonId =
+      enrollment.lastLessonId &&
+      orderedLessons.some(
+        (entry) =>
+          entry.lesson._id.toString() === enrollment.lastLessonId?.toString(),
+      )
+        ? enrollment.lastLessonId.toString()
+        : orderedLessons[0]?.lesson._id.toString() ?? null;
+
     return {
       enrollmentId: enrollment._id.toString(),
       courseId: course._id.toString(),
       courseTitle: course.title,
       courseType: course.type,
+      courseStatus: course.status,
       status: enrollment.status,
-      progressPercent: enrollment.progressPercent,
+      progressPercent: synced.progressPercent,
       completedLessons,
       totalLessons: orderedLessons.length,
-      lastLessonId: enrollment.lastLessonId
-        ? enrollment.lastLessonId.toString()
-        : orderedLessons[0]?.lesson._id.toString() ?? null,
+      lastLessonId: validLastLessonId,
       enrolledAt: enrollment.enrolledAt.toISOString(),
       completedAt: enrollment.completedAt
         ? enrollment.completedAt.toISOString()
@@ -1276,6 +1314,62 @@ export class EnrollmentsService {
     );
   }
 
+  private async syncEnrollmentProgress(
+    enrollment: EnrollmentDocument,
+    orderedLessons: OrderedLessonEntry[],
+    progressList: LessonProgressDocument[],
+  ): Promise<{
+    completedLessons: number;
+    totalLessons: number;
+    progressPercent: number;
+  }> {
+    const totalLessons = orderedLessons.length;
+    const currentLessonIds = new Set(
+      orderedLessons.map((entry) => entry.lesson._id.toString()),
+    );
+
+    let completedLessons = 0;
+    for (const item of progressList) {
+      if (
+        item.status === LessonStatus.COMPLETED &&
+        currentLessonIds.has(item.lessonId.toString())
+      ) {
+        completedLessons += 1;
+      }
+    }
+
+    const computedPercent =
+      totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+
+    let changed = false;
+    if (enrollment.progressPercent !== computedPercent) {
+      enrollment.progressPercent = computedPercent;
+      changed = true;
+    }
+
+    // Nếu giảng viên xóa bớt bài chưa học khiến toàn bộ bài còn lại đã hoàn thành -> đánh dấu COMPLETED
+    // Ngược lại, nếu học viên đã COMPLETED từ trước rồi khóa thêm bài mới -> giữ nguyên status COMPLETED và chứng chỉ đã cấp
+    if (
+      totalLessons > 0 &&
+      completedLessons === totalLessons &&
+      enrollment.status !== EnrollmentStatus.COMPLETED
+    ) {
+      enrollment.status = EnrollmentStatus.COMPLETED;
+      enrollment.completedAt = new Date();
+      changed = true;
+    }
+
+    if (changed) {
+      await enrollment.save();
+    }
+
+    return {
+      completedLessons,
+      totalLessons,
+      progressPercent: enrollment.progressPercent,
+    };
+  }
+
   private async findEnrollmentAndCourseOrThrow(
     studentId: string,
     courseId: string,
@@ -1288,13 +1382,7 @@ export class EnrollmentsService {
     }
 
     const [course, enrollment] = await Promise.all([
-      this.courseModel
-        .findOne({
-          _id: new Types.ObjectId(courseId),
-          status: CourseStatus.APPROVED,
-        })
-        .lean()
-        .exec(),
+      this.courseModel.findById(new Types.ObjectId(courseId)).lean().exec(),
       this.enrollmentModel
         .findOne({
           studentId: new Types.ObjectId(studentId),
@@ -1304,14 +1392,28 @@ export class EnrollmentsService {
     ]);
 
     if (!course) {
-      throw new NotFoundException(
-        'Khóa học không tồn tại hoặc chưa được duyệt công khai',
-      );
+      throw new NotFoundException('Không tìm thấy khóa học');
     }
 
     if (!enrollment) {
+      if (course.status !== CourseStatus.APPROVED) {
+        throw new NotFoundException(
+          'Khóa học không tồn tại hoặc chưa được duyệt công khai',
+        );
+      }
       throw new ForbiddenException(
         'Bạn chưa đăng ký khóa học này nên không thể truy cập nội dung bài giảng',
+      );
+    }
+
+    // Học viên đã đăng ký vẫn tiếp tục học được khi khóa học ở trạng thái APPROVED hoặc HIDDEN.
+    // Khi khóa đang ở DRAFT / PENDING (đang chỉnh sửa / chờ duyệt lại), tạm dừng phòng học kèm thông báo rõ ràng.
+    if (
+      course.status !== CourseStatus.APPROVED &&
+      course.status !== CourseStatus.HIDDEN
+    ) {
+      throw new ForbiddenException(
+        'Khóa học đang được cập nhật nội dung, vui lòng quay lại sau',
       );
     }
 
@@ -1392,6 +1494,32 @@ export class EnrollmentsService {
     }
 
     const courseObjectId = new Types.ObjectId(courseId);
+
+    // Đồng bộ lại progressPercent của các học viên theo danh sách bài giảng mới nhất của khóa học
+    const orderedCourseLessons = flattenOrderedLessons(
+      course as Course & { _id: Types.ObjectId },
+    );
+    const courseEnrollmentsQuery = this.enrollmentModel.find({
+      courseId: courseObjectId,
+    });
+    const courseEnrollments: EnrollmentDocument[] =
+      typeof courseEnrollmentsQuery?.exec === 'function'
+        ? await courseEnrollmentsQuery.exec()
+        : [];
+    if (courseEnrollments.length > 0) {
+      await Promise.all(
+        courseEnrollments.map(async (enrollmentDoc) => {
+          const progressList = await this.lessonProgressModel
+            .find({ enrollmentId: enrollmentDoc._id })
+            .exec();
+          await this.syncEnrollmentProgress(
+            enrollmentDoc,
+            orderedCourseLessons,
+            progressList,
+          );
+        }),
+      );
+    }
 
     const summaryAgg = await this.enrollmentModel
       .aggregate<{

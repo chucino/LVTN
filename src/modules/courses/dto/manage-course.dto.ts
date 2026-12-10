@@ -28,14 +28,14 @@ import {
   CourseStatus,
   CourseType,
 } from '../../../common/constants/course.enum.js';
+import { LOCAL_LESSON_FILE_URL_PATTERN } from '../../uploads/uploads.service.js';
 
 const PLACEHOLDER_VIDEO = 'PLACEHOLDER_VIDEO';
 export const LOCAL_COURSE_THUMBNAIL_PATTERN =
   /^\/public\/images\/courses\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/;
 export const LOCAL_LESSON_VIDEO_PATTERN =
   /^\/public\/videos\/[a-zA-Z0-9_-]+\.(?:mp4|webm)$/;
-export const LOCAL_LESSON_FILE_PATTERN =
-  /^\/public\/files\/[a-zA-Z0-9_-]+\.(?:pdf|docx|txt|md)$/;
+export const LOCAL_LESSON_FILE_PATTERN = LOCAL_LESSON_FILE_URL_PATTERN;
 
 const YOUTUBE_HOSTS = new Set([
   'www.youtube.com',
@@ -333,7 +333,7 @@ export class CreateLessonDto {
   )
   @Matches(LOCAL_LESSON_FILE_PATTERN, {
     message:
-      'Tài liệu bài giảng phải là đường dẫn file đã tải lên (/public/files/... định dạng PDF, DOCX, TXT hoặc MD)',
+      'Tài liệu bài giảng phải là đường dẫn file đã tải lên (/public/files/...) với định dạng được hỗ trợ',
   })
   fileUrl?: string | null;
 

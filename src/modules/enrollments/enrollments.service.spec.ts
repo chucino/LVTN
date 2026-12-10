@@ -167,16 +167,23 @@ describe('EnrollmentsService', () => {
               e.courseId.toString() === cId.toString(),
           ) ?? null,
       })),
-      find: vi.fn(({ studentId: sId, status }) => ({
-        sort: () => ({
-          exec: async () =>
-            enrollmentsStore.filter(
-              (e) =>
-                e.studentId.toString() === sId.toString() &&
-                (!status || e.status === status),
-            ),
-        }),
-      })),
+      find: vi.fn((query: any = {}) => {
+        const filterItems = () =>
+          enrollmentsStore.filter(
+            (e) =>
+              (!query.studentId ||
+                e.studentId.toString() === query.studentId.toString()) &&
+              (!query.courseId ||
+                e.courseId.toString() === query.courseId.toString()) &&
+              (!query.status || e.status === query.status),
+          );
+        return {
+          exec: async () => filterItems(),
+          sort: () => ({
+            exec: async () => filterItems(),
+          }),
+        };
+      }),
       create: vi.fn(async (payload) => {
         const doc = makeEnrollmentDoc({
           _id: new Types.ObjectId(),
@@ -274,10 +281,15 @@ describe('EnrollmentsService', () => {
       findOne: vi.fn(({ _id, status }) => ({
         lean: () => ({
           exec: async () => {
-            if (status !== CourseStatus.APPROVED) return null;
-            if (_id.toString() === freeCourseId) return sampleFreeCourse;
-            if (_id.toString() === proCourseId) return sampleProCourse;
-            return null;
+            const candidate =
+              _id.toString() === freeCourseId
+                ? sampleFreeCourse
+                : _id.toString() === proCourseId
+                  ? sampleProCourse
+                  : null;
+            if (!candidate) return null;
+            if (status && candidate.status !== status) return null;
+            return candidate;
           },
         }),
       })),
@@ -588,5 +600,104 @@ describe('EnrollmentsService', () => {
     expect(quizAttemptsStore).toHaveLength(0);
     expect(enrollmentsStore).toHaveLength(0);
     expect(lessonProgressStore).toHaveLength(0);
+  });
+
+  it('Phương án A: học viên đã đăng ký vẫn học tiếp được khi khóa HIDDEN, và bị chặn rõ ràng khi khóa DRAFT/PENDING', async () => {
+    await service.enrollCourse(studentId, freeCourseId);
+
+    // Chuyển khóa sang HIDDEN: học viên đã đăng ký vẫn mở được phòng học và thấy courseStatus = HIDDEN
+    sampleFreeCourse.status = CourseStatus.HIDDEN;
+    try {
+      const hiddenLearning = await service.getCourseLearning(
+        studentId,
+        freeCourseId,
+      );
+      expect(hiddenLearning.courseStatus).toBe(CourseStatus.HIDDEN);
+      expect(hiddenLearning.courseId).toBe(freeCourseId);
+
+      const myCoursesHidden = await service.getMyCourses(studentId, {});
+      expect(myCoursesHidden).toHaveLength(1);
+      expect(myCoursesHidden[0]!.courseStatus).toBe(CourseStatus.HIDDEN);
+
+      // Học viên CHƯA đăng ký không thể đăng ký mới khóa HIDDEN
+      const otherStudentId = new Types.ObjectId(
+        '6650c1f6f2f4f6e4c8bfe099',
+      ).toString();
+      await expect(
+        service.enrollCourse(otherStudentId, freeCourseId),
+      ).rejects.toThrow('Khóa học không tồn tại hoặc chưa được duyệt công khai');
+
+      // Chuyển khóa sang DRAFT: học viên đã đăng ký vẫn thấy thẻ trong Khóa học của tôi nhưng bị chặn vào phòng học với thông báo rõ ràng
+      sampleFreeCourse.status = CourseStatus.DRAFT;
+      const myCoursesDraft = await service.getMyCourses(studentId, {});
+      expect(myCoursesDraft[0]!.courseStatus).toBe(CourseStatus.DRAFT);
+
+      await expect(
+        service.getCourseLearning(studentId, freeCourseId),
+      ).rejects.toThrow(
+        'Khóa học đang được cập nhật nội dung, vui lòng quay lại sau',
+      );
+    } finally {
+      sampleFreeCourse.status = CourseStatus.APPROVED;
+    }
+  });
+
+  it('tự động tính lại và đồng bộ tiến độ ngay khi khóa học được thêm bài giảng mới', async () => {
+    await service.enrollCourse(studentId, freeCourseId);
+
+    // Hoàn thành bài 1 trong tổng số 3 bài -> 33%
+    const step1 = await service.updateLessonProgress(
+      studentId,
+      freeCourseId,
+      lesson1Id.toString(),
+      { lastPositionSec: 180, watchedSeconds: 180, watchedFully: true },
+    );
+    expect(step1.courseProgressPercent).toBe(33);
+
+    // Giảng viên thêm 2 bài mới vào chương 1 (tổng thành 5 bài)
+    const originalLessons = [...sampleFreeCourse.chapters[0]!.lessons];
+    const lesson4Id = new Types.ObjectId('6650c1f6f2f4f6e4c8bfe404');
+    const lesson5Id = new Types.ObjectId('6650c1f6f2f4f6e4c8bfe405');
+    sampleFreeCourse.chapters[0]!.lessons.push(
+      {
+        _id: lesson4Id,
+        title: '1.4 Bài bổ sung 1',
+        order: 4,
+        videoUrl: '',
+        duration: 0,
+        note: null,
+        summary: null,
+        hasQuiz: false,
+        quizQuestions: [],
+      },
+      {
+        _id: lesson5Id,
+        title: '1.5 Bài bổ sung 2',
+        order: 5,
+        videoUrl: '',
+        duration: 0,
+        note: null,
+        summary: null,
+        hasQuiz: false,
+        quizQuestions: [],
+      },
+    );
+    sampleFreeCourse.totalLessons = 5;
+
+    try {
+      // Mở "Khóa học của tôi" -> lập tức đồng bộ thành 1/5 = 20% (không còn giữ 33% cũ)
+      const myCourses = await service.getMyCourses(studentId, {});
+      expect(myCourses[0]!.totalLessons).toBe(5);
+      expect(myCourses[0]!.progressPercent).toBe(20);
+
+      // Mở phòng học -> 1/5 bài và 20% khớp nhau hoàn toàn
+      const overview = await service.getCourseLearning(studentId, freeCourseId);
+      expect(overview.completedLessons).toBe(1);
+      expect(overview.totalLessons).toBe(5);
+      expect(overview.progressPercent).toBe(20);
+    } finally {
+      sampleFreeCourse.chapters[0]!.lessons = originalLessons;
+      sampleFreeCourse.totalLessons = 3;
+    }
   });
 });

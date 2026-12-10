@@ -1,5 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { CourseType } from '../../../common/constants/course.enum.js';
+import {
+  CourseStatus,
+  CourseType,
+} from '../../../common/constants/course.enum.js';
 import {
   EnrollmentStatus,
   LessonStatus,
@@ -51,6 +54,9 @@ export class MyEnrolledCourseItemDto {
 
   @ApiProperty({ enum: CourseType, example: CourseType.FREE })
   type!: CourseType;
+
+  @ApiProperty({ enum: CourseStatus, example: CourseStatus.APPROVED })
+  courseStatus!: CourseStatus;
 
   @ApiProperty({ example: 'Người mới bắt đầu' })
   level!: string;
@@ -153,6 +159,9 @@ export class CourseLearningOverviewDto {
 
   @ApiProperty({ enum: CourseType, example: CourseType.FREE })
   courseType!: CourseType;
+
+  @ApiProperty({ enum: CourseStatus, example: CourseStatus.APPROVED })
+  courseStatus!: CourseStatus;
 
   @ApiProperty({ enum: EnrollmentStatus, example: EnrollmentStatus.LEARNING })
   status!: EnrollmentStatus;

@@ -232,6 +232,15 @@ export class QuestionsService {
       );
     }
 
+    if (
+      course.status !== CourseStatus.APPROVED &&
+      course.status !== CourseStatus.HIDDEN
+    ) {
+      throw new ForbiddenException(
+        'Khóa học đang được cập nhật nội dung, vui lòng quay lại sau',
+      );
+    }
+
     const progress = await this.lessonProgressModel
       .findOne({
         enrollmentId: enrollment._id,

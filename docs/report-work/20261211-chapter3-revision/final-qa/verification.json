@@ -1,0 +1,14 @@
+{
+  "pages": 154,
+  "chapter3_physical_pages": [
+    80,
+    130
+  ],
+  "out_of_page_text": [],
+  "section33_exactly_preserved": true,
+  "chapter4_exactly_preserved": true,
+  "outside_chapter3_content_changes": "UC22 actors and related role wording only; navigation additions/page cache",
+  "cached_page_updates": [],
+  "source_md5": "da8c12f471635e6ba4aea8dde6f4d7b2",
+  "final_md5": "908375017b18653f2d01266eb53b5106"
+}

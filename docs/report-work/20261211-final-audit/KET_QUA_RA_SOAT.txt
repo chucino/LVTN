@@ -1,0 +1,32 @@
+RÀ SOÁT CUỐI BÁO CÁO — 11/12/2026
+
+Bản nền: báo cáo tải mới từ Drive, ID 1NKXpL3-P13_nG2N4zechIwbwInq2ZoX5, MD5 83fe0f626026e6697b726122cddb0d32. Sao lưu: source.docx.
+
+PHẠM VI
+Kiểm tra thứ tự và tên chương/mục; mục lục; tên, số thứ tự và danh mục hình/bảng; tham chiếu chéo; lỗi ký tự/chính tả rõ ràng. Giữ nguyên định dạng và nội dung chuyên môn. Không chỉnh sửa mã nguồn, sơ đồ, số liệu hoặc kết quả kiểm thử.
+
+NHỮNG ĐIỂM ĐÃ SỬA
+- Giữ nguyên vị trí mới của mục Khôi phục và thay đổi mật khẩu là 3.4.3. Đồng bộ thứ tự và tên các mục 3.4.3–3.4.11 trong mục lục với thân báo cáo.
+- Hai hình của luồng mật khẩu xuất hiện sau Hình 3.7 nhưng còn số 3.23/3.24: đổi thành Hình 3.8/3.9; các hình sau lần lượt là 3.10–3.24. Sắp xếp lại danh mục hình và đồng bộ nhãn, liên kết, số trang. Các ảnh và nội dung sơ đồ giữ nguyên byte.
+- Sửa tham chiếu từ mục 3.4.11 sang 3.4.3 trong phần mô tả xác minh tài khoản, do phần mật khẩu đã được chuyển vị trí trong bản người dùng cập nhật.
+- Bổ sung dấu chấm còn thiếu sau số mục 1.2.3, 1.2.4, 1.3.18, 2.5.1, 2.12, 3.3.1 và 4.2.4; đồng bộ tiêu đề mục lục, gồm dấu chấm ở 2.11.2.
+- Sửa tên Bảng 3.3 từ Otps thành Otp để đúng tên lớp được định nghĩa tại src/modules/auth/schemas/otp.schema.ts và nhất quán cách gọi tên lớp trong các bảng cùng nhóm; không sửa cấu trúc hoặc trường dữ liệu.
+- Sửa đích liên kết của Bảng 4.2 để trỏ đến chính chú thích bảng, thay vì đoạn giới thiệu phía trước.
+- Xóa dòng mục lục 2.4 Sử dụng chatbot tra cứu vì mục này không còn trong Phụ lục của bản nền mới nhất. Không khôi phục hoặc thay đổi nội dung người dùng đã bỏ.
+- Cập nhật 41 giá trị số trang trong mục lục/danh mục, gồm các trang đầu và các luồng đã đổi vị trí.
+
+KẾT QUẢ KIỂM TRA
+- 195 tiêu đề không rỗng, 29 hình có chú thích, 61 bảng có chú thích; tổng cộng 285 liên kết điều hướng tương ứng một-một với các tiêu đề/chú thích.
+- Các dãy số mục, số hình và số bảng theo từng chương/phần đều liên tục, không trùng hoặc thiếu số. Tên mục lục/danh mục khớp hoàn toàn với đích tương ứng; không còn liên kết mất đích.
+- Các tham chiếu hình/bảng được phát hiện trong nội dung đều có đích tồn tại; các tham chiếu mục có số được đối chiếu, bao gồm vị trí mới của mục mật khẩu.
+- Mã KT01–KT38 liên tục; 21 mã kịch bản TS_01–TS_21 và số lượng trong bảng kịch bản khớp bảng chi tiết. Không thay đổi nội dung hoặc kết quả các trường hợp.
+- Các trường hợp lặp từ hoặc dấu câu được bộ dò nêu ra đã được đọc lại; không thay những cách viết đúng như CAM KẾT KẾT QUẢ hoặc bài tiếp theo theo quy tắc. Không viết lại câu chỉ để thay đổi văn phong.
+- Giữ nguyên thuộc tính đoạn, thuộc tính ký tự, bảng, thiết lập trang/phân đoạn và tất cả các phần khác của gói DOCX. Chỉ word/document.xml thay đổi; nội dung ảnh, styles, numbering, đầu/chân trang, chú thích nguồn và liên kết ngoài giữ nguyên.
+- Bản cuối 154 trang, bằng bản nền. Đã xuất PDF so sánh toàn bộ trang và kiểm tra các trang thay đổi, không có chữ vượt trang. Số trang trong 285 mục điều hướng đã khớp kết quả phân trang cuối.
+
+HỒ SƠ
+- changes.json: từng thay đổi tiêu đề, nhãn, tham chiếu và điều hướng.
+- LUANVAN-audit.json: đối chiếu cấu trúc và đích liên kết cuối.
+- final-qa/verification.json: kiểm tra bảo toàn, số trang và checksum.
+- final-qa/LUANVAN.pdf: bản dàn trang đã kiểm tra.
+- LUANVAN.docx: bản cập nhật đúng tệp báo cáo hiện tại trên Drive.

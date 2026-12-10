@@ -155,7 +155,7 @@ export class UploadsController {
   @ApiConsumes('multipart/form-data')
   @ApiOperation({
     summary:
-      'Tải file tài liệu bài giảng (.pdf, .docx, .txt, .md) lên server (lưu vào public/files) kèm trích xuất văn bản',
+      'Tải file tài liệu hoặc mã nguồn bài giảng lên server (lưu vào public/files) kèm trích xuất văn bản',
   })
   @ApiBody({
     schema: {
@@ -165,7 +165,8 @@ export class UploadsController {
         file: {
           type: 'string',
           format: 'binary',
-          description: 'File tài liệu PDF, DOCX, TXT hoặc MD (tối đa 25MB)',
+          description:
+            'File tài liệu (PDF, DOCX, MD, TXT, CSV, XLSX, PPTX, ZIP) hoặc mã nguồn (HTML, CSS, JS, TS, C/C++, Python, Java, SQL, JSON...) tối đa 25MB',
         },
       },
     },

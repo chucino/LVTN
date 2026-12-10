@@ -1,0 +1,5397 @@
+{
+  "outline": [
+    {
+      "i": 4,
+      "style": "Heading1",
+      "text": ""
+    },
+    {
+      "i": 6,
+      "style": "Heading1",
+      "text": "LỜI CẢM ƠN"
+    },
+    {
+      "i": 16,
+      "style": "",
+      "text": "MỤC LỤC"
+    },
+    {
+      "i": 22,
+      "style": "Heading1",
+      "text": "DANH MỤC BẢNG"
+    },
+    {
+      "i": 27,
+      "style": "Heading1",
+      "text": "DANH MỤC HÌNH"
+    },
+    {
+      "i": 32,
+      "style": "Heading1",
+      "text": "CAM KẾT KẾT QUẢ"
+    },
+    {
+      "i": 44,
+      "style": "Heading1",
+      "text": "TÓM LƯỢC"
+    },
+    {
+      "i": 53,
+      "style": "Heading1",
+      "text": "ABSTRACT"
+    },
+    {
+      "i": 62,
+      "style": "Heading1",
+      "text": "PHẦN I GIỚI THIỆU"
+    },
+    {
+      "i": 66,
+      "style": "Heading2",
+      "text": "1. Đặt vấn đề"
+    },
+    {
+      "i": 74,
+      "style": "Heading2",
+      "text": "2. Lịch sử giải quyết vấn đề"
+    },
+    {
+      "i": 78,
+      "style": "Heading3",
+      "text": "2.1. Các nền tảng học tập đã có"
+    },
+    {
+      "i": 86,
+      "style": "Heading3",
+      "text": "2.2. Hướng giải quyết được kế thừa"
+    },
+    {
+      "i": 92,
+      "style": "Heading2",
+      "text": "3. Mục tiêu đề tài"
+    },
+    {
+      "i": 96,
+      "style": "Heading3",
+      "text": "3.1. Mục tiêu tổng quát"
+    },
+    {
+      "i": 101,
+      "style": "Heading3",
+      "text": "3.2. Mục tiêu cụ thể"
+    },
+    {
+      "i": 111,
+      "style": "Heading2",
+      "text": "4. Đối tượng và phạm vi nghiên cứu"
+    },
+    {
+      "i": 115,
+      "style": "Heading3",
+      "text": "4.1. Đối tượng nghiên cứu"
+    },
+    {
+      "i": 121,
+      "style": "Heading3",
+      "text": "4.2. Phạm vi nghiên cứu"
+    },
+    {
+      "i": 129,
+      "style": "Heading2",
+      "text": "5. Nội dung nghiên cứu"
+    },
+    {
+      "i": 133,
+      "style": "Heading3",
+      "text": "5.1. Quy trình thực hiện"
+    },
+    {
+      "i": 141,
+      "style": "Heading3",
+      "text": "5.2. Công nghệ và công cụ sử dụng"
+    },
+    {
+      "i": 148,
+      "style": "Heading2",
+      "text": "6. Những đóng góp chính của đề tài"
+    },
+    {
+      "i": 155,
+      "style": "Heading2",
+      "text": "7. Bố cục luận văn"
+    },
+    {
+      "i": 168,
+      "style": "Heading1",
+      "text": "PHẦN II NỘI DUNG"
+    },
+    {
+      "i": 172,
+      "style": "Heading1",
+      "text": "CHƯƠNG 1 MÔ TẢ BÀI TOÁN"
+    },
+    {
+      "i": 177,
+      "style": "Heading2",
+      "text": "1.1. Mô tả bài toán"
+    },
+    {
+      "i": 181,
+      "style": "Heading3",
+      "text": "1.1.1. Hoạt động cung cấp và học khóa học trực tuyến"
+    },
+    {
+      "i": 189,
+      "style": "Heading3",
+      "text": "1.1.2. Nội dung khóa học và hình thức tham gia"
+    },
+    {
+      "i": 195,
+      "style": "Heading3",
+      "text": "1.1.3. Các tác nhân và phạm vi sử dụng"
+    },
+    {
+      "i": 206,
+      "style": "Heading2",
+      "text": "1.2. Các yêu cầu chức năng của hệ thống"
+    },
+    {
+      "i": 210,
+      "style": "Heading3",
+      "text": "1.2.1. Sơ đồ use case tổng quát"
+    },
+    {
+      "i": 221,
+      "style": "Heading3",
+      "text": "1.2.2. Sơ đồ use case của khách truy cập và học viên"
+    },
+    {
+      "i": 233,
+      "style": "Heading3",
+      "text": "1.2.3 Sơ đồ use case của giảng viên"
+    },
+    {
+      "i": 244,
+      "style": "Heading3",
+      "text": "1.2.4 Sơ đồ use case của quản trị viên"
+    },
+    {
+      "i": 255,
+      "style": "Heading3",
+      "text": "1.2.5. Danh mục chức năng của hệ thống"
+    },
+    {
+      "i": 266,
+      "style": "Heading2",
+      "text": "1.3. Đặc tả các trường hợp sử dụng"
+    },
+    {
+      "i": 271,
+      "style": "Heading3",
+      "text": "1.3.1. Đăng ký tài khoản và xác thực email"
+    },
+    {
+      "i": 281,
+      "style": "Heading3",
+      "text": "1.3.2. Đăng nhập, duy trì phiên và đăng xuất"
+    },
+    {
+      "i": 291,
+      "style": "Heading3",
+      "text": "1.3.3. Khôi phục mật khẩu"
+    },
+    {
+      "i": 301,
+      "style": "Heading3",
+      "text": "1.3.4. Quản lý hồ sơ cá nhân"
+    },
+    {
+      "i": 311,
+      "style": "Heading3",
+      "text": "1.3.5. Xem và đánh dấu đã đọc thông báo"
+    },
+    {
+      "i": 321,
+      "style": "Heading3",
+      "text": "1.3.6. Tìm kiếm, lọc và xem chi tiết khóa học"
+    },
+    {
+      "i": 331,
+      "style": "Heading3",
+      "text": "1.3.7. Tra cứu chứng chỉ công khai"
+    },
+    {
+      "i": 341,
+      "style": "Heading3",
+      "text": "1.3.8. Đăng ký khóa học miễn phí"
+    },
+    {
+      "i": 351,
+      "style": "Heading3",
+      "text": "1.3.9. Đặt mua khóa Pro và tạo yêu cầu thanh toán"
+    },
+    {
+      "i": 361,
+      "style": "Heading3",
+      "text": "1.3.10. Thanh toán và quản lý đơn hàng cá nhân"
+    },
+    {
+      "i": 371,
+      "style": "Heading3",
+      "text": "1.3.11. Học bài giảng và lưu tiến độ"
+    },
+    {
+      "i": 381,
+      "style": "Heading3",
+      "text": "1.3.12. Làm trắc nghiệm cuối bài"
+    },
+    {
+      "i": 391,
+      "style": "Heading3",
+      "text": "1.3.13. Nhận, xem và tải chứng chỉ hoàn thành"
+    },
+    {
+      "i": 401,
+      "style": "Heading3",
+      "text": "1.3.14. Đánh giá và nhận xét khóa học"
+    },
+    {
+      "i": 411,
+      "style": "Heading3",
+      "text": "1.3.15. Thảo luận hỏi đáp tại bài giảng"
+    },
+    {
+      "i": 421,
+      "style": "Heading3",
+      "text": "1.3.16. Báo cáo bình luận hoặc đánh giá vi phạm"
+    },
+    {
+      "i": 431,
+      "style": "Heading3",
+      "text": "1.3.17. Tạo và quản lý thông tin khóa học"
+    },
+    {
+      "i": 441,
+      "style": "Heading3",
+      "text": "1.3.18 Biên soạn chương, bài giảng và trắc nghiệm"
+    },
+    {
+      "i": 451,
+      "style": "Heading3",
+      "text": "1.3.19. Gửi duyệt và quản lý công bố khóa học"
+    },
+    {
+      "i": 461,
+      "style": "Heading3",
+      "text": "1.3.20. Theo dõi học viên và tiến độ theo khóa"
+    },
+    {
+      "i": 471,
+      "style": "Heading3",
+      "text": "1.3.21. Xử lý báo cáo vi phạm"
+    },
+    {
+      "i": 481,
+      "style": "Heading3",
+      "text": "1.3.22. Quản lý đơn hàng và xác nhận thanh toán"
+    },
+    {
+      "i": 491,
+      "style": "Heading3",
+      "text": "1.3.23. Quản lý người dùng và phân quyền"
+    },
+    {
+      "i": 501,
+      "style": "Heading3",
+      "text": "1.3.24. Tra cứu thông tin bằng chatbot"
+    },
+    {
+      "i": 511,
+      "style": "Heading3",
+      "text": "1.3.25. Quản lý chương trình và mã giảm giá"
+    },
+    {
+      "i": 521,
+      "style": "Heading2",
+      "text": "1.4. Quy trình nghiệp vụ và các quy tắc xử lý"
+    },
+    {
+      "i": 525,
+      "style": "Heading3",
+      "text": "1.4.1. Từ chuẩn bị khóa học đến cung cấp cho học viên"
+    },
+    {
+      "i": 533,
+      "style": "Heading3",
+      "text": "1.4.2. Đăng ký và xác nhận quyền học"
+    },
+    {
+      "i": 541,
+      "style": "Heading3",
+      "text": "1.4.3. Học tuần tự và ghi nhận hoàn thành"
+    },
+    {
+      "i": 552,
+      "style": "Heading3",
+      "text": "1.4.4. Hỏi đáp, đánh giá và xử lý phản ánh"
+    },
+    {
+      "i": 567,
+      "style": "Heading3",
+      "text": "1.4.5. Quản lý và sử dụng mã giảm giá"
+    },
+    {
+      "i": 574,
+      "style": "Heading3",
+      "text": "1.4.6. Tra cứu bằng chatbot và kiểm soát phạm vi"
+    },
+    {
+      "i": 582,
+      "style": "Heading2",
+      "text": "1.5. Dữ liệu và các mối liên hệ nghiệp vụ"
+    },
+    {
+      "i": 590,
+      "style": "Heading2",
+      "text": "1.6. Yêu cầu phi chức năng"
+    },
+    {
+      "i": 594,
+      "style": "Heading3",
+      "text": "1.6.1. Dễ sử dụng và dễ tiếp cận"
+    },
+    {
+      "i": 600,
+      "style": "Heading3",
+      "text": "1.6.2. Bảo vệ tài khoản và dữ liệu"
+    },
+    {
+      "i": 606,
+      "style": "Heading3",
+      "text": "1.6.3. Tính đúng đắn và khả năng phục hồi"
+    },
+    {
+      "i": 613,
+      "style": "Heading3",
+      "text": "1.6.4. Khả năng đáp ứng"
+    },
+    {
+      "i": 619,
+      "style": "Heading3",
+      "text": "1.6.5. Khả năng bảo trì và điều kiện vận hành"
+    },
+    {
+      "i": 625,
+      "style": "Heading2",
+      "text": "1.7. Phân tích và lựa chọn hướng giải quyết"
+    },
+    {
+      "i": 633,
+      "style": "Heading1",
+      "text": "CHƯƠNG 2 CƠ SỞ LÝ THUYẾT"
+    },
+    {
+      "i": 638,
+      "style": "Heading2",
+      "text": "2.1. Mô hình ứng dụng web và phương thức trao đổi dữ liệu"
+    },
+    {
+      "i": 642,
+      "style": "Heading3",
+      "text": "2.1.1. Mô hình máy khách và máy chủ"
+    },
+    {
+      "i": 655,
+      "style": "Heading3",
+      "text": "2.1.2. HTTP, API và dữ liệu JSON"
+    },
+    {
+      "i": 668,
+      "style": "Heading2",
+      "text": "2.2. Ngôn ngữ lập trình TypeScript"
+    },
+    {
+      "i": 674,
+      "style": "Heading2",
+      "text": "2.3. Các công nghệ xây dựng giao diện"
+    },
+    {
+      "i": 678,
+      "style": "Heading3",
+      "text": "2.3.1. Vue 3"
+    },
+    {
+      "i": 684,
+      "style": "Heading3",
+      "text": "2.3.2. Vue Router"
+    },
+    {
+      "i": 690,
+      "style": "Heading3",
+      "text": "2.3.3. Pinia"
+    },
+    {
+      "i": 696,
+      "style": "Heading3",
+      "text": "2.3.4. Vuetify và Tailwind CSS"
+    },
+    {
+      "i": 702,
+      "style": "Heading3",
+      "text": "2.3.5. Vite"
+    },
+    {
+      "i": 708,
+      "style": "Heading3",
+      "text": "2.3.6. Axios"
+    },
+    {
+      "i": 714,
+      "style": "Heading2",
+      "text": "2.4. Các công nghệ xây dựng máy chủ"
+    },
+    {
+      "i": 718,
+      "style": "Heading3",
+      "text": "2.4.1. Node.js"
+    },
+    {
+      "i": 724,
+      "style": "Heading3",
+      "text": "2.4.2. NestJS và cách tổ chức chương trình"
+    },
+    {
+      "i": 730,
+      "style": "Heading3",
+      "text": "2.4.3. Kiểm tra đầu vào và xử lý phản hồi"
+    },
+    {
+      "i": 736,
+      "style": "Heading2",
+      "text": "2.5. Cơ sở dữ liệu MongoDB và thư viện Mongoose"
+    },
+    {
+      "i": 740,
+      "style": "Heading3",
+      "text": "2.5.1 Mô hình dữ liệu MongoDB"
+    },
+    {
+      "i": 746,
+      "style": "Heading3",
+      "text": "2.5.2. Schema, model và chỉ mục trong Mongoose"
+    },
+    {
+      "i": 753,
+      "style": "Heading2",
+      "text": "2.6. Xác thực và kiểm soát quyền truy cập"
+    },
+    {
+      "i": 757,
+      "style": "Heading3",
+      "text": "2.6.1. Xác thực bằng JWT và duy trì phiên đăng nhập"
+    },
+    {
+      "i": 765,
+      "style": "Heading3",
+      "text": "2.6.2. Băm mật khẩu bằng Argon2 và xác minh OTP"
+    },
+    {
+      "i": 772,
+      "style": "Heading3",
+      "text": "2.6.3. Phân quyền và các biện pháp hỗ trợ"
+    },
+    {
+      "i": 778,
+      "style": "Heading2",
+      "text": "2.7. Gửi email bằng Nodemailer và SMTP"
+    },
+    {
+      "i": 784,
+      "style": "Heading2",
+      "text": "2.8. Thanh toán qua payOS và mã QR chuyển khoản"
+    },
+    {
+      "i": 788,
+      "style": "Heading3",
+      "text": "2.8.1. Liên kết thanh toán và mã QR"
+    },
+    {
+      "i": 794,
+      "style": "Heading3",
+      "text": "2.8.2. Webhook và kiểm tra dữ liệu giao dịch"
+    },
+    {
+      "i": 801,
+      "style": "Heading2",
+      "text": "2.9. Công cụ kiểm thử và tài liệu API"
+    },
+    {
+      "i": 805,
+      "style": "Heading3",
+      "text": "2.9.1. Kiểm thử bằng Vitest"
+    },
+    {
+      "i": 811,
+      "style": "Heading3",
+      "text": "2.9.2. Tài liệu API bằng OpenAPI và Swagger"
+    },
+    {
+      "i": 817,
+      "style": "Heading2",
+      "text": "2.10. Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng"
+    },
+    {
+      "i": 821,
+      "style": "Heading3",
+      "text": "2.10.1. Chính sách giảm giá"
+    },
+    {
+      "i": 827,
+      "style": "Heading3",
+      "text": "2.10.2. Giữ lượt và xử lý lặp"
+    },
+    {
+      "i": 838,
+      "style": "Heading3",
+      "text": "2.10.3. Xóa mềm và bảo toàn lịch sử"
+    },
+    {
+      "i": 843,
+      "style": "Heading2",
+      "text": "2.11. Cơ sở xây dựng chatbot tra cứu có kiểm soát"
+    },
+    {
+      "i": 847,
+      "style": "Heading3",
+      "text": "2.11.1. Mô hình ngôn ngữ và truy xuất nguồn dữ liệu"
+    },
+    {
+      "i": 854,
+      "style": "Heading3",
+      "text": "2.11.2. LangChain, LangGraph và dữ liệu có cấu trúc"
+    },
+    {
+      "i": 861,
+      "style": "Heading3",
+      "text": "2.11.3. Truyền phản hồi bằng Server-Sent Events"
+    },
+    {
+      "i": 868,
+      "style": "Heading3",
+      "text": "2.11.4. Phân quyền, bằng chứng và ngữ cảnh hội thoại"
+    },
+    {
+      "i": 875,
+      "style": "Heading2",
+      "text": "2.12 Tổng kết chương"
+    },
+    {
+      "i": 887,
+      "style": "Heading1",
+      "text": "CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP"
+    },
+    {
+      "i": 892,
+      "style": "Heading2",
+      "text": "3.1. Kiến trúc tổng quan của hệ thống"
+    },
+    {
+      "i": 896,
+      "style": "Heading3",
+      "text": "3.1.1. Các thành phần và sự liên kết"
+    },
+    {
+      "i": 909,
+      "style": "Heading3",
+      "text": "3.1.2. Tổ chức mã nguồn"
+    },
+    {
+      "i": 921,
+      "style": "Heading2",
+      "text": "3.2. Cài đặt các thành phần hệ thống"
+    },
+    {
+      "i": 932,
+      "style": "Heading3",
+      "text": "3.2.1. Giao diện web và quản lý trạng thái"
+    },
+    {
+      "i": 938,
+      "style": "Heading3",
+      "text": "3.2.2. Máy chủ nghiệp vụ và kiểm soát truy cập"
+    },
+    {
+      "i": 943,
+      "style": "Heading3",
+      "text": "3.2.3. Truy cập dữ liệu và lưu trữ học liệu"
+    },
+    {
+      "i": 949,
+      "style": "Heading3",
+      "text": "3.2.4. Tích hợp email"
+    },
+    {
+      "i": 954,
+      "style": "Heading3",
+      "text": "3.2.5. Tính giá thanh toán và áp dụng mã giảm giá"
+    },
+    {
+      "i": 962,
+      "style": "Heading3",
+      "text": "3.2.6. Chatbot và cơ chế tra cứu dữ liệu"
+    },
+    {
+      "i": 972,
+      "style": "Heading2",
+      "text": "3.3. Thiết kế lớp và cơ sở dữ liệu"
+    },
+    {
+      "i": 976,
+      "style": "Heading3",
+      "text": "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu"
+    },
+    {
+      "i": 985,
+      "style": "Heading3",
+      "text": "3.3.2. Bảng users"
+    },
+    {
+      "i": 995,
+      "style": "Heading3",
+      "text": "3.3.3. Bảng otps"
+    },
+    {
+      "i": 1005,
+      "style": "Heading3",
+      "text": "3.3.4. Bảng refreshtokens"
+    },
+    {
+      "i": 1015,
+      "style": "Heading3",
+      "text": "3.3.5. Bảng categories"
+    },
+    {
+      "i": 1025,
+      "style": "Heading3",
+      "text": "3.3.6. Bảng courses"
+    },
+    {
+      "i": 1035,
+      "style": "Heading3",
+      "text": "3.3.7. Bảng chapters"
+    },
+    {
+      "i": 1045,
+      "style": "Heading3",
+      "text": "3.3.8. Bảng lessons"
+    },
+    {
+      "i": 1055,
+      "style": "Heading3",
+      "text": "3.3.9. Bảng quizQuestions"
+    },
+    {
+      "i": 1065,
+      "style": "Heading3",
+      "text": "3.3.10. Bảng enrollments"
+    },
+    {
+      "i": 1075,
+      "style": "Heading3",
+      "text": "3.3.11. Bảng lesson_progresses"
+    },
+    {
+      "i": 1085,
+      "style": "Heading3",
+      "text": "3.3.12. Bảng quiz_attempts"
+    },
+    {
+      "i": 1095,
+      "style": "Heading3",
+      "text": "3.3.13. Bảng certificates"
+    },
+    {
+      "i": 1105,
+      "style": "Heading3",
+      "text": "3.3.14. Bảng orders"
+    },
+    {
+      "i": 1115,
+      "style": "Heading3",
+      "text": "3.3.15. Bảng payment_transactions"
+    },
+    {
+      "i": 1125,
+      "style": "Heading3",
+      "text": "3.3.16. Bảng lesson_comments"
+    },
+    {
+      "i": 1135,
+      "style": "Heading3",
+      "text": "3.3.17. Bảng course_reviews"
+    },
+    {
+      "i": 1145,
+      "style": "Heading3",
+      "text": "3.3.18. Bảng reports"
+    },
+    {
+      "i": 1155,
+      "style": "Heading3",
+      "text": "3.3.19. Bảng notifications"
+    },
+    {
+      "i": 1165,
+      "style": "Heading3",
+      "text": "3.3.20. Bảng coupon_campaigns"
+    },
+    {
+      "i": 1175,
+      "style": "Heading3",
+      "text": "3.3.21. Bảng coupon_codes"
+    },
+    {
+      "i": 1185,
+      "style": "Heading3",
+      "text": "3.3.22. Bảng coupon_redemptions"
+    },
+    {
+      "i": 1195,
+      "style": "Heading3",
+      "text": "3.3.23. Bảng chat_contexts"
+    },
+    {
+      "i": 1206,
+      "style": "Heading2",
+      "text": "3.4. Các luồng xử lý chính"
+    },
+    {
+      "i": 1218,
+      "style": "Heading3",
+      "text": "3.4.1. Đăng ký tài khoản và xác minh email"
+    },
+    {
+      "i": 1238,
+      "style": "Heading3",
+      "text": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập"
+    },
+    {
+      "i": 1256,
+      "style": "Heading3",
+      "text": "3.4.3. Khôi phục và thay đổi mật khẩu"
+    },
+    {
+      "i": 1267,
+      "style": "Heading3",
+      "text": ""
+    },
+    {
+      "i": 1271,
+      "style": "Heading3",
+      "text": "3.4.4. Tra cứu khóa học và đăng ký học miễn phí"
+    },
+    {
+      "i": 1297,
+      "style": "Heading3",
+      "text": "3.4.5. Biên soạn, xét duyệt và công bố khóa học"
+    },
+    {
+      "i": 1332,
+      "style": "Heading3",
+      "text": "3.4.6. Mua khóa Pro và thanh toán có áp dụng mã"
+    },
+    {
+      "i": 1355,
+      "style": "Heading3",
+      "text": "3.4.7. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ"
+    },
+    {
+      "i": 1384,
+      "style": "Heading3",
+      "text": "3.4.8. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm"
+    },
+    {
+      "i": 1405,
+      "style": "Heading3",
+      "text": "3.4.9. Quản lý chương trình, phát hành và giữ lượt mã giảm giá"
+    },
+    {
+      "i": 1431,
+      "style": "Heading3",
+      "text": "3.4.10. Tra cứu bằng chatbot và kiểm chứng nguồn"
+    },
+    {
+      "i": 1459,
+      "style": "Heading3",
+      "text": "3.4.11. Tải học liệu và các API phối hợp"
+    },
+    {
+      "i": 1475,
+      "style": "Heading2",
+      "text": "3.5. Cấu hình và chạy hệ thống"
+    },
+    {
+      "i": 1479,
+      "style": "Heading3",
+      "text": "3.5.1. Cấu hình môi trường"
+    },
+    {
+      "i": 1491,
+      "style": "Heading3",
+      "text": "3.5.2. Chạy chương trình trong môi trường phát triển"
+    },
+    {
+      "i": 1498,
+      "style": "Heading3",
+      "text": "3.5.3. Phân phối bản dựng và kết nối dịch vụ"
+    },
+    {
+      "i": 1504,
+      "style": "Heading1",
+      "text": "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ"
+    },
+    {
+      "i": 1508,
+      "style": "Heading2",
+      "text": "4.1. Giới thiệu"
+    },
+    {
+      "i": 1512,
+      "style": "Heading3",
+      "text": "4.1.1. Mục tiêu kiểm thử"
+    },
+    {
+      "i": 1521,
+      "style": "Heading3",
+      "text": "4.1.2. Phạm vi kiểm thử"
+    },
+    {
+      "i": 1526,
+      "style": "Heading2",
+      "text": "4.2. Chi tiết kế hoạch kiểm thử"
+    },
+    {
+      "i": 1530,
+      "style": "Heading3",
+      "text": "4.2.1. Các chức năng được kiểm thử"
+    },
+    {
+      "i": 1552,
+      "style": "Heading3",
+      "text": "4.2.2. Cách tiếp cận"
+    },
+    {
+      "i": 1566,
+      "style": "Heading3",
+      "text": "4.2.3. Tiêu chí kiểm thử thành công / thất bại"
+    },
+    {
+      "i": 1575,
+      "style": "Heading3",
+      "text": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại"
+    },
+    {
+      "i": 1581,
+      "style": "Heading3",
+      "text": "4.2.5. Sản phẩm bàn giao của kiểm thử"
+    },
+    {
+      "i": 1589,
+      "style": "Heading3",
+      "text": "4.2.6. Môi trường kiểm thử"
+    },
+    {
+      "i": 1602,
+      "style": "Heading3",
+      "text": "4.2.7. Tài nguyên"
+    },
+    {
+      "i": 1614,
+      "style": "Heading3",
+      "text": "4.2.8. Các rủi ro"
+    },
+    {
+      "i": 1624,
+      "style": "Heading2",
+      "text": "4.3. Kịch bản kiểm thử"
+    },
+    {
+      "i": 1635,
+      "style": "Heading2",
+      "text": "4.4. Các trường hợp kiểm thử"
+    },
+    {
+      "i": 1648,
+      "style": "Heading2",
+      "text": "4.5. Đánh giá kết quả kiểm thử"
+    },
+    {
+      "i": 1665,
+      "style": "Heading1",
+      "text": "PHẦN III. KẾT LUẬN"
+    },
+    {
+      "i": 1669,
+      "style": "Heading2",
+      "text": "1. Kết quả đạt được"
+    },
+    {
+      "i": 1672,
+      "style": "Heading3",
+      "text": "1.1. Về nghiên cứu, phân tích và thiết kế"
+    },
+    {
+      "i": 1677,
+      "style": "Heading3",
+      "text": "1.2. Về hệ thống và mức độ đáp ứng yêu cầu"
+    },
+    {
+      "i": 1682,
+      "style": "Heading2",
+      "text": "2. Hạn chế"
+    },
+    {
+      "i": 1689,
+      "style": "Heading2",
+      "text": "3. Hướng phát triển"
+    },
+    {
+      "i": 1698,
+      "style": "Heading1",
+      "text": "TÀI LIỆU THAM KHẢO"
+    },
+    {
+      "i": 1717,
+      "style": "Heading1",
+      "text": "PHỤ LỤC"
+    },
+    {
+      "i": 1722,
+      "style": "Heading2",
+      "text": "1. Yêu cầu môi trường"
+    },
+    {
+      "i": 1731,
+      "style": "Heading2",
+      "text": "2. Hướng dẫn sử dụng cơ bản"
+    },
+    {
+      "i": 1734,
+      "style": "Heading3",
+      "text": "2.1. Đối với học viên"
+    },
+    {
+      "i": 1743,
+      "style": "Heading3",
+      "text": "2.2. Đối với giảng viên"
+    },
+    {
+      "i": 1750,
+      "style": "Heading3",
+      "text": "2.3. Đối với quản trị viên"
+    }
+  ],
+  "captions": [
+    {
+      "i": 201,
+      "text": "Bảng 1.1 Các tác nhân và phạm vi sử dụng",
+      "key": "Bảng 1.1"
+    },
+    {
+      "i": 217,
+      "text": "Hình 1.1 Sơ đồ use case tổng thể của hệ thống",
+      "key": "Hình 1.1"
+    },
+    {
+      "i": 222,
+      "text": "Hình 1.2 trình bày các chức năng của khách truy cập và học viên, từ tìm hiểu khóa học đến hoàn thành khóa. Người dùng có thể xem thông tin công khai trước khi tạo tài khoản. Để đăng ký và học, người dùng cần đăng nhập; hệ thống sau đó ghi nhận quyền tham gia và tiến độ riêng cho từng học viên.",
+      "key": "Hình 1.2"
+    },
+    {
+      "i": 229,
+      "text": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên",
+      "key": "Hình 1.2"
+    },
+    {
+      "i": 234,
+      "text": "Hình 1.3 thể hiện công việc của giảng viên trong những khóa được phân công. Giảng viên tổ chức nội dung, xem thử bài học, gửi yêu cầu duyệt, theo dõi tiến độ học viên và giải đáp thắc mắc. Với báo cáo vi phạm, giảng viên là người xem xét trong phạm vi phụ trách; những trường hợp vượt thẩm quyền được chuyển lên quản trị viên.",
+      "key": "Hình 1.3"
+    },
+    {
+      "i": 240,
+      "text": "Hình 1.3 Sơ đồ use case của giảng viên",
+      "key": "Hình 1.3"
+    },
+    {
+      "i": 245,
+      "text": "Hình 1.4 trình bày các chức năng chính của quản trị viên, gồm tạo khóa học, thiết lập học phí, phân công giảng viên, xét duyệt công bố khóa học, quản lý người dùng, đơn hàng, mã giảm giá và xử lý vi phạm. Ngoài ra, quản trị viên có thể xem thử khóa học, biên soạn nội dung, theo dõi học viên và sử dụng chatbot để tra cứu thông tin quản lý.",
+      "key": "Hình 1.4"
+    },
+    {
+      "i": 251,
+      "text": "Hình 1.4 Sơ đồ use case của quản trị viên",
+      "key": "Hình 1.4"
+    },
+    {
+      "i": 261,
+      "text": "Bảng 1.2 Danh mục chức năng của NextCode",
+      "key": "Bảng 1.2"
+    },
+    {
+      "i": 276,
+      "text": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email",
+      "key": "Bảng 1.3"
+    },
+    {
+      "i": 286,
+      "text": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất",
+      "key": "Bảng 1.4"
+    },
+    {
+      "i": 296,
+      "text": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu",
+      "key": "Bảng 1.5"
+    },
+    {
+      "i": 306,
+      "text": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân",
+      "key": "Bảng 1.6"
+    },
+    {
+      "i": 316,
+      "text": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo",
+      "key": "Bảng 1.7"
+    },
+    {
+      "i": 326,
+      "text": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học",
+      "key": "Bảng 1.8"
+    },
+    {
+      "i": 336,
+      "text": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai",
+      "key": "Bảng 1.9"
+    },
+    {
+      "i": 346,
+      "text": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí",
+      "key": "Bảng 1.10"
+    },
+    {
+      "i": 356,
+      "text": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán",
+      "key": "Bảng 1.11"
+    },
+    {
+      "i": 366,
+      "text": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân",
+      "key": "Bảng 1.12"
+    },
+    {
+      "i": 376,
+      "text": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ",
+      "key": "Bảng 1.13"
+    },
+    {
+      "i": 386,
+      "text": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài",
+      "key": "Bảng 1.14"
+    },
+    {
+      "i": 396,
+      "text": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành",
+      "key": "Bảng 1.15"
+    },
+    {
+      "i": 406,
+      "text": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học",
+      "key": "Bảng 1.16"
+    },
+    {
+      "i": 416,
+      "text": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng",
+      "key": "Bảng 1.17"
+    },
+    {
+      "i": 426,
+      "text": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm",
+      "key": "Bảng 1.18"
+    },
+    {
+      "i": 436,
+      "text": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học",
+      "key": "Bảng 1.19"
+    },
+    {
+      "i": 446,
+      "text": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm",
+      "key": "Bảng 1.20"
+    },
+    {
+      "i": 456,
+      "text": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học",
+      "key": "Bảng 1.21"
+    },
+    {
+      "i": 466,
+      "text": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa",
+      "key": "Bảng 1.22"
+    },
+    {
+      "i": 476,
+      "text": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm",
+      "key": "Bảng 1.23"
+    },
+    {
+      "i": 486,
+      "text": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán",
+      "key": "Bảng 1.24"
+    },
+    {
+      "i": 496,
+      "text": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền",
+      "key": "Bảng 1.25"
+    },
+    {
+      "i": 506,
+      "text": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot",
+      "key": "Bảng 1.26"
+    },
+    {
+      "i": 516,
+      "text": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá",
+      "key": "Bảng 1.27"
+    },
+    {
+      "i": 561,
+      "text": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm",
+      "key": "Bảng 1.28"
+    },
+    {
+      "i": 651,
+      "text": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode",
+      "key": "Hình 2.1"
+    },
+    {
+      "i": 876,
+      "text": "Bảng 2.1 tổng hợp vai trò của các công nghệ được sử dụng. Những kiến thức này là cơ sở cho thiết kế kiến trúc, dữ liệu và các luồng xử lý ở Chương 3.",
+      "key": "Bảng 2.1"
+    },
+    {
+      "i": 881,
+      "text": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode",
+      "key": "Bảng 2.1"
+    },
+    {
+      "i": 903,
+      "text": "Hình 3.1 Kiến trúc tổng quan của NextCode",
+      "key": "Hình 3.1"
+    },
+    {
+      "i": 915,
+      "text": "Bảng 3.1 Tổ chức mã nguồn của NextCode",
+      "key": "Bảng 3.1"
+    },
+    {
+      "i": 928,
+      "text": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode",
+      "key": "Hình 3.2"
+    },
+    {
+      "i": 981,
+      "text": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode",
+      "key": "Hình 3.3"
+    },
+    {
+      "i": 990,
+      "text": "Bảng 3.2 Các thuộc tính của User",
+      "key": "Bảng 3.2"
+    },
+    {
+      "i": 1000,
+      "text": "Bảng 3.3 Các thuộc tính của Otps",
+      "key": "Bảng 3.3"
+    },
+    {
+      "i": 1010,
+      "text": "Bảng 3.4 Các thuộc tính của RefreshToken",
+      "key": "Bảng 3.4"
+    },
+    {
+      "i": 1020,
+      "text": "Bảng 3.5 Các thuộc tính của Category",
+      "key": "Bảng 3.5"
+    },
+    {
+      "i": 1030,
+      "text": "Bảng 3.6 Các thuộc tính của Course",
+      "key": "Bảng 3.6"
+    },
+    {
+      "i": 1040,
+      "text": "Bảng 3.7 Các thuộc tính của Chapter",
+      "key": "Bảng 3.7"
+    },
+    {
+      "i": 1050,
+      "text": "Bảng 3.8 Các thuộc tính của Lesson",
+      "key": "Bảng 3.8"
+    },
+    {
+      "i": 1060,
+      "text": "Bảng 3.9 Các thuộc tính của QuizQuestion",
+      "key": "Bảng 3.9"
+    },
+    {
+      "i": 1070,
+      "text": "Bảng 3.10 Các thuộc tính của Enrollment",
+      "key": "Bảng 3.10"
+    },
+    {
+      "i": 1080,
+      "text": "Bảng 3.11 Các thuộc tính của LessonProgress",
+      "key": "Bảng 3.11"
+    },
+    {
+      "i": 1090,
+      "text": "Bảng 3.12 Các thuộc tính của QuizAttempt",
+      "key": "Bảng 3.12"
+    },
+    {
+      "i": 1100,
+      "text": "Bảng 3.13 Các thuộc tính của Certificate",
+      "key": "Bảng 3.13"
+    },
+    {
+      "i": 1110,
+      "text": "Bảng 3.14 Các thuộc tính của Order",
+      "key": "Bảng 3.14"
+    },
+    {
+      "i": 1120,
+      "text": "Bảng 3.15 Các thuộc tính của PaymentTransaction",
+      "key": "Bảng 3.15"
+    },
+    {
+      "i": 1130,
+      "text": "Bảng 3.16 Các thuộc tính của LessonComment",
+      "key": "Bảng 3.16"
+    },
+    {
+      "i": 1140,
+      "text": "Bảng 3.17 Các thuộc tính của CourseReview",
+      "key": "Bảng 3.17"
+    },
+    {
+      "i": 1150,
+      "text": "Bảng 3.18 Các thuộc tính của Report",
+      "key": "Bảng 3.18"
+    },
+    {
+      "i": 1160,
+      "text": "Bảng 3.19 Các thuộc tính của Notification",
+      "key": "Bảng 3.19"
+    },
+    {
+      "i": 1170,
+      "text": "Bảng 3.20 Các thuộc tính của CouponCampaign",
+      "key": "Bảng 3.20"
+    },
+    {
+      "i": 1180,
+      "text": "Bảng 3.21 Các thuộc tính của CouponCode",
+      "key": "Bảng 3.21"
+    },
+    {
+      "i": 1190,
+      "text": "Bảng 3.22 Các thuộc tính của CouponRedemption",
+      "key": "Bảng 3.22"
+    },
+    {
+      "i": 1200,
+      "text": "Bảng 3.23 Các trường của ChatContext",
+      "key": "Bảng 3.23"
+    },
+    {
+      "i": 1212,
+      "text": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động",
+      "key": "Bảng 3.24"
+    },
+    {
+      "i": 1225,
+      "text": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP",
+      "key": "Hình 3.4"
+    },
+    {
+      "i": 1233,
+      "text": "Hình 3.5 Giao diện đăng ký tài khoản",
+      "key": "Hình 3.5"
+    },
+    {
+      "i": 1245,
+      "text": "Hình 3.6 Luồng đăng nhập và làm mới phiên",
+      "key": "Hình 3.6"
+    },
+    {
+      "i": 1254,
+      "text": "Hình 3.7 Giao diện đăng nhập tài khoản",
+      "key": "Hình 3.7"
+    },
+    {
+      "i": 1261,
+      "text": "Hình 3.23 Luồng khôi phục mật khẩu",
+      "key": "Hình 3.23"
+    },
+    {
+      "i": 1265,
+      "text": "Hình 3.24 Luồng đổi mật khẩu khi đang đăng nhập",
+      "key": "Hình 3.24"
+    },
+    {
+      "i": 1278,
+      "text": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí",
+      "key": "Hình 3.8"
+    },
+    {
+      "i": 1286,
+      "text": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học",
+      "key": "Hình 3.9"
+    },
+    {
+      "i": 1293,
+      "text": "Hình 3.10 Giao diện chi tiết khóa học",
+      "key": "Hình 3.10"
+    },
+    {
+      "i": 1304,
+      "text": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học",
+      "key": "Hình 3.11"
+    },
+    {
+      "i": 1311,
+      "text": "Bảng 3.25 Chuyển trạng thái công bố khóa học",
+      "key": "Bảng 3.25"
+    },
+    {
+      "i": 1321,
+      "text": "Hình 3.12 Giao diện danh sách khóa học được phân công",
+      "key": "Hình 3.12"
+    },
+    {
+      "i": 1328,
+      "text": "Hình 3.13 Giao diện biên soạn nội dung khóa học",
+      "key": "Hình 3.13"
+    },
+    {
+      "i": 1339,
+      "text": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học",
+      "key": "Hình 3.14"
+    },
+    {
+      "i": 1351,
+      "text": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro",
+      "key": "Hình 3.15"
+    },
+    {
+      "i": 1362,
+      "text": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ",
+      "key": "Hình 3.16"
+    },
+    {
+      "i": 1380,
+      "text": "Hình 3.17 Giao diện tra cứu chứng chỉ",
+      "key": "Hình 3.17"
+    },
+    {
+      "i": 1391,
+      "text": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến",
+      "key": "Hình 3.18"
+    },
+    {
+      "i": 1412,
+      "text": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã",
+      "key": "Hình 3.19"
+    },
+    {
+      "i": 1427,
+      "text": "Hình 3.20 Giao diện quản lý chương trình giảm giá",
+      "key": "Hình 3.20"
+    },
+    {
+      "i": 1438,
+      "text": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng",
+      "key": "Hình 3.21"
+    },
+    {
+      "i": 1455,
+      "text": "Hình 3.22 Giao diện chatbot với khách truy cập",
+      "key": "Hình 3.22"
+    },
+    {
+      "i": 1468,
+      "text": "Bảng 3.26 Một số API đại diện của hệ thống",
+      "key": "Bảng 3.26"
+    },
+    {
+      "i": 1485,
+      "text": "Bảng 3.27 Các nhóm cấu hình đang sử dụng",
+      "key": "Bảng 3.27"
+    },
+    {
+      "i": 1619,
+      "text": "Bảng 4.1 Bảng các rủi ro",
+      "key": "Bảng 4.1"
+    },
+    {
+      "i": 1629,
+      "text": "Bảng 4.2 gồm 21 kịch bản theo nhóm chức năng, liên kết với các Use Case ở Chương 1. Mỗi kịch bản chỉ rõ các trường hợp chi tiết và số lượng tương ứng; tổng cộng có 38 trường hợp đại diện.",
+      "key": "Bảng 4.2"
+    },
+    {
+      "i": 1630,
+      "text": "Bảng 4.2 Bảng kịch bản kiểm thử",
+      "key": "Bảng 4.2"
+    },
+    {
+      "i": 1636,
+      "text": "Bảng 4.3 trình bày 38 trường hợp đại diện, từ KT01 đến KT38, thuộc 21 kịch bản ở Bảng 4.2. Các biến thể có cùng mục đích được gộp trong một trường hợp; những điều kiện quan trọng về quyền, học tập, thanh toán và dữ liệu vẫn được nêu rõ. Cột kết quả thực nhận chỉ ghi những nội dung có bằng chứng, đồng thời phân biệt kiểm thử quy tắc, HTTP và trình duyệt.",
+      "key": "Bảng 4.3"
+    },
+    {
+      "i": 1642,
+      "text": "Bảng 4.3 Bảng các trường hợp kiểm thử",
+      "key": "Bảng 4.3"
+    },
+    {
+      "i": 1649,
+      "text": "Bảng 4.4 tổng hợp 38 trường hợp đại diện thuộc 21 nhóm nghiệp vụ. Các trường hợp đều đạt trong phạm vi điều kiện và bước thực hiện đã mô tả. Kết quả bao quát 25 Use Case, nhưng không đồng nghĩa mọi biến thể của hệ thống hoặc mọi dịch vụ bên ngoài đã được kiểm chứng. Các sai lệch của kiểm tra mở rộng vẫn được giữ riêng dưới đây.",
+      "key": "Bảng 4.4"
+    },
+    {
+      "i": 1660,
+      "text": "Bảng 4.4 Bảng kết quả kiểm thử",
+      "key": "Bảng 4.4"
+    },
+    {
+      "i": 1723,
+      "text": "Bảng PL.1 nêu các thành phần cần chuẩn bị. Các phiên bản ghi trong bảng là môi trường đã sử dụng, không phải kết quả xác định cấu hình tối thiểu cho mọi quy mô triển khai.",
+      "key": "Bảng PL.1"
+    },
+    {
+      "i": 1727,
+      "text": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode",
+      "key": "Bảng PL.1"
+    }
+  ],
+  "sequences": [
+    {
+      "kind": "Hình",
+      "chapter": "1",
+      "numbers": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ok": false
+    },
+    {
+      "kind": "Hình",
+      "chapter": "2",
+      "numbers": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "ok": true
+    },
+    {
+      "kind": "Hình",
+      "chapter": "3",
+      "numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        23,
+        24,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "ok": false
+    },
+    {
+      "kind": "Hình",
+      "chapter": "4",
+      "numbers": [],
+      "expected": [],
+      "ok": true
+    },
+    {
+      "kind": "Hình",
+      "chapter": "PL",
+      "numbers": [],
+      "expected": [],
+      "ok": true
+    },
+    {
+      "kind": "Bảng",
+      "chapter": "1",
+      "numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ok": true
+    },
+    {
+      "kind": "Bảng",
+      "chapter": "2",
+      "numbers": [
+        1,
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "ok": false
+    },
+    {
+      "kind": "Bảng",
+      "chapter": "3",
+      "numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ok": true
+    },
+    {
+      "kind": "Bảng",
+      "chapter": "4",
+      "numbers": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ok": false
+    },
+    {
+      "kind": "Bảng",
+      "chapter": "PL",
+      "numbers": [
+        1,
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "ok": false
+    }
+  ],
+  "references": [
+    {
+      "i": 201,
+      "key": "Bảng 1.1",
+      "text": "Bảng 1.1 Các tác nhân và phạm vi sử dụng"
+    },
+    {
+      "i": 211,
+      "key": "Hình 1.1",
+      "text": "Sơ đồ use case (trường hợp sử dụng) mô tả những công việc mà mỗi nhóm người dùng có thể thực hiện với hệ thống. Hình 1.1 trình bày các nhóm chức năng chính của NextCode: khách truy cập tìm hiểu thông tin và đăng ký tài khoản; học viên đăng ký khóa học, thanh toán và học tập; giảng viên biên soạn, theo dõi và hỗ trợ học viên; quản trị viên quản lý và vận hành hệ thống."
+    },
+    {
+      "i": 217,
+      "key": "Hình 1.1",
+      "text": "Hình 1.1 Sơ đồ use case tổng thể của hệ thống"
+    },
+    {
+      "i": 222,
+      "key": "Hình 1.2",
+      "text": "Hình 1.2 trình bày các chức năng của khách truy cập và học viên, từ tìm hiểu khóa học đến hoàn thành khóa. Người dùng có thể xem thông tin công khai trước khi tạo tài khoản. Để đăng ký và học, người dùng cần đăng nhập; hệ thống sau đó ghi nhận quyền tham gia và tiến độ riêng cho từng học viên."
+    },
+    {
+      "i": 229,
+      "key": "Hình 1.2",
+      "text": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên"
+    },
+    {
+      "i": 234,
+      "key": "Hình 1.3",
+      "text": "Hình 1.3 thể hiện công việc của giảng viên trong những khóa được phân công. Giảng viên tổ chức nội dung, xem thử bài học, gửi yêu cầu duyệt, theo dõi tiến độ học viên và giải đáp thắc mắc. Với báo cáo vi phạm, giảng viên là người xem xét trong phạm vi phụ trách; những trường hợp vượt thẩm quyền được chuyển lên quản trị viên."
+    },
+    {
+      "i": 240,
+      "key": "Hình 1.3",
+      "text": "Hình 1.3 Sơ đồ use case của giảng viên"
+    },
+    {
+      "i": 245,
+      "key": "Hình 1.4",
+      "text": "Hình 1.4 trình bày các chức năng chính của quản trị viên, gồm tạo khóa học, thiết lập học phí, phân công giảng viên, xét duyệt công bố khóa học, quản lý người dùng, đơn hàng, mã giảm giá và xử lý vi phạm. Ngoài ra, quản trị viên có thể xem thử khóa học, biên soạn nội dung, theo dõi học viên và sử dụng chatbot để tra cứu thông tin quản lý."
+    },
+    {
+      "i": 251,
+      "key": "Hình 1.4",
+      "text": "Hình 1.4 Sơ đồ use case của quản trị viên"
+    },
+    {
+      "i": 261,
+      "key": "Bảng 1.2",
+      "text": "Bảng 1.2 Danh mục chức năng của NextCode"
+    },
+    {
+      "i": 276,
+      "key": "Bảng 1.3",
+      "text": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email"
+    },
+    {
+      "i": 286,
+      "key": "Bảng 1.4",
+      "text": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất"
+    },
+    {
+      "i": 296,
+      "key": "Bảng 1.5",
+      "text": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu"
+    },
+    {
+      "i": 306,
+      "key": "Bảng 1.6",
+      "text": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân"
+    },
+    {
+      "i": 316,
+      "key": "Bảng 1.7",
+      "text": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo"
+    },
+    {
+      "i": 326,
+      "key": "Bảng 1.8",
+      "text": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học"
+    },
+    {
+      "i": 336,
+      "key": "Bảng 1.9",
+      "text": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai"
+    },
+    {
+      "i": 346,
+      "key": "Bảng 1.10",
+      "text": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí"
+    },
+    {
+      "i": 356,
+      "key": "Bảng 1.11",
+      "text": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán"
+    },
+    {
+      "i": 366,
+      "key": "Bảng 1.12",
+      "text": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân"
+    },
+    {
+      "i": 376,
+      "key": "Bảng 1.13",
+      "text": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ"
+    },
+    {
+      "i": 386,
+      "key": "Bảng 1.14",
+      "text": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài"
+    },
+    {
+      "i": 396,
+      "key": "Bảng 1.15",
+      "text": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành"
+    },
+    {
+      "i": 406,
+      "key": "Bảng 1.16",
+      "text": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học"
+    },
+    {
+      "i": 416,
+      "key": "Bảng 1.17",
+      "text": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng"
+    },
+    {
+      "i": 426,
+      "key": "Bảng 1.18",
+      "text": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm"
+    },
+    {
+      "i": 436,
+      "key": "Bảng 1.19",
+      "text": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học"
+    },
+    {
+      "i": 446,
+      "key": "Bảng 1.20",
+      "text": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm"
+    },
+    {
+      "i": 456,
+      "key": "Bảng 1.21",
+      "text": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học"
+    },
+    {
+      "i": 466,
+      "key": "Bảng 1.22",
+      "text": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa"
+    },
+    {
+      "i": 476,
+      "key": "Bảng 1.23",
+      "text": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm"
+    },
+    {
+      "i": 486,
+      "key": "Bảng 1.24",
+      "text": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán"
+    },
+    {
+      "i": 496,
+      "key": "Bảng 1.25",
+      "text": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền"
+    },
+    {
+      "i": 506,
+      "key": "Bảng 1.26",
+      "text": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot"
+    },
+    {
+      "i": 516,
+      "key": "Bảng 1.27",
+      "text": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá"
+    },
+    {
+      "i": 561,
+      "key": "Bảng 1.28",
+      "text": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm"
+    },
+    {
+      "i": 563,
+      "key": "Bảng 1.28",
+      "text": "Các mức trong Bảng 1.28 được áp dụng khi quản trị viên quyết định hạn chế tài khoản sau khi xem xét báo cáo và mức độ vi phạm. Chatbot chỉ hỗ trợ tra cứu, không quyết định vi phạm hoặc thực hiện các biện pháp xử lý."
+    },
+    {
+      "i": 651,
+      "key": "Hình 2.1",
+      "text": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode"
+    },
+    {
+      "i": 876,
+      "key": "Bảng 2.1",
+      "text": "Bảng 2.1 tổng hợp vai trò của các công nghệ được sử dụng. Những kiến thức này là cơ sở cho thiết kế kiến trúc, dữ liệu và các luồng xử lý ở Chương 3."
+    },
+    {
+      "i": 881,
+      "key": "Bảng 2.1",
+      "text": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode"
+    },
+    {
+      "i": 903,
+      "key": "Hình 3.1",
+      "text": "Hình 3.1 Kiến trúc tổng quan của NextCode"
+    },
+    {
+      "i": 915,
+      "key": "Bảng 3.1",
+      "text": "Bảng 3.1 Tổ chức mã nguồn của NextCode"
+    },
+    {
+      "i": 928,
+      "key": "Hình 3.2",
+      "text": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode"
+    },
+    {
+      "i": 981,
+      "key": "Hình 3.3",
+      "text": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode"
+    },
+    {
+      "i": 990,
+      "key": "Bảng 3.2",
+      "text": "Bảng 3.2 Các thuộc tính của User"
+    },
+    {
+      "i": 1000,
+      "key": "Bảng 3.3",
+      "text": "Bảng 3.3 Các thuộc tính của Otps"
+    },
+    {
+      "i": 1010,
+      "key": "Bảng 3.4",
+      "text": "Bảng 3.4 Các thuộc tính của RefreshToken"
+    },
+    {
+      "i": 1020,
+      "key": "Bảng 3.5",
+      "text": "Bảng 3.5 Các thuộc tính của Category"
+    },
+    {
+      "i": 1030,
+      "key": "Bảng 3.6",
+      "text": "Bảng 3.6 Các thuộc tính của Course"
+    },
+    {
+      "i": 1040,
+      "key": "Bảng 3.7",
+      "text": "Bảng 3.7 Các thuộc tính của Chapter"
+    },
+    {
+      "i": 1050,
+      "key": "Bảng 3.8",
+      "text": "Bảng 3.8 Các thuộc tính của Lesson"
+    },
+    {
+      "i": 1060,
+      "key": "Bảng 3.9",
+      "text": "Bảng 3.9 Các thuộc tính của QuizQuestion"
+    },
+    {
+      "i": 1070,
+      "key": "Bảng 3.10",
+      "text": "Bảng 3.10 Các thuộc tính của Enrollment"
+    },
+    {
+      "i": 1080,
+      "key": "Bảng 3.11",
+      "text": "Bảng 3.11 Các thuộc tính của LessonProgress"
+    },
+    {
+      "i": 1090,
+      "key": "Bảng 3.12",
+      "text": "Bảng 3.12 Các thuộc tính của QuizAttempt"
+    },
+    {
+      "i": 1100,
+      "key": "Bảng 3.13",
+      "text": "Bảng 3.13 Các thuộc tính của Certificate"
+    },
+    {
+      "i": 1110,
+      "key": "Bảng 3.14",
+      "text": "Bảng 3.14 Các thuộc tính của Order"
+    },
+    {
+      "i": 1120,
+      "key": "Bảng 3.15",
+      "text": "Bảng 3.15 Các thuộc tính của PaymentTransaction"
+    },
+    {
+      "i": 1130,
+      "key": "Bảng 3.16",
+      "text": "Bảng 3.16 Các thuộc tính của LessonComment"
+    },
+    {
+      "i": 1140,
+      "key": "Bảng 3.17",
+      "text": "Bảng 3.17 Các thuộc tính của CourseReview"
+    },
+    {
+      "i": 1150,
+      "key": "Bảng 3.18",
+      "text": "Bảng 3.18 Các thuộc tính của Report"
+    },
+    {
+      "i": 1160,
+      "key": "Bảng 3.19",
+      "text": "Bảng 3.19 Các thuộc tính của Notification"
+    },
+    {
+      "i": 1170,
+      "key": "Bảng 3.20",
+      "text": "Bảng 3.20 Các thuộc tính của CouponCampaign"
+    },
+    {
+      "i": 1180,
+      "key": "Bảng 3.21",
+      "text": "Bảng 3.21 Các thuộc tính của CouponCode"
+    },
+    {
+      "i": 1190,
+      "key": "Bảng 3.22",
+      "text": "Bảng 3.22 Các thuộc tính của CouponRedemption"
+    },
+    {
+      "i": 1200,
+      "key": "Bảng 3.23",
+      "text": "Bảng 3.23 Các trường của ChatContext"
+    },
+    {
+      "i": 1212,
+      "key": "Bảng 3.24",
+      "text": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động"
+    },
+    {
+      "i": 1225,
+      "key": "Hình 3.4",
+      "text": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP"
+    },
+    {
+      "i": 1233,
+      "key": "Hình 3.5",
+      "text": "Hình 3.5 Giao diện đăng ký tài khoản"
+    },
+    {
+      "i": 1245,
+      "key": "Hình 3.6",
+      "text": "Hình 3.6 Luồng đăng nhập và làm mới phiên"
+    },
+    {
+      "i": 1254,
+      "key": "Hình 3.7",
+      "text": "Hình 3.7 Giao diện đăng nhập tài khoản"
+    },
+    {
+      "i": 1261,
+      "key": "Hình 3.23",
+      "text": "Hình 3.23 Luồng khôi phục mật khẩu"
+    },
+    {
+      "i": 1265,
+      "key": "Hình 3.24",
+      "text": "Hình 3.24 Luồng đổi mật khẩu khi đang đăng nhập"
+    },
+    {
+      "i": 1278,
+      "key": "Hình 3.8",
+      "text": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí"
+    },
+    {
+      "i": 1286,
+      "key": "Hình 3.9",
+      "text": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học"
+    },
+    {
+      "i": 1293,
+      "key": "Hình 3.10",
+      "text": "Hình 3.10 Giao diện chi tiết khóa học"
+    },
+    {
+      "i": 1304,
+      "key": "Hình 3.11",
+      "text": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học"
+    },
+    {
+      "i": 1311,
+      "key": "Bảng 3.25",
+      "text": "Bảng 3.25 Chuyển trạng thái công bố khóa học"
+    },
+    {
+      "i": 1321,
+      "key": "Hình 3.12",
+      "text": "Hình 3.12 Giao diện danh sách khóa học được phân công"
+    },
+    {
+      "i": 1328,
+      "key": "Hình 3.13",
+      "text": "Hình 3.13 Giao diện biên soạn nội dung khóa học"
+    },
+    {
+      "i": 1339,
+      "key": "Hình 3.14",
+      "text": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học"
+    },
+    {
+      "i": 1351,
+      "key": "Hình 3.15",
+      "text": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro"
+    },
+    {
+      "i": 1362,
+      "key": "Hình 3.16",
+      "text": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ"
+    },
+    {
+      "i": 1380,
+      "key": "Hình 3.17",
+      "text": "Hình 3.17 Giao diện tra cứu chứng chỉ"
+    },
+    {
+      "i": 1391,
+      "key": "Hình 3.18",
+      "text": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến"
+    },
+    {
+      "i": 1412,
+      "key": "Hình 3.19",
+      "text": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã"
+    },
+    {
+      "i": 1427,
+      "key": "Hình 3.20",
+      "text": "Hình 3.20 Giao diện quản lý chương trình giảm giá"
+    },
+    {
+      "i": 1438,
+      "key": "Hình 3.21",
+      "text": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng"
+    },
+    {
+      "i": 1455,
+      "key": "Hình 3.22",
+      "text": "Hình 3.22 Giao diện chatbot với khách truy cập"
+    },
+    {
+      "i": 1468,
+      "key": "Bảng 3.26",
+      "text": "Bảng 3.26 Một số API đại diện của hệ thống"
+    },
+    {
+      "i": 1470,
+      "key": "Bảng 3.26",
+      "text": "API nghiệp vụ dùng cấu trúc phản hồi chung để giao diện đọc kết quả và thông báo lỗi. Chatbot truyền sự kiện SSE gồm trạng thái, nội dung, nguồn và kết quả kết thúc hoặc thất bại, thay cho một gói JSON thông thường. Bảng 3.26 liệt kê các điểm giao tiếp đại diện, không thay thế mô tả nghiệp vụ của từng chức năng."
+    },
+    {
+      "i": 1480,
+      "key": "Bảng 3.27",
+      "text": "Máy chủ đọc cấu hình từ môi trường để xác định cổng chạy, địa chỉ giao diện, kết nối MongoDB, xác thực, email, OTP, thanh toán và chatbot. Bảng 3.27 giữ tên các biến cấu hình để có thể đối chiếu khi triển khai, đồng thời giải thích vai trò của từng nhóm."
+    },
+    {
+      "i": 1485,
+      "key": "Bảng 3.27",
+      "text": "Bảng 3.27 Các nhóm cấu hình đang sử dụng"
+    },
+    {
+      "i": 1531,
+      "key": "Bảng 1.2",
+      "text": "Các chức năng được lựa chọn theo danh mục trường hợp sử dụng tại Bảng 1.2 và các luồng xử lý chính. Những thao tác có cùng mục đích nghiệp vụ được kiểm tra trong cùng nhóm; các tình huống có điều kiện và kết quả khác biệt vẫn được phân biệt trong bảng chi tiết:"
+    },
+    {
+      "i": 1583,
+      "key": "Bảng 4.2",
+      "text": "•Bảng kịch bản gắn với yêu cầu (Bảng 4.2) và các trường hợp kiểm thử chi tiết (Bảng 4.3)."
+    },
+    {
+      "i": 1583,
+      "key": "Bảng 4.3",
+      "text": "•Bảng kịch bản gắn với yêu cầu (Bảng 4.2) và các trường hợp kiểm thử chi tiết (Bảng 4.3)."
+    },
+    {
+      "i": 1585,
+      "key": "Bảng 4.4",
+      "text": "•Bảng tổng hợp kết quả (Bảng 4.4), các sai lệch đã phát hiện, kết quả kiểm tra lại và nội dung cần kiểm thử tiếp."
+    },
+    {
+      "i": 1619,
+      "key": "Bảng 4.1",
+      "text": "Bảng 4.1 Bảng các rủi ro"
+    },
+    {
+      "i": 1629,
+      "key": "Bảng 4.2",
+      "text": "Bảng 4.2 gồm 21 kịch bản theo nhóm chức năng, liên kết với các Use Case ở Chương 1. Mỗi kịch bản chỉ rõ các trường hợp chi tiết và số lượng tương ứng; tổng cộng có 38 trường hợp đại diện."
+    },
+    {
+      "i": 1630,
+      "key": "Bảng 4.2",
+      "text": "Bảng 4.2 Bảng kịch bản kiểm thử"
+    },
+    {
+      "i": 1636,
+      "key": "Bảng 4.3",
+      "text": "Bảng 4.3 trình bày 38 trường hợp đại diện, từ KT01 đến KT38, thuộc 21 kịch bản ở Bảng 4.2. Các biến thể có cùng mục đích được gộp trong một trường hợp; những điều kiện quan trọng về quyền, học tập, thanh toán và dữ liệu vẫn được nêu rõ. Cột kết quả thực nhận chỉ ghi những nội dung có bằng chứng, đồng thời phân biệt kiểm thử quy tắc, HTTP và trình duyệt."
+    },
+    {
+      "i": 1636,
+      "key": "Bảng 4.2",
+      "text": "Bảng 4.3 trình bày 38 trường hợp đại diện, từ KT01 đến KT38, thuộc 21 kịch bản ở Bảng 4.2. Các biến thể có cùng mục đích được gộp trong một trường hợp; những điều kiện quan trọng về quyền, học tập, thanh toán và dữ liệu vẫn được nêu rõ. Cột kết quả thực nhận chỉ ghi những nội dung có bằng chứng, đồng thời phân biệt kiểm thử quy tắc, HTTP và trình duyệt."
+    },
+    {
+      "i": 1642,
+      "key": "Bảng 4.3",
+      "text": "Bảng 4.3 Bảng các trường hợp kiểm thử"
+    },
+    {
+      "i": 1649,
+      "key": "Bảng 4.4",
+      "text": "Bảng 4.4 tổng hợp 38 trường hợp đại diện thuộc 21 nhóm nghiệp vụ. Các trường hợp đều đạt trong phạm vi điều kiện và bước thực hiện đã mô tả. Kết quả bao quát 25 Use Case, nhưng không đồng nghĩa mọi biến thể của hệ thống hoặc mọi dịch vụ bên ngoài đã được kiểm chứng. Các sai lệch của kiểm tra mở rộng vẫn được giữ riêng dưới đây."
+    },
+    {
+      "i": 1660,
+      "key": "Bảng 4.4",
+      "text": "Bảng 4.4 Bảng kết quả kiểm thử"
+    },
+    {
+      "i": 1723,
+      "key": "Bảng PL.1",
+      "text": "Bảng PL.1 nêu các thành phần cần chuẩn bị. Các phiên bản ghi trong bảng là môi trường đã sử dụng, không phải kết quả xác định cấu hình tối thiểu cho mọi quy mô triển khai."
+    },
+    {
+      "i": 1727,
+      "key": "Bảng PL.1",
+      "text": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode"
+    }
+  ],
+  "missing_reference_targets": [],
+  "navigation": [
+    {
+      "anchor": "_heading=h.5u3tchp99nqz",
+      "text": "LỜI CẢM ƠNi",
+      "label": "LỜI CẢM ƠNi",
+      "page": null,
+      "target": {
+        "i": 6,
+        "text": "LỜI CẢM ƠN"
+      }
+    },
+    {
+      "anchor": "_heading=h.qnfqom825gv",
+      "text": "DANH MỤC BẢNGviii",
+      "label": "DANH MỤC BẢNGviii",
+      "page": null,
+      "target": {
+        "i": 22,
+        "text": "DANH MỤC BẢNG"
+      }
+    },
+    {
+      "anchor": "_heading=h.f6okx97cpb64",
+      "text": "DANH MỤC HÌNHxi",
+      "label": "DANH MỤC HÌNHxi",
+      "page": null,
+      "target": {
+        "i": 27,
+        "text": "DANH MỤC HÌNH"
+      }
+    },
+    {
+      "anchor": "_heading=h.c3tbpzj0gelu",
+      "text": "CAM KẾT KẾT QUẢxii",
+      "label": "CAM KẾT KẾT QUẢxii",
+      "page": null,
+      "target": {
+        "i": 32,
+        "text": "CAM KẾT KẾT QUẢ"
+      }
+    },
+    {
+      "anchor": "_heading=h.auj1t7ibijz5",
+      "text": "TÓM LƯỢCxiii",
+      "label": "TÓM LƯỢCxiii",
+      "page": null,
+      "target": {
+        "i": 44,
+        "text": "TÓM LƯỢC"
+      }
+    },
+    {
+      "anchor": "_heading=h.yyf4905l6knv",
+      "text": "ABSTRACTxiv",
+      "label": "ABSTRACTxiv",
+      "page": null,
+      "target": {
+        "i": 53,
+        "text": "ABSTRACT"
+      }
+    },
+    {
+      "anchor": "_heading=h.wlvsch6k4hmf",
+      "text": "PHẦN I GIỚI THIỆU1",
+      "label": "PHẦN I GIỚI THIỆU",
+      "page": "1",
+      "target": {
+        "i": 62,
+        "text": "PHẦN I GIỚI THIỆU"
+      }
+    },
+    {
+      "anchor": "_heading=h.ophfg1abqiap",
+      "text": "1. Đặt vấn đề1",
+      "label": "1. Đặt vấn đề",
+      "page": "1",
+      "target": {
+        "i": 66,
+        "text": "1. Đặt vấn đề"
+      }
+    },
+    {
+      "anchor": "_heading=h.y03dlnavogjd",
+      "text": "2. Lịch sử giải quyết vấn đề1",
+      "label": "2. Lịch sử giải quyết vấn đề",
+      "page": "1",
+      "target": {
+        "i": 74,
+        "text": "2. Lịch sử giải quyết vấn đề"
+      }
+    },
+    {
+      "anchor": "_heading=h.3whoci4t7ls3",
+      "text": "2.1. Các nền tảng học tập đã có1",
+      "label": "2.1. Các nền tảng học tập đã có",
+      "page": "1",
+      "target": {
+        "i": 78,
+        "text": "2.1. Các nền tảng học tập đã có"
+      }
+    },
+    {
+      "anchor": "_heading=h.jnk5bi1wrdf4",
+      "text": "2.2. Hướng giải quyết được kế thừa2",
+      "label": "2.2. Hướng giải quyết được kế thừa",
+      "page": "2",
+      "target": {
+        "i": 86,
+        "text": "2.2. Hướng giải quyết được kế thừa"
+      }
+    },
+    {
+      "anchor": "_heading=h.o65svefhmmf9",
+      "text": "3. Mục tiêu đề tài3",
+      "label": "3. Mục tiêu đề tài",
+      "page": "3",
+      "target": {
+        "i": 92,
+        "text": "3. Mục tiêu đề tài"
+      }
+    },
+    {
+      "anchor": "_heading=h.kfjltp1js422",
+      "text": "3.1. Mục tiêu tổng quát3",
+      "label": "3.1. Mục tiêu tổng quát",
+      "page": "3",
+      "target": {
+        "i": 96,
+        "text": "3.1. Mục tiêu tổng quát"
+      }
+    },
+    {
+      "anchor": "_heading=h.cshijk89ddg4",
+      "text": "3.2. Mục tiêu cụ thể3",
+      "label": "3.2. Mục tiêu cụ thể",
+      "page": "3",
+      "target": {
+        "i": 101,
+        "text": "3.2. Mục tiêu cụ thể"
+      }
+    },
+    {
+      "anchor": "_heading=h.owmekjr6bfsp",
+      "text": "4. Đối tượng và phạm vi nghiên cứu4",
+      "label": "4. Đối tượng và phạm vi nghiên cứu",
+      "page": "4",
+      "target": {
+        "i": 111,
+        "text": "4. Đối tượng và phạm vi nghiên cứu"
+      }
+    },
+    {
+      "anchor": "_heading=h.smjbu9353ide",
+      "text": "4.1. Đối tượng nghiên cứu4",
+      "label": "4.1. Đối tượng nghiên cứu",
+      "page": "4",
+      "target": {
+        "i": 115,
+        "text": "4.1. Đối tượng nghiên cứu"
+      }
+    },
+    {
+      "anchor": "_heading=h.x2o0jbt1j254",
+      "text": "4.2. Phạm vi nghiên cứu4",
+      "label": "4.2. Phạm vi nghiên cứu",
+      "page": "4",
+      "target": {
+        "i": 121,
+        "text": "4.2. Phạm vi nghiên cứu"
+      }
+    },
+    {
+      "anchor": "_heading=h.cebw59o9rwam",
+      "text": "5. Nội dung nghiên cứu5",
+      "label": "5. Nội dung nghiên cứu",
+      "page": "5",
+      "target": {
+        "i": 129,
+        "text": "5. Nội dung nghiên cứu"
+      }
+    },
+    {
+      "anchor": "_heading=h.6l7uc86kdxcy",
+      "text": "5.1. Quy trình thực hiện5",
+      "label": "5.1. Quy trình thực hiện",
+      "page": "5",
+      "target": {
+        "i": 133,
+        "text": "5.1. Quy trình thực hiện"
+      }
+    },
+    {
+      "anchor": "_heading=h.cwi04tvid2kb",
+      "text": "5.2. Công nghệ và công cụ sử dụng6",
+      "label": "5.2. Công nghệ và công cụ sử dụng",
+      "page": "6",
+      "target": {
+        "i": 141,
+        "text": "5.2. Công nghệ và công cụ sử dụng"
+      }
+    },
+    {
+      "anchor": "_heading=h.kmz7rukck36s",
+      "text": "6. Những đóng góp chính của đề tài6",
+      "label": "6. Những đóng góp chính của đề tài",
+      "page": "6",
+      "target": {
+        "i": 148,
+        "text": "6. Những đóng góp chính của đề tài"
+      }
+    },
+    {
+      "anchor": "_heading=h.3weeqgm2j6mt",
+      "text": "7. Bố cục luận văn7",
+      "label": "7. Bố cục luận văn",
+      "page": "7",
+      "target": {
+        "i": 155,
+        "text": "7. Bố cục luận văn"
+      }
+    },
+    {
+      "anchor": "_heading=h.qao0pkvlqe3y",
+      "text": "PHẦN II NỘI DUNG8",
+      "label": "PHẦN II NỘI DUNG",
+      "page": "8",
+      "target": {
+        "i": 168,
+        "text": "PHẦN II NỘI DUNG"
+      }
+    },
+    {
+      "anchor": "_heading=h.2id3cgl4d2vy",
+      "text": "CHƯƠNG 1 MÔ TẢ BÀI TOÁN8",
+      "label": "CHƯƠNG 1 MÔ TẢ BÀI TOÁN",
+      "page": "8",
+      "target": {
+        "i": 172,
+        "text": "CHƯƠNG 1 MÔ TẢ BÀI TOÁN"
+      }
+    },
+    {
+      "anchor": "_heading=h.5stt6sfe39xp",
+      "text": "1.1. Mô tả bài toán8",
+      "label": "1.1. Mô tả bài toán",
+      "page": "8",
+      "target": {
+        "i": 177,
+        "text": "1.1. Mô tả bài toán"
+      }
+    },
+    {
+      "anchor": "_heading=h.fi6c8h1e7uvd",
+      "text": "1.1.1. Hoạt động cung cấp và học khóa học trực tuyến8",
+      "label": "1.1.1. Hoạt động cung cấp và học khóa học trực tuyến",
+      "page": "8",
+      "target": {
+        "i": 181,
+        "text": "1.1.1. Hoạt động cung cấp và học khóa học trực tuyến"
+      }
+    },
+    {
+      "anchor": "_heading=h.htkhsck0o6qu",
+      "text": "1.1.2. Nội dung khóa học và hình thức tham gia9",
+      "label": "1.1.2. Nội dung khóa học và hình thức tham gia",
+      "page": "9",
+      "target": {
+        "i": 189,
+        "text": "1.1.2. Nội dung khóa học và hình thức tham gia"
+      }
+    },
+    {
+      "anchor": "_heading=h.y42yc0yd0wee",
+      "text": "1.1.3. Các tác nhân và phạm vi sử dụng9",
+      "label": "1.1.3. Các tác nhân và phạm vi sử dụng",
+      "page": "9",
+      "target": {
+        "i": 195,
+        "text": "1.1.3. Các tác nhân và phạm vi sử dụng"
+      }
+    },
+    {
+      "anchor": "_heading=h.hznzzb8y4xr2",
+      "text": "1.2. Các yêu cầu chức năng của hệ thống10",
+      "label": "1.2. Các yêu cầu chức năng của hệ thống",
+      "page": "10",
+      "target": {
+        "i": 206,
+        "text": "1.2. Các yêu cầu chức năng của hệ thống"
+      }
+    },
+    {
+      "anchor": "_heading=h.t0pek2jhftb1",
+      "text": "1.2.1. Sơ đồ use case tổng quát10",
+      "label": "1.2.1. Sơ đồ use case tổng quát",
+      "page": "10",
+      "target": {
+        "i": 210,
+        "text": "1.2.1. Sơ đồ use case tổng quát"
+      }
+    },
+    {
+      "anchor": "_heading=h.75np7ljmoazo",
+      "text": "1.2.2. Sơ đồ use case của khách truy cập và học viên11",
+      "label": "1.2.2. Sơ đồ use case của khách truy cập và học viên",
+      "page": "11",
+      "target": {
+        "i": 221,
+        "text": "1.2.2. Sơ đồ use case của khách truy cập và học viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.hrkoxmek6h40",
+      "text": "1.2.3 Sơ đồ use case của giảng viên13",
+      "label": "1.2.3 Sơ đồ use case của giảng viên",
+      "page": "13",
+      "target": {
+        "i": 233,
+        "text": "1.2.3 Sơ đồ use case của giảng viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.kdlcb48805ef",
+      "text": "1.2.4 Sơ đồ use case của quản trị viên14",
+      "label": "1.2.4 Sơ đồ use case của quản trị viên",
+      "page": "14",
+      "target": {
+        "i": 244,
+        "text": "1.2.4 Sơ đồ use case của quản trị viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.i3cg27mwut7o",
+      "text": "1.2.5. Danh mục chức năng của hệ thống16",
+      "label": "1.2.5. Danh mục chức năng của hệ thống",
+      "page": "16",
+      "target": {
+        "i": 255,
+        "text": "1.2.5. Danh mục chức năng của hệ thống"
+      }
+    },
+    {
+      "anchor": "_heading=h.kz3kppedy1jw",
+      "text": "1.3. Đặc tả các trường hợp sử dụng17",
+      "label": "1.3. Đặc tả các trường hợp sử dụng",
+      "page": "17",
+      "target": {
+        "i": 266,
+        "text": "1.3. Đặc tả các trường hợp sử dụng"
+      }
+    },
+    {
+      "anchor": "_heading=h.536mlhyv2g2c",
+      "text": "1.3.1. Đăng ký tài khoản và xác thực email18",
+      "label": "1.3.1. Đăng ký tài khoản và xác thực email",
+      "page": "18",
+      "target": {
+        "i": 271,
+        "text": "1.3.1. Đăng ký tài khoản và xác thực email"
+      }
+    },
+    {
+      "anchor": "_heading=h.ootq2e2gp11h",
+      "text": "1.3.2. Đăng nhập, duy trì phiên và đăng xuất19",
+      "label": "1.3.2. Đăng nhập, duy trì phiên và đăng xuất",
+      "page": "19",
+      "target": {
+        "i": 281,
+        "text": "1.3.2. Đăng nhập, duy trì phiên và đăng xuất"
+      }
+    },
+    {
+      "anchor": "_heading=h.v77votkadgyl",
+      "text": "1.3.3. Khôi phục mật khẩu20",
+      "label": "1.3.3. Khôi phục mật khẩu",
+      "page": "20",
+      "target": {
+        "i": 291,
+        "text": "1.3.3. Khôi phục mật khẩu"
+      }
+    },
+    {
+      "anchor": "_heading=h.6nxl84iyabx",
+      "text": "1.3.4. Quản lý hồ sơ cá nhân21",
+      "label": "1.3.4. Quản lý hồ sơ cá nhân",
+      "page": "21",
+      "target": {
+        "i": 301,
+        "text": "1.3.4. Quản lý hồ sơ cá nhân"
+      }
+    },
+    {
+      "anchor": "_heading=h.vu3qcl4fsnry",
+      "text": "1.3.5. Xem và đánh dấu đã đọc thông báo22",
+      "label": "1.3.5. Xem và đánh dấu đã đọc thông báo",
+      "page": "22",
+      "target": {
+        "i": 311,
+        "text": "1.3.5. Xem và đánh dấu đã đọc thông báo"
+      }
+    },
+    {
+      "anchor": "_heading=h.23pctt2eqacy",
+      "text": "1.3.6. Tìm kiếm, lọc và xem chi tiết khóa học23",
+      "label": "1.3.6. Tìm kiếm, lọc và xem chi tiết khóa học",
+      "page": "23",
+      "target": {
+        "i": 321,
+        "text": "1.3.6. Tìm kiếm, lọc và xem chi tiết khóa học"
+      }
+    },
+    {
+      "anchor": "_heading=h.snmctgswzdb",
+      "text": "1.3.7. Tra cứu chứng chỉ công khai24",
+      "label": "1.3.7. Tra cứu chứng chỉ công khai",
+      "page": "24",
+      "target": {
+        "i": 331,
+        "text": "1.3.7. Tra cứu chứng chỉ công khai"
+      }
+    },
+    {
+      "anchor": "_heading=h.wh8kckvvimk",
+      "text": "1.3.8. Đăng ký khóa học miễn phí25",
+      "label": "1.3.8. Đăng ký khóa học miễn phí",
+      "page": "25",
+      "target": {
+        "i": 341,
+        "text": "1.3.8. Đăng ký khóa học miễn phí"
+      }
+    },
+    {
+      "anchor": "_heading=h.icewknf0n7r9",
+      "text": "1.3.9. Đặt mua khóa Pro và tạo yêu cầu thanh toán26",
+      "label": "1.3.9. Đặt mua khóa Pro và tạo yêu cầu thanh toán",
+      "page": "26",
+      "target": {
+        "i": 351,
+        "text": "1.3.9. Đặt mua khóa Pro và tạo yêu cầu thanh toán"
+      }
+    },
+    {
+      "anchor": "_heading=h.kztx48rmdao2",
+      "text": "1.3.10. Thanh toán và quản lý đơn hàng cá nhân27",
+      "label": "1.3.10. Thanh toán và quản lý đơn hàng cá nhân",
+      "page": "27",
+      "target": {
+        "i": 361,
+        "text": "1.3.10. Thanh toán và quản lý đơn hàng cá nhân"
+      }
+    },
+    {
+      "anchor": "_heading=h.hd3ooyrwxc20",
+      "text": "1.3.11. Học bài giảng và lưu tiến độ28",
+      "label": "1.3.11. Học bài giảng và lưu tiến độ",
+      "page": "28",
+      "target": {
+        "i": 371,
+        "text": "1.3.11. Học bài giảng và lưu tiến độ"
+      }
+    },
+    {
+      "anchor": "_heading=h.y9v1epvb3aw2",
+      "text": "1.3.12. Làm trắc nghiệm cuối bài29",
+      "label": "1.3.12. Làm trắc nghiệm cuối bài",
+      "page": "29",
+      "target": {
+        "i": 381,
+        "text": "1.3.12. Làm trắc nghiệm cuối bài"
+      }
+    },
+    {
+      "anchor": "_heading=h.cil1horswhzp",
+      "text": "1.3.13. Nhận, xem và tải chứng chỉ hoàn thành30",
+      "label": "1.3.13. Nhận, xem và tải chứng chỉ hoàn thành",
+      "page": "30",
+      "target": {
+        "i": 391,
+        "text": "1.3.13. Nhận, xem và tải chứng chỉ hoàn thành"
+      }
+    },
+    {
+      "anchor": "_heading=h.7o6i6uc1dy04",
+      "text": "1.3.14. Đánh giá và nhận xét khóa học31",
+      "label": "1.3.14. Đánh giá và nhận xét khóa học",
+      "page": "31",
+      "target": {
+        "i": 401,
+        "text": "1.3.14. Đánh giá và nhận xét khóa học"
+      }
+    },
+    {
+      "anchor": "_heading=h.wwn8iikbg26c",
+      "text": "1.3.15. Thảo luận hỏi đáp tại bài giảng32",
+      "label": "1.3.15. Thảo luận hỏi đáp tại bài giảng",
+      "page": "32",
+      "target": {
+        "i": 411,
+        "text": "1.3.15. Thảo luận hỏi đáp tại bài giảng"
+      }
+    },
+    {
+      "anchor": "_heading=h.iir0fb7rz3rq",
+      "text": "1.3.16. Báo cáo bình luận hoặc đánh giá vi phạm33",
+      "label": "1.3.16. Báo cáo bình luận hoặc đánh giá vi phạm",
+      "page": "33",
+      "target": {
+        "i": 421,
+        "text": "1.3.16. Báo cáo bình luận hoặc đánh giá vi phạm"
+      }
+    },
+    {
+      "anchor": "_heading=h.94l5ukmyu1ae",
+      "text": "1.3.17. Tạo và quản lý thông tin khóa học34",
+      "label": "1.3.17. Tạo và quản lý thông tin khóa học",
+      "page": "34",
+      "target": {
+        "i": 431,
+        "text": "1.3.17. Tạo và quản lý thông tin khóa học"
+      }
+    },
+    {
+      "anchor": "_heading=h.qeqnatiw1zrf",
+      "text": "1.3.18 Biên soạn chương, bài giảng và trắc nghiệm35",
+      "label": "1.3.18 Biên soạn chương, bài giảng và trắc nghiệm",
+      "page": "35",
+      "target": {
+        "i": 441,
+        "text": "1.3.18 Biên soạn chương, bài giảng và trắc nghiệm"
+      }
+    },
+    {
+      "anchor": "_heading=h.6af67ipde16v",
+      "text": "1.3.19. Gửi duyệt và quản lý công bố khóa học36",
+      "label": "1.3.19. Gửi duyệt và quản lý công bố khóa học",
+      "page": "36",
+      "target": {
+        "i": 451,
+        "text": "1.3.19. Gửi duyệt và quản lý công bố khóa học"
+      }
+    },
+    {
+      "anchor": "_heading=h.6exm021g6tug",
+      "text": "1.3.20. Theo dõi học viên và tiến độ theo khóa37",
+      "label": "1.3.20. Theo dõi học viên và tiến độ theo khóa",
+      "page": "37",
+      "target": {
+        "i": 461,
+        "text": "1.3.20. Theo dõi học viên và tiến độ theo khóa"
+      }
+    },
+    {
+      "anchor": "_heading=h.8qnzc6jxh7f0",
+      "text": "1.3.21. Xử lý báo cáo vi phạm38",
+      "label": "1.3.21. Xử lý báo cáo vi phạm",
+      "page": "38",
+      "target": {
+        "i": 471,
+        "text": "1.3.21. Xử lý báo cáo vi phạm"
+      }
+    },
+    {
+      "anchor": "_heading=h.upa9qtoze1vs",
+      "text": "1.3.22. Quản lý đơn hàng và xác nhận thanh toán39",
+      "label": "1.3.22. Quản lý đơn hàng và xác nhận thanh toán",
+      "page": "39",
+      "target": {
+        "i": 481,
+        "text": "1.3.22. Quản lý đơn hàng và xác nhận thanh toán"
+      }
+    },
+    {
+      "anchor": "_heading=h.n8hbjpaz535s",
+      "text": "1.3.23. Quản lý người dùng và phân quyền40",
+      "label": "1.3.23. Quản lý người dùng và phân quyền",
+      "page": "40",
+      "target": {
+        "i": 491,
+        "text": "1.3.23. Quản lý người dùng và phân quyền"
+      }
+    },
+    {
+      "anchor": "_heading=h.wq2h2iwsumco",
+      "text": "1.3.24. Tra cứu thông tin bằng chatbot41",
+      "label": "1.3.24. Tra cứu thông tin bằng chatbot",
+      "page": "41",
+      "target": {
+        "i": 501,
+        "text": "1.3.24. Tra cứu thông tin bằng chatbot"
+      }
+    },
+    {
+      "anchor": "_heading=h.qeiauqs6t1bx",
+      "text": "1.3.25. Quản lý chương trình và mã giảm giá42",
+      "label": "1.3.25. Quản lý chương trình và mã giảm giá",
+      "page": "42",
+      "target": {
+        "i": 511,
+        "text": "1.3.25. Quản lý chương trình và mã giảm giá"
+      }
+    },
+    {
+      "anchor": "_heading=h.78h128mloxkg",
+      "text": "1.4. Quy trình nghiệp vụ và các quy tắc xử lý43",
+      "label": "1.4. Quy trình nghiệp vụ và các quy tắc xử lý",
+      "page": "43",
+      "target": {
+        "i": 521,
+        "text": "1.4. Quy trình nghiệp vụ và các quy tắc xử lý"
+      }
+    },
+    {
+      "anchor": "_heading=h.tgejqayc79jb",
+      "text": "1.4.1. Từ chuẩn bị khóa học đến cung cấp cho học viên43",
+      "label": "1.4.1. Từ chuẩn bị khóa học đến cung cấp cho học viên",
+      "page": "43",
+      "target": {
+        "i": 525,
+        "text": "1.4.1. Từ chuẩn bị khóa học đến cung cấp cho học viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.zbovazy23dyw",
+      "text": "1.4.2. Đăng ký và xác nhận quyền học43",
+      "label": "1.4.2. Đăng ký và xác nhận quyền học",
+      "page": "43",
+      "target": {
+        "i": 533,
+        "text": "1.4.2. Đăng ký và xác nhận quyền học"
+      }
+    },
+    {
+      "anchor": "_heading=h.1608e5elwb6y",
+      "text": "1.4.3. Học tuần tự và ghi nhận hoàn thành44",
+      "label": "1.4.3. Học tuần tự và ghi nhận hoàn thành",
+      "page": "44",
+      "target": {
+        "i": 541,
+        "text": "1.4.3. Học tuần tự và ghi nhận hoàn thành"
+      }
+    },
+    {
+      "anchor": "_heading=h.xutu0ri0sem8",
+      "text": "1.4.4. Hỏi đáp, đánh giá và xử lý phản ánh44",
+      "label": "1.4.4. Hỏi đáp, đánh giá và xử lý phản ánh",
+      "page": "44",
+      "target": {
+        "i": 552,
+        "text": "1.4.4. Hỏi đáp, đánh giá và xử lý phản ánh"
+      }
+    },
+    {
+      "anchor": "_heading=h.adg94auovb2e",
+      "text": "1.4.5. Quản lý và sử dụng mã giảm giá45",
+      "label": "1.4.5. Quản lý và sử dụng mã giảm giá",
+      "page": "45",
+      "target": {
+        "i": 567,
+        "text": "1.4.5. Quản lý và sử dụng mã giảm giá"
+      }
+    },
+    {
+      "anchor": "_heading=h.n0kcgewlkmh7",
+      "text": "1.4.6. Tra cứu bằng chatbot và kiểm soát phạm vi46",
+      "label": "1.4.6. Tra cứu bằng chatbot và kiểm soát phạm vi",
+      "page": "46",
+      "target": {
+        "i": 574,
+        "text": "1.4.6. Tra cứu bằng chatbot và kiểm soát phạm vi"
+      }
+    },
+    {
+      "anchor": "_heading=h.6pqrgmx6syd2",
+      "text": "1.5. Dữ liệu và các mối liên hệ nghiệp vụ46",
+      "label": "1.5. Dữ liệu và các mối liên hệ nghiệp vụ",
+      "page": "46",
+      "target": {
+        "i": 582,
+        "text": "1.5. Dữ liệu và các mối liên hệ nghiệp vụ"
+      }
+    },
+    {
+      "anchor": "_heading=h.y080r7r2ojqg",
+      "text": "1.6. Yêu cầu phi chức năng47",
+      "label": "1.6. Yêu cầu phi chức năng",
+      "page": "47",
+      "target": {
+        "i": 590,
+        "text": "1.6. Yêu cầu phi chức năng"
+      }
+    },
+    {
+      "anchor": "_heading=h.jtvscol5pkm5",
+      "text": "1.6.1. Dễ sử dụng và dễ tiếp cận47",
+      "label": "1.6.1. Dễ sử dụng và dễ tiếp cận",
+      "page": "47",
+      "target": {
+        "i": 594,
+        "text": "1.6.1. Dễ sử dụng và dễ tiếp cận"
+      }
+    },
+    {
+      "anchor": "_heading=h.4lzn5ljafnxn",
+      "text": "1.6.2. Bảo vệ tài khoản và dữ liệu47",
+      "label": "1.6.2. Bảo vệ tài khoản và dữ liệu",
+      "page": "47",
+      "target": {
+        "i": 600,
+        "text": "1.6.2. Bảo vệ tài khoản và dữ liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.mgzzg2az76z4",
+      "text": "1.6.3. Tính đúng đắn và khả năng phục hồi48",
+      "label": "1.6.3. Tính đúng đắn và khả năng phục hồi",
+      "page": "48",
+      "target": {
+        "i": 606,
+        "text": "1.6.3. Tính đúng đắn và khả năng phục hồi"
+      }
+    },
+    {
+      "anchor": "_heading=h.qc14agjglv6u",
+      "text": "1.6.4. Khả năng đáp ứng48",
+      "label": "1.6.4. Khả năng đáp ứng",
+      "page": "48",
+      "target": {
+        "i": 613,
+        "text": "1.6.4. Khả năng đáp ứng"
+      }
+    },
+    {
+      "anchor": "_heading=h.sthosiyq195a",
+      "text": "1.6.5. Khả năng bảo trì và điều kiện vận hành48",
+      "label": "1.6.5. Khả năng bảo trì và điều kiện vận hành",
+      "page": "48",
+      "target": {
+        "i": 619,
+        "text": "1.6.5. Khả năng bảo trì và điều kiện vận hành"
+      }
+    },
+    {
+      "anchor": "_heading=h.nvco3xxvngow",
+      "text": "1.7. Phân tích và lựa chọn hướng giải quyết49",
+      "label": "1.7. Phân tích và lựa chọn hướng giải quyết",
+      "page": "49",
+      "target": {
+        "i": 625,
+        "text": "1.7. Phân tích và lựa chọn hướng giải quyết"
+      }
+    },
+    {
+      "anchor": "_heading=h.98v61ktupbqp",
+      "text": "CHƯƠNG 2 CƠ SỞ LÝ THUYẾT50",
+      "label": "CHƯƠNG 2 CƠ SỞ LÝ THUYẾT",
+      "page": "50",
+      "target": {
+        "i": 633,
+        "text": "CHƯƠNG 2 CƠ SỞ LÝ THUYẾT"
+      }
+    },
+    {
+      "anchor": "_heading=h.6aqh6fxm81ak",
+      "text": "2.1. Mô hình ứng dụng web và phương thức trao đổi dữ liệu50",
+      "label": "2.1. Mô hình ứng dụng web và phương thức trao đổi dữ liệu",
+      "page": "50",
+      "target": {
+        "i": 638,
+        "text": "2.1. Mô hình ứng dụng web và phương thức trao đổi dữ liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.mb1j9p5w6vm1",
+      "text": "2.1.1. Mô hình máy khách và máy chủ50",
+      "label": "2.1.1. Mô hình máy khách và máy chủ",
+      "page": "50",
+      "target": {
+        "i": 642,
+        "text": "2.1.1. Mô hình máy khách và máy chủ"
+      }
+    },
+    {
+      "anchor": "_heading=h.v1jwsfjwiscz",
+      "text": "2.1.2. HTTP, API và dữ liệu JSON50",
+      "label": "2.1.2. HTTP, API và dữ liệu JSON",
+      "page": "50",
+      "target": {
+        "i": 655,
+        "text": "2.1.2. HTTP, API và dữ liệu JSON"
+      }
+    },
+    {
+      "anchor": "_heading=h.hfg8imy6cb1r",
+      "text": "2.2. Ngôn ngữ lập trình TypeScript51",
+      "label": "2.2. Ngôn ngữ lập trình TypeScript",
+      "page": "51",
+      "target": {
+        "i": 668,
+        "text": "2.2. Ngôn ngữ lập trình TypeScript"
+      }
+    },
+    {
+      "anchor": "_heading=h.nslgc74vl2t0",
+      "text": "2.3. Các công nghệ xây dựng giao diện51",
+      "label": "2.3. Các công nghệ xây dựng giao diện",
+      "page": "51",
+      "target": {
+        "i": 674,
+        "text": "2.3. Các công nghệ xây dựng giao diện"
+      }
+    },
+    {
+      "anchor": "_heading=h.v377l4l2s8t5",
+      "text": "2.3.1. Vue 351",
+      "label": "2.3.1. Vue 3",
+      "page": "51",
+      "target": {
+        "i": 678,
+        "text": "2.3.1. Vue 3"
+      }
+    },
+    {
+      "anchor": "_heading=h.cc2vljqaxfb4",
+      "text": "2.3.2. Vue Router52",
+      "label": "2.3.2. Vue Router",
+      "page": "52",
+      "target": {
+        "i": 684,
+        "text": "2.3.2. Vue Router"
+      }
+    },
+    {
+      "anchor": "_heading=h.gpop2ixunyn",
+      "text": "2.3.3. Pinia52",
+      "label": "2.3.3. Pinia",
+      "page": "52",
+      "target": {
+        "i": 690,
+        "text": "2.3.3. Pinia"
+      }
+    },
+    {
+      "anchor": "_heading=h.kp4za2h8y0n",
+      "text": "2.3.4. Vuetify và Tailwind CSS52",
+      "label": "2.3.4. Vuetify và Tailwind CSS",
+      "page": "52",
+      "target": {
+        "i": 696,
+        "text": "2.3.4. Vuetify và Tailwind CSS"
+      }
+    },
+    {
+      "anchor": "_heading=h.c10hemab186h",
+      "text": "2.3.5. Vite53",
+      "label": "2.3.5. Vite",
+      "page": "53",
+      "target": {
+        "i": 702,
+        "text": "2.3.5. Vite"
+      }
+    },
+    {
+      "anchor": "_heading=h.gwiu6w9mq620",
+      "text": "2.3.6. Axios53",
+      "label": "2.3.6. Axios",
+      "page": "53",
+      "target": {
+        "i": 708,
+        "text": "2.3.6. Axios"
+      }
+    },
+    {
+      "anchor": "_heading=h.v9zo9m5otu58",
+      "text": "2.4. Các công nghệ xây dựng máy chủ53",
+      "label": "2.4. Các công nghệ xây dựng máy chủ",
+      "page": "53",
+      "target": {
+        "i": 714,
+        "text": "2.4. Các công nghệ xây dựng máy chủ"
+      }
+    },
+    {
+      "anchor": "_heading=h.yev6htjiisii",
+      "text": "2.4.1. Node.js53",
+      "label": "2.4.1. Node.js",
+      "page": "53",
+      "target": {
+        "i": 718,
+        "text": "2.4.1. Node.js"
+      }
+    },
+    {
+      "anchor": "_heading=h.g1nzpv3duv6w",
+      "text": "2.4.2. NestJS và cách tổ chức chương trình53",
+      "label": "2.4.2. NestJS và cách tổ chức chương trình",
+      "page": "53",
+      "target": {
+        "i": 724,
+        "text": "2.4.2. NestJS và cách tổ chức chương trình"
+      }
+    },
+    {
+      "anchor": "_heading=h.az6e9fxs2ynp",
+      "text": "2.4.3. Kiểm tra đầu vào và xử lý phản hồi54",
+      "label": "2.4.3. Kiểm tra đầu vào và xử lý phản hồi",
+      "page": "54",
+      "target": {
+        "i": 730,
+        "text": "2.4.3. Kiểm tra đầu vào và xử lý phản hồi"
+      }
+    },
+    {
+      "anchor": "_heading=h.g4867qlm1ybb",
+      "text": "2.5. Cơ sở dữ liệu MongoDB và thư viện Mongoose54",
+      "label": "2.5. Cơ sở dữ liệu MongoDB và thư viện Mongoose",
+      "page": "54",
+      "target": {
+        "i": 736,
+        "text": "2.5. Cơ sở dữ liệu MongoDB và thư viện Mongoose"
+      }
+    },
+    {
+      "anchor": "_heading=h.flrpl5mv5sjh",
+      "text": "2.5.1 Mô hình dữ liệu MongoDB54",
+      "label": "2.5.1 Mô hình dữ liệu MongoDB",
+      "page": "54",
+      "target": {
+        "i": 740,
+        "text": "2.5.1 Mô hình dữ liệu MongoDB"
+      }
+    },
+    {
+      "anchor": "_heading=h.ompcdj4pbng",
+      "text": "2.5.2. Schema, model và chỉ mục trong Mongoose54",
+      "label": "2.5.2. Schema, model và chỉ mục trong Mongoose",
+      "page": "54",
+      "target": {
+        "i": 746,
+        "text": "2.5.2. Schema, model và chỉ mục trong Mongoose"
+      }
+    },
+    {
+      "anchor": "_heading=h.kg4a0j68x02d",
+      "text": "2.6. Xác thực và kiểm soát quyền truy cập55",
+      "label": "2.6. Xác thực và kiểm soát quyền truy cập",
+      "page": "55",
+      "target": {
+        "i": 753,
+        "text": "2.6. Xác thực và kiểm soát quyền truy cập"
+      }
+    },
+    {
+      "anchor": "_heading=h.aapkrf549jgp",
+      "text": "2.6.1. Xác thực bằng JWT và duy trì phiên đăng nhập55",
+      "label": "2.6.1. Xác thực bằng JWT và duy trì phiên đăng nhập",
+      "page": "55",
+      "target": {
+        "i": 757,
+        "text": "2.6.1. Xác thực bằng JWT và duy trì phiên đăng nhập"
+      }
+    },
+    {
+      "anchor": "_heading=h.829df536uec",
+      "text": "2.6.2. Băm mật khẩu bằng Argon2 và xác minh OTP55",
+      "label": "2.6.2. Băm mật khẩu bằng Argon2 và xác minh OTP",
+      "page": "55",
+      "target": {
+        "i": 765,
+        "text": "2.6.2. Băm mật khẩu bằng Argon2 và xác minh OTP"
+      }
+    },
+    {
+      "anchor": "_heading=h.fi2xjypeaw4m",
+      "text": "2.6.3. Phân quyền và các biện pháp hỗ trợ56",
+      "label": "2.6.3. Phân quyền và các biện pháp hỗ trợ",
+      "page": "56",
+      "target": {
+        "i": 772,
+        "text": "2.6.3. Phân quyền và các biện pháp hỗ trợ"
+      }
+    },
+    {
+      "anchor": "_heading=h.jfns1dhb9t1x",
+      "text": "2.7. Gửi email bằng Nodemailer và SMTP56",
+      "label": "2.7. Gửi email bằng Nodemailer và SMTP",
+      "page": "56",
+      "target": {
+        "i": 778,
+        "text": "2.7. Gửi email bằng Nodemailer và SMTP"
+      }
+    },
+    {
+      "anchor": "_heading=h.v9yd7fs4dt1r",
+      "text": "2.8. Thanh toán qua payOS và mã QR chuyển khoản56",
+      "label": "2.8. Thanh toán qua payOS và mã QR chuyển khoản",
+      "page": "56",
+      "target": {
+        "i": 784,
+        "text": "2.8. Thanh toán qua payOS và mã QR chuyển khoản"
+      }
+    },
+    {
+      "anchor": "_heading=h.nuta9qwgerij",
+      "text": "2.8.1. Liên kết thanh toán và mã QR56",
+      "label": "2.8.1. Liên kết thanh toán và mã QR",
+      "page": "56",
+      "target": {
+        "i": 788,
+        "text": "2.8.1. Liên kết thanh toán và mã QR"
+      }
+    },
+    {
+      "anchor": "_heading=h.2hyt11cf4te8",
+      "text": "2.8.2. Webhook và kiểm tra dữ liệu giao dịch57",
+      "label": "2.8.2. Webhook và kiểm tra dữ liệu giao dịch",
+      "page": "57",
+      "target": {
+        "i": 794,
+        "text": "2.8.2. Webhook và kiểm tra dữ liệu giao dịch"
+      }
+    },
+    {
+      "anchor": "_heading=h.wk2s7njljquh",
+      "text": "2.9. Công cụ kiểm thử và tài liệu API57",
+      "label": "2.9. Công cụ kiểm thử và tài liệu API",
+      "page": "57",
+      "target": {
+        "i": 801,
+        "text": "2.9. Công cụ kiểm thử và tài liệu API"
+      }
+    },
+    {
+      "anchor": "_heading=h.izlc2kik71ny",
+      "text": "2.9.1. Kiểm thử bằng Vitest57",
+      "label": "2.9.1. Kiểm thử bằng Vitest",
+      "page": "57",
+      "target": {
+        "i": 805,
+        "text": "2.9.1. Kiểm thử bằng Vitest"
+      }
+    },
+    {
+      "anchor": "_heading=h.ytsdq3147dp8",
+      "text": "2.9.2. Tài liệu API bằng OpenAPI và Swagger57",
+      "label": "2.9.2. Tài liệu API bằng OpenAPI và Swagger",
+      "page": "57",
+      "target": {
+        "i": 811,
+        "text": "2.9.2. Tài liệu API bằng OpenAPI và Swagger"
+      }
+    },
+    {
+      "anchor": "_heading=h.9ytmgrjg4slm",
+      "text": "2.10. Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng58",
+      "label": "2.10. Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng",
+      "page": "58",
+      "target": {
+        "i": 817,
+        "text": "2.10. Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng"
+      }
+    },
+    {
+      "anchor": "_heading=h.ipwhpd7kq5q1",
+      "text": "2.10.1. Chính sách giảm giá58",
+      "label": "2.10.1. Chính sách giảm giá",
+      "page": "58",
+      "target": {
+        "i": 821,
+        "text": "2.10.1. Chính sách giảm giá"
+      }
+    },
+    {
+      "anchor": "_heading=h.g6tci9m283x6",
+      "text": "2.10.2. Giữ lượt và xử lý lặp58",
+      "label": "2.10.2. Giữ lượt và xử lý lặp",
+      "page": "58",
+      "target": {
+        "i": 827,
+        "text": "2.10.2. Giữ lượt và xử lý lặp"
+      }
+    },
+    {
+      "anchor": "_heading=h.m8jjd0qonkfr",
+      "text": "2.10.3. Xóa mềm và bảo toàn lịch sử59",
+      "label": "2.10.3. Xóa mềm và bảo toàn lịch sử",
+      "page": "59",
+      "target": {
+        "i": 838,
+        "text": "2.10.3. Xóa mềm và bảo toàn lịch sử"
+      }
+    },
+    {
+      "anchor": "_heading=h.harzufpfa29",
+      "text": "2.11. Cơ sở xây dựng chatbot tra cứu có kiểm soát59",
+      "label": "2.11. Cơ sở xây dựng chatbot tra cứu có kiểm soát",
+      "page": "59",
+      "target": {
+        "i": 843,
+        "text": "2.11. Cơ sở xây dựng chatbot tra cứu có kiểm soát"
+      }
+    },
+    {
+      "anchor": "_heading=h.uw7o7fvwe7j",
+      "text": "2.11.1. Mô hình ngôn ngữ và truy xuất nguồn dữ liệu59",
+      "label": "2.11.1. Mô hình ngôn ngữ và truy xuất nguồn dữ liệu",
+      "page": "59",
+      "target": {
+        "i": 847,
+        "text": "2.11.1. Mô hình ngôn ngữ và truy xuất nguồn dữ liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.pe9cb2kps080",
+      "text": "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc59",
+      "label": "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc",
+      "page": "59",
+      "target": {
+        "i": 854,
+        "text": "2.11.2. LangChain, LangGraph và dữ liệu có cấu trúc"
+      }
+    },
+    {
+      "anchor": "_heading=h.ailkntxwoavi",
+      "text": "2.11.3. Truyền phản hồi bằng Server-Sent Events60",
+      "label": "2.11.3. Truyền phản hồi bằng Server-Sent Events",
+      "page": "60",
+      "target": {
+        "i": 861,
+        "text": "2.11.3. Truyền phản hồi bằng Server-Sent Events"
+      }
+    },
+    {
+      "anchor": "_heading=h.8ydt438kwnci",
+      "text": "2.11.4. Phân quyền, bằng chứng và ngữ cảnh hội thoại60",
+      "label": "2.11.4. Phân quyền, bằng chứng và ngữ cảnh hội thoại",
+      "page": "60",
+      "target": {
+        "i": 868,
+        "text": "2.11.4. Phân quyền, bằng chứng và ngữ cảnh hội thoại"
+      }
+    },
+    {
+      "anchor": "_heading=h.7n03j2a9zwo0",
+      "text": "2.12 Tổng kết chương61",
+      "label": "2.12 Tổng kết chương",
+      "page": "61",
+      "target": {
+        "i": 875,
+        "text": "2.12 Tổng kết chương"
+      }
+    },
+    {
+      "anchor": "_heading=h.kf3cbj9zx86u",
+      "text": "CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP62",
+      "label": "CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP",
+      "page": "62",
+      "target": {
+        "i": 887,
+        "text": "CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP"
+      }
+    },
+    {
+      "anchor": "_heading=h.56chnwsci97c",
+      "text": "3.1. Kiến trúc tổng quan của hệ thống62",
+      "label": "3.1. Kiến trúc tổng quan của hệ thống",
+      "page": "62",
+      "target": {
+        "i": 892,
+        "text": "3.1. Kiến trúc tổng quan của hệ thống"
+      }
+    },
+    {
+      "anchor": "_heading=h.8c5r88j3dzte",
+      "text": "3.1.1. Các thành phần và sự liên kết62",
+      "label": "3.1.1. Các thành phần và sự liên kết",
+      "page": "62",
+      "target": {
+        "i": 896,
+        "text": "3.1.1. Các thành phần và sự liên kết"
+      }
+    },
+    {
+      "anchor": "_heading=h.38hkw7hq65b5",
+      "text": "3.1.2. Tổ chức mã nguồn63",
+      "label": "3.1.2. Tổ chức mã nguồn",
+      "page": "63",
+      "target": {
+        "i": 909,
+        "text": "3.1.2. Tổ chức mã nguồn"
+      }
+    },
+    {
+      "anchor": "_heading=h.5gz2zt7w49ox",
+      "text": "3.2. Cài đặt các thành phần hệ thống63",
+      "label": "3.2. Cài đặt các thành phần hệ thống",
+      "page": "63",
+      "target": {
+        "i": 921,
+        "text": "3.2. Cài đặt các thành phần hệ thống"
+      }
+    },
+    {
+      "anchor": "_heading=h.tnfn14nhwt5i",
+      "text": "3.2.1. Giao diện web và quản lý trạng thái64",
+      "label": "3.2.1. Giao diện web và quản lý trạng thái",
+      "page": "64",
+      "target": {
+        "i": 932,
+        "text": "3.2.1. Giao diện web và quản lý trạng thái"
+      }
+    },
+    {
+      "anchor": "_heading=h.paq8pf984a02",
+      "text": "3.2.2. Máy chủ nghiệp vụ và kiểm soát truy cập64",
+      "label": "3.2.2. Máy chủ nghiệp vụ và kiểm soát truy cập",
+      "page": "64",
+      "target": {
+        "i": 938,
+        "text": "3.2.2. Máy chủ nghiệp vụ và kiểm soát truy cập"
+      }
+    },
+    {
+      "anchor": "_heading=h.32fb57xhr3f",
+      "text": "3.2.3. Truy cập dữ liệu và lưu trữ học liệu65",
+      "label": "3.2.3. Truy cập dữ liệu và lưu trữ học liệu",
+      "page": "65",
+      "target": {
+        "i": 943,
+        "text": "3.2.3. Truy cập dữ liệu và lưu trữ học liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.xarod9udw3f7",
+      "text": "3.2.4. Tích hợp email65",
+      "label": "3.2.4. Tích hợp email",
+      "page": "65",
+      "target": {
+        "i": 949,
+        "text": "3.2.4. Tích hợp email"
+      }
+    },
+    {
+      "anchor": "_heading=h.mi9ut4d49wl4",
+      "text": "3.2.5. Tính giá thanh toán và áp dụng mã giảm giá65",
+      "label": "3.2.5. Tính giá thanh toán và áp dụng mã giảm giá",
+      "page": "65",
+      "target": {
+        "i": 954,
+        "text": "3.2.5. Tính giá thanh toán và áp dụng mã giảm giá"
+      }
+    },
+    {
+      "anchor": "_heading=h.q7neqmhnf1xz",
+      "text": "3.2.6. Chatbot và cơ chế tra cứu dữ liệu66",
+      "label": "3.2.6. Chatbot và cơ chế tra cứu dữ liệu",
+      "page": "66",
+      "target": {
+        "i": 962,
+        "text": "3.2.6. Chatbot và cơ chế tra cứu dữ liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.kg2igj781kr6",
+      "text": "3.3. Thiết kế lớp và cơ sở dữ liệu67",
+      "label": "3.3. Thiết kế lớp và cơ sở dữ liệu",
+      "page": "67",
+      "target": {
+        "i": 972,
+        "text": "3.3. Thiết kế lớp và cơ sở dữ liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.b4rdycouxj7l",
+      "text": "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu67",
+      "label": "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu",
+      "page": "67",
+      "target": {
+        "i": 976,
+        "text": "3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.cmomuznmarfp",
+      "text": "3.3.2. Bảng users67",
+      "label": "3.3.2. Bảng users",
+      "page": "67",
+      "target": {
+        "i": 985,
+        "text": "3.3.2. Bảng users"
+      }
+    },
+    {
+      "anchor": "_heading=h.1py1fbd89j7m",
+      "text": "3.3.3. Bảng otps68",
+      "label": "3.3.3. Bảng otps",
+      "page": "68",
+      "target": {
+        "i": 995,
+        "text": "3.3.3. Bảng otps"
+      }
+    },
+    {
+      "anchor": "_heading=h.q6ihgu51olr2",
+      "text": "3.3.4. Bảng refreshtokens68",
+      "label": "3.3.4. Bảng refreshtokens",
+      "page": "68",
+      "target": {
+        "i": 1005,
+        "text": "3.3.4. Bảng refreshtokens"
+      }
+    },
+    {
+      "anchor": "_heading=h.ea0htf49b1lk",
+      "text": "3.3.5. Bảng categories69",
+      "label": "3.3.5. Bảng categories",
+      "page": "69",
+      "target": {
+        "i": 1015,
+        "text": "3.3.5. Bảng categories"
+      }
+    },
+    {
+      "anchor": "_heading=h.2r664ut81hhk",
+      "text": "3.3.6. Bảng courses69",
+      "label": "3.3.6. Bảng courses",
+      "page": "69",
+      "target": {
+        "i": 1025,
+        "text": "3.3.6. Bảng courses"
+      }
+    },
+    {
+      "anchor": "_heading=h.qcfiyjswaixz",
+      "text": "3.3.7. Bảng chapters70",
+      "label": "3.3.7. Bảng chapters",
+      "page": "70",
+      "target": {
+        "i": 1035,
+        "text": "3.3.7. Bảng chapters"
+      }
+    },
+    {
+      "anchor": "_heading=h.zell6h9p1x7h",
+      "text": "3.3.8. Bảng lessons70",
+      "label": "3.3.8. Bảng lessons",
+      "page": "70",
+      "target": {
+        "i": 1045,
+        "text": "3.3.8. Bảng lessons"
+      }
+    },
+    {
+      "anchor": "_heading=h.l6q7esuk0hgp",
+      "text": "3.3.9. Bảng quizQuestions71",
+      "label": "3.3.9. Bảng quizQuestions",
+      "page": "71",
+      "target": {
+        "i": 1055,
+        "text": "3.3.9. Bảng quizQuestions"
+      }
+    },
+    {
+      "anchor": "_heading=h.20rmr7ho7flj",
+      "text": "3.3.10. Bảng enrollments71",
+      "label": "3.3.10. Bảng enrollments",
+      "page": "71",
+      "target": {
+        "i": 1065,
+        "text": "3.3.10. Bảng enrollments"
+      }
+    },
+    {
+      "anchor": "_heading=h.2edcdaf7w4b9",
+      "text": "3.3.11. Bảng lesson_progresses71",
+      "label": "3.3.11. Bảng lesson_progresses",
+      "page": "71",
+      "target": {
+        "i": 1075,
+        "text": "3.3.11. Bảng lesson_progresses"
+      }
+    },
+    {
+      "anchor": "_heading=h.d6zzzfncmx2g",
+      "text": "3.3.12. Bảng quiz_attempts72",
+      "label": "3.3.12. Bảng quiz_attempts",
+      "page": "72",
+      "target": {
+        "i": 1085,
+        "text": "3.3.12. Bảng quiz_attempts"
+      }
+    },
+    {
+      "anchor": "_heading=h.yar6qfvztu8i",
+      "text": "3.3.13. Bảng certificates72",
+      "label": "3.3.13. Bảng certificates",
+      "page": "72",
+      "target": {
+        "i": 1095,
+        "text": "3.3.13. Bảng certificates"
+      }
+    },
+    {
+      "anchor": "_heading=h.gkuvr3w0ultr",
+      "text": "3.3.14. Bảng orders73",
+      "label": "3.3.14. Bảng orders",
+      "page": "73",
+      "target": {
+        "i": 1105,
+        "text": "3.3.14. Bảng orders"
+      }
+    },
+    {
+      "anchor": "_heading=h.xv7ylwmjkffg",
+      "text": "3.3.15. Bảng payment_transactions74",
+      "label": "3.3.15. Bảng payment_transactions",
+      "page": "74",
+      "target": {
+        "i": 1115,
+        "text": "3.3.15. Bảng payment_transactions"
+      }
+    },
+    {
+      "anchor": "_heading=h.iq2c43xscb9d",
+      "text": "3.3.16. Bảng lesson_comments75",
+      "label": "3.3.16. Bảng lesson_comments",
+      "page": "75",
+      "target": {
+        "i": 1125,
+        "text": "3.3.16. Bảng lesson_comments"
+      }
+    },
+    {
+      "anchor": "_heading=h.rz329gqq1y16",
+      "text": "3.3.17. Bảng course_reviews75",
+      "label": "3.3.17. Bảng course_reviews",
+      "page": "75",
+      "target": {
+        "i": 1135,
+        "text": "3.3.17. Bảng course_reviews"
+      }
+    },
+    {
+      "anchor": "_heading=h.sr0rhn2a41l5",
+      "text": "3.3.18. Bảng reports76",
+      "label": "3.3.18. Bảng reports",
+      "page": "76",
+      "target": {
+        "i": 1145,
+        "text": "3.3.18. Bảng reports"
+      }
+    },
+    {
+      "anchor": "_heading=h.h3uxi4ek39hh",
+      "text": "3.3.19. Bảng notifications77",
+      "label": "3.3.19. Bảng notifications",
+      "page": "77",
+      "target": {
+        "i": 1155,
+        "text": "3.3.19. Bảng notifications"
+      }
+    },
+    {
+      "anchor": "_heading=h.23z4a5xuw8l6",
+      "text": "3.3.20. Bảng coupon_campaigns77",
+      "label": "3.3.20. Bảng coupon_campaigns",
+      "page": "77",
+      "target": {
+        "i": 1165,
+        "text": "3.3.20. Bảng coupon_campaigns"
+      }
+    },
+    {
+      "anchor": "_heading=h.ttex3t93ypsr",
+      "text": "3.3.21. Bảng coupon_codes78",
+      "label": "3.3.21. Bảng coupon_codes",
+      "page": "78",
+      "target": {
+        "i": 1175,
+        "text": "3.3.21. Bảng coupon_codes"
+      }
+    },
+    {
+      "anchor": "_heading=h.7vemxaau0ndi",
+      "text": "3.3.22. Bảng coupon_redemptions79",
+      "label": "3.3.22. Bảng coupon_redemptions",
+      "page": "79",
+      "target": {
+        "i": 1185,
+        "text": "3.3.22. Bảng coupon_redemptions"
+      }
+    },
+    {
+      "anchor": "_heading=h.c8axz5mk61c6",
+      "text": "3.3.23. Bảng chat_contexts79",
+      "label": "3.3.23. Bảng chat_contexts",
+      "page": "79",
+      "target": {
+        "i": 1195,
+        "text": "3.3.23. Bảng chat_contexts"
+      }
+    },
+    {
+      "anchor": "_heading=h.lbt9jeok2m7d",
+      "text": "3.4. Các luồng xử lý chính81",
+      "label": "3.4. Các luồng xử lý chính",
+      "page": "81",
+      "target": {
+        "i": 1206,
+        "text": "3.4. Các luồng xử lý chính"
+      }
+    },
+    {
+      "anchor": "_heading=h.tiv9ee9a48cs",
+      "text": "3.4.1. Đăng ký tài khoản và xác minh email81",
+      "label": "3.4.1. Đăng ký tài khoản và xác minh email",
+      "page": "81",
+      "target": {
+        "i": 1218,
+        "text": "3.4.1. Đăng ký tài khoản và xác minh email"
+      }
+    },
+    {
+      "anchor": "_heading=h.vuzxvln8kolc",
+      "text": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập83",
+      "label": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập",
+      "page": "83",
+      "target": {
+        "i": 1238,
+        "text": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập"
+      }
+    },
+    {
+      "anchor": "_heading=h.pm0psh7w7e4q",
+      "text": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí86",
+      "label": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+      "page": "86",
+      "target": {
+        "i": 1271,
+        "text": "3.4.4. Tra cứu khóa học và đăng ký học miễn phí"
+      }
+    },
+    {
+      "anchor": "_heading=h.81uqxbzc570f",
+      "text": "3.4.4. Biên soạn, xét duyệt và công bố khóa học88",
+      "label": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+      "page": "88",
+      "target": {
+        "i": 1297,
+        "text": "3.4.5. Biên soạn, xét duyệt và công bố khóa học"
+      }
+    },
+    {
+      "anchor": "_heading=h.u22rezy0z6l6",
+      "text": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã92",
+      "label": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã",
+      "page": "92",
+      "target": {
+        "i": 1332,
+        "text": "3.4.6. Mua khóa Pro và thanh toán có áp dụng mã"
+      }
+    },
+    {
+      "anchor": "_heading=h.arg9y54uv46f",
+      "text": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ95",
+      "label": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+      "page": "95",
+      "target": {
+        "i": 1355,
+        "text": "3.4.7. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ"
+      }
+    },
+    {
+      "anchor": "_heading=h.27bvzmklqkal",
+      "text": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm99",
+      "label": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm",
+      "page": "99",
+      "target": {
+        "i": 1384,
+        "text": "3.4.8. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm"
+      }
+    },
+    {
+      "anchor": "_heading=h.gi4hlm6q6oxo",
+      "text": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá102",
+      "label": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá",
+      "page": "102",
+      "target": {
+        "i": 1405,
+        "text": "3.4.9. Quản lý chương trình, phát hành và giữ lượt mã giảm giá"
+      }
+    },
+    {
+      "anchor": "_heading=h.w23rq1rddb35",
+      "text": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn104",
+      "label": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn",
+      "page": "104",
+      "target": {
+        "i": 1431,
+        "text": "3.4.10. Tra cứu bằng chatbot và kiểm chứng nguồn"
+      }
+    },
+    {
+      "anchor": "_heading=h.436lkx5bhh6j",
+      "text": "3.4.10. Tải học liệu và các API phối hợp107",
+      "label": "3.4.10. Tải học liệu và các API phối hợp",
+      "page": "107",
+      "target": {
+        "i": 1459,
+        "text": "3.4.11. Tải học liệu và các API phối hợp"
+      }
+    },
+    {
+      "anchor": "NC3_password_flows",
+      "text": "3.4.11. Khôi phục và thay đổi mật khẩu108",
+      "label": "3.4.11. Khôi phục và thay đổi mật khẩu",
+      "page": "108",
+      "target": {
+        "i": 1256,
+        "text": "3.4.3. Khôi phục và thay đổi mật khẩu"
+      }
+    },
+    {
+      "anchor": "_heading=h.idbkmx4zcloe",
+      "text": "3.5. Cấu hình và chạy hệ thống111",
+      "label": "3.5. Cấu hình và chạy hệ thống",
+      "page": "111",
+      "target": {
+        "i": 1475,
+        "text": "3.5. Cấu hình và chạy hệ thống"
+      }
+    },
+    {
+      "anchor": "_heading=h.fye4no1lfvzq",
+      "text": "3.5.1. Cấu hình môi trường111",
+      "label": "3.5.1. Cấu hình môi trường",
+      "page": "111",
+      "target": {
+        "i": 1479,
+        "text": "3.5.1. Cấu hình môi trường"
+      }
+    },
+    {
+      "anchor": "_heading=h.zftqf5jc7vxy",
+      "text": "3.5.2. Chạy chương trình trong môi trường phát triển112",
+      "label": "3.5.2. Chạy chương trình trong môi trường phát triển",
+      "page": "112",
+      "target": {
+        "i": 1491,
+        "text": "3.5.2. Chạy chương trình trong môi trường phát triển"
+      }
+    },
+    {
+      "anchor": "_heading=h.1onk04t8o7mt",
+      "text": "3.5.3. Phân phối bản dựng và kết nối dịch vụ112",
+      "label": "3.5.3. Phân phối bản dựng và kết nối dịch vụ",
+      "page": "112",
+      "target": {
+        "i": 1498,
+        "text": "3.5.3. Phân phối bản dựng và kết nối dịch vụ"
+      }
+    },
+    {
+      "anchor": "_heading=h.tmylrimnbzq8",
+      "text": "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ113",
+      "label": "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ",
+      "page": "113",
+      "target": {
+        "i": 1504,
+        "text": "CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ"
+      }
+    },
+    {
+      "anchor": "_heading=h.8ou0wau5mywy",
+      "text": "4.1. Giới thiệu113",
+      "label": "4.1. Giới thiệu",
+      "page": "113",
+      "target": {
+        "i": 1508,
+        "text": "4.1. Giới thiệu"
+      }
+    },
+    {
+      "anchor": "_heading=h.8oifn2uiuafq",
+      "text": "4.1.1. Mục tiêu kiểm thử113",
+      "label": "4.1.1. Mục tiêu kiểm thử",
+      "page": "113",
+      "target": {
+        "i": 1512,
+        "text": "4.1.1. Mục tiêu kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.oqc5n38kikzv",
+      "text": "4.1.2. Phạm vi kiểm thử113",
+      "label": "4.1.2. Phạm vi kiểm thử",
+      "page": "113",
+      "target": {
+        "i": 1521,
+        "text": "4.1.2. Phạm vi kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.69ou2845gr0l",
+      "text": "4.2. Chi tiết kế hoạch kiểm thử113",
+      "label": "4.2. Chi tiết kế hoạch kiểm thử",
+      "page": "113",
+      "target": {
+        "i": 1526,
+        "text": "4.2. Chi tiết kế hoạch kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.fdhnlugajuts",
+      "text": "4.2.1. Các chức năng được kiểm thử113",
+      "label": "4.2.1. Các chức năng được kiểm thử",
+      "page": "113",
+      "target": {
+        "i": 1530,
+        "text": "4.2.1. Các chức năng được kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.ft3j6i1iokaq",
+      "text": "4.2.2. Cách tiếp cận114",
+      "label": "4.2.2. Cách tiếp cận",
+      "page": "114",
+      "target": {
+        "i": 1552,
+        "text": "4.2.2. Cách tiếp cận"
+      }
+    },
+    {
+      "anchor": "_heading=h.fvsu64e6dwok",
+      "text": "4.2.3. Tiêu chí kiểm thử thành công / thất bại115",
+      "label": "4.2.3. Tiêu chí kiểm thử thành công / thất bại",
+      "page": "115",
+      "target": {
+        "i": 1566,
+        "text": "4.2.3. Tiêu chí kiểm thử thành công / thất bại"
+      }
+    },
+    {
+      "anchor": "_heading=h.jkecyytd5j5u",
+      "text": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại116",
+      "label": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại",
+      "page": "116",
+      "target": {
+        "i": 1575,
+        "text": "4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại"
+      }
+    },
+    {
+      "anchor": "_heading=h.n994plc2gtxl",
+      "text": "4.2.5. Sản phẩm bàn giao của kiểm thử116",
+      "label": "4.2.5. Sản phẩm bàn giao của kiểm thử",
+      "page": "116",
+      "target": {
+        "i": 1581,
+        "text": "4.2.5. Sản phẩm bàn giao của kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.tlzls922cxrs",
+      "text": "4.2.6. Môi trường kiểm thử116",
+      "label": "4.2.6. Môi trường kiểm thử",
+      "page": "116",
+      "target": {
+        "i": 1589,
+        "text": "4.2.6. Môi trường kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.qugblks61vmc",
+      "text": "4.2.7. Tài nguyên117",
+      "label": "4.2.7. Tài nguyên",
+      "page": "117",
+      "target": {
+        "i": 1602,
+        "text": "4.2.7. Tài nguyên"
+      }
+    },
+    {
+      "anchor": "_heading=h.7qpn1uetekvm",
+      "text": "4.2.8. Các rủi ro117",
+      "label": "4.2.8. Các rủi ro",
+      "page": "117",
+      "target": {
+        "i": 1614,
+        "text": "4.2.8. Các rủi ro"
+      }
+    },
+    {
+      "anchor": "_heading=h.5p23hqbodbvb",
+      "text": "4.3. Kịch bản kiểm thử118",
+      "label": "4.3. Kịch bản kiểm thử",
+      "page": "118",
+      "target": {
+        "i": 1624,
+        "text": "4.3. Kịch bản kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.iowh2uq2dobu",
+      "text": "4.4. Các trường hợp kiểm thử119",
+      "label": "4.4. Các trường hợp kiểm thử",
+      "page": "119",
+      "target": {
+        "i": 1635,
+        "text": "4.4. Các trường hợp kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.qxuvgma586kk",
+      "text": "4.5. Đánh giá kết quả kiểm thử129",
+      "label": "4.5. Đánh giá kết quả kiểm thử",
+      "page": "129",
+      "target": {
+        "i": 1648,
+        "text": "4.5. Đánh giá kết quả kiểm thử"
+      }
+    },
+    {
+      "anchor": "_heading=h.qlnhlncrv8oz",
+      "text": "PHẦN III. KẾT LUẬN131",
+      "label": "PHẦN III. KẾT LUẬN",
+      "page": "131",
+      "target": {
+        "i": 1665,
+        "text": "PHẦN III. KẾT LUẬN"
+      }
+    },
+    {
+      "anchor": "_heading=h.3qm0uyo8ka4b",
+      "text": "1. Kết quả đạt được131",
+      "label": "1. Kết quả đạt được",
+      "page": "131",
+      "target": {
+        "i": 1669,
+        "text": "1. Kết quả đạt được"
+      }
+    },
+    {
+      "anchor": "_heading=h.4jvoab7p16vq",
+      "text": "1.1. Về nghiên cứu, phân tích và thiết kế131",
+      "label": "1.1. Về nghiên cứu, phân tích và thiết kế",
+      "page": "131",
+      "target": {
+        "i": 1672,
+        "text": "1.1. Về nghiên cứu, phân tích và thiết kế"
+      }
+    },
+    {
+      "anchor": "_heading=h.scdz9ogpbapo",
+      "text": "1.2. Về hệ thống và mức độ đáp ứng yêu cầu131",
+      "label": "1.2. Về hệ thống và mức độ đáp ứng yêu cầu",
+      "page": "131",
+      "target": {
+        "i": 1677,
+        "text": "1.2. Về hệ thống và mức độ đáp ứng yêu cầu"
+      }
+    },
+    {
+      "anchor": "_heading=h.ih2pad1e7vzg",
+      "text": "2. Hạn chế131",
+      "label": "2. Hạn chế",
+      "page": "131",
+      "target": {
+        "i": 1682,
+        "text": "2. Hạn chế"
+      }
+    },
+    {
+      "anchor": "_heading=h.q542yeoy2977",
+      "text": "3. Hướng phát triển132",
+      "label": "3. Hướng phát triển",
+      "page": "132",
+      "target": {
+        "i": 1689,
+        "text": "3. Hướng phát triển"
+      }
+    },
+    {
+      "anchor": "_heading=h.nd31pv7mdd2j",
+      "text": "TÀI LIỆU THAM KHẢO134",
+      "label": "TÀI LIỆU THAM KHẢO",
+      "page": "134",
+      "target": {
+        "i": 1698,
+        "text": "TÀI LIỆU THAM KHẢO"
+      }
+    },
+    {
+      "anchor": "_heading=h.sc4n72v9otpc",
+      "text": "PHỤ LỤC135",
+      "label": "PHỤ LỤC",
+      "page": "135",
+      "target": {
+        "i": 1717,
+        "text": "PHỤ LỤC"
+      }
+    },
+    {
+      "anchor": "_heading=h.847znustnlsq",
+      "text": "1. Yêu cầu môi trường135",
+      "label": "1. Yêu cầu môi trường",
+      "page": "135",
+      "target": {
+        "i": 1722,
+        "text": "1. Yêu cầu môi trường"
+      }
+    },
+    {
+      "anchor": "_heading=h.ye77nkipiqjb",
+      "text": "2. Hướng dẫn sử dụng cơ bản136",
+      "label": "2. Hướng dẫn sử dụng cơ bản",
+      "page": "136",
+      "target": {
+        "i": 1731,
+        "text": "2. Hướng dẫn sử dụng cơ bản"
+      }
+    },
+    {
+      "anchor": "_heading=h.zdddjdo21cey",
+      "text": "2.1. Đối với học viên136",
+      "label": "2.1. Đối với học viên",
+      "page": "136",
+      "target": {
+        "i": 1734,
+        "text": "2.1. Đối với học viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.h6lt5hkzvtf0",
+      "text": "2.2. Đối với giảng viên136",
+      "label": "2.2. Đối với giảng viên",
+      "page": "136",
+      "target": {
+        "i": 1743,
+        "text": "2.2. Đối với giảng viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.p62hns4dpp0a",
+      "text": "2.3. Đối với quản trị viên137",
+      "label": "2.3. Đối với quản trị viên",
+      "page": "137",
+      "target": {
+        "i": 1750,
+        "text": "2.3. Đối với quản trị viên"
+      }
+    },
+    {
+      "anchor": "_heading=h.oj6uene7s506",
+      "text": "2.4. Sử dụng chatbot tra cứu137",
+      "label": "2.4. Sử dụng chatbot tra cứu",
+      "page": "137",
+      "target": null
+    },
+    {
+      "anchor": "_Toc247779769",
+      "text": "Bảng 1.1 Các tác nhân và phạm vi sử dụng9",
+      "label": "Bảng 1.1 Các tác nhân và phạm vi sử dụng",
+      "page": "9",
+      "target": {
+        "i": 201,
+        "text": "Bảng 1.1 Các tác nhân và phạm vi sử dụng"
+      }
+    },
+    {
+      "anchor": "_Toc247779770",
+      "text": "Bảng 1.2 Danh mục chức năng của NextCode16",
+      "label": "Bảng 1.2 Danh mục chức năng của NextCode",
+      "page": "16",
+      "target": {
+        "i": 261,
+        "text": "Bảng 1.2 Danh mục chức năng của NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779771",
+      "text": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email18",
+      "label": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email",
+      "page": "18",
+      "target": {
+        "i": 276,
+        "text": "Bảng 1.3 Đặc tả UC01 đăng ký tài khoản và xác thực email"
+      }
+    },
+    {
+      "anchor": "_Toc247779772",
+      "text": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất19",
+      "label": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất",
+      "page": "19",
+      "target": {
+        "i": 286,
+        "text": "Bảng 1.4 Đặc tả UC02 đăng nhập, duy trì phiên và đăng xuất"
+      }
+    },
+    {
+      "anchor": "_Toc247779773",
+      "text": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu20",
+      "label": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu",
+      "page": "20",
+      "target": {
+        "i": 296,
+        "text": "Bảng 1.5 Đặc tả UC03 khôi phục mật khẩu"
+      }
+    },
+    {
+      "anchor": "_Toc247779774",
+      "text": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân21",
+      "label": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân",
+      "page": "21",
+      "target": {
+        "i": 306,
+        "text": "Bảng 1.6 Đặc tả UC04 quản lý hồ sơ cá nhân"
+      }
+    },
+    {
+      "anchor": "_Toc247779775",
+      "text": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo22",
+      "label": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo",
+      "page": "22",
+      "target": {
+        "i": 316,
+        "text": "Bảng 1.7 Đặc tả UC05 xem và đánh dấu đã đọc thông báo"
+      }
+    },
+    {
+      "anchor": "_Toc247779776",
+      "text": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học23",
+      "label": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học",
+      "page": "23",
+      "target": {
+        "i": 326,
+        "text": "Bảng 1.8 Đặc tả UC06 tìm kiếm, lọc và xem chi tiết khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779777",
+      "text": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai24",
+      "label": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai",
+      "page": "24",
+      "target": {
+        "i": 336,
+        "text": "Bảng 1.9 Đặc tả UC07 tra cứu chứng chỉ công khai"
+      }
+    },
+    {
+      "anchor": "_Toc247779778",
+      "text": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí25",
+      "label": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí",
+      "page": "25",
+      "target": {
+        "i": 346,
+        "text": "Bảng 1.10 Đặc tả UC08 đăng ký khóa học miễn phí"
+      }
+    },
+    {
+      "anchor": "_Toc247779779",
+      "text": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán26",
+      "label": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán",
+      "page": "26",
+      "target": {
+        "i": 356,
+        "text": "Bảng 1.11 Đặc tả UC09 đặt mua khóa Pro và tạo yêu cầu thanh toán"
+      }
+    },
+    {
+      "anchor": "_Toc247779780",
+      "text": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân27",
+      "label": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân",
+      "page": "27",
+      "target": {
+        "i": 366,
+        "text": "Bảng 1.12 Đặc tả UC10 thanh toán và quản lý đơn hàng cá nhân"
+      }
+    },
+    {
+      "anchor": "_Toc247779781",
+      "text": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ28",
+      "label": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ",
+      "page": "28",
+      "target": {
+        "i": 376,
+        "text": "Bảng 1.13 Đặc tả UC11 học bài giảng và lưu tiến độ"
+      }
+    },
+    {
+      "anchor": "_Toc247779782",
+      "text": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài29",
+      "label": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài",
+      "page": "29",
+      "target": {
+        "i": 386,
+        "text": "Bảng 1.14 Đặc tả UC12 làm trắc nghiệm cuối bài"
+      }
+    },
+    {
+      "anchor": "_Toc247779783",
+      "text": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành30",
+      "label": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành",
+      "page": "30",
+      "target": {
+        "i": 396,
+        "text": "Bảng 1.15 Đặc tả UC13 nhận, xem và tải chứng chỉ hoàn thành"
+      }
+    },
+    {
+      "anchor": "_Toc247779784",
+      "text": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học31",
+      "label": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học",
+      "page": "31",
+      "target": {
+        "i": 406,
+        "text": "Bảng 1.16 Đặc tả UC14 đánh giá và nhận xét khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779785",
+      "text": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng32",
+      "label": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng",
+      "page": "32",
+      "target": {
+        "i": 416,
+        "text": "Bảng 1.17 Đặc tả UC15 thảo luận hỏi đáp tại bài giảng"
+      }
+    },
+    {
+      "anchor": "_Toc247779786",
+      "text": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm33",
+      "label": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm",
+      "page": "33",
+      "target": {
+        "i": 426,
+        "text": "Bảng 1.18 Đặc tả UC16 báo cáo bình luận hoặc đánh giá vi phạm"
+      }
+    },
+    {
+      "anchor": "_Toc247779787",
+      "text": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học34",
+      "label": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học",
+      "page": "34",
+      "target": {
+        "i": 436,
+        "text": "Bảng 1.19 Đặc tả UC17 tạo và quản lý thông tin khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779788",
+      "text": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm35",
+      "label": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm",
+      "page": "35",
+      "target": {
+        "i": 446,
+        "text": "Bảng 1.20 Đặc tả UC18 biên soạn chương, bài giảng và trắc nghiệm"
+      }
+    },
+    {
+      "anchor": "_Toc247779789",
+      "text": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học36",
+      "label": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học",
+      "page": "36",
+      "target": {
+        "i": 456,
+        "text": "Bảng 1.21 Đặc tả UC19 gửi duyệt và quản lý công bố khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779790",
+      "text": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa37",
+      "label": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa",
+      "page": "37",
+      "target": {
+        "i": 466,
+        "text": "Bảng 1.22 Đặc tả UC20 theo dõi học viên và tiến độ theo khóa"
+      }
+    },
+    {
+      "anchor": "_Toc247779791",
+      "text": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm38",
+      "label": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm",
+      "page": "38",
+      "target": {
+        "i": 476,
+        "text": "Bảng 1.23 Đặc tả UC21 xử lý báo cáo vi phạm"
+      }
+    },
+    {
+      "anchor": "_Toc247779792",
+      "text": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán39",
+      "label": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán",
+      "page": "39",
+      "target": {
+        "i": 486,
+        "text": "Bảng 1.24 Đặc tả UC22 quản lý đơn hàng và xác nhận thanh toán"
+      }
+    },
+    {
+      "anchor": "_Toc247779793",
+      "text": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền40",
+      "label": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền",
+      "page": "40",
+      "target": {
+        "i": 496,
+        "text": "Bảng 1.25 Đặc tả UC23 quản lý người dùng và phân quyền"
+      }
+    },
+    {
+      "anchor": "_Toc247779794",
+      "text": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot41",
+      "label": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot",
+      "page": "41",
+      "target": {
+        "i": 506,
+        "text": "Bảng 1.26 Đặc tả UC24 tra cứu thông tin bằng chatbot"
+      }
+    },
+    {
+      "anchor": "_Toc247779795",
+      "text": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá42",
+      "label": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá",
+      "page": "42",
+      "target": {
+        "i": 516,
+        "text": "Bảng 1.27 Đặc tả UC25 quản lý chương trình và mã giảm giá"
+      }
+    },
+    {
+      "anchor": "_Toc247779796",
+      "text": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm45",
+      "label": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm",
+      "page": "45",
+      "target": {
+        "i": 561,
+        "text": "Bảng 1.28 Các mức hạn chế tài khoản khi xử lý vi phạm"
+      }
+    },
+    {
+      "anchor": "_Toc247779797",
+      "text": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode61",
+      "label": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode",
+      "page": "61",
+      "target": {
+        "i": 881,
+        "text": "Bảng 2.1 Vai trò của các nhóm công nghệ trong NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779798",
+      "text": "Bảng 3.1 Tổ chức mã nguồn của NextCode63",
+      "label": "Bảng 3.1 Tổ chức mã nguồn của NextCode",
+      "page": "63",
+      "target": {
+        "i": 915,
+        "text": "Bảng 3.1 Tổ chức mã nguồn của NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779799",
+      "text": "Bảng 3.2 Các thuộc tính của User67",
+      "label": "Bảng 3.2 Các thuộc tính của User",
+      "page": "67",
+      "target": {
+        "i": 990,
+        "text": "Bảng 3.2 Các thuộc tính của User"
+      }
+    },
+    {
+      "anchor": "_Toc247779800",
+      "text": "Bảng 3.3 Các thuộc tính của Otps68",
+      "label": "Bảng 3.3 Các thuộc tính của Otps",
+      "page": "68",
+      "target": {
+        "i": 1000,
+        "text": "Bảng 3.3 Các thuộc tính của Otps"
+      }
+    },
+    {
+      "anchor": "_Toc247779801",
+      "text": "Bảng 3.4 Các thuộc tính của RefreshToken68",
+      "label": "Bảng 3.4 Các thuộc tính của RefreshToken",
+      "page": "68",
+      "target": {
+        "i": 1010,
+        "text": "Bảng 3.4 Các thuộc tính của RefreshToken"
+      }
+    },
+    {
+      "anchor": "_Toc247779802",
+      "text": "Bảng 3.5 Các thuộc tính của Category69",
+      "label": "Bảng 3.5 Các thuộc tính của Category",
+      "page": "69",
+      "target": {
+        "i": 1020,
+        "text": "Bảng 3.5 Các thuộc tính của Category"
+      }
+    },
+    {
+      "anchor": "_Toc247779803",
+      "text": "Bảng 3.6 Các thuộc tính của Course69",
+      "label": "Bảng 3.6 Các thuộc tính của Course",
+      "page": "69",
+      "target": {
+        "i": 1030,
+        "text": "Bảng 3.6 Các thuộc tính của Course"
+      }
+    },
+    {
+      "anchor": "_Toc247779804",
+      "text": "Bảng 3.7 Các thuộc tính của Chapter70",
+      "label": "Bảng 3.7 Các thuộc tính của Chapter",
+      "page": "70",
+      "target": {
+        "i": 1040,
+        "text": "Bảng 3.7 Các thuộc tính của Chapter"
+      }
+    },
+    {
+      "anchor": "_Toc247779805",
+      "text": "Bảng 3.8 Các thuộc tính của Lesson70",
+      "label": "Bảng 3.8 Các thuộc tính của Lesson",
+      "page": "70",
+      "target": {
+        "i": 1050,
+        "text": "Bảng 3.8 Các thuộc tính của Lesson"
+      }
+    },
+    {
+      "anchor": "_Toc247779806",
+      "text": "Bảng 3.9 Các thuộc tính của QuizQuestion71",
+      "label": "Bảng 3.9 Các thuộc tính của QuizQuestion",
+      "page": "71",
+      "target": {
+        "i": 1060,
+        "text": "Bảng 3.9 Các thuộc tính của QuizQuestion"
+      }
+    },
+    {
+      "anchor": "_Toc247779807",
+      "text": "Bảng 3.10 Các thuộc tính của Enrollment71",
+      "label": "Bảng 3.10 Các thuộc tính của Enrollment",
+      "page": "71",
+      "target": {
+        "i": 1070,
+        "text": "Bảng 3.10 Các thuộc tính của Enrollment"
+      }
+    },
+    {
+      "anchor": "_Toc247779808",
+      "text": "Bảng 3.11 Các thuộc tính của LessonProgress71",
+      "label": "Bảng 3.11 Các thuộc tính của LessonProgress",
+      "page": "71",
+      "target": {
+        "i": 1080,
+        "text": "Bảng 3.11 Các thuộc tính của LessonProgress"
+      }
+    },
+    {
+      "anchor": "_Toc247779809",
+      "text": "Bảng 3.12 Các thuộc tính của QuizAttempt72",
+      "label": "Bảng 3.12 Các thuộc tính của QuizAttempt",
+      "page": "72",
+      "target": {
+        "i": 1090,
+        "text": "Bảng 3.12 Các thuộc tính của QuizAttempt"
+      }
+    },
+    {
+      "anchor": "_Toc247779810",
+      "text": "Bảng 3.13 Các thuộc tính của Certificate72",
+      "label": "Bảng 3.13 Các thuộc tính của Certificate",
+      "page": "72",
+      "target": {
+        "i": 1100,
+        "text": "Bảng 3.13 Các thuộc tính của Certificate"
+      }
+    },
+    {
+      "anchor": "_Toc247779811",
+      "text": "Bảng 3.14 Các thuộc tính của Order73",
+      "label": "Bảng 3.14 Các thuộc tính của Order",
+      "page": "73",
+      "target": {
+        "i": 1110,
+        "text": "Bảng 3.14 Các thuộc tính của Order"
+      }
+    },
+    {
+      "anchor": "_Toc247779812",
+      "text": "Bảng 3.15 Các thuộc tính của PaymentTransaction74",
+      "label": "Bảng 3.15 Các thuộc tính của PaymentTransaction",
+      "page": "74",
+      "target": {
+        "i": 1120,
+        "text": "Bảng 3.15 Các thuộc tính của PaymentTransaction"
+      }
+    },
+    {
+      "anchor": "_Toc247779813",
+      "text": "Bảng 3.16 Các thuộc tính của LessonComment75",
+      "label": "Bảng 3.16 Các thuộc tính của LessonComment",
+      "page": "75",
+      "target": {
+        "i": 1130,
+        "text": "Bảng 3.16 Các thuộc tính của LessonComment"
+      }
+    },
+    {
+      "anchor": "_Toc247779814",
+      "text": "Bảng 3.17 Các thuộc tính của CourseReview75",
+      "label": "Bảng 3.17 Các thuộc tính của CourseReview",
+      "page": "75",
+      "target": {
+        "i": 1140,
+        "text": "Bảng 3.17 Các thuộc tính của CourseReview"
+      }
+    },
+    {
+      "anchor": "_Toc247779815",
+      "text": "Bảng 3.18 Các thuộc tính của Report76",
+      "label": "Bảng 3.18 Các thuộc tính của Report",
+      "page": "76",
+      "target": {
+        "i": 1150,
+        "text": "Bảng 3.18 Các thuộc tính của Report"
+      }
+    },
+    {
+      "anchor": "_Toc247779816",
+      "text": "Bảng 3.19 Các thuộc tính của Notification77",
+      "label": "Bảng 3.19 Các thuộc tính của Notification",
+      "page": "77",
+      "target": {
+        "i": 1160,
+        "text": "Bảng 3.19 Các thuộc tính của Notification"
+      }
+    },
+    {
+      "anchor": "_Toc247779817",
+      "text": "Bảng 3.20 Các thuộc tính của CouponCampaign77",
+      "label": "Bảng 3.20 Các thuộc tính của CouponCampaign",
+      "page": "77",
+      "target": {
+        "i": 1170,
+        "text": "Bảng 3.20 Các thuộc tính của CouponCampaign"
+      }
+    },
+    {
+      "anchor": "_Toc247779818",
+      "text": "Bảng 3.21 Các thuộc tính của CouponCode78",
+      "label": "Bảng 3.21 Các thuộc tính của CouponCode",
+      "page": "78",
+      "target": {
+        "i": 1180,
+        "text": "Bảng 3.21 Các thuộc tính của CouponCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779819",
+      "text": "Bảng 3.22 Các thuộc tính của CouponRedemption79",
+      "label": "Bảng 3.22 Các thuộc tính của CouponRedemption",
+      "page": "79",
+      "target": {
+        "i": 1190,
+        "text": "Bảng 3.22 Các thuộc tính của CouponRedemption"
+      }
+    },
+    {
+      "anchor": "_Toc247779820",
+      "text": "Bảng 3.23 Các trường của ChatContext79",
+      "label": "Bảng 3.23 Các trường của ChatContext",
+      "page": "79",
+      "target": {
+        "i": 1200,
+        "text": "Bảng 3.23 Các trường của ChatContext"
+      }
+    },
+    {
+      "anchor": "_Toc247779821",
+      "text": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động81",
+      "label": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động",
+      "page": "81",
+      "target": {
+        "i": 1212,
+        "text": "Bảng 3.24 Các ký hiệu dùng trong sơ đồ hoạt động"
+      }
+    },
+    {
+      "anchor": "_Toc247779822",
+      "text": "Bảng 3.25 Chuyển trạng thái công bố khóa học90",
+      "label": "Bảng 3.25 Chuyển trạng thái công bố khóa học",
+      "page": "90",
+      "target": {
+        "i": 1311,
+        "text": "Bảng 3.25 Chuyển trạng thái công bố khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779823",
+      "text": "Bảng 3.26 Một số API đại diện của hệ thống108",
+      "label": "Bảng 3.26 Một số API đại diện của hệ thống",
+      "page": "108",
+      "target": {
+        "i": 1468,
+        "text": "Bảng 3.26 Một số API đại diện của hệ thống"
+      }
+    },
+    {
+      "anchor": "_Toc247779824",
+      "text": "Bảng 3.27 Các nhóm cấu hình đang sử dụng111",
+      "label": "Bảng 3.27 Các nhóm cấu hình đang sử dụng",
+      "page": "111",
+      "target": {
+        "i": 1485,
+        "text": "Bảng 3.27 Các nhóm cấu hình đang sử dụng"
+      }
+    },
+    {
+      "anchor": "_Toc247779825",
+      "text": "Bảng 4.1 Bảng các rủi ro117",
+      "label": "Bảng 4.1 Bảng các rủi ro",
+      "page": "117",
+      "target": {
+        "i": 1619,
+        "text": "Bảng 4.1 Bảng các rủi ro"
+      }
+    },
+    {
+      "anchor": "_Toc247779826",
+      "text": "Bảng 4.2 Bảng kịch bản kiểm thử118",
+      "label": "Bảng 4.2 Bảng kịch bản kiểm thử",
+      "page": "118",
+      "target": {
+        "i": 1629,
+        "text": "Bảng 4.2 gồm 21 kịch bản theo nhóm chức năng, liên kết với các Use Case ở Chương 1. Mỗi kịch bản chỉ rõ các trường hợp chi tiết và số lượng tương ứng; tổng cộng có 38 trường hợp đại diện."
+      }
+    },
+    {
+      "anchor": "_Toc247779827",
+      "text": "Bảng 4.3 Bảng các trường hợp kiểm thử120",
+      "label": "Bảng 4.3 Bảng các trường hợp kiểm thử",
+      "page": "120",
+      "target": {
+        "i": 1642,
+        "text": "Bảng 4.3 Bảng các trường hợp kiểm thử"
+      }
+    },
+    {
+      "anchor": "_Toc247779828",
+      "text": "Bảng 4.4 Bảng kết quả kiểm thử130",
+      "label": "Bảng 4.4 Bảng kết quả kiểm thử",
+      "page": "130",
+      "target": {
+        "i": 1660,
+        "text": "Bảng 4.4 Bảng kết quả kiểm thử"
+      }
+    },
+    {
+      "anchor": "_Toc247779829",
+      "text": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode135",
+      "label": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode",
+      "page": "135",
+      "target": {
+        "i": 1727,
+        "text": "Bảng PL.1 Yêu cầu môi trường sử dụng NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779830",
+      "text": "Hình 1.1 Sơ đồ use case tổng thể của hệ thống11",
+      "label": "Hình 1.1 Sơ đồ use case tổng thể của hệ thống",
+      "page": "11",
+      "target": {
+        "i": 217,
+        "text": "Hình 1.1 Sơ đồ use case tổng thể của hệ thống"
+      }
+    },
+    {
+      "anchor": "_Toc247779831",
+      "text": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên12",
+      "label": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên",
+      "page": "12",
+      "target": {
+        "i": 229,
+        "text": "Hình 1.2 Sơ đồ use case của khách truy cập và học viên"
+      }
+    },
+    {
+      "anchor": "_Toc247779832",
+      "text": "Hình 1.3 Sơ đồ use case của giảng viên13",
+      "label": "Hình 1.3 Sơ đồ use case của giảng viên",
+      "page": "13",
+      "target": {
+        "i": 240,
+        "text": "Hình 1.3 Sơ đồ use case của giảng viên"
+      }
+    },
+    {
+      "anchor": "_Toc247779833",
+      "text": "Hình 1.4 Sơ đồ use case của quản trị viên15",
+      "label": "Hình 1.4 Sơ đồ use case của quản trị viên",
+      "page": "15",
+      "target": {
+        "i": 251,
+        "text": "Hình 1.4 Sơ đồ use case của quản trị viên"
+      }
+    },
+    {
+      "anchor": "_Toc247779834",
+      "text": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode50",
+      "label": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode",
+      "page": "50",
+      "target": {
+        "i": 651,
+        "text": "Hình 2.1 Mô hình trao đổi dữ liệu giữa các thành phần của NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779835",
+      "text": "Hình 3.1 Kiến trúc tổng quan của NextCode62",
+      "label": "Hình 3.1 Kiến trúc tổng quan của NextCode",
+      "page": "62",
+      "target": {
+        "i": 903,
+        "text": "Hình 3.1 Kiến trúc tổng quan của NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779836",
+      "text": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode64",
+      "label": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode",
+      "page": "64",
+      "target": {
+        "i": 928,
+        "text": "Hình 3.2 Các thành phần xử lý trong ứng dụng NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779837",
+      "text": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode67",
+      "label": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode",
+      "page": "67",
+      "target": {
+        "i": 981,
+        "text": "Hình 3.3 Sơ đồ lớp tổng thể của NextCode"
+      }
+    },
+    {
+      "anchor": "_Toc247779838",
+      "text": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP82",
+      "label": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP",
+      "page": "82",
+      "target": {
+        "i": 1225,
+        "text": "Hình 3.4 Luồng đăng ký tài khoản và xác minh OTP"
+      }
+    },
+    {
+      "anchor": "_Toc247779839",
+      "text": "Hình 3.5 Giao diện đăng ký tài khoản83",
+      "label": "Hình 3.5 Giao diện đăng ký tài khoản",
+      "page": "83",
+      "target": {
+        "i": 1233,
+        "text": "Hình 3.5 Giao diện đăng ký tài khoản"
+      }
+    },
+    {
+      "anchor": "_Toc247779840",
+      "text": "Hình 3.6 Luồng đăng nhập và làm mới phiên84",
+      "label": "Hình 3.6 Luồng đăng nhập và làm mới phiên",
+      "page": "84",
+      "target": {
+        "i": 1245,
+        "text": "Hình 3.6 Luồng đăng nhập và làm mới phiên"
+      }
+    },
+    {
+      "anchor": "_Toc247779841",
+      "text": "Hình 3.7 Giao diện đăng nhập tài khoản85",
+      "label": "Hình 3.7 Giao diện đăng nhập tài khoản",
+      "page": "85",
+      "target": {
+        "i": 1254,
+        "text": "Hình 3.7 Giao diện đăng nhập tài khoản"
+      }
+    },
+    {
+      "anchor": "_Toc247779842",
+      "text": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí86",
+      "label": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí",
+      "page": "86",
+      "target": {
+        "i": 1278,
+        "text": "Hình 3.8 Luồng tra cứu và đăng ký khóa miễn phí"
+      }
+    },
+    {
+      "anchor": "_Toc247779843",
+      "text": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học87",
+      "label": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học",
+      "page": "87",
+      "target": {
+        "i": 1286,
+        "text": "Hình 3.9 Giao diện danh sách và bộ lọc khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779844",
+      "text": "Hình 3.10 Giao diện chi tiết khóa học88",
+      "label": "Hình 3.10 Giao diện chi tiết khóa học",
+      "page": "88",
+      "target": {
+        "i": 1293,
+        "text": "Hình 3.10 Giao diện chi tiết khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779845",
+      "text": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học89",
+      "label": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học",
+      "page": "89",
+      "target": {
+        "i": 1304,
+        "text": "Hình 3.11 Luồng biên soạn và xét duyệt khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779846",
+      "text": "Hình 3.12 Giao diện danh sách khóa học được phân công91",
+      "label": "Hình 3.12 Giao diện danh sách khóa học được phân công",
+      "page": "91",
+      "target": {
+        "i": 1321,
+        "text": "Hình 3.12 Giao diện danh sách khóa học được phân công"
+      }
+    },
+    {
+      "anchor": "_Toc247779847",
+      "text": "Hình 3.13 Giao diện biên soạn nội dung khóa học92",
+      "label": "Hình 3.13 Giao diện biên soạn nội dung khóa học",
+      "page": "92",
+      "target": {
+        "i": 1328,
+        "text": "Hình 3.13 Giao diện biên soạn nội dung khóa học"
+      }
+    },
+    {
+      "anchor": "_Toc247779848",
+      "text": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học93",
+      "label": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học",
+      "page": "93",
+      "target": {
+        "i": 1339,
+        "text": "Hình 3.14 Luồng thanh toán Pro, sử dụng mã và cấp quyền học"
+      }
+    },
+    {
+      "anchor": "_Toc247779849",
+      "text": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro95",
+      "label": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro",
+      "page": "95",
+      "target": {
+        "i": 1351,
+        "text": "Hình 3.15 Giao diện lựa chọn mã khi thanh toán khóa Pro"
+      }
+    },
+    {
+      "anchor": "_Toc247779850",
+      "text": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ96",
+      "label": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ",
+      "page": "96",
+      "target": {
+        "i": 1362,
+        "text": "Hình 3.16 Luồng hoàn thành bài, cập nhật tiến độ và cấp chứng chỉ"
+      }
+    },
+    {
+      "anchor": "_Toc247779851",
+      "text": "Hình 3.17 Giao diện tra cứu chứng chỉ99",
+      "label": "Hình 3.17 Giao diện tra cứu chứng chỉ",
+      "page": "99",
+      "target": {
+        "i": 1380,
+        "text": "Hình 3.17 Giao diện tra cứu chứng chỉ"
+      }
+    },
+    {
+      "anchor": "_Toc247779852",
+      "text": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến100",
+      "label": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến",
+      "page": "100",
+      "target": {
+        "i": 1391,
+        "text": "Hình 3.18 Luồng tiếp nhận báo cáo và kiểm duyệt hai tuyến"
+      }
+    },
+    {
+      "anchor": "_Toc247779853",
+      "text": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã102",
+      "label": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã",
+      "page": "102",
+      "target": {
+        "i": 1412,
+        "text": "Hình 3.19 Luồng phát hành, giữ, sử dụng và trả lượt mã"
+      }
+    },
+    {
+      "anchor": "_Toc247779854",
+      "text": "Hình 3.20 Giao diện quản lý chương trình giảm giá104",
+      "label": "Hình 3.20 Giao diện quản lý chương trình giảm giá",
+      "page": "104",
+      "target": {
+        "i": 1427,
+        "text": "Hình 3.20 Giao diện quản lý chương trình giảm giá"
+      }
+    },
+    {
+      "anchor": "_Toc247779855",
+      "text": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng105",
+      "label": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng",
+      "page": "105",
+      "target": {
+        "i": 1438,
+        "text": "Hình 3.21 Luồng chatbot tra cứu theo quyền và kiểm chứng bằng chứng"
+      }
+    },
+    {
+      "anchor": "_Toc247779856",
+      "text": "Hình 3.22 Giao diện chatbot với khách truy cập107",
+      "label": "Hình 3.22 Giao diện chatbot với khách truy cập",
+      "page": "107",
+      "target": {
+        "i": 1455,
+        "text": "Hình 3.22 Giao diện chatbot với khách truy cập"
+      }
+    },
+    {
+      "anchor": "NC3_figure_reset",
+      "text": "Hình 3.23 Luồng khôi phục mật khẩu109",
+      "label": "Hình 3.23 Luồng khôi phục mật khẩu",
+      "page": "109",
+      "target": {
+        "i": 1261,
+        "text": "Hình 3.23 Luồng khôi phục mật khẩu"
+      }
+    },
+    {
+      "anchor": "NC3_figure_change",
+      "text": "Hình 3.24 Luồng đổi mật khẩu khi đang đăng nhập110",
+      "label": "Hình 3.24 Luồng đổi mật khẩu khi đang đăng nhập",
+      "page": "110",
+      "target": {
+        "i": 1265,
+        "text": "Hình 3.24 Luồng đổi mật khẩu khi đang đăng nhập"
+      }
+    }
+  ],
+  "navigation_title_mismatches": [
+    {
+      "anchor": "_heading=h.5u3tchp99nqz",
+      "text": "LỜI CẢM ƠNi",
+      "label": "LỜI CẢM ƠNi",
+      "page": null,
+      "target": {
+        "i": 6,
+        "text": "LỜI CẢM ƠN"
+      }
+    },
+    {
+      "anchor": "_heading=h.qnfqom825gv",
+      "text": "DANH MỤC BẢNGviii",
+      "label": "DANH MỤC BẢNGviii",
+      "page": null,
+      "target": {
+        "i": 22,
+        "text": "DANH MỤC BẢNG"
+      }
+    },
+    {
+      "anchor": "_heading=h.f6okx97cpb64",
+      "text": "DANH MỤC HÌNHxi",
+      "label": "DANH MỤC HÌNHxi",
+      "page": null,
+      "target": {
+        "i": 27,
+        "text": "DANH MỤC HÌNH"
+      }
+    },
+    {
+      "anchor": "_heading=h.c3tbpzj0gelu",
+      "text": "CAM KẾT KẾT QUẢxii",
+      "label": "CAM KẾT KẾT QUẢxii",
+      "page": null,
+      "target": {
+        "i": 32,
+        "text": "CAM KẾT KẾT QUẢ"
+      }
+    },
+    {
+      "anchor": "_heading=h.auj1t7ibijz5",
+      "text": "TÓM LƯỢCxiii",
+      "label": "TÓM LƯỢCxiii",
+      "page": null,
+      "target": {
+        "i": 44,
+        "text": "TÓM LƯỢC"
+      }
+    },
+    {
+      "anchor": "_heading=h.yyf4905l6knv",
+      "text": "ABSTRACTxiv",
+      "label": "ABSTRACTxiv",
+      "page": null,
+      "target": {
+        "i": 53,
+        "text": "ABSTRACT"
+      }
+    },
+    {
+      "anchor": "_heading=h.pe9cb2kps080",
+      "text": "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc59",
+      "label": "2.11.2 LangChain, LangGraph và dữ liệu có cấu trúc",
+      "page": "59",
+      "target": {
+        "i": 854,
+        "text": "2.11.2. LangChain, LangGraph và dữ liệu có cấu trúc"
+      }
+    },
+    {
+      "anchor": "_heading=h.pm0psh7w7e4q",
+      "text": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí86",
+      "label": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+      "page": "86",
+      "target": {
+        "i": 1271,
+        "text": "3.4.4. Tra cứu khóa học và đăng ký học miễn phí"
+      }
+    },
+    {
+      "anchor": "_heading=h.81uqxbzc570f",
+      "text": "3.4.4. Biên soạn, xét duyệt và công bố khóa học88",
+      "label": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+      "page": "88",
+      "target": {
+        "i": 1297,
+        "text": "3.4.5. Biên soạn, xét duyệt và công bố khóa học"
+      }
+    },
+    {
+      "anchor": "_heading=h.u22rezy0z6l6",
+      "text": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã92",
+      "label": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã",
+      "page": "92",
+      "target": {
+        "i": 1332,
+        "text": "3.4.6. Mua khóa Pro và thanh toán có áp dụng mã"
+      }
+    },
+    {
+      "anchor": "_heading=h.arg9y54uv46f",
+      "text": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ95",
+      "label": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+      "page": "95",
+      "target": {
+        "i": 1355,
+        "text": "3.4.7. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ"
+      }
+    },
+    {
+      "anchor": "_heading=h.27bvzmklqkal",
+      "text": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm99",
+      "label": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm",
+      "page": "99",
+      "target": {
+        "i": 1384,
+        "text": "3.4.8. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm"
+      }
+    },
+    {
+      "anchor": "_heading=h.gi4hlm6q6oxo",
+      "text": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá102",
+      "label": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá",
+      "page": "102",
+      "target": {
+        "i": 1405,
+        "text": "3.4.9. Quản lý chương trình, phát hành và giữ lượt mã giảm giá"
+      }
+    },
+    {
+      "anchor": "_heading=h.w23rq1rddb35",
+      "text": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn104",
+      "label": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn",
+      "page": "104",
+      "target": {
+        "i": 1431,
+        "text": "3.4.10. Tra cứu bằng chatbot và kiểm chứng nguồn"
+      }
+    },
+    {
+      "anchor": "_heading=h.436lkx5bhh6j",
+      "text": "3.4.10. Tải học liệu và các API phối hợp107",
+      "label": "3.4.10. Tải học liệu và các API phối hợp",
+      "page": "107",
+      "target": {
+        "i": 1459,
+        "text": "3.4.11. Tải học liệu và các API phối hợp"
+      }
+    },
+    {
+      "anchor": "NC3_password_flows",
+      "text": "3.4.11. Khôi phục và thay đổi mật khẩu108",
+      "label": "3.4.11. Khôi phục và thay đổi mật khẩu",
+      "page": "108",
+      "target": {
+        "i": 1256,
+        "text": "3.4.3. Khôi phục và thay đổi mật khẩu"
+      }
+    },
+    {
+      "anchor": "_Toc247779826",
+      "text": "Bảng 4.2 Bảng kịch bản kiểm thử118",
+      "label": "Bảng 4.2 Bảng kịch bản kiểm thử",
+      "page": "118",
+      "target": {
+        "i": 1629,
+        "text": "Bảng 4.2 gồm 21 kịch bản theo nhóm chức năng, liên kết với các Use Case ở Chương 1. Mỗi kịch bản chỉ rõ các trường hợp chi tiết và số lượng tương ứng; tổng cộng có 38 trường hợp đại diện."
+      }
+    }
+  ],
+  "missing_bookmark_targets": [
+    {
+      "anchor": "_heading=h.oj6uene7s506",
+      "text": "2.4. Sử dụng chatbot tra cứu137",
+      "label": "2.4. Sử dụng chatbot tra cứu",
+      "page": "137",
+      "target": null
+    }
+  ],
+  "duplicate_bookmark_names": {},
+  "suspicious": [
+    {
+      "i": 32,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "CAM KẾT KẾT QUẢ"
+    },
+    {
+      "i": 223,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "Với khóa Pro, tạo đơn hàng và xác nhận thanh toán là hai trường hợp riêng để làm rõ thời điểm cấp quyền học. Bài tiếp theo chỉ được mở khi bài trước hoàn thành; chứng chỉ chỉ được cấp khi hoàn thành toàn bộ khóa. Nếu bài có trắc nghiệm, học viên cần đạt yêu cầu của phần kiểm tra để được ghi nhận hoàn thành bài."
+    },
+    {
+      "i": 377,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "Tiến độ được lưu riêng cho học viên. Hoàn thành một bài làm thay đổi tiến độ và quyền mở bài tiếp theo theo quy tắc của khóa học."
+    },
+    {
+      "i": 517,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "Quản trị viên quản lý được chương trình, mã giảm giá và lịch sử sử dụng. Học viên có thể áp dụng mã hợp lệ khi thanh toán."
+    },
+    {
+      "i": 1213,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "Tách các hoạt động độc lập để thực hiện song song; chờ các nhánh cần thiết hoàn tất trước khi tiếp tục."
+    },
+    {
+      "i": 1392,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "Hỏi đáp gắn với khóa và bài học. Câu trả lời được liên kết với nội dung được trả lời; mỗi nội dung có tác giả, thời điểm, phản ứng và trạng thái hiển thị. Khi tạo hoặc tương tác, máy chủ kiểm tra quyền tham gia thảo luận và thời hạn hạn chế bình luận của tài khoản."
+    },
+    {
+      "i": 1421,
+      "reasons": [
+        "repeated_word"
+      ],
+      "text": "Giao diện quản lý cung cấp danh sách chương trình, tìm kiếm, lọc và quản lý trạng thái. Trang chi tiết hiển thị chính sách, các mã phát hành và lịch sử sử dụng. Quản trị viên có thể tạo mã đơn lẻ, phát hành theo lô, sao chép, xuất CSV, xóa mềm và khôi phục chương trình hoặc mã giảm giá."
+    }
+  ],
+  "fields": [
+    " TOC \\h \\u \\z \\t \"Heading 1,1,Heading 2,2,Heading 3,3,Heading 4,4,Heading 5,5,\"",
+    " TOC \\h \\u \\z \\t \"Heading 1,1,Heading 2,2,Heading 3,3,Heading 4,4,Heading 5,5,Heading 6,6,\"",
+    " TOC \\h \\u \\z \\t \"Heading 1,1,Heading 2,2,Heading 3,3,Heading 4,4,Heading 5,5,Heading 6,6,\""
+  ]
+}

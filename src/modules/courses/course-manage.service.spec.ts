@@ -549,4 +549,42 @@ describe('CourseManageService', () => {
       warnings: [],
     });
   });
+
+  it('blocks hard-deleting a HIDDEN/DRAFT course that already has enrollments, orders, or certificates', async () => {
+    const adminActor: ManageCourseActor = {
+      userId: new Types.ObjectId().toString(),
+      role: Role.ADMIN,
+    };
+    course.status = CourseStatus.HIDDEN;
+    const deleteOneExec = vi.fn().mockResolvedValue({ deletedCount: 1 });
+    const enrollmentExists = vi.fn().mockResolvedValue({ _id: new Types.ObjectId() });
+    const orderExists = vi.fn().mockResolvedValue(null);
+    const certExists = vi.fn().mockResolvedValue(null);
+
+    const guardedService = new CourseManageService(
+      {
+        findById: vi.fn(() => ({ exec: vi.fn().mockResolvedValue(course) })),
+        deleteOne: vi.fn(() => ({ exec: deleteOneExec })),
+      } as unknown as Model<Course>,
+      {
+        exists: vi.fn(() => ({ exec: vi.fn().mockResolvedValue(true) })),
+      } as unknown as Model<Category>,
+      {} as UsersService,
+      undefined,
+      { exists: vi.fn(() => ({ exec: enrollmentExists })) } as any,
+      { exists: vi.fn(() => ({ exec: orderExists })) } as any,
+      { exists: vi.fn(() => ({ exec: certExists })) } as any,
+    );
+
+    await expect(
+      guardedService.deleteCourse(courseId.toString(), adminActor),
+    ).rejects.toThrow(ConflictException);
+    expect(deleteOneExec).not.toHaveBeenCalled();
+
+    // Khi không có học viên, đơn hàng hay chứng chỉ -> cho phép xóa cứng bình thường
+    enrollmentExists.mockResolvedValueOnce(null);
+    const res = await guardedService.deleteCourse(courseId.toString(), adminActor);
+    expect(res).toEqual({ message: 'Đã xóa khóa học' });
+    expect(deleteOneExec).toHaveBeenCalledTimes(1);
+  });
 });

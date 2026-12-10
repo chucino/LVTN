@@ -199,7 +199,9 @@ async function handleVideoProgress(payload: {
       ]);
 
       if (updated.certificate) {
-        completionToast.value = `Chúc mừng bạn đã hoàn thành 100% khóa học và nhận chứng chỉ ${updated.certificate.certificateCode}!`;
+        completionToast.value = wasCourseCompleted
+          ? `Bạn đã hoàn thành các bài học mới cập nhật (100%)! Chứng chỉ ${updated.certificate.certificateCode} của bạn vẫn giữ nguyên hiệu lực.`
+          : `Chúc mừng bạn đã hoàn thành 100% khóa học và nhận chứng chỉ ${updated.certificate.certificateCode}!`;
       } else if (updated.unlockedNextLessonId) {
         completionToast.value =
           'Bạn đã hoàn thành bài học này. Bài học tiếp theo đã được mở khóa!';
@@ -267,7 +269,9 @@ async function handleQuizSubmit(
       ]);
 
       if (result.certificate) {
-        completionToast.value = `Chúc mừng bạn đã hoàn thành toàn bộ khóa học! Chứng chỉ ${result.certificate.certificateCode} đã sẵn sàng.`;
+        completionToast.value = wasCourseCompleted
+          ? `Bạn đã hoàn thành các bài học mới cập nhật (100%)! Chứng chỉ ${result.certificate.certificateCode} của bạn vẫn giữ nguyên hiệu lực.`
+          : `Chúc mừng bạn đã hoàn thành toàn bộ khóa học! Chứng chỉ ${result.certificate.certificateCode} đã sẵn sàng.`;
       } else if (result.unlockedNextLessonId) {
         completionToast.value =
           'Bạn đã vượt qua bài kiểm tra trắc nghiệm! Bài học tiếp theo đã mở khóa.';
@@ -308,15 +312,29 @@ onMounted(() => {
       <div class="mx-auto flex learning-topbar max-w-[var(--content-max)] flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <div class="flex min-w-0 items-center gap-3">
           <router-link
-            :to="{ name: 'CourseDetail', params: { id: courseId } }"
+            :to="
+              overview?.courseStatus === 'HIDDEN' && !overview.isPreviewMode
+                ? { name: 'Profile', query: { tab: 'courses' } }
+                : { name: 'CourseDetail', params: { id: courseId } }
+            "
             class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
           >
             <ArrowLeft class="h-4 w-4" />
-            <span>Về trang khóa học</span>
+            <span>{{
+              overview?.courseStatus === 'HIDDEN' && !overview.isPreviewMode
+                ? 'Về khóa học của tôi'
+                : 'Về trang khóa học'
+            }}</span>
           </router-link>
           <h1 class="truncate text-sm font-bold text-white sm:text-base">
             {{ overview?.courseTitle || 'Đang tải khóa học...' }}
           </h1>
+          <span
+            v-if="overview?.courseStatus === 'HIDDEN' && !overview.isPreviewMode"
+            class="hidden shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white/90 sm:inline-flex"
+          >
+            Tạm ẩn công khai
+          </span>
         </div>
 
         <div v-if="overview" class="flex flex-wrap items-center gap-3">
@@ -396,10 +414,16 @@ onMounted(() => {
         <AlertCircle class="mx-auto h-10 w-10 text-brand-soft" />
         <h2 class="mt-4 text-xl font-bold text-ink">Không thể mở phòng học</h2>
         <p class="mt-2 text-sm text-muted">{{ error }}</p>
-        <div class="mt-6 flex justify-center gap-3">
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <router-link
+            :to="{ name: 'Profile', query: { tab: 'courses' } }"
+            class="manage-button-primary"
+          >
+            Về khóa học của tôi
+          </router-link>
           <router-link
             :to="{ name: 'CourseDetail', params: { id: courseId } }"
-            class="manage-button-primary"
+            class="manage-button-secondary"
           >
             Quay về thông tin khóa học
           </router-link>

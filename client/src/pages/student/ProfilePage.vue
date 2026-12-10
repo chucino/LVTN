@@ -756,15 +756,40 @@ async function handleChangePassword() {
                 >
                   {{ item.status === 'COMPLETED' ? 'Đã hoàn thành' : 'Đang học' }}
                 </span>
+                <span
+                  v-if="item.courseStatus === 'HIDDEN'"
+                  class="rounded-full bg-surface-2 px-2.5 py-0.5 text-muted"
+                >
+                  Tạm ẩn công khai
+                </span>
+                <span
+                  v-else-if="item.courseStatus === 'DRAFT' || item.courseStatus === 'PENDING'"
+                  class="rounded-full bg-[#fef3c7] px-2.5 py-0.5 text-[#92400e]"
+                >
+                  Đang cập nhật nội dung
+                </span>
               </div>
 
               <h3 class="mt-3 line-clamp-2 text-base font-bold text-ink">
                 <router-link
+                  v-if="item.courseStatus === 'APPROVED'"
                   :to="{ name: 'CourseDetail', params: { id: item.courseId } }"
                   class="hover:text-brand-soft"
                 >
                   {{ item.title }}
                 </router-link>
+                <router-link
+                  v-else-if="item.courseStatus === 'HIDDEN'"
+                  :to="{
+                    name: 'CourseLearning',
+                    params: { courseId: item.courseId },
+                    query: item.lastLessonId ? { lessonId: item.lastLessonId } : undefined,
+                  }"
+                  class="hover:text-brand-soft"
+                >
+                  {{ item.title }}
+                </router-link>
+                <span v-else>{{ item.title }}</span>
               </h3>
               <p class="mt-1 text-xs text-muted">
                 Giảng viên: {{ item.instructorName }}
@@ -791,7 +816,17 @@ async function handleChangePassword() {
           </div>
 
           <div class="flex items-center justify-between gap-2 bg-surface-2 px-5 py-3.5">
+            <button
+              v-if="item.courseStatus === 'DRAFT' || item.courseStatus === 'PENDING'"
+              type="button"
+              disabled
+              class="manage-button-secondary flex-1 cursor-not-allowed justify-center text-xs opacity-70"
+            >
+              <Lock class="h-4 w-4" />
+              <span>Đang cập nhật nội dung</span>
+            </button>
             <router-link
+              v-else
               :to="{
                 name: 'CourseLearning',
                 params: { courseId: item.courseId },
@@ -800,7 +835,13 @@ async function handleChangePassword() {
               class="manage-button-primary flex-1 justify-center text-xs"
             >
               <PlayCircle class="h-4 w-4" />
-              <span>{{ item.status === 'COMPLETED' ? 'Xem lại bài giảng' : 'Học tiếp' }}</span>
+              <span>{{
+                item.status === 'COMPLETED'
+                  ? item.progressPercent < 100
+                    ? 'Học bài mới'
+                    : 'Xem lại bài giảng'
+                  : 'Học tiếp'
+              }}</span>
             </router-link>
 
             <router-link

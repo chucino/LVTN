@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="1198" viewBox="0 0 864.0 1198.0" style="background:#ffffff">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334155"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="864.0" height="1198.0" fill="#ffffff"/>
+<rect x="12" y="12" width="840.0" height="44" fill="#edf1f4"/>
+<rect x="12" y="12" width="840.0" height="1174.0" fill="none" stroke="#b8c2cc" stroke-width="1.2"/>
+<line x1="12" y1="56" x2="852.0" y2="56" stroke="#b8c2cc" stroke-width="1.2"/>
+<text x="152.0" y="39.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="700" fill="#0f172a">Học viên / giao diện</text>
+<line x1="292.0" y1="12" x2="292.0" y2="1186.0" stroke="#b8c2cc" stroke-width="1.15"/>
+<text x="432.0" y="39.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="700" fill="#0f172a">Máy chủ NextCode</text>
+<line x1="572.0" y1="12" x2="572.0" y2="1186.0" stroke="#b8c2cc" stroke-width="1.15"/>
+<text x="712.0" y="39.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="700" fill="#0f172a">Cổng thanh toán</text>
+<polyline points="152.0,92.0 152.0,116.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="271.0,146.0 313.0,146.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="432.0,176.0 432.0,202.5 152.0,202.5 152.0,215.5" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="271.0,236.0 314.0,236.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="314.0,236.0 301.0,236.0 301.0,292.5 152.0,292.5 152.0,305.5" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="33.0,326.0 20.0,326.0 20.0,1136.0 140.0,1136.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="432.0,266.0 432.0,296.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="551.0,326.0 593.0,326.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="712.0,346.5 712.0,416.0 550.0,416.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="550.0,416.0 563.0,416.0 563.0,596.0 551.0,596.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="314.0,416.0 301.0,416.0 301.0,463.0 152.0,463.0 152.0,476.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="271.0,506.0 284.0,506.0 284.0,467.0 580.0,467.0 580.0,506.0 593.0,506.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="152.0,536.0 152.0,549.0 301.0,549.0 301.0,506.0 314.0,506.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="712.0,536.0 712.0,549.0 563.0,549.0 563.0,506.0 550.0,506.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="432.0,536.0 432.0,566.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="550.0,506.0 563.0,506.0 563.0,696.0 550.0,696.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="313.0,596.0 300.0,596.0 300.0,653.0 152.0,653.0 152.0,666.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="314.0,696.0 271.0,696.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="33.0,696.0 20.0,696.0 20.0,1136.0 140.0,1136.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="432.0,732.5 432.0,766.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="432.0,826.0 432.0,856.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="432.0,916.0 432.0,956.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="313.0,986.0 300.0,986.0 300.0,1136.0 164.0,1136.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="550.0,886.0 563.0,886.0 563.0,1076.0 551.0,1076.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="313.0,1076.0 300.0,1076.0 300.0,1136.0 164.0,1136.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<circle cx="152.0" cy="82.0" r="9.5" fill="#0f172a"/>
+<rect x="33.0" y="116.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="152.0" y="141.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Chọn khóa Pro và</text>
+<text x="152.0" y="160.1" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">mã giảm giá nếu có</text>
+<rect x="313.0" y="116.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="141.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Tính giá, kiểm tra mã;</text>
+<text x="432.0" y="160.1" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">chưa giữ lượt sử dụng</text>
+<rect x="33.0" y="215.5" width="238.0" height="41.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="152.0" y="240.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Xác nhận tạo đơn</text>
+<polygon points="432.0,206.0 550.0,236.0 432.0,266.0 314.0,236.0" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="232.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">Khóa, giá và lượt mã</text>
+<text x="432.0" y="248.1" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">đáp ứng điều kiện?</text>
+<rect x="33.0" y="305.5" width="238.0" height="41.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="152.0" y="330.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Hiển thị lý do từ chối</text>
+<rect x="313.0" y="296.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="321.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Lưu đơn chờ và chính sách;</text>
+<text x="432.0" y="340.1" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">giữ lượt mã nếu áp dụng</text>
+<rect x="593.0" y="305.5" width="238.0" height="41.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="712.0" y="330.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Tạo liên kết và mã thanh toán</text>
+<polygon points="432.0,386.0 550.0,416.0 432.0,446.0 314.0,416.0" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="412.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">Tạo thanh toán thành</text>
+<text x="432.0" y="428.1" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">công?</text>
+<rect x="33.0" y="476.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="152.0" y="501.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Thanh toán hoặc</text>
+<text x="152.0" y="520.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">gửi yêu cầu hủy</text>
+<rect x="593.0" y="476.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="712.0" y="501.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Gửi thông báo hoặc</text>
+<text x="712.0" y="520.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">trả kết quả đồng bộ</text>
+<polygon points="432.0,476.0 550.0,506.0 432.0,536.0 314.0,506.0" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="502.6" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">Đang xử lý hủy hợp lệ</text>
+<text x="432.0" y="518.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">hoặc hết hạn định kỳ?</text>
+<rect x="313.0" y="566.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="591.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Đóng đơn và trả lượt giữ;</text>
+<text x="432.0" y="610.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">không cấp quyền học</text>
+<polygon points="432.0,659.5 550.0,696.0 432.0,732.5 314.0,696.0" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="684.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">Nguồn hợp lệ, giao dịch</text>
+<text x="432.0" y="700.3" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">thành công và số tiền</text>
+<text x="432.0" y="715.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">đủ?</text>
+<rect x="33.0" y="666.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="152.0" y="691.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Hiển thị phản hồi hoặc</text>
+<text x="152.0" y="710.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">trạng thái xử lý của đơn</text>
+<rect x="313.0" y="766.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="791.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Ghi nhận giao dịch;</text>
+<text x="432.0" y="810.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">không tạo trùng mã tham chiếu</text>
+<polygon points="432.0,856.0 550.0,886.0 432.0,916.0 314.0,886.0" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="882.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">Không dùng mã hoặc lượt</text>
+<text x="432.0" y="898.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="12.5" fill="#0f172a">mã được ghi sử dụng?</text>
+<rect x="313.0" y="956.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="981.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Ghi nhận cần đối soát;</text>
+<text x="432.0" y="1000.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">chưa cấp quyền học</text>
+<rect x="313.0" y="1046.0" width="238.0" height="60.0" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.25"/>
+<text x="432.0" y="1071.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">Hoàn tất đơn và cấp quyền học;</text>
+<text x="432.0" y="1090.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="14" fill="#0f172a">không tạo trùng đăng ký</text>
+<circle cx="152.0" cy="1136.0" r="11.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="152.0" cy="1136.0" r="7.0" fill="#0f172a"/>
+<text x="301.0" y="264.2" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Không]</text>
+<text x="432.0" y="281.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Có]</text>
+<text x="563.0" y="506.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Không]</text>
+<text x="301.0" y="439.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Có]</text>
+<text x="284.0" y="486.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Thanh toán]</text>
+<text x="226.5" y="542.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Hủy]</text>
+<text x="432.0" y="551.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Có]</text>
+<text x="563.0" y="601.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Không]</text>
+<text x="292.5" y="689.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Không]</text>
+<text x="432.0" y="749.2" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Có]</text>
+<text x="432.0" y="936.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Lượt đã trả]</text>
+<text x="563.0" y="981.0" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="13" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">[Có]</text>
+</svg>

@@ -1,0 +1,198 @@
+4 Heading1 
+6 Heading1 LỜI CẢM ƠN
+16  MỤC LỤC
+22 Heading1 DANH MỤC BẢNG
+27 Heading1 DANH MỤC HÌNH
+32 Heading1 CAM KẾT KẾT QUẢ
+44 Heading1 TÓM LƯỢC
+53 Heading1 ABSTRACT
+62 Heading1 PHẦN I GIỚI THIỆU
+66 Heading2 1. Đặt vấn đề
+74 Heading2 2. Lịch sử giải quyết vấn đề
+78 Heading3 2.1. Các nền tảng học tập đã có
+86 Heading3 2.2. Hướng giải quyết được kế thừa
+92 Heading2 3. Mục tiêu đề tài
+96 Heading3 3.1. Mục tiêu tổng quát
+101 Heading3 3.2. Mục tiêu cụ thể
+111 Heading2 4. Đối tượng và phạm vi nghiên cứu
+115 Heading3 4.1. Đối tượng nghiên cứu
+121 Heading3 4.2. Phạm vi nghiên cứu
+129 Heading2 5. Nội dung nghiên cứu
+133 Heading3 5.1. Quy trình thực hiện
+141 Heading3 5.2. Công nghệ và công cụ sử dụng
+148 Heading2 6. Những đóng góp chính của đề tài
+155 Heading2 7. Bố cục luận văn
+168 Heading1 PHẦN II NỘI DUNG
+172 Heading1 CHƯƠNG 1 MÔ TẢ BÀI TOÁN
+177 Heading2 1.1. Mô tả bài toán
+181 Heading3 1.1.1. Hoạt động cung cấp và học khóa học trực tuyến
+189 Heading3 1.1.2. Nội dung khóa học và hình thức tham gia
+195 Heading3 1.1.3. Các tác nhân và phạm vi sử dụng
+206 Heading2 1.2. Các yêu cầu chức năng của hệ thống
+210 Heading3 1.2.1. Sơ đồ use case tổng quát
+221 Heading3 1.2.2. Sơ đồ use case của khách truy cập và học viên
+233 Heading3 1.2.3 Sơ đồ use case của giảng viên
+244 Heading3 1.2.4 Sơ đồ use case của quản trị viên
+255 Heading3 1.2.5. Danh mục chức năng của hệ thống
+266 Heading2 1.3. Đặc tả các trường hợp sử dụng
+271 Heading3 1.3.1. Đăng ký tài khoản và xác thực email
+281 Heading3 1.3.2. Đăng nhập, duy trì phiên và đăng xuất
+291 Heading3 1.3.3. Khôi phục mật khẩu
+301 Heading3 1.3.4. Quản lý hồ sơ cá nhân
+311 Heading3 1.3.5. Xem và đánh dấu đã đọc thông báo
+321 Heading3 1.3.6. Tìm kiếm, lọc và xem chi tiết khóa học
+331 Heading3 1.3.7. Tra cứu chứng chỉ công khai
+341 Heading3 1.3.8. Đăng ký khóa học miễn phí
+351 Heading3 1.3.9. Đặt mua khóa Pro và tạo yêu cầu thanh toán
+361 Heading3 1.3.10. Thanh toán và quản lý đơn hàng cá nhân
+371 Heading3 1.3.11. Học bài giảng và lưu tiến độ
+381 Heading3 1.3.12. Làm trắc nghiệm cuối bài
+391 Heading3 1.3.13. Nhận, xem và tải chứng chỉ hoàn thành
+401 Heading3 1.3.14. Đánh giá và nhận xét khóa học
+411 Heading3 1.3.15. Thảo luận hỏi đáp tại bài giảng
+421 Heading3 1.3.16. Báo cáo bình luận hoặc đánh giá vi phạm
+431 Heading3 1.3.17. Tạo và quản lý thông tin khóa học
+441 Heading3 1.3.18 Biên soạn chương, bài giảng và trắc nghiệm
+451 Heading3 1.3.19. Gửi duyệt và quản lý công bố khóa học
+461 Heading3 1.3.20. Theo dõi học viên và tiến độ theo khóa
+471 Heading3 1.3.21. Xử lý báo cáo vi phạm
+481 Heading3 1.3.22. Quản lý đơn hàng và xác nhận thanh toán
+491 Heading3 1.3.23. Quản lý người dùng và phân quyền
+501 Heading3 1.3.24. Tra cứu thông tin bằng chatbot
+511 Heading3 1.3.25. Quản lý chương trình và mã giảm giá
+521 Heading2 1.4. Quy trình nghiệp vụ và các quy tắc xử lý
+525 Heading3 1.4.1. Từ chuẩn bị khóa học đến cung cấp cho học viên
+533 Heading3 1.4.2. Đăng ký và xác nhận quyền học
+541 Heading3 1.4.3. Học tuần tự và ghi nhận hoàn thành
+552 Heading3 1.4.4. Hỏi đáp, đánh giá và xử lý phản ánh
+567 Heading3 1.4.5. Quản lý và sử dụng mã giảm giá
+574 Heading3 1.4.6. Tra cứu bằng chatbot và kiểm soát phạm vi
+582 Heading2 1.5. Dữ liệu và các mối liên hệ nghiệp vụ
+590 Heading2 1.6. Yêu cầu phi chức năng
+594 Heading3 1.6.1. Dễ sử dụng và dễ tiếp cận
+600 Heading3 1.6.2. Bảo vệ tài khoản và dữ liệu
+606 Heading3 1.6.3. Tính đúng đắn và khả năng phục hồi
+613 Heading3 1.6.4. Khả năng đáp ứng
+619 Heading3 1.6.5. Khả năng bảo trì và điều kiện vận hành
+625 Heading2 1.7. Phân tích và lựa chọn hướng giải quyết
+633 Heading1 CHƯƠNG 2 CƠ SỞ LÝ THUYẾT
+638 Heading2 2.1. Mô hình ứng dụng web và phương thức trao đổi dữ liệu
+642 Heading3 2.1.1. Mô hình máy khách và máy chủ
+655 Heading3 2.1.2. HTTP, API và dữ liệu JSON
+668 Heading2 2.2. Ngôn ngữ lập trình TypeScript
+674 Heading2 2.3. Các công nghệ xây dựng giao diện
+678 Heading3 2.3.1. Vue 3
+684 Heading3 2.3.2. Vue Router
+690 Heading3 2.3.3. Pinia
+696 Heading3 2.3.4. Vuetify và Tailwind CSS
+702 Heading3 2.3.5. Vite
+708 Heading3 2.3.6. Axios
+714 Heading2 2.4. Các công nghệ xây dựng máy chủ
+718 Heading3 2.4.1. Node.js
+724 Heading3 2.4.2. NestJS và cách tổ chức chương trình
+730 Heading3 2.4.3. Kiểm tra đầu vào và xử lý phản hồi
+736 Heading2 2.5. Cơ sở dữ liệu MongoDB và thư viện Mongoose
+740 Heading3 2.5.1 Mô hình dữ liệu MongoDB
+746 Heading3 2.5.2. Schema, model và chỉ mục trong Mongoose
+753 Heading2 2.6. Xác thực và kiểm soát quyền truy cập
+757 Heading3 2.6.1. Xác thực bằng JWT và duy trì phiên đăng nhập
+765 Heading3 2.6.2. Băm mật khẩu bằng Argon2 và xác minh OTP
+772 Heading3 2.6.3. Phân quyền và các biện pháp hỗ trợ
+778 Heading2 2.7. Gửi email bằng Nodemailer và SMTP
+784 Heading2 2.8. Thanh toán qua payOS và mã QR chuyển khoản
+788 Heading3 2.8.1. Liên kết thanh toán và mã QR
+794 Heading3 2.8.2. Webhook và kiểm tra dữ liệu giao dịch
+801 Heading2 2.9. Công cụ kiểm thử và tài liệu API
+805 Heading3 2.9.1. Kiểm thử bằng Vitest
+811 Heading3 2.9.2. Tài liệu API bằng OpenAPI và Swagger
+817 Heading2 2.10. Cơ sở xử lý mã giảm giá và giới hạn lượt sử dụng
+821 Heading3 2.10.1. Chính sách giảm giá
+827 Heading3 2.10.2. Giữ lượt và xử lý lặp
+838 Heading3 2.10.3. Xóa mềm và bảo toàn lịch sử
+843 Heading2 2.11. Cơ sở xây dựng chatbot tra cứu có kiểm soát
+847 Heading3 2.11.1. Mô hình ngôn ngữ và truy xuất nguồn dữ liệu
+854 Heading3 2.11.2. LangChain, LangGraph và dữ liệu có cấu trúc
+861 Heading3 2.11.3. Truyền phản hồi bằng Server-Sent Events
+868 Heading3 2.11.4. Phân quyền, bằng chứng và ngữ cảnh hội thoại
+875 Heading2 2.12 Tổng kết chương
+887 Heading1 CHƯƠNG 3 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP
+892 Heading2 3.1. Kiến trúc tổng quan của hệ thống
+896 Heading3 3.1.1. Các thành phần và sự liên kết
+909 Heading3 3.1.2. Tổ chức mã nguồn
+921 Heading2 3.2. Cài đặt các thành phần hệ thống
+932 Heading3 3.2.1. Giao diện web và quản lý trạng thái
+938 Heading3 3.2.2. Máy chủ nghiệp vụ và kiểm soát truy cập
+943 Heading3 3.2.3. Truy cập dữ liệu và lưu trữ học liệu
+949 Heading3 3.2.4. Tích hợp email
+954 Heading3 3.2.5. Tính giá thanh toán và áp dụng mã giảm giá
+962 Heading3 3.2.6. Chatbot và cơ chế tra cứu dữ liệu
+972 Heading2 3.3. Thiết kế lớp và cơ sở dữ liệu
+976 Heading3 3.3.1 Sơ đồ lớp và quan hệ giữa các nhóm dữ liệu
+985 Heading3 3.3.2. Bảng users
+995 Heading3 3.3.3. Bảng otps
+1005 Heading3 3.3.4. Bảng refreshtokens
+1015 Heading3 3.3.5. Bảng categories
+1025 Heading3 3.3.6. Bảng courses
+1035 Heading3 3.3.7. Bảng chapters
+1045 Heading3 3.3.8. Bảng lessons
+1055 Heading3 3.3.9. Bảng quizQuestions
+1065 Heading3 3.3.10. Bảng enrollments
+1075 Heading3 3.3.11. Bảng lesson_progresses
+1085 Heading3 3.3.12. Bảng quiz_attempts
+1095 Heading3 3.3.13. Bảng certificates
+1105 Heading3 3.3.14. Bảng orders
+1115 Heading3 3.3.15. Bảng payment_transactions
+1125 Heading3 3.3.16. Bảng lesson_comments
+1135 Heading3 3.3.17. Bảng course_reviews
+1145 Heading3 3.3.18. Bảng reports
+1155 Heading3 3.3.19. Bảng notifications
+1165 Heading3 3.3.20. Bảng coupon_campaigns
+1175 Heading3 3.3.21. Bảng coupon_codes
+1185 Heading3 3.3.22. Bảng coupon_redemptions
+1195 Heading3 3.3.23. Bảng chat_contexts
+1206 Heading2 3.4. Các luồng xử lý chính
+1218 Heading3 3.4.1. Đăng ký tài khoản và xác minh email
+1238 Heading3 3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập
+1256 Heading3 3.4.3. Khôi phục và thay đổi mật khẩu
+1267 Heading3 
+1271 Heading3 3.4.4. Tra cứu khóa học và đăng ký học miễn phí
+1297 Heading3 3.4.5. Biên soạn, xét duyệt và công bố khóa học
+1332 Heading3 3.4.6. Mua khóa Pro và thanh toán có áp dụng mã
+1355 Heading3 3.4.7. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ
+1384 Heading3 3.4.8. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm
+1405 Heading3 3.4.9. Quản lý chương trình, phát hành và giữ lượt mã giảm giá
+1431 Heading3 3.4.10. Tra cứu bằng chatbot và kiểm chứng nguồn
+1459 Heading3 3.4.11. Tải học liệu và các API phối hợp
+1475 Heading2 3.5. Cấu hình và chạy hệ thống
+1479 Heading3 3.5.1. Cấu hình môi trường
+1491 Heading3 3.5.2. Chạy chương trình trong môi trường phát triển
+1498 Heading3 3.5.3. Phân phối bản dựng và kết nối dịch vụ
+1504 Heading1 CHƯƠNG 4 KIỂM THỬ VÀ ĐÁNH GIÁ
+1508 Heading2 4.1. Giới thiệu
+1512 Heading3 4.1.1. Mục tiêu kiểm thử
+1521 Heading3 4.1.2. Phạm vi kiểm thử
+1526 Heading2 4.2. Chi tiết kế hoạch kiểm thử
+1530 Heading3 4.2.1. Các chức năng được kiểm thử
+1552 Heading3 4.2.2. Cách tiếp cận
+1566 Heading3 4.2.3. Tiêu chí kiểm thử thành công / thất bại
+1575 Heading3 4.2.4 Tiêu chí đình chỉ, yêu cầu đánh giá lại
+1581 Heading3 4.2.5. Sản phẩm bàn giao của kiểm thử
+1589 Heading3 4.2.6. Môi trường kiểm thử
+1602 Heading3 4.2.7. Tài nguyên
+1614 Heading3 4.2.8. Các rủi ro
+1624 Heading2 4.3. Kịch bản kiểm thử
+1635 Heading2 4.4. Các trường hợp kiểm thử
+1648 Heading2 4.5. Đánh giá kết quả kiểm thử
+1665 Heading1 PHẦN III. KẾT LUẬN
+1669 Heading2 1. Kết quả đạt được
+1672 Heading3 1.1. Về nghiên cứu, phân tích và thiết kế
+1677 Heading3 1.2. Về hệ thống và mức độ đáp ứng yêu cầu
+1682 Heading2 2. Hạn chế
+1689 Heading2 3. Hướng phát triển
+1698 Heading1 TÀI LIỆU THAM KHẢO
+1717 Heading1 PHỤ LỤC
+1722 Heading2 1. Yêu cầu môi trường
+1731 Heading2 2. Hướng dẫn sử dụng cơ bản
+1734 Heading3 2.1. Đối với học viên
+1743 Heading3 2.2. Đối với giảng viên
+1750 Heading3 2.3. Đối với quản trị viên

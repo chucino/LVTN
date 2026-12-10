@@ -16,8 +16,18 @@ export function formatCourseDuration(durationInSeconds: number): string {
 
 export function getCourseErrorMessage(error: unknown): string {
   if (typeof error === 'object' && error !== null && 'response' in error) {
-    const response = error.response;
-    if (typeof response === 'object' && response !== null && 'status' in response) {
+    const response = error.response as {
+      status?: number;
+      data?: { message?: string | string[] };
+    } | null;
+    if (response && typeof response === 'object') {
+      const serverMsg = response.data?.message;
+      if (typeof serverMsg === 'string' && serverMsg.trim()) {
+        return serverMsg.trim();
+      }
+      if (Array.isArray(serverMsg) && typeof serverMsg[0] === 'string' && serverMsg[0].trim()) {
+        return serverMsg[0].trim();
+      }
       if (response.status === 404) return 'Không tìm thấy khóa học này.';
     }
   }

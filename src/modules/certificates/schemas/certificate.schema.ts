@@ -31,6 +31,16 @@ export class Certificate {
   @Prop({ type: Date, required: true, default: () => new Date() })
   issuedAt!: Date;
 
+  /** Bản chụp thông tin tại thời điểm cấp chứng chỉ để bảo toàn văn bằng ngay cả khi khóa học hoặc hồ sơ thay đổi */
+  @Prop({ type: String, trim: true, default: null })
+  courseTitle?: string | null;
+
+  @Prop({ type: String, trim: true, default: null })
+  instructorName?: string | null;
+
+  @Prop({ type: String, trim: true, default: null })
+  studentName?: string | null;
+
   @Prop({ required: true, trim: true })
   qrCode!: string;
 

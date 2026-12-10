@@ -209,8 +209,7 @@ async function downloadCertificatePdf(): Promise<void> {
     const measureCtx = measureCanvas.getContext('2d');
     if (!measureCtx) return;
     measureCtx.font = `800 44px ${fontStack}`;
-    const quotedCourse = `“${props.courseTitle}”`;
-    const courseLines = wrapCanvasText(measureCtx, quotedCourse, innerW - 360).slice(0, 2);
+    const courseLines = wrapCanvasText(measureCtx, props.courseTitle, innerW - 360).slice(0, 2);
     const maxLineW = Math.max(...courseLines.map((l) => measureCtx.measureText(l).width));
     const boxW = Math.min(innerW - 220, Math.max(540, maxLineW + 140));
     const boxH = courseLines.length === 1 ? 100 : 148;
@@ -690,7 +689,7 @@ async function downloadCertificatePdf(): Promise<void> {
             class="mt-4 inline-block border border-blue-200 border-x-4 border-x-[#1d4ed8] bg-blue-50/80 px-6 py-2.5 sm:px-9 sm:py-3"
           >
             <h3 class="text-lg font-extrabold text-[#1e3a8a] sm:text-2xl">
-              “{{ courseTitle }}”
+              {{ courseTitle }}
             </h3>
           </div>
         </div>

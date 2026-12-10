@@ -1,0 +1,24 @@
+ĐỒNG BỘ KẾT LUẬN VÀ PHỤ LỤC — 11/12/2026
+
+Nguồn: bản báo cáo hiện tại tải từ Drive, ID 1NKXpL3-P13_nG2N4zechIwbwInq2ZoX5, MD5 7078176d223f633cb52246fc0fcb5a66. Bản sao lưu: source.docx.
+
+Các phần đã rà soát: toàn bộ Kết luận, danh mục Tài liệu tham khảo ở mức đồng bộ nội dung, toàn bộ Phụ lục; đối chiếu các nội dung liên quan ở Chương 1, Chương 3 và mục 4.5.
+
+Giữ nguyên danh mục 15 tài liệu tham khảo theo yêu cầu; không bổ sung nguồn, không đổi số thứ tự hoặc liên kết. Không thực hiện kiểm chứng lại toàn bộ nguồn bên ngoài.
+
+Chỉnh sửa có căn cứ:
+1. Kết luận: bổ sung vai trò kế toán đã có trong UC22; sửa mô tả chatbot để phân biệt mô hình hiểu câu hỏi với câu trả lời do máy chủ định dạng. Bổ sung giới hạn thu hồi phiên đã ghi tại mục 4.5 và hướng hoàn thiện tương ứng. Các kết quả, hạn chế học tập, thanh toán và hướng phát triển còn phù hợp được giữ nguyên.
+2. Phụ lục: xác minh đăng ký thành công đã cấp phiên, không yêu cầu một bước đăng nhập bắt buộc; phân biệt bài video 60%, bài có trắc nghiệm và bài chỉ có nội dung đọc; giữ điều kiện trắc nghiệm một câu đúng, nhiều câu ít nhất 70%. Thêm hướng dẫn ngắn hồ sơ, đổi/khôi phục mật khẩu, dẫn chiếu 3.4.11. Bổ sung kế toán trong nhóm hướng dẫn quản lý nhưng giới hạn rõ quyền: chỉ quản trị viên quản lý tài khoản, khóa học và mã giảm giá; cả hai vai trò quản lý đơn hàng theo quyền.
+3. Giữ nguyên bảng môi trường, hướng dẫn giảng viên, chứng chỉ và chatbot còn phù hợp.
+
+Căn cứ đọc trực tiếp:
+- client/src/pages/public/VerifyOtpPage.vue và client/src/stores/auth.store.ts: xác minh đăng ký nhận mã truy cập và tài khoản, chuyển vào hệ thống.
+- client/src/pages/student/CourseLearningPage.vue; src/modules/enrollments/enrollments.service.ts: điều kiện video, mở trắc nghiệm, chấm tỷ lệ đúng và nút xác nhận bài không video/không trắc nghiệm.
+- client/src/pages/student/ProfilePage.vue, client/src/pages/public/ResetPasswordPage.vue, src/modules/users/users.service.ts và src/modules/auth/auth.service.ts: đổi/khôi phục mật khẩu, xóa trạng thái giao diện, thu hồi mã làm mới, xử lý tái sử dụng mã.
+- client/src/router/index.ts và src/modules/orders/orders.controller.ts: vai trò ADMIN và ACCOUNTANT ở chức năng quản lý đơn hàng.
+- src/modules/chat/chat.service.ts: kiểm chứng nguồn và định dạng câu trả lời do máy chủ kiểm soát.
+- docs/report-work/20261210-ch4-business/extended/results.json và execution-summary.json: hai sai lệch kiểm thử mở rộng, số liệu đại diện/tự động được tổng hợp riêng tại Chương 4. Không chạy thêm kiểm thử hoặc suy ra đã khắc phục.
+
+Phạm vi thay đổi: 10 đoạn hiện có, thêm 2 đoạn; cập nhật tên mục hướng dẫn quản trị/kế toán trong mục lục và số trang liên quan. Giữ nguyên thuộc tính đoạn, thuộc tính ký tự, bảng, hình, phân đoạn, styles và numbering. Ngoài phần kết luận/phụ lục chỉ có cập nhật điều hướng. Mã nguồn ứng dụng không được chỉnh sửa.
+
+Kiểm tra: các phần khác của gói DOCX giữ nguyên byte, chỉ word/document.xml thay đổi. Nội dung Tài liệu tham khảo giữ nguyên XML. Các trang trước Kết luận ngoài mục lục/danh mục được so sánh hình ảnh với bản nền và không thay đổi. Số trang cuối: 155; không có chữ ngoài trang hoặc trang trắng ở cuối. Hồ sơ kiểm tra tại final-qa/verification.json; bản dàn trang tại final-qa/LUANVAN.pdf.

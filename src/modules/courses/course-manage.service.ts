@@ -15,6 +15,9 @@ import {
 } from '../../common/constants/course.enum.js';
 import { UsersService } from '../users/users.service.js';
 import { UploadsService } from '../uploads/uploads.service.js';
+import { Enrollment } from '../enrollments/schemas/enrollment.schema.js';
+import { Order } from '../orders/schemas/order.schema.js';
+import { Certificate } from '../certificates/schemas/certificate.schema.js';
 import {
   CreateChapterDto,
   CreateLessonDto,
@@ -163,6 +166,15 @@ export class CourseManageService {
     private readonly usersService: UsersService,
     @Optional()
     private readonly uploadsService?: UploadsService,
+    @Optional()
+    @InjectModel(Enrollment.name)
+    private readonly enrollmentModel?: Model<Enrollment>,
+    @Optional()
+    @InjectModel(Order.name)
+    private readonly orderModel?: Model<Order>,
+    @Optional()
+    @InjectModel(Certificate.name)
+    private readonly certificateModel?: Model<Certificate>,
   ) {}
 
   async listCourses(
@@ -468,7 +480,21 @@ export class CourseManageService {
       filter.instructorId = new Types.ObjectId(actor.userId);
     }
 
-    // learning-free/orders-payment must check existing enrollments and orders before enabling deletion.
+    const [hasEnrollment, hasOrder, hasCertificate] = await Promise.all([
+      this.enrollmentModel?.exists({ courseId: course._id }).exec() ??
+        Promise.resolve(null),
+      this.orderModel?.exists({ courseId: course._id }).exec() ??
+        Promise.resolve(null),
+      this.certificateModel?.exists({ courseId: course._id }).exec() ??
+        Promise.resolve(null),
+    ]);
+
+    if (hasEnrollment || hasOrder || hasCertificate) {
+      throw new ConflictException(
+        'Không thể xóa khóa học đã có học viên đăng ký, đơn hàng hoặc chứng chỉ. Vui lòng giữ khóa học ở trạng thái Đã ẩn (HIDDEN) để ngừng tuyển sinh mà vẫn bảo toàn dữ liệu học viên.',
+      );
+    }
+
     const result = await this.courseModel.deleteOne(filter).exec();
     if (result.deletedCount !== 1) {
       throw new ConflictException('Trạng thái khóa học đã thay đổi; vui lòng tải lại');

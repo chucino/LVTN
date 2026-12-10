@@ -1,0 +1,154 @@
+[
+  {
+    "index": 1,
+    "body_index": 1220,
+    "section": "3.4.1. Đăng ký tài khoản và xác minh email",
+    "part": "word/media/image16.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\01-image16.png",
+    "sha256": "7c39dc64cd36b06f4abf54dd3a7b6a1a8a18373f3c372f4a4d4f4580fabab55e"
+  },
+  {
+    "index": 2,
+    "body_index": 1228,
+    "section": "3.4.1. Đăng ký tài khoản và xác minh email",
+    "part": "word/media/image10.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\02-image10.png",
+    "sha256": "3df18b99b6f7180afdd60a5b933aac42289c3bb64c7ccd4a2910ef1492b13c90"
+  },
+  {
+    "index": 3,
+    "body_index": 1240,
+    "section": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập",
+    "part": "word/media/image11.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\03-image11.png",
+    "sha256": "7c047f74f86050d62369abb424a5e8380c26a5d2de7363483ab35f7f0983f38e"
+  },
+  {
+    "index": 4,
+    "body_index": 1249,
+    "section": "3.4.2. Đăng nhập, làm mới phiên và kiểm soát truy cập",
+    "part": "word/media/image14.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\04-image14.png",
+    "sha256": "f3023667a70dba35f4170a22299cadc5cb02cab48e8ceef1bc61cbfaa89a95d6"
+  },
+  {
+    "index": 5,
+    "body_index": 1260,
+    "section": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+    "part": "word/media/image12.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\05-image12.png",
+    "sha256": "8447dd36b7f035ca2baaf11a9f8cf19cd1229cdb334d9124bed338ef9c10e3e3"
+  },
+  {
+    "index": 6,
+    "body_index": 1268,
+    "section": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+    "part": "word/media/image17.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\06-image17.png",
+    "sha256": "c1ed2e5e5e6c934eb4fdfe33742ce0c15e2e52bebd5dfc89b5ba7f231f11a36f"
+  },
+  {
+    "index": 7,
+    "body_index": 1275,
+    "section": "3.4.3. Tra cứu khóa học và đăng ký học miễn phí",
+    "part": "word/media/image15.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\07-image15.png",
+    "sha256": "3519cbb3da201e28c69cf69ad845fffbd9d42eca5385ae319185800e5dba08bd"
+  },
+  {
+    "index": 8,
+    "body_index": 1286,
+    "section": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+    "part": "word/media/image18.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\08-image18.png",
+    "sha256": "0c8e5219df6fc495b2b7ff2ba450f7a35b31636405866673f68ce6de5035c98a"
+  },
+  {
+    "index": 9,
+    "body_index": 1303,
+    "section": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+    "part": "word/media/image22.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\09-image22.png",
+    "sha256": "c6bbd895f27d743c457b46571ed3ca160670997645522afbb54801b2b0739bf8"
+  },
+  {
+    "index": 10,
+    "body_index": 1310,
+    "section": "3.4.4. Biên soạn, xét duyệt và công bố khóa học",
+    "part": "word/media/image19.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\10-image19.png",
+    "sha256": "dc68992e2f5fbe9c2f418d57ce8c7fd50b382967d07293ebc8c3d74d34639b1f"
+  },
+  {
+    "index": 11,
+    "body_index": 1321,
+    "section": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã",
+    "part": "word/media/image2.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\11-image2.png",
+    "sha256": "01bd608a8c62be812376af3a7ee69754b9e396242afdfd35291c50792207dabf"
+  },
+  {
+    "index": 12,
+    "body_index": 1333,
+    "section": "3.4.5. Mua khóa Pro và thanh toán có áp dụng mã",
+    "part": "word/media/image1.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\12-image1.png",
+    "sha256": "8fb33a98494c2851356d70fd171edaa4105a114b541d89b71c94d712a4bea322"
+  },
+  {
+    "index": 13,
+    "body_index": 1344,
+    "section": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "part": "word/media/image4.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\13-image4.png",
+    "sha256": "9fd2f94b19584d807753f5ea1584a282a69baca3fbbe43e2728e004d56a6b574"
+  },
+  {
+    "index": 14,
+    "body_index": 1362,
+    "section": "3.4.6. Học tuần tự, làm trắc nghiệm và cấp chứng chỉ",
+    "part": "word/media/image3.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\14-image3.png",
+    "sha256": "39eaa7fd48240e9efb80eff7498552ba75b7b5bee861d037820d6479d83ef92c"
+  },
+  {
+    "index": 15,
+    "body_index": 1373,
+    "section": "3.4.7. Hỏi đáp, đánh giá và xử lý báo cáo vi phạm",
+    "part": "word/media/image9.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\15-image9.png",
+    "sha256": "db723cae5754470c6d1d0d1e4779f6dcc8f7d5e7127d35896c8bc6cc0c81e0cd"
+  },
+  {
+    "index": 16,
+    "body_index": 1394,
+    "section": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá",
+    "part": "word/media/image5.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\16-image5.png",
+    "sha256": "dc05fd666a924ab0eda4ece1f293481b79a622169b7ccefc5c1b406cefba7039"
+  },
+  {
+    "index": 17,
+    "body_index": 1409,
+    "section": "3.4.8. Quản lý chương trình, phát hành và giữ lượt mã giảm giá",
+    "part": "word/media/image7.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\17-image7.png",
+    "sha256": "623a4c07b110bddcfeee887f278fec33db8e12557ae3eb75343f71d10d137977"
+  },
+  {
+    "index": 18,
+    "body_index": 1420,
+    "section": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn",
+    "part": "word/media/image8.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\18-image8.png",
+    "sha256": "c3ac0f978b01fb2ef61424b2930d2814813436637e623221853f399c5ef156c1"
+  },
+  {
+    "index": 19,
+    "body_index": 1437,
+    "section": "3.4.9. Tra cứu bằng chatbot và kiểm chứng nguồn",
+    "part": "word/media/image6.png",
+    "path": "docs\\report-work\\20261210-section34-audit\\19-image6.png",
+    "sha256": "ee40f761099c3ce54d38f55f0c343b1377a84cabdaa1c51e565e9eabf6408877"
+  }
+]

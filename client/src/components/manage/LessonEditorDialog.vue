@@ -13,6 +13,11 @@ import {
   VideoOff,
   X,
 } from 'lucide-vue-next';
+import {
+  ALLOWED_DOCUMENT_EXTENSIONS,
+  DOCUMENT_FILE_ACCEPT,
+  getDocumentExtension,
+} from '@/lib/document-files';
 import { getManageErrorMessage, secondsToParts } from '@/lib/manage-course-format';
 import {
   isLocalVideoUrl,
@@ -26,7 +31,6 @@ import type { ManageLesson, ManageLessonPayload } from '@/types/manage-course';
 const MAX_VIDEO_SIZE_BYTES = 1024 * 1024 * 1024; // 1GB
 const MAX_DOCUMENT_SIZE_BYTES = 25 * 1024 * 1024; // 25MB
 const ALLOWED_VIDEO_MIMES = new Set(['video/mp4', 'video/webm']);
-const ALLOWED_DOC_EXTENSIONS = new Set(['.pdf', '.docx', '.txt', '.md']);
 
 type VideoSourceMode = 'none' | 'youtube' | 'upload';
 
@@ -101,11 +105,6 @@ function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
-
-function getFileExtension(filename: string): string {
-  const dotIndex = filename.lastIndexOf('.');
-  return dotIndex >= 0 ? filename.slice(dotIndex).toLowerCase() : '';
 }
 
 function destroyYouTubePlayer() {
@@ -405,10 +404,10 @@ async function handleDocFileChange(event: Event) {
   delete errors.fileUrl;
   docUploadSuccessMessage.value = null;
 
-  const ext = getFileExtension(file.name);
-  if (!ALLOWED_DOC_EXTENSIONS.has(ext)) {
+  const ext = getDocumentExtension(file.name);
+  if (!ALLOWED_DOCUMENT_EXTENSIONS.has(ext)) {
     errors.fileUrl =
-      'Chỉ hỗ trợ tải lên file tài liệu định dạng .pdf, .docx, .txt hoặc .md.';
+      'Định dạng file không được hỗ trợ. Hỗ trợ PDF, DOCX, MD, TXT, CSV, file mã nguồn (HTML, CSS, JS, TS, C/C++, Python, Java, SQL, JSON...) và XLSX, PPTX, ZIP.';
     input.value = '';
     return;
   }
@@ -801,7 +800,7 @@ function submit() {
             <input
               ref="docFileInputRef"
               type="file"
-              accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown"
+              :accept="DOCUMENT_FILE_ACCEPT"
               class="sr-only"
               :disabled="readOnly || busy || uploadingDocument"
               @change="handleDocFileChange"
