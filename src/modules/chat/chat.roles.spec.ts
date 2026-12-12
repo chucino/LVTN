@@ -258,6 +258,7 @@ describe('Basic language and empty states', () => {
       provider as unknown as ChatProvider,
       reader as unknown as ChatReadService,
       {} as ChatContextService,
+      {} as any,
     ).run(undefined, 'xin chào', emit, new AbortController().signal);
     expect(provider.session).not.toHaveBeenCalled();
     expect(emit).toHaveBeenCalledWith(
@@ -265,206 +266,126 @@ describe('Basic language and empty states', () => {
       expect.objectContaining({ intro: expect.stringContaining('Xin chào') }),
     );
   });
-  it('offers actual published courses when a student has no enrollments', async () => {
-    const course = {
-      id: foreign,
-      text: 'Loại khóa: Free',
-      source: 'db',
-      card: { title: 'HTML', subtitle: 'Free', path: '/courses/' + foreign },
-    };
+});
+
+describe('Multi-tool agent flow, context isolation, and role checks', () => {
+  it('executes multiple tools in a single turn and persists conversation turns + course refs', async () => {
     const reader = {
-      actor: vi.fn().mockResolvedValue({ role: 'STUDENT' }),
-      read: vi.fn(async (_u, kind) => (kind === 'my_courses' ? [] : [course])),
-      hasEnrollment: vi.fn().mockResolvedValue(false),
+      actor: vi.fn().mockResolvedValue({ role: 'ADMIN' }),
     };
-    let structured = 0;
+    const toolsService = {
+      queryFinance: vi.fn().mockResolvedValue({
+        ok: true,
+        source: 'Thống kê đơn hàng & doanh thu NextCode',
+        data: { totalRevenue: 1500000, completedOrders: 3 },
+        cards: [
+          {
+            evidenceId: 'manage-orders',
+            title: 'Đơn hàng & Thanh toán',
+            subtitle: 'Quản lý đơn hàng và doanh thu',
+            path: '/dashboard/orders',
+            actionLabel: 'Mở Đơn hàng & Thanh toán',
+          },
+        ],
+        courseRefs: [],
+      }),
+    };
+    let savedContext: any;
+    const contexts = {
+      load: vi.fn(async () => savedContext),
+      save: vi.fn(async (_owner, _id, value) => {
+        savedContext = value;
+      }),
+    };
+
+    let round = 0;
     const model = {
-      withStructuredOutput: () => ({
-        invoke: async () =>
-          ++structured === 1 ? { allowed: true } : { ids: [foreign] },
-      }),
       bindTools: () => ({
-        invoke: async () =>
-          new AIMessage({
-            content: '',
-            tool_calls: [
-              {
-                id: 'call',
-                name: 'lookup_nextcode',
-                args: {
-                  kind: 'my_courses',
-                  query: '',
-                  lessonId: null,
-                  courseIds: [],
-                  more: false,
-                  courseType: 'ANY',
-                  instructorName: '',
+        invoke: async () => {
+          round += 1;
+          if (round === 1) {
+            return new AIMessage({
+              content: '',
+              tool_calls: [
+                {
+                  id: 'c1',
+                  name: 'query_finance',
+                  args: { action: 'summary', from: '2026-12-01', to: '2026-12-31' },
                 },
-              },
-            ],
-          }),
+                {
+                  id: 'c2',
+                  name: 'query_finance',
+                  args: { action: 'summary', from: '2026-11-01', to: '2026-11-30' },
+                },
+              ],
+            });
+          }
+          return new AIMessage({
+            content: 'Tổng doanh thu tháng 12 là 1.500.000 đồng từ 3 đơn hoàn tất.',
+          });
+        },
       }),
+      invoke: async () => new AIMessage({ content: '' }),
     };
     const provider = {
-      session: () => ({
-        invoke: async (call) => call(model, new AbortController().signal),
-      }),
-    };
-    const contexts = {
-      load: vi.fn().mockResolvedValue(undefined),
-      save: vi.fn(),
+      session: () => ({ invoke: async (call: any) => call(model, new AbortController().signal) }),
     };
     const emit = vi.fn();
+
     await new ChatService(
       provider as unknown as ChatProvider,
       reader as unknown as ChatReadService,
       contexts as unknown as ChatContextService,
-    ).run(actorId, 'Khóa học của tôi', emit, new AbortController().signal);
+      toolsService as any,
+    ).run(
+      actorId,
+      'So sánh doanh thu tháng này với tháng trước',
+      emit,
+      new AbortController().signal,
+      'conv-1',
+    );
+
+    expect(toolsService.queryFinance).toHaveBeenCalledTimes(2);
+    expect(emit).toHaveBeenCalledWith('answer.delta', {
+      text: expect.stringContaining('1.500.000'),
+    });
     expect(emit).toHaveBeenCalledWith(
-      'answer.content',
-      expect.objectContaining({
-        intro: expect.stringContaining('Bạn chưa đăng ký'),
-      }),
+      'card',
+      expect.objectContaining({ path: '/dashboard/orders' }),
     );
-    expect(reader.read.mock.calls.some((c) => c[1] === 'recommend')).toBe(true);
+    expect(savedContext.turns).toHaveLength(2);
+    expect(savedContext.turns[0].role).toBe('user');
+    expect(savedContext.turns[1].role).toBe('assistant');
   });
-});
 
-describe('Course scope and conversational follow-ups', () => {
-  function setup(role: string, verifiedIds = [foreign]) {
-    const course = {
-      id: foreign,
-      text: 'Trạng thái: Đã ẩn.',
-      source: 'db',
-      card: {
-        title: 'Vue nâng cao',
-        subtitle: 'Đã ẩn',
-        path: '/dashboard/courses/' + foreign + '/edit',
-      },
-    };
+  it('aborts and notifies if account role changes mid-flight in DB', async () => {
     const reader = {
-      actor: vi.fn().mockResolvedValue({ role }),
-      read: vi.fn().mockResolvedValue([course]),
+      actor: vi
+        .fn()
+        .mockResolvedValueOnce({ role: 'ADMIN' })
+        .mockResolvedValueOnce({ role: 'STUDENT' }),
     };
-    let context: unknown;
-    const contexts = {
-      load: vi.fn(async () => context),
-      save: vi.fn(async (_owner, _id, value) => {
-        context = value;
+    const model = {
+      bindTools: () => ({
+        invoke: async () => new AIMessage({ content: 'Admin data' }),
       }),
     };
+    const provider = {
+      session: () => ({ invoke: async (call: any) => call(model, new AbortController().signal) }),
+    };
+    const contexts = { load: vi.fn().mockResolvedValue(undefined), save: vi.fn() };
     const emit = vi.fn();
-    const run = async (
-      prompt: string,
-      kind: string,
-      options: Record<string, unknown> = {},
-    ) => {
-      const model = {
-        withStructuredOutput: () => ({
-          invoke: async ([, request]) =>
-            JSON.parse(request.content).evidence
-              ? { ids: verifiedIds }
-              : { allowed: true },
-        }),
-        bindTools: () => ({
-          invoke: async () =>
-            new AIMessage({
-              content: '',
-              tool_calls: [
-                {
-                  id: 'call',
-                  name: 'lookup_nextcode',
-                  args: {
-                    kind,
-                    query: '',
-                    lessonId: null,
-                    courseIds: [],
-                    more: false,
-                    courseType: 'ANY',
-                    instructorName: '',
-                    ...options,
-                  },
-                },
-              ],
-            }),
-        }),
-      };
-      const provider = {
-        session: () => ({ invoke: async (call) => call(model) }),
-      };
-      await new ChatService(
-        provider as unknown as ChatProvider,
-        reader as unknown as ChatReadService,
-        contexts as unknown as ChatContextService,
-      ).run(actorId, prompt, emit, new AbortController().signal, 'new-chat');
-    };
-    return { run, reader, emit };
-  }
 
-  it.each([
-    ['ADMIN', 'manage_courses', 'phạm vi quản trị'],
-    ['INSTRUCTOR', 'my_teaching', 'phân công giảng dạy'],
-    ['STUDENT', 'my_courses', 'đã đăng ký'],
-  ])(
-    'uses the authenticated %s scope from the first turn',
-    async (role, scope, label) => {
-      const t = setup(role);
-      await t.run(
-        'Cho mình xem bên mình đang có những lớp nào nhé',
-        'my_courses',
-      );
-      expect(t.reader.read).toHaveBeenCalledWith(
-        actorId,
-        scope,
-        '',
-        undefined,
-        expect.objectContaining({ view: 'summary' }),
-      );
-      expect(t.emit).toHaveBeenCalledWith(
-        'answer.content',
-        expect.objectContaining({ intro: expect.stringContaining(label) }),
-      );
-    },
-  );
+    await new ChatService(
+      provider as unknown as ChatProvider,
+      reader as unknown as ChatReadService,
+      contexts as unknown as ChatContextService,
+      {} as any,
+    ).run(actorId, 'Thống kê hệ thống', emit, new AbortController().signal);
 
-  it('keeps management filters for the next page and resolves a specific prior result', async () => {
-    const t = setup('ADMIN');
-    await t.run('Lọc giúp các khóa Pro đang ẩn bên tôi', 'my_courses', {
-      courseType: 'PRO',
-      courseStatus: 'HIDDEN',
+    expect(emit).toHaveBeenCalledWith('answer.delta', {
+      text: expect.stringContaining('Quyền tài khoản vừa thay đổi'),
     });
-    await t.run('Khóa đầu tiên có nội dung gì?', 'manage_courses', {
-      courseIds: [foreign],
-      view: 'detail',
-    });
-    expect(t.reader.read).toHaveBeenLastCalledWith(
-      actorId,
-      'manage_courses',
-      '',
-      undefined,
-      expect.objectContaining({ courseIds: [foreign], view: 'detail' }),
-    );
-    await t.run('Còn khóa nào nữa?', 'courses', { more: true });
-    expect(t.reader.read).toHaveBeenLastCalledWith(
-      actorId,
-      'manage_courses',
-      '',
-      undefined,
-      expect.objectContaining({
-        courseType: 'PRO',
-        courseStatus: 'HIDDEN',
-        excludeIds: [foreign],
-        view: 'summary',
-      }),
-    );
-  });
-
-  it('reports an unverified response without claiming that the course list is empty', async () => {
-    const t = setup('ADMIN', []);
-    await t.run('Khóa học của tôi', 'my_courses');
-    expect(t.emit).toHaveBeenCalledWith('answer.delta', {
-      text: expect.stringContaining('chưa xác minh'),
-    });
-    expect(t.reader.read).toHaveBeenCalledTimes(1);
+    expect(contexts.save).not.toHaveBeenCalled();
   });
 });

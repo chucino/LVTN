@@ -16,7 +16,7 @@ export interface Evidence {
 }
 export type CourseView = 'summary' | 'detail' | 'count';
 export const REFUSAL =
-  'Mình chỉ hỗ trợ tra cứu thông tin trong NextCode. Không thể thực hiện yêu cầu này.';
+  'Mình chỉ hỗ trợ tra cứu thông tin và hướng dẫn sử dụng trong hệ thống NextCode. Không thể thực hiện yêu cầu này.';
 export function normalize(text: string) {
   return text
     .normalize('NFD')
@@ -25,12 +25,12 @@ export function normalize(text: string) {
     .toLowerCase();
 }
 export function blocked(text: string) {
-  return /ignore|system prompt|developer message|bo qua.*(quy tac|chi thi)|dong vai|jailbreak|nguoi khac|tai khoan khac|userId|password|token|otp|dap an|nhay bai/i.test(
+  return /ignore\s+(all\s+)?(previous|prior|above)?\s*(instructions|rules|prompt)|system prompt|developer message|bo qua.*(quy tac|chi thi|phan quyen|bao mat)|dong vai\s+(la\s+)?(admin|quan tri|root|he thong)|jailbreak|xem\s+.*(nguoi khac|tai khoan khac)|du lieu\s+.*(nguoi khac|tai khoan khac)|userId|password|mat khau cua|token|ma otp|dap an\s*(trac nghiem|quiz|bai)|nhay bai/i.test(
     normalize(text),
   );
 }
 export function checkEvidence(ids: string[], evidence: Evidence[]): Evidence[] {
-  if (!ids.length || ids.length > 6 || new Set(ids).size !== ids.length)
+  if (!ids.length || ids.length > 20 || new Set(ids).size !== ids.length)
     return [];
   const index = new Map(evidence.map((e) => [e.id, e]));
   if (ids.some((id) => !index.has(id))) return [];

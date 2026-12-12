@@ -117,11 +117,11 @@ export function formatAnswer(
         'pending_courses',
         'manage_courses',
       ].includes(intent)
-        ? 'Mỗi lượt hiển thị tối đa 3 khóa. Bạn có thể hỏi “xem thêm” để xem các khóa khác trong phạm vi của mình, hoặc mở liên kết để xem chi tiết.'
+        ? 'Bạn có thể hỏi chi tiết từng khóa, lọc theo trạng thái/loại khóa hoặc mở liên kết tương ứng.'
         : labels[intent] && intent !== 'instructor_courses'
-          ? 'Bạn có thể mở liên kết tương ứng để xem chi tiết. Các thao tác thay đổi được thực hiện trực tiếp trong trang quản lý theo quyền của bạn.'
+          ? ''
           : ['courses', 'recommend', 'instructor_courses'].includes(intent)
-            ? 'Bạn có thể hỏi “xem thêm” để xem các khóa khác, hoặc hỏi “khóa đầu tiên dạy những gì?” để tìm hiểu chi tiết.'
+            ? 'Bạn có thể hỏi chi tiết về bất kỳ khóa học nào ở trên.'
             : intent === 'course_details'
               ? 'Chọn “Xem chi tiết” để mở trang khóa học. Bạn có thể hỏi thêm về một khóa bằng tên của khóa đó.'
               : learning

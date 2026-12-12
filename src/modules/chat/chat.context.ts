@@ -2,13 +2,18 @@ import { Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import type { Connection } from 'mongoose';
 import type { CourseStatus } from '../../common/constants/course.enum.js';
-type CourseRef = { id: string; title: string; instructorName?: string };
+
+export type CourseRef = { id: string; title: string; instructorName?: string };
+export type ChatTurn = { role: 'user' | 'assistant'; text: string };
+
 export interface ChatContext {
   _id: string;
   kind: string;
   query: string;
   refs: CourseRef[];
   seenIds: string[];
+  turns?: ChatTurn[];
+  lastFilters?: Record<string, unknown>;
   listing?: {
     kind: string;
     query: string;
@@ -21,9 +26,11 @@ export interface ChatContext {
   };
   expiresAt: Date;
 }
+
 @Injectable()
 export class ChatContextService {
   constructor(@InjectConnection() private readonly db: Connection) {}
+
   async onModuleInit() {
     await this.db
       .collection('chat_contexts')
@@ -32,6 +39,7 @@ export class ChatContextService {
         { expireAfterSeconds: 0, name: 'chat_context_expiry' },
       );
   }
+
   async load(
     userId: string,
     conversationId?: string,
@@ -44,6 +52,7 @@ export class ChatContextService {
       })) ?? undefined
     );
   }
+
   async save(
     userId: string,
     conversationId: string | undefined,

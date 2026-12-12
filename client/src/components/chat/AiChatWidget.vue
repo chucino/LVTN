@@ -8,6 +8,8 @@ import {
   watch,
 } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import DOMPurify from 'dompurify';
+import { Marked } from 'marked';
 import {
   MessageCircle,
   X,
@@ -26,8 +28,52 @@ import {
   type AnswerContent,
   type ChatCard,
 } from '@/services/chat.api';
+import {
+  CHAT_DESKTOP_MIN_VIEWPORT,
+  RESIZE_CURSOR_MAP,
+  RESIZE_DIRECTIONS,
+  computeAnchoredChatRect,
+  computeDefaultChatRect,
+  computeResizedRect,
+  loadChatWindowState,
+  rectToSavedState,
+  resolveRectFromSavedState,
+  saveChatWindowState,
+  type ChatWindowRect,
+  type ChatWindowSavedState,
+  type LauncherAnchor,
+  type ResizeDirection,
+} from '@/lib/chat-window-resize';
 
 const STORAGE_KEY = 'nextcode-ai-launcher-pos-v1';
+const chatMarkdown = new Marked({ gfm: true, breaks: true });
+function renderAssistantMarkdown(raw: string): string {
+  const html = chatMarkdown.parse(raw, { async: false });
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: [
+      'p',
+      'br',
+      'strong',
+      'em',
+      'ul',
+      'ol',
+      'li',
+      'code',
+      'pre',
+      'table',
+      'thead',
+      'tbody',
+      'tr',
+      'th',
+      'td',
+      'blockquote',
+      'hr',
+      'h3',
+      'h4',
+    ],
+    ALLOWED_ATTR: [],
+  });
+}
 const AUTH_ROUTE_NAMES = new Set([
   'Login',
   'Register',
@@ -138,22 +184,76 @@ const launcherStyle = computed(() => {
   };
 });
 
+const isDesktopMode = computed(
+  () => viewportW.value >= CHAT_DESKTOP_MIN_VIEWPORT,
+);
+const savedWindowState = ref<ChatWindowSavedState | null>(null);
+const draggingWindowRect = ref<ChatWindowRect | null>(null);
+const resizing = ref(false);
+let resizePointerId: number | null = null;
+let resizeHandleEl: HTMLElement | null = null;
+let resizeDirection: ResizeDirection | null = null;
+let resizeStartX = 0;
+let resizeStartY = 0;
+let resizeStartRect: ChatWindowRect | null = null;
+let resizeMoved = false;
+let prevHtmlCursor = '';
+let prevBodyUserSelect = '';
+
+const launcherAnchor = computed<LauncherAnchor>(() => ({
+  side: side.value,
+  top: dragging.value ? dragTop.value : snappedTop.value,
+  height: launcherH.value,
+  margin: edgeMargin.value,
+}));
+
+const activeDesktopRect = computed<ChatWindowRect>(() => {
+  if (resizing.value && draggingWindowRect.value) {
+    return draggingWindowRect.value;
+  }
+  const viewport = { width: viewportW.value, height: viewportH.value };
+  if (savedWindowState.value) {
+    return resolveRectFromSavedState(
+      savedWindowState.value,
+      viewport,
+      launcherAnchor.value,
+    );
+  }
+  return computeDefaultChatRect(launcherAnchor.value, viewport);
+});
+
 const panelStyle = computed(() => {
-  const margin = edgeMargin.value;
+  if (isDesktopMode.value) {
+    const rect = activeDesktopRect.value;
+    return {
+      left: `${rect.left}px`,
+      top: `${rect.top}px`,
+      right: 'auto',
+      bottom: 'auto',
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+      maxWidth: 'none',
+      maxHeight: 'none',
+    };
+  }
+
+  const margin = 12;
   const currentTop = dragging.value ? dragTop.value : snappedTop.value;
   const openAbove = currentTop > viewportH.value * 0.45;
-  const horizontalStyle =
-    side.value === 'left'
-      ? { left: `${margin}px`, right: 'auto' }
-      : { right: `${margin}px`, left: 'auto' };
+  const horizontalStyle = {
+    left: `${margin}px`,
+    right: `${margin}px`,
+    width: 'auto',
+  };
 
   if (openAbove) {
     const bottomOffset = Math.max(margin, viewportH.value - currentTop + 12);
-    const availableHeight = Math.max(260, currentTop - 28);
+    const availableHeight = Math.max(260, currentTop - 24);
     return {
       ...horizontalStyle,
       bottom: `${bottomOffset}px`,
       top: 'auto',
+      height: `${Math.min(640, availableHeight)}px`,
       maxHeight: `${Math.min(640, availableHeight)}px`,
     };
   }
@@ -162,14 +262,125 @@ const panelStyle = computed(() => {
     viewportH.value - 280,
     currentTop + launcherH.value + 12,
   );
-  const availableHeight = Math.max(260, viewportH.value - topOffset - 16);
+  const availableHeight = Math.max(260, viewportH.value - topOffset - 12);
   return {
     ...horizontalStyle,
     top: `${topOffset}px`,
     bottom: 'auto',
+    height: `${Math.min(640, availableHeight)}px`,
     maxHeight: `${Math.min(640, availableHeight)}px`,
   };
 });
+
+function stopResize() {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('pointermove', onResizePointerMove);
+    window.removeEventListener('pointerup', onResizePointerEnd);
+    window.removeEventListener('pointercancel', onResizePointerEnd);
+  }
+  if (resizeHandleEl && resizePointerId !== null) {
+    try {
+      if (resizeHandleEl.hasPointerCapture(resizePointerId)) {
+        resizeHandleEl.releasePointerCapture(resizePointerId);
+      }
+    } catch {
+      // ignore
+    }
+  }
+  if (resizing.value && typeof document !== 'undefined') {
+    document.documentElement.style.cursor = prevHtmlCursor;
+    document.body.style.userSelect = prevBodyUserSelect;
+  }
+  resizing.value = false;
+  draggingWindowRect.value = null;
+  resizeHandleEl = null;
+  resizePointerId = null;
+  resizeDirection = null;
+  resizeStartRect = null;
+  resizeMoved = false;
+}
+
+function onResizePointerDown(direction: ResizeDirection, event: PointerEvent) {
+  if (!isDesktopMode.value) return;
+  if (event.target !== event.currentTarget) return;
+  if (event.button !== 0 && event.pointerType === 'mouse') return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  viewportW.value = readViewportWidth();
+  viewportH.value = readViewportHeight();
+
+  const currentRect = { ...activeDesktopRect.value };
+  resizeStartRect = currentRect;
+  draggingWindowRect.value = currentRect;
+  resizeDirection = direction;
+  resizePointerId = event.pointerId;
+  resizeHandleEl = event.currentTarget as HTMLElement | null;
+  resizeStartX = event.clientX;
+  resizeStartY = event.clientY;
+  resizeMoved = false;
+
+  try {
+    resizeHandleEl?.setPointerCapture(event.pointerId);
+  } catch {
+    // ignore pointer capture error
+  }
+
+  if (!resizing.value && typeof document !== 'undefined') {
+    prevHtmlCursor = document.documentElement.style.cursor;
+    prevBodyUserSelect = document.body.style.userSelect;
+  }
+  resizing.value = true;
+  if (typeof document !== 'undefined') {
+    document.documentElement.style.cursor = RESIZE_CURSOR_MAP[direction];
+    document.body.style.userSelect = 'none';
+  }
+
+  window.addEventListener('pointermove', onResizePointerMove);
+  window.addEventListener('pointerup', onResizePointerEnd);
+  window.addEventListener('pointercancel', onResizePointerEnd);
+}
+
+function onResizePointerMove(event: PointerEvent) {
+  if (
+    resizePointerId === null ||
+    event.pointerId !== resizePointerId ||
+    !resizeDirection ||
+    !resizeStartRect
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  const deltaX = event.clientX - resizeStartX;
+  const deltaY = event.clientY - resizeStartY;
+  if (deltaX !== 0 || deltaY !== 0) {
+    resizeMoved = true;
+  }
+
+  draggingWindowRect.value = computeResizedRect(
+    resizeStartRect,
+    resizeDirection,
+    deltaX,
+    deltaY,
+    { width: viewportW.value, height: viewportH.value },
+  );
+}
+
+function onResizePointerEnd(event: PointerEvent) {
+  if (resizePointerId === null || event.pointerId !== resizePointerId) return;
+  if (resizeMoved && draggingWindowRect.value) {
+    const nextSaved = rectToSavedState(
+      draggingWindowRect.value,
+      { width: viewportW.value, height: viewportH.value },
+      launcherAnchor.value,
+    );
+    savedWindowState.value = nextSaved;
+    saveChatWindowState(nextSaved);
+  }
+  stopResize();
+}
 
 function measureLauncher() {
   if (!launcher.value) return;
@@ -281,6 +492,22 @@ function finishPointerDrag(event: PointerEvent) {
       Math.max(0, (dragTop.value - minTop.value) / range),
     );
     savePosition();
+    if (savedWindowState.value && isDesktopMode.value) {
+      const nextAnchor: LauncherAnchor = {
+        side: side.value,
+        top: snappedTop.value,
+        height: launcherH.value,
+        margin: edgeMargin.value,
+      };
+      const viewport = { width: viewportW.value, height: viewportH.value };
+      const reanchoredRect = computeAnchoredChatRect(nextAnchor, viewport, {
+        width: savedWindowState.value.width,
+        height: savedWindowState.value.height,
+      });
+      const nextSaved = rectToSavedState(reanchoredRect, viewport, nextAnchor);
+      savedWindowState.value = nextSaved;
+      saveChatWindowState(nextSaved);
+    }
     snapping.value = true;
     if (snapTimer !== null) window.clearTimeout(snapTimer);
     snapTimer = window.setTimeout(() => {
@@ -426,7 +653,7 @@ async function send(value = prompt.value) {
         }
         if (
           event === 'card' &&
-          /^\/(courses\/[a-f0-9]{24}|learn\/[a-f0-9]{24}\?lessonId=[a-f0-9]{24}|profile\?tab=(orders|certificates)|dashboard(?:\/(?:orders|reports|courses\/[a-f0-9]{24}\/(?:edit|students)))?)$/i.test(
+          /^\/(login|register|forgot-password|courses(?:\/[a-f0-9]{24})?|learn\/[a-f0-9]{24}(?:\?lessonId=[a-f0-9]{24})?|certificates\/verify(?:\/[a-z0-9-]+)?|profile(?:\?tab=(?:courses|orders|certificates|security))?|dashboard(?:\/(?:users|coupons|orders|reports|courses(?:\/(?:new|[a-f0-9]{24}\/(?:edit|students)))?))?)$/i.test(
             data.path,
           )
         )
@@ -468,20 +695,33 @@ function reset() {
 }
 
 function close() {
+  stopResize();
   open.value = false;
   void nextTick(() => launcher.value?.focus());
 }
 
 watch(open, async (value) => {
   if (value) {
+    viewportW.value = readViewportWidth();
+    viewportH.value = readViewportHeight();
+    measureLauncher();
     await nextTick();
     input.value?.focus();
     await bottom();
+  } else {
+    stopResize();
+  }
+});
+
+watch(isDesktopMode, (desktop) => {
+  if (!desktop) {
+    stopResize();
   }
 });
 
 watch(isHiddenRoute, (hidden) => {
   if (hidden && open.value) {
+    stopResize();
     open.value = false;
   }
   if (!hidden) {
@@ -497,7 +737,11 @@ watch(
 onMounted(async () => {
   loadSavedPosition();
   handleWindowResize();
+  savedWindowState.value = loadChatWindowState();
   window.addEventListener('resize', handleWindowResize, { passive: true });
+  window.visualViewport?.addEventListener('resize', handleWindowResize, {
+    passive: true,
+  });
   await router.isReady();
   await nextTick();
   routerReady.value = true;
@@ -506,8 +750,10 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  stopResize();
   controller?.abort();
   window.removeEventListener('resize', handleWindowResize);
+  window.visualViewport?.removeEventListener('resize', handleWindowResize);
   if (snapTimer !== null) window.clearTimeout(snapTimer);
 });
 </script>
@@ -517,12 +763,24 @@ onBeforeUnmount(() => {
       v-if="open"
       id="nextcode-ai"
       class="chat-panel"
+      :class="{ 'is-resizing': resizing, 'is-mobile': !isDesktopMode }"
       :style="panelStyle"
       role="dialog"
       aria-labelledby="chat-title"
       @keydown.esc="close"
     >
-      <header>
+      <template v-if="isDesktopMode">
+        <div
+          v-for="dir in RESIZE_DIRECTIONS"
+          :key="dir"
+          :class="['resize-handle', `resize-handle--${dir}`]"
+          :data-resize-dir="dir"
+          aria-hidden="true"
+          @pointerdown="onResizePointerDown(dir, $event)"
+        />
+      </template>
+      <div class="chat-panel-inner">
+        <header>
         <strong id="chat-title">NextCode AI</strong
         ><button
           aria-label="Cuộc trò chuyện mới"
@@ -559,7 +817,12 @@ onBeforeUnmount(() => {
             <span class="answer-mark"><MessageCircle :size="12" /></span>
             NextCode AI
           </div>
-          <p v-if="visibleText(message)" class="answer-text">
+          <div
+            v-if="visibleText(message) && message.role === 'assistant'"
+            class="answer-markdown"
+            v-html="renderAssistantMarkdown(visibleText(message))"
+          />
+          <p v-else-if="visibleText(message)" class="answer-text">
             {{ visibleText(message) }}
           </p>
           <div v-if="message.content" class="answer-prose">
@@ -669,38 +932,43 @@ onBeforeUnmount(() => {
           {{ status || 'Đang kết nối…' }}
         </p>
       </div>
-      <form @submit.prevent="send()">
-        <textarea
-          ref="input"
-          v-model="prompt"
-          rows="2"
-          maxlength="1500"
-          aria-label="Tin nhắn cho NextCode AI"
-          placeholder="Hỏi NextCode AI…"
-          @keydown.enter.exact="
-            (event) => {
-              if (!event.isComposing) {
-                event.preventDefault();
-                send();
+      <form class="chat-composer" @submit.prevent="send()">
+        <div class="chat-input-wrap">
+          <textarea
+            ref="input"
+            v-model="prompt"
+            rows="2"
+            maxlength="1500"
+            aria-label="Tin nhắn cho NextCode AI"
+            placeholder="Hỏi NextCode AI…"
+            @keydown.enter.exact="
+              (event) => {
+                if (!event.isComposing) {
+                  event.preventDefault();
+                  send();
+                }
               }
-            }
-          "
-        /><button
-          v-if="busy"
-          type="button"
-          aria-label="Dừng phản hồi"
-          @click="stop"
-        >
-          <Square :size="18" /></button
-        ><button
-          v-else
-          type="submit"
-          :disabled="!prompt.trim()"
-          aria-label="Gửi tin nhắn"
-        >
-          <Send :size="18" />
-        </button>
+            "
+          /><button
+            v-if="busy"
+            type="button"
+            class="chat-send-btn"
+            aria-label="Dừng phản hồi"
+            @click="stop"
+          >
+            <Square :size="17" /></button
+          ><button
+            v-else
+            type="submit"
+            class="chat-send-btn"
+            :disabled="!prompt.trim()"
+            aria-label="Gửi tin nhắn"
+          >
+            <Send :size="17" />
+          </button>
+        </div>
       </form>
+      </div>
     </section>
     <button
       ref="launcher"
@@ -740,6 +1008,7 @@ onBeforeUnmount(() => {
 }
 .chat-launcher {
   position: absolute;
+  z-index: 10;
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -842,18 +1111,101 @@ onBeforeUnmount(() => {
 }
 .chat-panel {
   position: fixed;
+  z-index: 20;
   pointer-events: auto;
   width: var(--chat-panel-width);
   height: var(--chat-panel-height);
+  border-radius: 16px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+.chat-panel-inner {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   background: white;
   border: 1px solid #dce1e8;
   border-radius: 16px;
-  box-shadow: 0 12px 40px #0002;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.14);
   overflow: hidden;
+  box-sizing: border-box;
+}
+.chat-panel.is-resizing {
+  user-select: none;
+  transition: none;
+}
+.resize-handle {
+  position: absolute;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  z-index: 20;
+}
+.resize-handle--n {
+  top: -4px;
+  left: 12px;
+  right: 12px;
+  height: 8px;
+  cursor: ns-resize;
+}
+.resize-handle--s {
+  bottom: -4px;
+  left: 12px;
+  right: 12px;
+  height: 8px;
+  cursor: ns-resize;
+}
+.resize-handle--e {
+  top: 12px;
+  bottom: 12px;
+  right: -4px;
+  width: 8px;
+  cursor: ew-resize;
+}
+.resize-handle--w {
+  top: 12px;
+  bottom: 12px;
+  left: -4px;
+  width: 8px;
+  cursor: ew-resize;
+}
+.resize-handle--nw {
+  top: -5px;
+  left: -5px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  z-index: 25;
+}
+.resize-handle--ne {
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  cursor: nesw-resize;
+  z-index: 25;
+}
+.resize-handle--sw {
+  bottom: -5px;
+  left: -5px;
+  width: 14px;
+  height: 14px;
+  cursor: nesw-resize;
+  z-index: 25;
+}
+.resize-handle--se {
+  bottom: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  z-index: 25;
 }
 .chat-panel header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -876,7 +1228,9 @@ onBeforeUnmount(() => {
 .chat-messages {
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 16px;
   overscroll-behavior: contain;
 }
@@ -909,7 +1263,9 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 .chat-message.user {
-  margin-left: 30px;
+  margin-left: auto;
+  max-width: min(88%, 560px);
+  width: fit-content;
   background: #eff6ff;
   border-radius: 12px;
   padding: 10px 12px;
@@ -985,6 +1341,83 @@ onBeforeUnmount(() => {
 .answer-text {
   line-height: 1.65;
   white-space: pre-line;
+}
+.answer-markdown {
+  line-height: 1.68;
+  font-size: 13.5px;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+.answer-markdown :deep(p) {
+  margin: 0 0 8px;
+}
+.answer-markdown :deep(p:last-child) {
+  margin-bottom: 0;
+}
+.answer-markdown :deep(ul),
+.answer-markdown :deep(ol) {
+  margin: 6px 0 8px;
+  padding-left: 18px;
+}
+.answer-markdown :deep(ul) {
+  list-style-type: disc;
+}
+.answer-markdown :deep(ol) {
+  list-style-type: decimal;
+}
+.answer-markdown :deep(li) {
+  margin: 3px 0;
+}
+.answer-markdown :deep(strong) {
+  font-weight: 700;
+  color: #0f172a;
+}
+.answer-markdown :deep(code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.answer-markdown :deep(pre) {
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.answer-markdown :deep(pre code) {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 12px;
+  white-space: pre;
+}
+.answer-markdown :deep(table) {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 12px;
+  display: block;
+  overflow-x: auto;
+}
+.answer-markdown :deep(th),
+.answer-markdown :deep(td) {
+  border: 1px solid #e2e8f0;
+  padding: 5px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+.answer-markdown :deep(th) {
+  background: #f8fafc;
+  font-weight: 700;
+}
+.answer-markdown + .result-list {
+  margin-top: 12px;
 }
 .result-list {
   border: 1px solid #e2e8f0;
@@ -1128,44 +1561,79 @@ onBeforeUnmount(() => {
 .chat-error {
   color: #b91c1c;
 }
-.chat-panel form {
+.chat-composer {
+  flex-shrink: 0;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+.chat-input-wrap {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  border-top: 1px solid #e5e7eb;
-  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 6px 6px 6px 12px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+.chat-input-wrap:focus-within {
+  background: #ffffff;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 .chat-panel textarea {
   flex: 1;
   min-width: 0;
+  width: 100%;
   resize: none;
   outline: none;
+  box-shadow: none;
   border: 0;
-  padding: 6px;
+  padding: 4px 0;
   font: inherit;
   font-size: 14px;
-  background: white;
+  line-height: 1.45;
+  background: transparent;
   color: inherit;
 }
-.chat-panel form button {
+.chat-panel textarea:focus,
+.chat-panel textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.chat-send-btn {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
   background: #2563eb;
   color: white;
   border: 0;
-  border-radius: 8px;
-  padding: 10px;
+  border-radius: 9px;
+  padding: 0;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
 }
-.chat-panel form button:disabled {
+.chat-send-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+.chat-send-btn:disabled {
   opacity: 0.4;
   cursor: default;
 }
 button:focus-visible,
-a:focus-visible,
-textarea:focus-visible {
+a:focus-visible {
   outline: 2px solid #2563eb;
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .chat-panel {
     width: calc(100% - 24px);
     height: min(640px, calc(100dvh - 96px));

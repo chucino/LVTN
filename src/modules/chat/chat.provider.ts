@@ -154,8 +154,8 @@ export class ChatProvider {
     const timeoutMs = Math.max(
       1000,
       Math.min(
-        10000,
-        Number(this.config.get('CHAT_PROVIDER_TIMEOUT_MS', 10000)) || 10000,
+        20000,
+        Number(this.config.get('CHAT_PROVIDER_TIMEOUT_MS', 15000)) || 15000,
       ),
     );
     return new ProviderSession(
