@@ -1,0 +1,21 @@
+Scoped layout edit: section 3.3.1 only.
+Target Drive ID: 1FJgX9nrcte9LQptu-ccG2MhU-bELoPf-
+Backup: source.docx, MD5 75e7812d9afff2eec2b0d08a5288146b.
+Reference document and MDJ were read without modification.
+
+The reference uses a landscape section dedicated to the diagram and caption.
+The existing NextCode image is a UML class diagram. It was retained rather
+than relabeled as a physical database model; converting it would require
+rebuilding and validating the storage model and changing the surrounding
+description, beyond this image-layout edit.
+
+Changes: landscape section for image/caption, image enlarged proportionally
+from 6.55 to 9.46 inches wide; portrait restored immediately afterwards.
+Page numbering continues through the added section. Only cached page
+numbers affected by the pagination change are refreshed in the existing
+navigation fields. Text, headings, tables, image bytes and all other DOCX
+package parts remain unchanged. No application source files were changed.
+
+PDF validation: 151 pages before, 152 after. The diagram and caption occupy
+physical page 84 alone (printed page 68); section 3.3.2 starts on the following
+portrait page. Verification details are in final-qa/verification.json.
